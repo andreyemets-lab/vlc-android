@@ -47,6 +47,10 @@
         <activity
                 android:name=".gui.remoteaccess.onboarding.RemoteAccessOnboardingActivity"
                 android:theme="@style/Theme.VLC.Onboarding"/>
+        <activity
+                android:name="tvfork.pairing.PhonePairActivity"
+                android:exported="false"
+                android:theme="@style/Theme.VLC"/>
     </application>
 
 </manifest>

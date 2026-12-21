@@ -41,6 +41,8 @@ Thumbs.db
 
 # Signage keys
 *.keystore
+# Public key of the personal builds, see TV-FORK.md
+!buildsystem/tvfork/debug.keystore
 
 # Eclipse
 #.classpath

@@ -26,14 +26,8 @@
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <permission
-        android:name="org.videolan.vlc.permission.READ_EXTENSION_DATA"
-        android:protectionLevel="normal" />
-
-    <permission
-        android:name="org.videolan.vlc.permission.BIND_DATA_CONSUMER"
-        android:protectionLevel="normal" />
-
+    <!-- These permissions are only defined by VLC: two applications can't define the same ones, and
+         this one could not be installed next to it -->
     <uses-permission android:name="org.videolan.vlc.permission.READ_EXTENSION_DATA" />
     <uses-permission android:name="org.videolan.vlc.permission.BIND_DATA_CONSUMER" />
 

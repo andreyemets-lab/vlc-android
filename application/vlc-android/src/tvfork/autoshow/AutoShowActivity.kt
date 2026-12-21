@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package tvfork.autoshow
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Bundle
+import android.support.v4.media.session.PlaybackStateCompat
+import android.view.Gravity
+import android.view.WindowManager
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.getSystemService
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import org.videolan.medialibrary.interfaces.Medialibrary
+import org.videolan.resources.AppContextProvider
+import org.videolan.resources.PLAYLIST_TYPE_ALL
+import org.videolan.resources.util.startMedialibrary
+import org.videolan.tools.KEY_CURRENT_MEDIA_RESUME
+import org.videolan.tools.Settings
+import org.videolan.tools.VIDEO_PAUSED
+import org.videolan.tools.getContextWithLocale
+import org.videolan.tools.putSingle
+import org.videolan.vlc.PlaybackService
+import org.videolan.vlc.R
+import org.videolan.vlc.StartActivity
+import org.videolan.vlc.media.PLAYLIST_VIDEO_REPEAT_MODE_KEY
+import tvfork.iptv.IptvPlayer
+
+/**
+ * Screen shown while the last playback is being started.
+ *
+ * It's needed as VLC only plays the audio of a video when none of its screens is visible.
+ */
+class AutoShowActivity : AppCompatActivity() {
+
+    override fun attachBaseContext(newBase: Context?) {
+        super.attachBaseContext(newBase?.getContextWithLocale(AppContextProvider.locale))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setContentView(TextView(this).apply {
+            setText(R.string.tvfork_autoshow_starting)
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.BLACK)
+            textSize = 28F
+            gravity = Gravity.CENTER
+        })
+        lifecycleScope.launch {
+            if (playLast()) delay(PLAYER_OPENING_DELAY)
+            else startActivity(Intent(this@AutoShowActivity, StartActivity::class.java))
+            finish()
+        }
+    }
+
+    /**
+     * @return false if there is nothing to play
+     */
+    private suspend fun playLast(): Boolean {
+        val settings = Settings.getInstance(this)
+        val location = settings.getString(KEY_CURRENT_MEDIA_RESUME, null).orEmpty()
+        if (location.isEmpty()) return false
+        if (!location.startsWith("file:")) awaitNetwork()
+        if (!Medialibrary.getInstance().isStarted) startMedialibrary(firstRun = false, upgrade = false, parse = true)
+
+        IptvPlayer.find(this, location)?.let { (channels, index) ->
+            IptvPlayer.play(this, channels, index)
+            return true
+        }
+
+        // Play in a loop, even if the playback was paused when the TV was turned off
+        settings.putSingle(PLAYLIST_VIDEO_REPEAT_MODE_KEY, PlaybackStateCompat.REPEAT_MODE_ALL)
+        settings.putSingle(VIDEO_PAUSED, false)
+        PlaybackService.start(this)
+        val service = withTimeoutOrNull(SERVICE_TIMEOUT) { PlaybackService.serviceFlow.filterNotNull().first() } ?: return false
+        service.loadLastPlaylist(PLAYLIST_TYPE_ALL)
+        return true
+    }
+
+    /** The network is often not ready yet when the TV has just been turned on */
+    private suspend fun awaitNetwork() {
+        if (hasNetwork()) return
+        withTimeoutOrNull(NETWORK_TIMEOUT) {
+            while (!hasNetwork()) delay(1_000L)
+            // The address resolution can need a little more time
+            delay(2_000L)
+        }
+    }
+
+    private fun hasNetwork(): Boolean {
+        val manager = getSystemService<ConnectivityManager>() ?: return true
+        return manager.getNetworkCapabilities(manager.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+    }
+
+    private companion object {
+        const val NETWORK_TIMEOUT = 60_000L
+        const val SERVICE_TIMEOUT = 10_000L
+        const val PLAYER_OPENING_DELAY = 5_000L
+    }
+}

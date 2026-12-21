@@ -236,6 +236,7 @@ dependencies {
     add("signedReleaseApi", "org.videolan.android:medialibrary-all:${rootProject.extra["medialibraryVersion"]}")
 
     api(project(":application:tools"))
+    api(project(":application:iptv"))
     api(project(":application:resources"))
     api(project(":application:mediadb"))
     api(project(":application:live-plot-graph"))

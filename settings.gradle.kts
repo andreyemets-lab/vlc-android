@@ -22,6 +22,7 @@ extensions.configure<com.android.build.api.dsl.SettingsExtension> {
 include(":libvlcjni:libvlc", ":medialibrary")
 include(
     ":application:tools",
+    ":application:iptv",
     ":application:resources",
     ":application:mediadb",
     ":application:app",

@@ -843,6 +843,12 @@ class RemoteAccessServer(private val context: Context) : PlaybackService.Callbac
     }
 
     /**
+     * Port of the encrypted connections, or null if the server has never been started
+     */
+    fun getHttpsPort(): Int? =
+        if (::engine.isInitialized) engine.environment.connectors.firstOrNull { it.type.name == "HTTPS" }?.port else null
+
+    /**
      * Returns the server addresses as a list
      *
      * @return the server addresses

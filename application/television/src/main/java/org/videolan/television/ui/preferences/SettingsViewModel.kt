@@ -73,6 +73,7 @@ import org.videolan.vlc.gui.preferences.search.PreferenceParser
 import org.videolan.vlc.util.FeatureFlagManager
 import org.videolan.vlc.util.LocaleUtil
 import org.videolan.vlc.util.TextUtils
+import tvfork.autoshow.AutoShow
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -498,6 +499,7 @@ class SettingsViewModel @Inject constructor(
                 settings.edit { putBoolean(key, value) }
                 viewModelScope.launch { VLCInstance.restart() }
             }
+            AutoShow.KEY_ENABLED -> AutoShow.setEnabled(context, value)
             KEY_ENABLE_REMOTE_ACCESS -> {
                 settings.edit { putBoolean(key, value) }
                 Settings.remoteAccessEnabled.postValue(value)

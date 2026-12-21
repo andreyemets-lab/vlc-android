@@ -63,6 +63,7 @@ class MainActivityViewModel @Inject constructor(
 
     val tabs = listOf(
 //        Pair(R.string.search, R.drawable.ic_search),
+        Pair(R.string.tvfork_channels, R.drawable.ic_tv),
         Pair(R.string.video, R.drawable.ic_video),
         Pair(R.string.audio, R.drawable.ic_menu_audio),
         Pair(R.string.browse, R.drawable.ic_folder),

@@ -1,0 +1,103 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package tvfork.autoshow
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.SystemClock
+import android.util.Log
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
+import org.videolan.tools.Settings
+import org.videolan.tools.putSingle
+import org.videolan.vlc.PlaybackService
+import org.videolan.vlc.R
+import android.provider.Settings as AndroidSettings
+
+private const val TAG = "TV/AutoShow"
+
+/**
+ * Plays again what was last played when the TV is turned on.
+ *
+ * TVs are rarely really off: the start of the system ([AutoShowReceiver]) and the wake up from
+ * standby ([AutoShowService]) are both handled.
+ */
+object AutoShow {
+
+    const val KEY_ENABLED = "tvfork_autoshow"
+
+    /** The start of the system and the wake up can both happen for the same press on the power key */
+    private const val MIN_DELAY_BETWEEN_OPENINGS = 20_000L
+    private var lastOpening = 0L
+
+    fun isEnabled(context: Context) = Settings.getInstance(context).getBoolean(KEY_ENABLED, false)
+
+    fun setEnabled(context: Context, enabled: Boolean) {
+        Settings.getInstance(context).putSingle(KEY_ENABLED, enabled)
+        if (enabled) {
+            startService(context)
+            if (!canOpenByItself(context)) askPermission(context)
+        } else context.stopService(Intent(context, AutoShowService::class.java))
+    }
+
+    /**
+     * Starts the service waiting for the TV to be turned on, if the option is enabled.
+     *
+     * @param open true to also start the playback
+     */
+    fun startService(context: Context, open: Boolean = false) {
+        if (!isEnabled(context)) return
+        val intent = Intent(context, AutoShowService::class.java).putExtra(AutoShowService.EXTRA_OPEN, open)
+        try {
+            ContextCompat.startForegroundService(context, intent)
+        } catch (e: IllegalStateException) {
+            // Not allowed when the application isn't visible. It will be started with the application or the TV
+            Log.w(TAG, "Unable to start the service now", e)
+        }
+    }
+
+    /** Opens the last playback, unless something is already playing */
+    fun open(context: Context) {
+        val now = SystemClock.elapsedRealtime()
+        if (!isEnabled(context) || (lastOpening != 0L && now - lastOpening < MIN_DELAY_BETWEEN_OPENINGS)) return
+        if (PlaybackService.instance?.isPlaying == true) return
+        if (!canOpenByItself(context)) {
+            Log.w(TAG, "The permission to display over other apps is missing")
+            return
+        }
+        lastOpening = now
+        context.startActivity(Intent(context, AutoShowActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /** Since Android 10, only the applications allowed to display over the other ones can open a screen by themselves */
+    private fun canOpenByItself(context: Context) =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || AndroidSettings.canDrawOverlays(context)
+
+    private fun askPermission(context: Context) {
+        AlertDialog.Builder(context)
+            .setTitle(R.string.tvfork_autoshow_permission_title)
+            .setMessage(R.string.tvfork_autoshow_permission_message)
+            .setPositiveButton(R.string.tvfork_open_settings) { _, _ ->
+                try {
+                    context.startActivity(
+                        Intent(AndroidSettings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context.packageName}".toUri())
+                    )
+                } catch (e: ActivityNotFoundException) {
+                    showAdbCommand(context)
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    /** Some TVs don't have the settings screen of this permission */
+    private fun showAdbCommand(context: Context) {
+        AlertDialog.Builder(context)
+            .setTitle(R.string.tvfork_autoshow_permission_title)
+            .setMessage(context.getString(R.string.tvfork_autoshow_permission_adb, context.packageName))
+            .setPositiveButton(R.string.ok, null)
+            .show()
+    }
+}

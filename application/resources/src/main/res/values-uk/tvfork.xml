@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Channels -->
+    <string name="tvfork_channels">Канали</string>
+    <string name="tvfork_all_channels">Усі канали</string>
+    <string name="tvfork_favorite_channels">Обрані</string>
+    <string name="tvfork_other_channels">Інші</string>
+    <string name="tvfork_channel_lists">Списки каналів</string>
+    <string name="tvfork_no_channels_title">Каналів ще немає</string>
+    <string name="tvfork_no_channels_message">Додайте список каналів M3U. Адресу простіше вставити з телефона.</string>
+    <string name="tvfork_add_from_phone">Додати з телефона</string>
+    <string name="tvfork_enter_address">Ввести адресу</string>
+    <string name="tvfork_list_name">Назва (необов’язково)</string>
+    <string name="tvfork_list_address">Адреса списку каналів (M3U)</string>
+    <string name="tvfork_guide_address">Адреса телепрограми (XMLTV, необов’язково)</string>
+    <string name="tvfork_add">Додати</string>
+    <string name="tvfork_remove">Видалити</string>
+    <string name="tvfork_invalid_address">Адреса має починатися з http:// або https://</string>
+    <string name="tvfork_lists_failed">Не вдалося прочитати: %1$s</string>
+    <string name="tvfork_next_program">%1$s далі: %2$s</string>
+
+    <!-- Playback when the TV is turned on -->
+    <string name="tvfork_autoshow_header">Після ввімкнення телевізора</string>
+    <string name="tvfork_autoshow">Продовжувати перегляд</string>
+    <string name="tvfork_autoshow_summary">Відкриває останній канал або крутить по колу останнє відео чи список</string>
+    <string name="tvfork_autoshow_starting">Вмикаю останнє відтворення…</string>
+    <string name="tvfork_autoshow_permission_title">Потрібен дозвіл</string>
+    <string name="tvfork_autoshow_permission_message">Дозвольте застосунку показ поверх інших програм. Без цього Android не дасть йому відкритися самостійно після ввімкнення телевізора.</string>
+    <string name="tvfork_autoshow_permission_adb">На цьому телевізорі немає екрана для такого дозволу. Надайте його з комп’ютера:\n\nadb shell appops set %1$s SYSTEM_ALERT_WINDOW allow</string>
+    <string name="tvfork_open_settings">Відкрити налаштування</string>
+
+    <!-- Phone connection -->
+    <string name="tvfork_connect_phone">Підключити телефон</string>
+    <string name="tvfork_pair_step_network">1. Підключіть телефон до тієї самої мережі, що й телевізор.</string>
+    <string name="tvfork_pair_step_scan">2. Наведіть камеру телефона на код і відкрийте посилання.</string>
+    <string name="tvfork_pair_step_certificate">3. Браузер попередить про сертифікат, бо телевізор створює його сам. Натисніть «Додатково», потім «Перейти». Це потрібно лише раз.</string>
+    <string name="tvfork_pair_starting">Запускаю…</string>
+    <string name="tvfork_pair_waiting">Чекаю на телефон</string>
+    <string name="tvfork_pair_no_network">Телевізор не підключено до локальної мережі</string>
+    <string name="tvfork_pair_error">Не вдалося запустити підключення. Закрийте цей екран і спробуйте ще раз.</string>
+    <string name="tvfork_phone_connected">Телефон підключено</string>
+    <string name="tvfork_page_remote">Пульт</string>
+    <string name="tvfork_page_expired">Цей код уже не діє. Відкрийте «Підключити телефон» на телевізорі та відскануйте новий.</string>
+    <string name="tvfork_page_back">Назад</string>
+</resources>

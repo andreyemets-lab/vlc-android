@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Name and colors of this fork. The resources of the application replace the VLC ones with the same name. -->
+<resources>
+    <string name="app_name" translatable="false">Мій плеєр</string>
+    <color name="tvfork_launcher_background">#011422</color>
+</resources>

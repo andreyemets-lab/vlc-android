@@ -36,6 +36,8 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCallPipeline
 import io.ktor.server.application.call
 import io.ktor.server.response.respond
+import tvfork.pairing.authenticatedPairingRouting
+import tvfork.pairing.publicPairingRouting
 import java.io.File
 
 /**
@@ -50,6 +52,7 @@ fun Route.setupRouting(appContext: Context, scope: CoroutineScope) {
     publicCommonRouting(appContext)
 
     publicAuthRouting(appContext, scope, settings)
+    publicPairingRouting(appContext, settings)
 
     authenticate("user_session", optional = RemoteAccessServer.byPassAuth) {
         intercept(ApplicationCallPipeline.Call) {
@@ -64,5 +67,6 @@ fun Route.setupRouting(appContext: Context, scope: CoroutineScope) {
         mediaRouting(appContext, scope, settings)
         authenticatedFileRouting(appContext, scope, settings)
         authenticatedCommonRouting(appContext, settings)
+        authenticatedPairingRouting(appContext)
     }
 }

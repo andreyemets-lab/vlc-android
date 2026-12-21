@@ -31,6 +31,7 @@ import org.videolan.tools.*
 import org.videolan.vlc.R
 import org.videolan.vlc.isVLC4
 import org.videolan.vlc.util.FeatureFlag
+import tvfork.autoshow.AutoShow
 
 /**
  * Factory class for defining the settings categories and items used in the TV UI.
@@ -93,6 +94,13 @@ object SettingsFactory {
                 title = R.string.auto_rescan,
                 summary = R.string.auto_rescan_summary,
                 defaultValue = true
+            ),
+            SettingItem.Header(R.string.tvfork_autoshow_header),
+            SettingItem.Toggle(
+                key = AutoShow.KEY_ENABLED,
+                title = R.string.tvfork_autoshow,
+                summary = R.string.tvfork_autoshow_summary,
+                defaultValue = false
             ),
             SettingItem.Header(R.string.video_prefs_category),
             SettingItem.Options(

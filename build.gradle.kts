@@ -21,7 +21,8 @@ val remoteAccessVersions = Properties().apply {
     file("buildsystem/remoteaccess.properties").inputStream().use { load(it) }
 }
 
-extra["appId"] = "org.videolan.vlc"
+// Not the VLC one, so that both applications can be installed on the same TV
+extra["appId"] = "io.github.andreyemets_lab.player"
 extra["versionCode"] = versionCodeVal
 extra["vlcMajorVersion"] = vlcMajorVersionVal
 extra["versionName"] = if (vlcMajorVersionVal == 3) "3.80.0 Alpha 7" else "4.0.0-preview - $versionCodeVal"

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The VLC shortcuts open the official application: they are only used by the phone launchers -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -130,6 +130,8 @@ import org.videolan.television.util.TvSettings
 import org.videolan.tools.Settings
 import org.videolan.vlc.media.PlaylistManager
 import org.videolan.vlc.util.FileUtils
+import tvfork.iptv.ui.IptvScreen
+import tvfork.iptv.ui.openPhoneConnection
 
 @Composable
 fun MainScreen(viewModel: MainActivityViewModel? = if (LocalInspectionMode.current) null else hiltViewModel()) {
@@ -265,21 +267,24 @@ fun Tabs(
     }
 
     val savedTab = settings?.getInt(KEY_MAIN_TAB, 0) ?: 0
-    val initialDestination = remember {
-        when (savedTab) {
-            1 -> {
+    // The tabs are identified by their title, so that their order can be changed
+    val destinationOf: (Int?) -> MainDestination = { title ->
+        when (title) {
+            R.string.audio -> {
                 val audioTabIndex = settings?.getInt(KEY_AUDIO_TAB, 0) ?: 0
                 MainDestination.Audio(AudioDestination.entries.getOrElse(audioTabIndex) { AudioDestination.Artists })
             }
-            2 -> MainDestination.Browse
-            3 -> MainDestination.Playlists
-            4 -> MainDestination.More
+            R.string.browse -> MainDestination.Browse
+            R.string.playlists -> MainDestination.Playlists
+            R.string.more -> MainDestination.More
+            R.string.tvfork_channels -> MainDestination.Channels
             else -> {
                 val videoTabIndex = settings?.getInt(KEY_VIDEO_TAB, 0) ?: 0
                 MainDestination.Video(VideoDestination.entries.getOrElse(videoTabIndex) { VideoDestination.Videos })
             }
         }
     }
+    val initialDestination = remember { destinationOf(tabs.getOrNull(savedTab)?.first) }
 
     val backStack = rememberNavBackStack(initialDestination)
     val currentDestination = backStack.lastOrNull() as? MainDestination
@@ -341,28 +346,16 @@ fun Tabs(
                             LabeledIconButton(stringResource(R.string.search), vectorImage = Icons.Default.Search) {
                                 activity?.startActivity(Intent(context, SearchActivity::class.java))
                             }
+                            LabeledIconButton(stringResource(R.string.tvfork_connect_phone), painterResource = painterResource(R.drawable.ic_smartphone)) {
+                                activity?.let { openPhoneConnection(it) }
+                            }
                             Spacer(modifier = Modifier.weight(1f))
                             Box(modifier = Modifier) {
                                 VLCTabRow(
                                     selectedTabIndex = tabs.indexOfFirst { it.first == (backStack.lastOrNull() as? MainDestination)?.titleRes },
                                     onSelected = { index ->
-                                        val destination = when (index) {
-                                            0 -> {
-                                                val videoTabIndex = settings?.getInt(KEY_VIDEO_TAB, 0) ?: 0
-                                                MainDestination.Video(VideoDestination.entries.getOrElse(videoTabIndex) { VideoDestination.Videos })
-                                            }
-
-                                            1 -> {
-                                                val audioTabIndex = settings?.getInt(KEY_AUDIO_TAB, 0) ?: 0
-                                                MainDestination.Audio(AudioDestination.entries.getOrElse(audioTabIndex) { AudioDestination.Artists })
-                                            }
-
-                                            2 -> MainDestination.Browse
-                                            3 -> MainDestination.Playlists
-                                            else -> MainDestination.More
-                                        }
                                         backStack.clear()
-                                        backStack.add(destination)
+                                        backStack.add(destinationOf(tabs[index].first))
                                         settings?.edit { putInt(KEY_MAIN_TAB, index) }
                                     },
                                     modifier = Modifier
@@ -636,6 +629,7 @@ private fun TabPanels(destination: MainDestination, onFocusExit: () -> Unit, onF
     when (destination) {
         is MainDestination.Video -> VideoListScreen(subDestination = destination.subDestination, onFocusExit = onFocusExit, onFocusEnter = onFocusEnter)
         is MainDestination.Audio -> AudioListScreen(subDestination = destination.subDestination, onFocusExit = onFocusExit, onFocusEnter = onFocusEnter)
+        MainDestination.Channels -> IptvScreen(onFocusExit = onFocusExit, onFocusEnter = onFocusEnter)
         MainDestination.Browse -> BrowseList(onFocusExit = { onFocusExit() }, onFocusEnter = { onFocusEnter() })
         MainDestination.Playlists -> PlaylistsList(onFocusExit = { onFocusExit() }, onFocusEnter = { onFocusEnter() })
         else -> MoreScreen(onFocusExit = { onFocusExit() }, onFocusEnter = { onFocusEnter() })

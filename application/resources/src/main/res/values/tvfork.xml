@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings of the features added by this fork. The file name must not end with "strings.xml":
+     the application lists the available languages from these files. -->
+<resources>
+    <!-- Channels -->
+    <string name="tvfork_channels">Channels</string>
+    <string name="tvfork_all_channels">All channels</string>
+    <string name="tvfork_favorite_channels">Favorites</string>
+    <string name="tvfork_other_channels">Other</string>
+    <string name="tvfork_channel_lists">Channel lists</string>
+    <string name="tvfork_no_channels_title">No channels yet</string>
+    <string name="tvfork_no_channels_message">Add an M3U channel list. It\'s easier to paste its address from a phone.</string>
+    <string name="tvfork_add_from_phone">Add from phone</string>
+    <string name="tvfork_enter_address">Enter the address</string>
+    <string name="tvfork_list_name">Name (optional)</string>
+    <string name="tvfork_list_address">Channel list address (M3U)</string>
+    <string name="tvfork_guide_address">TV guide address (XMLTV, optional)</string>
+    <string name="tvfork_add">Add</string>
+    <string name="tvfork_remove">Remove</string>
+    <string name="tvfork_invalid_address">The address must start with http:// or https://</string>
+    <string name="tvfork_lists_failed">Unable to read: %1$s</string>
+    <string name="tvfork_next_program">%1$s next: %2$s</string>
+
+    <!-- Playback when the TV is turned on -->
+    <string name="tvfork_autoshow_header">When the TV is turned on</string>
+    <string name="tvfork_autoshow">Continue the playback</string>
+    <string name="tvfork_autoshow_summary">Opens the last channel, or plays the last video or playlist in a loop</string>
+    <string name="tvfork_autoshow_starting">Resuming the last playback…</string>
+    <string name="tvfork_autoshow_permission_title">Permission needed</string>
+    <string name="tvfork_autoshow_permission_message">Allow this application to display over other apps. Without it, Android doesn\'t let the application open by itself when the TV is turned on.</string>
+    <string name="tvfork_autoshow_permission_adb">This TV has no settings screen for this permission. Give it from a computer:\n\nadb shell appops set %1$s SYSTEM_ALERT_WINDOW allow</string>
+    <string name="tvfork_open_settings">Open settings</string>
+
+    <!-- Phone connection -->
+    <string name="tvfork_connect_phone">Connect a phone</string>
+    <string name="tvfork_pair_step_network">1. Connect the phone to the same network as the TV.</string>
+    <string name="tvfork_pair_step_scan">2. Point the phone\'s camera at the code and open the link.</string>
+    <string name="tvfork_pair_step_certificate">3. The browser will warn about the certificate, as the TV makes it itself. Choose “Advanced”, then “Proceed”. It only asks once.</string>
+    <string name="tvfork_pair_starting">Starting…</string>
+    <string name="tvfork_pair_waiting">Waiting for the phone</string>
+    <string name="tvfork_pair_no_network">The TV isn\'t connected to a local network</string>
+    <string name="tvfork_pair_error">Unable to start the connection. Close this screen and try again.</string>
+    <string name="tvfork_phone_connected">The phone is connected</string>
+    <string name="tvfork_page_remote">Remote control</string>
+    <string name="tvfork_page_expired">This code isn\'t valid anymore. Open “Connect a phone” on the TV and scan the new one.</string>
+    <string name="tvfork_page_back">Back</string>
+</resources>
