@@ -1,0 +1,569 @@
+12-22 20:25:47.554 11734 11734 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:25:47.557 11734 11734 I AndroidRuntime: Using default boot image
+12-22 20:25:47.557 11734 11734 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:25:47.629 11734 11734 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:25:48.647 11734 11734 D AndroidRuntime: Shutting down VM
+12-22 20:25:49.542 11752 11752 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:25:49.545 11752 11752 I AndroidRuntime: Using default boot image
+12-22 20:25:49.545 11752 11752 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:25:49.615 11752 11752 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:25:50.642 11752 11752 D AndroidRuntime: Shutting down VM
+12-22 20:25:51.020  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:25:51.538 11770 11770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:25:51.541 11770 11770 I AndroidRuntime: Using default boot image
+12-22 20:25:51.541 11770 11770 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:25:51.610 11770 11770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:25:52.629 11770 11770 D AndroidRuntime: Shutting down VM
+12-22 20:25:53.186  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:25:53.529 11787 11787 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:25:53.531 11787 11787 I AndroidRuntime: Using default boot image
+12-22 20:25:53.531 11787 11787 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:25:53.603 11787 11787 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:25:54.622 11787 11787 D AndroidRuntime: Shutting down VM
+12-22 20:25:55.535 11805 11805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:25:55.538 11805 11805 I AndroidRuntime: Using default boot image
+12-22 20:25:55.538 11805 11805 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:25:55.612 11805 11805 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:25:56.634 11805 11805 D AndroidRuntime: Shutting down VM
+12-22 20:25:57.026  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:25:57.534 11825 11825 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:25:57.539 11825 11825 I AndroidRuntime: Using default boot image
+12-22 20:25:57.539 11825 11825 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:25:57.611 11825 11825 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:25:58.628 11825 11825 D AndroidRuntime: Shutting down VM
+12-22 20:25:59.193  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:25:59.495  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:25:59.495   636  1337 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2afe2bc, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:26:01.048 11848 11848 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:01.051 11848 11848 I AndroidRuntime: Using default boot image
+12-22 20:26:01.051 11848 11848 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:01.125 11848 11848 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:02.149 11848 11848 D AndroidRuntime: Shutting down VM
+12-22 20:26:03.029  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:03.048 11866 11866 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:03.050 11866 11866 I AndroidRuntime: Using default boot image
+12-22 20:26:03.050 11866 11866 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:03.122 11866 11866 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:04.144 11866 11866 D AndroidRuntime: Shutting down VM
+12-22 20:26:05.046 11884 11884 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:05.049 11884 11884 I AndroidRuntime: Using default boot image
+12-22 20:26:05.049 11884 11884 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:05.118 11884 11884 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:05.199  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:06.141 11884 11884 D AndroidRuntime: Shutting down VM
+12-22 20:26:07.043 11906 11906 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:07.046 11906 11906 I AndroidRuntime: Using default boot image
+12-22 20:26:07.046 11906 11906 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:07.118 11906 11906 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:08.141 11906 11906 D AndroidRuntime: Shutting down VM
+12-22 20:26:09.009   636  1337 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@da10725, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:26:09.033  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:10.570 11929 11929 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:10.572 11929 11929 I AndroidRuntime: Using default boot image
+12-22 20:26:10.572 11929 11929 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:10.644 11929 11929 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:11.205  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:11.661 11929 11929 D AndroidRuntime: Shutting down VM
+12-22 20:26:12.565 11947 11947 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:12.567 11947 11947 I AndroidRuntime: Using default boot image
+12-22 20:26:12.567 11947 11947 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:12.647 11947 11947 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:13.665 11947 11947 D AndroidRuntime: Shutting down VM
+12-22 20:26:14.849 11969 11969 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:14.851 11969 11969 I AndroidRuntime: Using default boot image
+12-22 20:26:14.851 11969 11969 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:14.928 11969 11969 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:15.037  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:15.948 11969 11969 D AndroidRuntime: Shutting down VM
+12-22 20:26:17.212  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:18.364 11995 11995 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:18.367 11995 11995 I AndroidRuntime: Using default boot image
+12-22 20:26:18.367 11995 11995 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:18.435 11995 11995 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:19.452 11995 11995 D AndroidRuntime: Shutting down VM
+12-22 20:26:20.360 12012 12012 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:20.363 12012 12012 I AndroidRuntime: Using default boot image
+12-22 20:26:20.363 12012 12012 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:20.436 12012 12012 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:21.043  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:21.454 12012 12012 D AndroidRuntime: Shutting down VM
+12-22 20:26:22.358 12029 12029 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:22.360 12029 12029 I AndroidRuntime: Using default boot image
+12-22 20:26:22.360 12029 12029 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:22.432 12029 12029 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:23.218  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:23.449 12029 12029 D AndroidRuntime: Shutting down VM
+12-22 20:26:25.868 12052 12052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:25.871 12052 12052 I AndroidRuntime: Using default boot image
+12-22 20:26:25.871 12052 12052 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:25.944 12052 12052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:26.964 12052 12052 D AndroidRuntime: Shutting down VM
+12-22 20:26:27.050  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:27.863 12070 12070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:27.865 12070 12070 I AndroidRuntime: Using default boot image
+12-22 20:26:27.865 12070 12070 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:27.935 12070 12070 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:28.953 12070 12070 D AndroidRuntime: Shutting down VM
+12-22 20:26:29.224  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:29.850 12088 12088 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:29.853 12088 12088 I AndroidRuntime: Using default boot image
+12-22 20:26:29.853 12088 12088 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:29.926 12088 12088 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:30.945 12088 12088 D AndroidRuntime: Shutting down VM
+12-22 20:26:31.794  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:26:31.794   636   669 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b0d836a, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:26:33.056  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:33.363 12111 12111 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:33.365 12111 12111 I AndroidRuntime: Using default boot image
+12-22 20:26:33.365 12111 12111 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:33.434 12111 12111 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:34.457 12111 12111 D AndroidRuntime: Shutting down VM
+12-22 20:26:35.230  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:35.363 12129 12129 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:35.366 12129 12129 I AndroidRuntime: Using default boot image
+12-22 20:26:35.366 12129 12129 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:35.437 12129 12129 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:36.465 12129 12129 D AndroidRuntime: Shutting down VM
+12-22 20:26:37.651 12152 12152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:37.654 12152 12152 I AndroidRuntime: Using default boot image
+12-22 20:26:37.654 12152 12152 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:37.726 12152 12152 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:38.751 12152 12152 D AndroidRuntime: Shutting down VM
+12-22 20:26:39.062  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:40.570 12175 12175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:40.572 12175 12175 I AndroidRuntime: Using default boot image
+12-22 20:26:40.572 12175 12175 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:40.641 12175 12175 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:41.237  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:41.656 12175 12175 D AndroidRuntime: Shutting down VM
+12-22 20:26:42.564 12192 12192 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:42.567 12192 12192 I AndroidRuntime: Using default boot image
+12-22 20:26:42.567 12192 12192 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:42.639 12192 12192 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:43.656 12192 12192 D AndroidRuntime: Shutting down VM
+12-22 20:26:44.569 12210 12210 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:44.572 12210 12210 I AndroidRuntime: Using default boot image
+12-22 20:26:44.572 12210 12210 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:44.645 12210 12210 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:45.069  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:45.664 12210 12210 D AndroidRuntime: Shutting down VM
+12-22 20:26:47.240  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:48.077 12235 12235 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:48.080 12235 12235 I AndroidRuntime: Using default boot image
+12-22 20:26:48.080 12235 12235 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:48.149 12235 12235 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:49.166 12235 12235 D AndroidRuntime: Shutting down VM
+12-22 20:26:50.070 12252 12252 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:50.073 12252 12252 I AndroidRuntime: Using default boot image
+12-22 20:26:50.073 12252 12252 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:50.144 12252 12252 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:51.073  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:51.162 12252 12252 D AndroidRuntime: Shutting down VM
+12-22 20:26:52.344 12274 12274 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:52.348 12274 12274 I AndroidRuntime: Using default boot image
+12-22 20:26:52.348 12274 12274 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:52.428 12274 12274 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:53.247  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:53.445 12274 12274 D AndroidRuntime: Shutting down VM
+12-22 20:26:55.863 12298 12298 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:55.866 12298 12298 I AndroidRuntime: Using default boot image
+12-22 20:26:55.866 12298 12298 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:55.936 12298 12298 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:56.953 12298 12298 D AndroidRuntime: Shutting down VM
+12-22 20:26:57.074  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:26:57.849 12316 12316 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:26:57.852 12316 12316 I AndroidRuntime: Using default boot image
+12-22 20:26:57.852 12316 12316 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:26:57.920 12316 12316 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:26:58.937 12316 12316 D AndroidRuntime: Shutting down VM
+12-22 20:26:59.253  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:00.122 12338 12338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:00.125 12338 12338 I AndroidRuntime: Using default boot image
+12-22 20:27:00.125 12338 12338 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:00.199 12338 12338 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:01.229 12338 12338 D AndroidRuntime: Shutting down VM
+12-22 20:27:03.042 12360 12360 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:03.044 12360 12360 I AndroidRuntime: Using default boot image
+12-22 20:27:03.044 12360 12360 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:03.080  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:03.117 12360 12360 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:04.138 12360 12360 D AndroidRuntime: Shutting down VM
+12-22 20:27:05.044 12378 12378 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:05.046 12378 12378 I AndroidRuntime: Using default boot image
+12-22 20:27:05.046 12378 12378 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:05.120 12378 12378 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:05.257  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:06.139 12378 12378 D AndroidRuntime: Shutting down VM
+12-22 20:27:07.047 12398 12398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:07.049 12398 12398 I AndroidRuntime: Using default boot image
+12-22 20:27:07.049 12398 12398 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:07.120 12398 12398 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:08.141 12398 12398 D AndroidRuntime: Shutting down VM
+12-22 20:27:09.086  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:10.558 12421 12421 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:10.560 12421 12421 I AndroidRuntime: Using default boot image
+12-22 20:27:10.560 12421 12421 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:10.631 12421 12421 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:11.263  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:11.649 12421 12421 D AndroidRuntime: Shutting down VM
+12-22 20:27:12.549 12439 12439 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:12.552 12439 12439 I AndroidRuntime: Using default boot image
+12-22 20:27:12.552 12439 12439 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:12.623 12439 12439 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:13.643 12439 12439 D AndroidRuntime: Shutting down VM
+12-22 20:27:14.838 12473 12473 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:14.841 12473 12473 I AndroidRuntime: Using default boot image
+12-22 20:27:14.841 12473 12473 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:14.914 12473 12473 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:15.093  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:15.934 12473 12473 D AndroidRuntime: Shutting down VM
+12-22 20:27:17.270  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:18.354 12497 12497 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:18.357 12497 12497 I AndroidRuntime: Using default boot image
+12-22 20:27:18.357 12497 12497 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:18.430 12497 12497 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:19.449 12497 12497 D AndroidRuntime: Shutting down VM
+12-22 20:27:20.350 12514 12514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:20.352 12514 12514 I AndroidRuntime: Using default boot image
+12-22 20:27:20.352 12514 12514 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:20.420 12514 12514 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:21.099  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:21.439 12514 12514 D AndroidRuntime: Shutting down VM
+12-22 20:27:22.629 12536 12536 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:22.632 12536 12536 I AndroidRuntime: Using default boot image
+12-22 20:27:22.632 12536 12536 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:22.707 12536 12536 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:23.276  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:23.728 12536 12536 D AndroidRuntime: Shutting down VM
+12-22 20:27:25.574 12559 12559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:25.577 12559 12559 I AndroidRuntime: Using default boot image
+12-22 20:27:25.577 12559 12559 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:25.648 12559 12559 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:26.663 12559 12559 D AndroidRuntime: Shutting down VM
+12-22 20:27:27.105  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:27.566 12579 12579 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:27.569 12579 12579 I AndroidRuntime: Using default boot image
+12-22 20:27:27.569 12579 12579 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:27.644 12579 12579 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:28.662 12579 12579 D AndroidRuntime: Shutting down VM
+12-22 20:27:29.282  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:29.568 12597 12597 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:29.571 12597 12597 I AndroidRuntime: Using default boot image
+12-22 20:27:29.571 12597 12597 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:29.642 12597 12597 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:30.661 12597 12597 D AndroidRuntime: Shutting down VM
+12-22 20:27:31.527   636  1335 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dd7badc, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:27:31.534  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-22 20:27:31.534  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-22 20:27:31.534  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 2 name localCoord
+12-22 20:27:31.643  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-22 20:27:31.643  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-22 20:27:31.643  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inShadowParams
+12-22 20:27:31.705  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-22 20:27:31.705  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 1 name localCoord
+12-22 20:27:31.705  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 2 name texSubset
+12-22 20:27:33.109  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:33.192 12620 12620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:33.195 12620 12620 I AndroidRuntime: Using default boot image
+12-22 20:27:33.195 12620 12620 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:33.326 12620 12620 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:34.443 12620 12620 D AndroidRuntime: Shutting down VM
+12-22 20:27:35.291  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:35.536 12638 12638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:35.541 12638 12638 I AndroidRuntime: Using default boot image
+12-22 20:27:35.541 12638 12638 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:35.724 12638 12638 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:36.875 12638 12638 D AndroidRuntime: Shutting down VM
+12-22 20:27:38.759 12661 12661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:38.763 12661 12661 I AndroidRuntime: Using default boot image
+12-22 20:27:38.763 12661 12661 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:38.879 12661 12661 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:39.115  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:39.895 12661 12661 D AndroidRuntime: Shutting down VM
+12-22 20:27:40.918  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:27:40.919   636   669 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1d73c, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:27:41.298  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:42.517 12684 12684 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:42.520 12684 12684 I AndroidRuntime: Using default boot image
+12-22 20:27:42.520 12684 12684 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:42.592 12684 12684 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:43.610 12684 12684 D AndroidRuntime: Shutting down VM
+12-22 20:27:44.506 12701 12701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:44.509 12701 12701 I AndroidRuntime: Using default boot image
+12-22 20:27:44.509 12701 12701 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:44.581 12701 12701 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:45.122  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:45.600 12701 12701 D AndroidRuntime: Shutting down VM
+12-22 20:27:46.825 12723 12723 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:46.827 12723 12723 I AndroidRuntime: Using default boot image
+12-22 20:27:46.827 12723 12723 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:46.908 12723 12723 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:47.305  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:47.926 12723 12723 D AndroidRuntime: Shutting down VM
+12-22 20:27:49.743 12746 12746 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:49.745 12746 12746 I AndroidRuntime: Using default boot image
+12-22 20:27:49.745 12746 12746 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:49.816 12746 12746 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:50.831 12746 12746 D AndroidRuntime: Shutting down VM
+12-22 20:27:51.128  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:51.733 12763 12763 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:51.735 12763 12763 I AndroidRuntime: Using default boot image
+12-22 20:27:51.736 12763 12763 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:51.810 12763 12763 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:52.828 12763 12763 D AndroidRuntime: Shutting down VM
+12-22 20:27:53.307  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:53.732 12781 12781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:53.735 12781 12781 I AndroidRuntime: Using default boot image
+12-22 20:27:53.735 12781 12781 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:53.805 12781 12781 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:54.820 12781 12781 D AndroidRuntime: Shutting down VM
+12-22 20:27:55.676   636  1561 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d394ea3, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:27:57.134  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:27:57.238 12804 12804 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:57.240 12804 12804 I AndroidRuntime: Using default boot image
+12-22 20:27:57.240 12804 12804 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:57.312 12804 12804 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:58.329 12804 12804 D AndroidRuntime: Shutting down VM
+12-22 20:27:59.226 12822 12822 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:27:59.229 12822 12822 I AndroidRuntime: Using default boot image
+12-22 20:27:59.229 12822 12822 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:27:59.301 12822 12822 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:27:59.313  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:00.317 12822 12822 D AndroidRuntime: Shutting down VM
+12-22 20:28:01.496 12844 12844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:01.499 12844 12844 I AndroidRuntime: Using default boot image
+12-22 20:28:01.499 12844 12844 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:01.571 12844 12844 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:02.586 12844 12844 D AndroidRuntime: Shutting down VM
+12-22 20:28:03.140  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:03.446  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:28:03.446   636  1335 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a7ada83, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:28:05.006 12867 12867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:05.009 12867 12867 I AndroidRuntime: Using default boot image
+12-22 20:28:05.009 12867 12867 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:05.080 12867 12867 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:05.319  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:06.097 12867 12867 D AndroidRuntime: Shutting down VM
+12-22 20:28:06.997 12886 12886 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:07.000 12886 12886 I AndroidRuntime: Using default boot image
+12-22 20:28:07.000 12886 12886 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:07.071 12886 12886 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:08.086 12886 12886 D AndroidRuntime: Shutting down VM
+12-22 20:28:09.145  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:09.267 12907 12907 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:09.269 12907 12907 I AndroidRuntime: Using default boot image
+12-22 20:28:09.269 12907 12907 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:09.342 12907 12907 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:10.359 12907 12907 D AndroidRuntime: Shutting down VM
+12-22 20:28:11.225  2558  8793 D VLC/medialibrary: [T#134681923659408] ../src/thumbnails/ThumbnailerWorker.cpp:270 generateThumbnail Generating http://10.0.2.2:8000/two.ts thumbnail in /storage/emulated/0/Android/data/io.github.andreyemets_lab.player/files/medialib/thumbnails/5.jpg
+12-22 20:28:11.240  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-22 20:28:11.240  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-22 20:28:11.245  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-22 20:28:11.246  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-22 20:28:11.247  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-22 20:28:11.250  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-22 20:28:11.251  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-22 20:28:11.252  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-22 20:28:11.253  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-22 20:28:11.254  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-22 20:28:11.254  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-22 20:28:11.255  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-22 20:28:11.256  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-22 20:28:11.258  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-22 20:28:11.259  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-22 20:28:11.260  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-22 20:28:11.260  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-22 20:28:11.261  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-22 20:28:11.262  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-22 20:28:11.263  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-22 20:28:11.263  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-22 20:28:11.264  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-22 20:28:11.264  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-22 20:28:11.265  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-22 20:28:11.266  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-22 20:28:11.266  2558 12929 D VLC     : [00007a7fb5c58860/3281] libvlc stream: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/playlist
+12-22 20:28:11.278  2558 12929 D VLC     : [00007a7f95ca5b40/3281] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-22 20:28:11.281  2558 12929 D VLC     : [00007a7f95ca5b40/3281] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-22 20:28:11.283  2558 12929 D VLC     : [00007a7f95ca5b40/3281] libvlc demux meta: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/meta/reader
+12-22 20:28:11.304  2558 12929 E VLC     : [00007a7f15c5fa10/3281] libvlc input: INPUT_CONTROL_SET_POSITION 40.0% failed
+12-22 20:28:11.325  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:11.353  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d4fd20] Reinit context to 640x368, pix_fmt: yuv420p
+12-22 20:28:12.178 12947 12947 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:12.180 12947 12947 I AndroidRuntime: Using default boot image
+12-22 20:28:12.180 12947 12947 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:12.252 12947 12947 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:13.273 12947 12947 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3043b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:13.274 12947 12947 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30479; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:13.275 12947 12947 D AndroidRuntime: Shutting down VM
+12-22 20:28:14.174 12967 12967 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:14.177 12967 12967 I AndroidRuntime: Using default boot image
+12-22 20:28:14.177 12967 12967 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:14.248 12967 12967 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:15.152  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:15.268 12967 12967 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30440; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:15.268 12967 12967 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3047e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:15.270 12967 12967 D AndroidRuntime: Shutting down VM
+12-22 20:28:16.170 12986 12986 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:16.172 12986 12986 I AndroidRuntime: Using default boot image
+12-22 20:28:16.172 12986 12986 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:16.243 12986 12986 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:17.264 12986 12986 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30443; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:17.264 12986 12986 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30481; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:17.267 12986 12986 D AndroidRuntime: Shutting down VM
+12-22 20:28:17.285  2558  8793 W VLC/medialibrary: [T#134681923659408] ../src/thumbnails/VmemThumbnailer.cpp:95 generate Failed to generate http://10.0.2.2:8000/two.ts thumbnail: Failed to seek ahead
+12-22 20:28:17.290  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d55360] get_buffer() failed
+12-22 20:28:17.290  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d55360] thread_get_buffer() failed
+12-22 20:28:17.290  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d55360] no frame!
+12-22 20:28:17.290  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d4fd20] get_buffer() failed
+12-22 20:28:17.290  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d4fd20] thread_get_buffer() failed
+12-22 20:28:17.290  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d4fd20] no frame!
+12-22 20:28:17.306  2558  8793 D VLC/medialibrary: [T#134681923659408] ../src/thumbnails/ThumbnailerWorker.cpp:270 generateThumbnail Generating http://10.0.2.2:8000/two.ts?n=17 thumbnail in /storage/emulated/0/Android/data/io.github.andreyemets_lab.player/files/medialib/thumbnails/1.jpg
+12-22 20:28:17.313  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-22 20:28:17.313  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-22 20:28:17.314  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-22 20:28:17.314  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-22 20:28:17.316  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-22 20:28:17.317  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-22 20:28:17.319  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-22 20:28:17.319  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-22 20:28:17.320  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-22 20:28:17.321  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-22 20:28:17.322  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-22 20:28:17.326  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-22 20:28:17.328  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-22 20:28:17.329  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:17.331  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-22 20:28:17.333  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-22 20:28:17.336  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-22 20:28:17.338  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-22 20:28:17.340  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-22 20:28:17.341  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-22 20:28:17.344  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-22 20:28:17.345  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-22 20:28:17.348  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-22 20:28:17.350  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-22 20:28:17.351  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-22 20:28:17.353  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-22 20:28:17.355  2558 13000 D VLC     : [00007a7fb5cd2ea0/32c8] libvlc stream: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/playlist
+12-22 20:28:17.362  2558 13000 D VLC     : [00007a7f95ca20c0/32c8] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-22 20:28:17.362  2558 13000 D VLC     : [00007a7f95ca20c0/32c8] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-22 20:28:17.365  2558 13000 D VLC     : [00007a7f95ca20c0/32c8] libvlc demux meta: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/meta/reader
+12-22 20:28:17.371  2558 13000 E VLC     : [00007a7f15c48fd0/32c8] libvlc input: INPUT_CONTROL_SET_POSITION 40.0% failed
+12-22 20:28:17.375  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d5bf30] Reinit context to 640x368, pix_fmt: yuv420p
+12-22 20:28:19.693 13021 13021 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:19.696 13021 13021 I AndroidRuntime: Using default boot image
+12-22 20:28:19.696 13021 13021 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:19.770 13021 13021 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:20.792 13021 13021 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30447; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:20.792 13021 13021 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30485; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:20.794 13021 13021 D AndroidRuntime: Shutting down VM
+12-22 20:28:21.153  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:21.704 13039 13039 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:21.706 13039 13039 I AndroidRuntime: Using default boot image
+12-22 20:28:21.706 13039 13039 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:21.780 13039 13039 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:22.803 13039 13039 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3044b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:22.803 13039 13039 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30489; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:22.805 13039 13039 D AndroidRuntime: Shutting down VM
+12-22 20:28:23.335  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:23.366  2558  8793 W VLC/medialibrary: [T#134681923659408] ../src/thumbnails/VmemThumbnailer.cpp:95 generate Failed to generate http://10.0.2.2:8000/two.ts?n=17 thumbnail: Failed to seek ahead
+12-22 20:28:23.367  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d5bf30] get_buffer() failed
+12-22 20:28:23.367  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d5bf30] thread_get_buffer() failed
+12-22 20:28:23.367  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d5bf30] no frame!
+12-22 20:28:23.367  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d62260] get_buffer() failed
+12-22 20:28:23.367  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d62260] thread_get_buffer() failed
+12-22 20:28:23.367  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d62260] no frame!
+12-22 20:28:23.373  2558  8793 D VLC/medialibrary: [T#134681923659408] ../src/thumbnails/ThumbnailerWorker.cpp:270 generateThumbnail Generating http://10.0.2.2:8000/two.ts?n=18 thumbnail in /storage/emulated/0/Android/data/io.github.andreyemets_lab.player/files/medialib/thumbnails/4.jpg
+12-22 20:28:23.377  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-22 20:28:23.378  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-22 20:28:23.379  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-22 20:28:23.380  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-22 20:28:23.381  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-22 20:28:23.381  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-22 20:28:23.382  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-22 20:28:23.382  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-22 20:28:23.383  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-22 20:28:23.383  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-22 20:28:23.384  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-22 20:28:23.384  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-22 20:28:23.385  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-22 20:28:23.385  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-22 20:28:23.386  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-22 20:28:23.387  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-22 20:28:23.388  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-22 20:28:23.390  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-22 20:28:23.390  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-22 20:28:23.390  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-22 20:28:23.390  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-22 20:28:23.391  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-22 20:28:23.391  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-22 20:28:23.392  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-22 20:28:23.392  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-22 20:28:23.392  2558 13053 D VLC     : [00007a7fb5c5e8a0/32fd] libvlc stream: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/playlist
+12-22 20:28:23.393  2558 13053 D VLC     : [00007a7f95ca5b40/32fd] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-22 20:28:23.393  2558 13053 D VLC     : [00007a7f95ca5b40/32fd] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-22 20:28:23.395  2558 13053 D VLC     : [00007a7f95ca5b40/32fd] libvlc demux meta: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/meta/reader
+12-22 20:28:23.399  2558 13053 E VLC     : [00007a7f15c7aac0/32fd] libvlc input: INPUT_CONTROL_SET_POSITION 40.0% failed
+12-22 20:28:23.405  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d747a0] Reinit context to 640x368, pix_fmt: yuv420p
+12-22 20:28:24.009 13073 13073 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:24.012 13073 13073 I AndroidRuntime: Using default boot image
+12-22 20:28:24.012 13073 13073 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:24.085 13073 13073 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:25.105 13073 13073 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30450; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:25.105 13073 13073 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3048e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:25.111 13073 13073 D AndroidRuntime: Shutting down VM
+12-22 20:28:27.158  2558  8765 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:27.544 13096 13096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:27.547 13096 13096 I AndroidRuntime: Using default boot image
+12-22 20:28:27.547 13096 13096 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:27.620 13096 13096 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:28.640 13096 13096 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30453; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:28.640 13096 13096 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30491; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:28.643 13096 13096 D AndroidRuntime: Shutting down VM
+12-22 20:28:29.340  2558 10452 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:28:29.396  2558  8793 W VLC/medialibrary: [T#134681923659408] ../src/thumbnails/VmemThumbnailer.cpp:95 generate Failed to generate http://10.0.2.2:8000/two.ts?n=18 thumbnail: Failed to seek ahead
+12-22 20:28:29.397  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d747a0] get_buffer() failed
+12-22 20:28:29.397  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d747a0] thread_get_buffer() failed
+12-22 20:28:29.397  2558  2591 E VLC-std : [h264 @ 0x7a7ed5d747a0] no frame!
+12-22 20:28:29.397  2558  2591 E VLC-std : [h264 @ 0x7a7ed5e12270] get_buffer() failed
+12-22 20:28:29.397  2558  2591 E VLC-std : [h264 @ 0x7a7ed5e12270] thread_get_buffer() failed
+12-22 20:28:29.397  2558  2591 E VLC-std : [h264 @ 0x7a7ed5e12270] no frame!
+12-22 20:28:29.403  2558  8793 D VLC/medialibrary: [T#134681923659408] ../src/thumbnails/ThumbnailerWorker.cpp:270 generateThumbnail Generating http://10.0.2.2:8000/two.ts?n=16 thumbnail in /storage/emulated/0/Android/data/io.github.andreyemets_lab.player/files/medialib/thumbnails/2.jpg
+12-22 20:28:29.407  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-22 20:28:29.407  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-22 20:28:29.412  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-22 20:28:29.415  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-22 20:28:29.417  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-22 20:28:29.418  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-22 20:28:29.419  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-22 20:28:29.421  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-22 20:28:29.422  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-22 20:28:29.424  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-22 20:28:29.424  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-22 20:28:29.428  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-22 20:28:29.431  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-22 20:28:29.433  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-22 20:28:29.435  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-22 20:28:29.438  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-22 20:28:29.440  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-22 20:28:29.441  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-22 20:28:29.442  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-22 20:28:29.443  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-22 20:28:29.444  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-22 20:28:29.446  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-22 20:28:29.447  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-22 20:28:29.449  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-22 20:28:29.450  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-22 20:28:29.451  2558 13110 D VLC     : [00007a7fb5cad120/3336] libvlc stream: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/playlist
+12-22 20:28:29.454  2558 13110 D VLC     : [00007a7f95cbaba0/3336] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-22 20:28:29.454  2558 13110 D VLC     : [00007a7f95cbaba0/3336] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-22 20:28:29.456  2558 13110 D VLC     : [00007a7f95cbaba0/3336] libvlc demux meta: Trying Lua scripts in /data/app/~~f4T2BRf4WeqgIzRe4n7wSQ==/io.github.andreyemets_lab.player-cHUWuqExIZIiLrqtHbKy6Q==/vlc/lua/meta/reader
+12-22 20:28:29.461  2558 13110 E VLC     : [00007a7f15c4f470/3336] libvlc input: INPUT_CONTROL_SET_POSITION 40.0% failed
+12-22 20:28:29.469  2558  2591 E VLC-std : [h264 @ 0x7a7ed5dd28b0] Reinit context to 640x368, pix_fmt: yuv420p
+12-22 20:28:29.612 13126 13126 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:28:29.614 13126 13126 I AndroidRuntime: Using default boot image
+12-22 20:28:29.614 13126 13126 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:28:29.687 13126 13126 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:28:30.708 13126 13126 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30457; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1832, 528 - 1880, 728); boundsInWindow: Rect(1832, 528 - 1880, 728); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-22 20:28:30.708 13126 13126 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@30495; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(1808, 788 - 1880, 828); boundsInWindow: Rect(1808, 788 - 1880, 828); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-22 20:28:30.711 13126 13126 D AndroidRuntime: Shutting down VM

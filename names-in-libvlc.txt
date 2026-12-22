@@ -1,0 +1,24 @@
+31828:libmediandk.so
+35634:%s Player/1.0
+41382:Player/1.0
+41383:Player/1.0
+75937:Player/1.0
+75986:libtvcodec.so
+451679:%s Player/1.0
+452053:Player/1.0
+452054:Player/1.0
+457247:libtvcodec.so
+460493:Player/1.0
+    10096  1981-01-01 01:01   lib/arm64-v8a/libandroidx.graphics.path.so
+  1374336  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
+  5146176  1981-01-01 01:01   lib/arm64-v8a/libmla.so
+    27544  1981-01-01 01:01   lib/arm64-v8a/libtvcodec.so
+ 45875392  1981-01-01 01:01   lib/arm64-v8a/libvlc.so
+   101104  1981-01-01 01:01   lib/arm64-v8a/libvlcjni.so
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+   554808  1981-01-01 01:01   lib/armeabi-v7a/libc++_shared.so
+  5370520  1981-01-01 01:01   lib/armeabi-v7a/libmla.so
+    22296  1981-01-01 01:01   lib/armeabi-v7a/libtvcodec.so
+ 39822028  1981-01-01 01:01   lib/armeabi-v7a/libvlc.so
+    83496  1981-01-01 01:01   lib/armeabi-v7a/libvlcjni.so
+    92388  1981-01-01 01:01   assets/hrtfs/dodeca_and_7channel_3DSL_HRTF.sofa

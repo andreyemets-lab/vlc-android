@@ -1,0 +1,186 @@
+12-22 20:06:14.373  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:06:14.373   636  1534 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a93abd, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:06:14.394  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-22 20:06:14.394  2558  2591 E VLC-std : s_glBindAttribLocation: bind attrib 1 name localCoord
+12-22 20:06:16.516  3184  3184 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:16.518  3184  3184 I AndroidRuntime: Using default boot image
+12-22 20:06:16.518  3184  3184 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:16.588  3184  3184 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:17.607  3184  3184 D AndroidRuntime: Shutting down VM
+12-22 20:06:17.906  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:18.508  3203  3203 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:18.511  3203  3203 I AndroidRuntime: Using default boot image
+12-22 20:06:18.511  3203  3203 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:18.580  3203  3203 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:19.597  3203  3203 D AndroidRuntime: Shutting down VM
+12-22 20:06:20.448   636  1348 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7db79c8, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:06:21.737  3226  3226 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:21.739  3226  3226 I AndroidRuntime: Using default boot image
+12-22 20:06:21.739  3226  3226 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:21.805  3226  3226 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:22.821  3226  3226 D AndroidRuntime: Shutting down VM
+12-22 20:06:23.913  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:26.842  3250  3250 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:26.844  3250  3250 I AndroidRuntime: Using default boot image
+12-22 20:06:26.844  3250  3250 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:26.910  3250  3250 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:27.935  3250  3250 D AndroidRuntime: Shutting down VM
+12-22 20:06:28.830  3268  3268 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:28.833  3268  3268 I AndroidRuntime: Using default boot image
+12-22 20:06:28.833  3268  3268 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:28.905  3268  3268 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:29.917  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:29.932  3268  3268 D AndroidRuntime: Shutting down VM
+12-22 20:06:30.877  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:06:30.881   636  1348 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@43b4a2f, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:06:33.022  3289  3289 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:33.025  3289  3289 I AndroidRuntime: Using default boot image
+12-22 20:06:33.025  3289  3289 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:33.092  3289  3289 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:34.108  3289  3289 D AndroidRuntime: Shutting down VM
+12-22 20:06:35.003  3307  3307 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:35.006  3307  3307 I AndroidRuntime: Using default boot image
+12-22 20:06:35.006  3307  3307 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:35.074  3307  3307 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:35.923  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:36.092  3307  3307 D AndroidRuntime: Shutting down VM
+12-22 20:06:36.945   636   844 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@abc2e2a, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:06:38.204  3341  3341 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:38.206  3341  3341 I AndroidRuntime: Using default boot image
+12-22 20:06:38.206  3341  3341 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:38.272  3341  3341 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:39.286  3341  3341 D AndroidRuntime: Shutting down VM
+12-22 20:06:41.930  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:43.299  3360  3360 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:43.302  3360  3360 I AndroidRuntime: Using default boot image
+12-22 20:06:43.302  3360  3360 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:43.369  3360  3360 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:44.394  3360  3360 D AndroidRuntime: Shutting down VM
+12-22 20:06:45.291  3377  3377 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:45.294  3377  3377 I AndroidRuntime: Using default boot image
+12-22 20:06:45.294  3377  3377 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:45.364  3377  3377 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:46.389  3377  3377 D AndroidRuntime: Shutting down VM
+12-22 20:06:47.339  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:06:47.340   636   844 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fb99301, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:06:47.936  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:49.476  3398  3398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:49.478  3398  3398 I AndroidRuntime: Using default boot image
+12-22 20:06:49.478  3398  3398 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:49.545  3398  3398 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:50.562  3398  3398 D AndroidRuntime: Shutting down VM
+12-22 20:06:51.459  3415  3415 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:51.462  3415  3415 I AndroidRuntime: Using default boot image
+12-22 20:06:51.462  3415  3415 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:51.533  3415  3415 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:52.549  3415  3415 D AndroidRuntime: Shutting down VM
+12-22 20:06:53.396   636  1534 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b4c3e71, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:06:53.939  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:06:54.678  3438  3438 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:54.681  3438  3438 I AndroidRuntime: Using default boot image
+12-22 20:06:54.681  3438  3438 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:54.746  3438  3438 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:55.762  3438  3438 D AndroidRuntime: Shutting down VM
+12-22 20:06:59.775  3460  3460 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:06:59.777  3460  3460 I AndroidRuntime: Using default boot image
+12-22 20:06:59.777  3460  3460 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:06:59.845  3460  3460 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:06:59.946  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:00.868  3460  3460 D AndroidRuntime: Shutting down VM
+12-22 20:07:01.765  3478  3478 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:01.767  3478  3478 I AndroidRuntime: Using default boot image
+12-22 20:07:01.767  3478  3478 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:01.835  3478  3478 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:02.861  3478  3478 D AndroidRuntime: Shutting down VM
+12-22 20:07:03.804  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:07:03.805   636   913 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@13163db, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:07:05.938  3502  3502 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:05.940  3502  3502 I AndroidRuntime: Using default boot image
+12-22 20:07:05.940  3502  3502 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:05.952  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:06.008  3502  3502 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:07.023  3502  3502 D AndroidRuntime: Shutting down VM
+12-22 20:07:07.926  3520  3520 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:07.928  3520  3520 I AndroidRuntime: Using default boot image
+12-22 20:07:07.928  3520  3520 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:07.997  3520  3520 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:09.012  3520  3520 D AndroidRuntime: Shutting down VM
+12-22 20:07:09.861   636  1561 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aaad866, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:07:11.128  3543  3543 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:11.131  3543  3543 I AndroidRuntime: Using default boot image
+12-22 20:07:11.131  3543  3543 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:11.199  3543  3543 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:11.956  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:12.215  3543  3543 D AndroidRuntime: Shutting down VM
+12-22 20:07:16.236  3565  3565 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:16.238  3565  3565 I AndroidRuntime: Using default boot image
+12-22 20:07:16.238  3565  3565 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:16.307  3565  3565 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:17.330  3565  3565 D AndroidRuntime: Shutting down VM
+12-22 20:07:17.963  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:18.229  3583  3583 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:18.232  3583  3583 I AndroidRuntime: Using default boot image
+12-22 20:07:18.232  3583  3583 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:18.303  3583  3583 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:19.328  3583  3583 D AndroidRuntime: Shutting down VM
+12-22 20:07:20.267  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:07:20.267   636   913 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e3539ab, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:07:22.403  3604  3604 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:22.406  3604  3604 I AndroidRuntime: Using default boot image
+12-22 20:07:22.406  3604  3604 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:22.476  3604  3604 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:23.492  3604  3604 D AndroidRuntime: Shutting down VM
+12-22 20:07:23.969  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:24.388  3622  3622 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:24.391  3622  3622 I AndroidRuntime: Using default boot image
+12-22 20:07:24.391  3622  3622 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:24.461  3622  3622 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:25.479  3622  3622 D AndroidRuntime: Shutting down VM
+12-22 20:07:26.327   636   913 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e5be39b, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:07:27.595  3645  3645 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:27.597  3645  3645 I AndroidRuntime: Using default boot image
+12-22 20:07:27.597  3645  3645 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:27.665  3645  3645 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:28.684  3645  3645 D AndroidRuntime: Shutting down VM
+12-22 20:07:29.973  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:32.700  3668  3668 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:32.703  3668  3668 I AndroidRuntime: Using default boot image
+12-22 20:07:32.703  3668  3668 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:32.771  3668  3668 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:33.798  3668  3668 D AndroidRuntime: Shutting down VM
+12-22 20:07:34.694  3685  3685 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:34.696  3685  3685 I AndroidRuntime: Using default boot image
+12-22 20:07:34.696  3685  3685 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:34.768  3685  3685 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:35.792  3685  3685 D AndroidRuntime: Shutting down VM
+12-22 20:07:35.979  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:36.743  2558  2558 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@fc239b
+12-22 20:07:36.745   636   913 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@33fa8fe, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-22 20:07:38.879  3708  3708 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:38.882  3708  3708 I AndroidRuntime: Using default boot image
+12-22 20:07:38.882  3708  3708 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:38.952  3708  3708 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:39.967  3708  3708 D AndroidRuntime: Shutting down VM
+12-22 20:07:40.868  3726  3726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:40.870  3726  3726 I AndroidRuntime: Using default boot image
+12-22 20:07:40.870  3726  3726 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:40.941  3726  3726 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:41.960  3726  3726 D AndroidRuntime: Shutting down VM
+12-22 20:07:41.985  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:42.811   636  1561 D CoreBackPreview: Window{b7a60c6 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1264dae, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-22 20:07:44.095  3749  3749 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:44.098  3749  3749 I AndroidRuntime: Using default boot image
+12-22 20:07:44.098  3749  3749 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:44.170  3749  3749 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:45.187  3749  3749 D AndroidRuntime: Shutting down VM
+12-22 20:07:47.990  2558  2680 D libdsm  : Sending netbios packet to 255.255.255.255
+12-22 20:07:49.218  3770  3770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:49.221  3770  3770 I AndroidRuntime: Using default boot image
+12-22 20:07:49.221  3770  3770 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:49.293  3770  3770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:50.320  3770  3770 D AndroidRuntime: Shutting down VM
+12-22 20:07:51.223  3788  3788 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 20:07:51.226  3788  3788 I AndroidRuntime: Using default boot image
+12-22 20:07:51.226  3788  3788 I AndroidRuntime: Leaving lock profiling enabled
+12-22 20:07:51.300  3788  3788 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 20:07:52.326  3788  3788 D AndroidRuntime: Shutting down VM

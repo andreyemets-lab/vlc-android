@@ -1,0 +1,509 @@
+20:03:56 adbd cannot run as root in production builds
+20:03:59 ===== install
+20:04:54 locale ['uk-rUA'] com.google.android.tvlauncher/.dialog.ShowDialogsActivity
+20:04:58 Performing Streamed Install
+Success
+20:04:58 ok    installed 
+20:04:58 processor x86_64,arm64-v8a version ['arm64-v8a'] Android 16
+20:04:58 ===== first_launch
+20:05:03 shot 01-launcher.jpg
+20:05:03 ['data="android.intent.category.LEANBACK_LAUNCHER"']
+20:05:13 shot 02-welcome.jpg
+20:05:16 io.github.andreyemets_lab.player/org.videolan.television.ui.OnboardingActivity ['Вітаємо у VLC!', 'Безкоштовний мультимедійний програвач з відкритим кодом', 'Наступний']
+20:05:20 shot 03-all-set.jpg
+20:05:22 ['VLC повністю налаштований!', 'Ви можете зараз автоматично виявляти ваше медіа, використовувати зовнішні субтитри, а також відтворювати потоки або мережеві медіа', 'Запустити VLC']
+20:05:30 shot 04-main.jpg
+20:05:32 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity ['Пошук', 'Очистити', 'Канали', 'Очистити', 'Відео', 'Очистити', 'Аудіо', 'Очистити', 'Огляд', 'Очистити', 'Списки відтворення', 'Очистити', 'Більше', 'Підключити телефон', 'Каналів ще немає', 'Додайте список каналів M3U. Адресу простіше вставити з телефона.', 'Додати з телефона', 'Ввести адресу']
+20:05:32 ok    main screen 
+20:05:32 ok    channels tab is shown first 
+20:05:32 ===== pairing
+20:05:36 focus Додати з телефона
+20:05:36 shot 05-empty-focused.jpg
+20:05:40 shot 06-qr.jpg
+20:05:40 qr https://10.0.2.15:8877/pair?code=2f2fdb85ac4a39486257f9df7a2313d5
+20:05:40 shot 07-qr-ready.jpg
+20:05:42 ['Підключити телефон', '1. Підключіть телефон до тієї самої мережі, що й телевізор.', '2. Наведіть камеру телефона на код і відкрийте посилання.', '3. Браузер попередить про сертифікат, бо телевізор створює його сам. Натисніть «Додатково», потім «Перейти». Це потрібно лише раз.', 'Чекаю на телефон', '2. Наведіть камеру телефона на код і відкрийте посилання.']
+20:05:42 ok    the QR code is readable 
+20:05:42 ok    the port is the one kept by the phone, Chromecast has 8443 
+20:05:42 client like a browser 200 HTTP 2 
+20:05:42 client http/1.1 200 HTTP 1.1 
+20:05:42 client without negotiation 0 HTTP None 000 0curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+
+20:05:42 client tls 1.2 200 HTTP 2 
+20:05:43 ok    /iptv/channels needs a connected phone 
+20:05:43 ok    /iptv/now needs a connected phone 
+20:05:43 ok    /iptv/lists needs a connected phone 
+20:05:43 ok    /iptv/logo?id=1 needs a connected phone 
+20:05:43 ok    choosing a channel too 
+20:05:43 ok    the page of the channels opens to explain it 
+20:05:43 ok    a wrong code is refused 
+20:05:43 ok    the phone is accepted 
+20:05:43 ok    the session has a secure cookie 
+20:05:44 shot 08-phone-connected.jpg
+20:05:48 ok    the TV leaves the code screen 
+20:05:48 ok    the used code doesn't work anymore 
+20:05:48 ok    the VLC remote opens 
+20:05:49 ok    a bad address is explained 
+20:05:49 request /list.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:05:49 request /guide.xml {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:05:49 ok    the list is added 
+20:05:49 ok    it's in the lists 
+20:05:49 request /missing.png {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:05:49 request /logo.png {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:05:49 ok    another phone is refused 
+20:05:49 ===== channels
+20:05:51 shot 09-channels.jpg
+20:05:51 ['Очистити', 'Усі канали', '43', 'Загальні', '2', 'Новини', '1', 'Спорт', '18', 'Кіно', '18', 'Перевірка', '4', 'Списки каналів', 'Оновити', '1', 'Перший канал', 'Ранкові новини', '21:33 далі: Документальний фільм', '2', 'Другий канал HD', 'Мультфільми', '21:33 далі: Прогноз погоди', '3', 'Новини без програми', '4', 'Канал 4', '5', 'Канал 5', '6', 'Канал 6', '7', 'Канал 7']
+20:05:55 focus after the phone 1 | Перший канал | Ранкові новини | 21:33 далі: Документальний фільм tabs shown False
+20:05:55 ok    the channels are shown 
+20:05:55 ok    the groups are shown 
+20:05:57 ok    the current programme is shown 
+20:05:57 ok    the next programme is shown 
+20:05:59 ok    the first channel gets the focus 
+20:06:03 ok    left goes to the selected group 
+20:06:03 shot 10-groups-focus.jpg
+20:06:06 focus Загальні | 2
+20:06:08 shot 11-group-selected.jpg
+20:06:10 ['Очистити', 'Усі канали', '43', 'Загальні', '2', 'Новини', '1', 'Спорт', '18', 'Кіно', '18', 'Перевірка', '4', 'Списки каналів', 'Оновити', '1', 'Перший канал', 'Ранкові новини', '21:33 далі: Документальний фільм', '2', 'Другий канал HD', 'Мультфільми', '21:33 далі: Прогноз погоди']
+20:06:10 ok    the group has its channels only 
+20:06:13 focus 1 | Перший канал | Ранкові новини | 21:33 далі: Документальний фільм
+20:06:14 shot 12-channel-focus.jpg
+20:06:14 ok    right goes to the channels 
+20:06:14 ===== arrival
+20:06:23 ok    1: the list is removed 
+20:06:30 ok    1: the first channel gets the focus 
+20:06:40 ok    2: the list is removed 
+20:06:47 ok    2: the first channel gets the focus 
+20:06:56 ok    3: the list is removed 
+20:07:03 ok    3: the first channel gets the focus 
+20:07:13 ok    4: the list is removed 
+20:07:20 ok    4: the first channel gets the focus 
+20:07:29 ok    5: the list is removed 
+20:07:36 ok    5: the first channel gets the focus 
+20:07:46 ok    6: the list is removed 
+20:07:53 ok    6: the first channel gets the focus 
+20:07:53 ===== play
+20:08:22 ok    the first channel is reached 
+20:08:23 request /one.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'TestAgent/1.0', 'Range': 'bytes=0-'}
+20:08:29 shot 13-playing.jpg
+20:08:29 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity ('s: 7       state=PlaybackState {state=PLAYING(3), position=0', 'Перший канал, null, null')
+20:08:29 ok    the channel is playing 
+20:08:29 ok    the video player is open 
+20:08:30 request /two.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:08:31 shot 14-banner.jpg
+20:08:31 ok    the channel key changes the channel 
+20:08:37 shot 15-second.jpg
+20:08:39 ok    the first channel comes after the last one 
+20:08:41 ok    and the last one before the first one 
+20:08:43 ok    the left key does the same 
+20:08:48 ok    the previous key goes to the last channel 
+20:08:53 ok    the next key goes back to the first one 
+20:08:53 ok    the channel user agent is used 
+20:08:56 shot 16-after-back.jpg
+20:08:58 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity focus 1 | Перший канал | Ранкові новини | 21:33 далі: Документальний фільм
+20:08:58 ok    back returns to the channels 
+20:08:58 ===== fast_switching
+20:09:28 ok    the channel is reached 
+20:09:32 request /two.ts?n=5 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:09:34 shot 17-fast.jpg
+20:09:34 ok    the last chosen channel is played 
+20:09:34 opened {'/two.ts?n=5': 1}
+20:09:36 ===== unstable
+20:10:24 ok    the channel is reached 
+20:10:24 request /short.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:10:26 ok    the short channel is playing 
+20:10:51 short 1 3 Короткий канал io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+20:10:51 shot 18-short.jpg
+20:10:51 ok    a channel losing its connection is opened again 
+20:10:52 request /dead.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:10:58 shot 19-dead.jpg
+20:11:12 shot 20-dead-later.jpg
+20:11:12 dead 6 10 Короткий канал io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+20:11:12 ok    a dead channel is tried again 
+20:11:13 request /nested.m3u {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:11:13 request /one.ts?nested {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:11:14 ok    the next channel can be chosen while loading 
+20:11:19 shot 21-nested.jpg
+20:11:19 nested 1 1 ('s: 9       state=PlaybackState {state=PLAYING(3), position=0', 'Вкладений канал, null, null')
+20:11:19 ok    a nested list is opened 
+20:11:27 rtsp Player/1.0 (LIVE555 Streaming Media v2026.06.24) Вкладений канал
+20:11:30 ok    back returns to the channels 
+20:11:30 ===== numbers
+20:12:09 ok    Перший канал: the channel is reached 
+20:12:11 ok    Перший канал: it's playing 
+20:12:19 shot 22-number-typed.jpg
+20:12:19 ok    another digit is expected first 
+20:12:22 ok    the typed channel opens after a while 
+20:12:22 shot 23-number-opened.jpg
+20:12:25 ok    at once if no other digit is possible 
+20:12:26 request /two.ts?n=39 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:12:27 ok    two digits 
+20:12:30 shot 24-number-unknown.jpg
+20:12:33 ok    an unknown number changes nothing 
+20:12:34 ok    OK opens it without waiting 
+20:12:40 ok    back forgets the number 
+20:12:40 request /two.ts?n=7 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:12:40 ok    the digits of a keyboard 
+20:12:41 request /two.ts?n=8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:12:43 ok    the next channel is the one after 
+20:12:48 shot 25-paused.jpg
+20:12:49 ok    OK still pauses and plays 
+20:12:55 request /two.ts?n=9 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:12:56 shot 26-paused-then-changed.jpg
+20:12:57 ok    a channel can be chosen while paused 
+20:12:59 ok    one press on back leaves the player 
+20:12:59 ===== previous_channel
+20:13:39 ok    Канал 6: the channel is reached 
+20:13:39 request /two.ts?n=6 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:13:41 ok    Канал 6: it's playing 
+20:13:48 ok    another channel 
+20:13:58 shot 27-previous.jpg
+20:13:58 ok    0 goes back to the previous channel 
+20:14:02 ok    and again to the other one 
+20:14:05 ok    the key of some remotes does the same 
+20:14:18 ok    other channels are passed through 
+20:14:19 ok    they are not the previous one 
+20:14:29 shot 28-long-press.jpg
+20:14:29 ok    a long press on OK does it too 
+20:15:11 ok    Новини без програми: the channel is reached 
+20:15:11 request /one.ts?copy=1 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:15:13 ok    Новини без програми: it's playing 
+20:15:20 ok    it can be in another list 
+20:15:23 ok    whose channels are around it again 
+20:15:26 ===== many_channels
+20:15:26 request /many.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:15:34 5 000 channels for the phone: 0.09 s 261614 bytes
+20:15:34 ok    the phone gets all of them 
+20:15:34 ok    without their addresses 
+20:16:29 ok    Номер 2: the channel is reached 
+20:16:29 request /two.ts?many=2 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:16:31 ok    Номер 2: it's playing 
+20:16:38 request /two.ts?many=4000 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:16:39 ok    a far channel 
+20:16:40 shot 29-far.jpg
+20:16:46 request /two.ts?many=4001 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:16:47 ok    with its neighbours 
+20:16:54 ok    the previous one 
+20:16:55 ok    and back 
+20:16:56 request /two.ts?many=1 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:16:56 ok    the first one 
+20:16:57 request /two.ts?many=5000 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:16:58 ok    the last one is before the first one 
+20:17:01 ok    the list can be removed 
+20:17:04 ===== phone_channels
+20:17:24 phone not-connected https://127.0.0.1:8877/iptv
+20:17:24 ok    an unknown phone gets an explanation 
+20:17:27 phone channels https://127.0.0.1:8877/iptv
+20:17:27 ok    all the channels are there 
+20:17:27 ok    with the current programme 
+20:17:27 ok    and the logo 
+20:17:27 ok    or a letter without it 
+20:17:28 opened in 1.2 s
+20:17:28 ok    the channel opens on the TV 
+20:17:31 shot 32-chosen-on-the-phone.jpg
+20:17:34 ok    the phone shows it 
+20:17:35 phone search https://127.0.0.1:8877/iptv
+20:17:35 ok    the search finds channels 
+20:17:37 request /two.ts?n=12 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:38 shot 34-banner-from-the-phone.jpg
+20:17:38 ok    another channel is chosen, even while paused 
+20:17:39 phone chosen https://127.0.0.1:8877/iptv
+20:17:44 request /two.ts?n=13 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:45 ok    the remote goes to the next one 
+20:17:45 ok    the phone follows the remote 
+20:17:46 ok    the previous channel is the one of the phone 
+20:17:47 request /two.ts?n=20 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:47 request /two.ts?n=22 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:48 ok    the last one of several fast choices 
+20:17:51 ok    and it stays 
+20:17:51 request /two.ts?n=23 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:51 request /two.ts?n=24 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:52 ok    two choices 30 ms apart 
+20:17:54 ok    the second one stays 
+20:17:54 request /two.ts?n=25 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:54 request /two.ts?n=26 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:55 ok    two choices 80 ms apart 
+20:17:57 ok    the second one stays 
+20:17:58 request /two.ts?n=27 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:59 request /two.ts?n=28 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:17:59 ok    two choices 160 ms apart 
+20:18:01 ok    the second one stays 
+20:18:01 request /two.ts?n=29 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:18:02 request /two.ts?n=30 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:18:03 ok    two choices 300 ms apart 
+20:18:05 ok    the second one stays 
+20:18:05 phone group https://127.0.0.1:8877/iptv
+20:18:06 ok    a channel of a group 
+20:18:22 ok    the remote stays in this group 
+20:18:26 home com.google.android.tvlauncher/.dialog.ShowDialogsActivity (': 12       state=PlaybackState {state=STOPPED(1), position=0', 'Вкладений канал, null, null')
+20:18:28 phone needs-the-player https://127.0.0.1:8877/iptv
+20:18:28 ok    without the permission the phone tells what to do 
+20:18:28 ok    and nothing opens 
+20:18:30 request /two.ts?n=16 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:18:31 shot 38-from-home.jpg
+20:18:31 ok    with it the channel opens over the home screen 
+20:18:32 ok    in the video player 
+20:18:35 shot 39-from-home-playing.jpg
+20:18:35 request /two.ts?n=17 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:18:36 ok    with its neighbours 
+20:18:49 asleep (': 13       state=PlaybackState {state=STOPPED(1), position=0', 'Канал 17, null, null') mWakefulness=Asleep
+20:18:51 request /two.ts?n=18 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+20:18:58 shot 40-from-standby.jpg
+20:18:58 ok    the channel opens from the standby 
+20:18:58 ok    the TV is awake 
+20:18:58 ok    in the video player 
+20:18:58 request /absent.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:19:06 phone failed-list https://127.0.0.1:8877/iptv
+20:19:06 ok    the list which can't be read is told 
+20:19:26 reads in 20 s {'/absent.m3u': 1, '/list.m3u': 0}
+20:19:26 ok    it's not read again all the time 
+20:19:35 phone stopped https://127.0.0.1:8877/iptv
+20:19:35 ok    nothing is highlighted once the player is closed 
+20:19:35 console []
+20:19:35 ===== user_agent
+20:19:35 agents {'/list.m3u': ['Player/1.0'], '/guide.xml': ['Player/1.0'], '/missing.png': ['Player/1.0'], '/logo.png': ['Player/1.0'], '/one.ts': ['TestAgent/1.0'], '/two.ts': ['Player/1.0'], '/two.ts?n=5': ['Player/1.0'], '/short.ts': ['Player/1.0'], '/dead.ts': ['Player/1.0'], '/nested.m3u': ['Player/1.0'], '/one.ts?nested': ['Player/1.0'], 'rtsp': ['Player/1.0 (LIVE555 Streaming Media v2026.06.24)'], '/two.ts?n=39': ['Player/1.0'], '/two.ts?n=7': ['Player/1.0'], '/two.ts?n=8': ['Player/1.0'], '/two.ts?n=9': ['Player/1.0'], '/two.ts?n=6': ['Player/1.0'], '/one.ts?copy=1': ['Player/1.0'], '/many.m3u': ['Player/1.0'], '/two.ts?many=2': ['Player/1.0'], '/two.ts?many=4000': ['Player/1.0'], '/two.ts?many=4001': ['Player/1.0'], '/two.ts?many=1': ['Player/1.0'], '/two.ts?many=5000': ['Player/1.0'], '/two.ts?n=12': ['Player/1.0'], '/two.ts?n=13': ['Player/1.0'], '/two.ts?n=20': ['Player/1.0'], '/two.ts?n=22': ['Player/1.0'], '/two.ts?n=23': ['Player/1.0'], '/two.ts?n=24': ['Player/1.0'], '/two.ts?n=25': ['Player/1.0'], '/two.ts?n=26': ['Player/1.0'], '/two.ts?n=27': ['Player/1.0'], '/two.ts?n=28': ['Player/1.0'], '/two.ts?n=29': ['Player/1.0'], '/two.ts?n=30': ['Player/1.0'], '/two.ts?n=16': ['Player/1.0'], '/two.ts?n=17': ['Player/1.0'], '/two.ts?n=18': ['Player/1.0'], '/absent.m3u': ['Player/1.0']}
+20:19:35 ok    no server is told about VLC or the TV 
+20:19:35 ok    the list, the guide, the logo and the channels get the same name 
+20:20:10 category Додатково
+20:20:20 setting HTTP-браузер користувача
+20:20:24 shot 43-user-agent.jpg
+20:20:28 after HTTP-браузер користувача | Custom/2.0
+20:21:11 focus Оновити
+20:21:16 ok    the list gets the name of the settings 
+20:21:51 ok    the channel too 
+20:22:38 category Додатково
+20:22:48 setting HTTP-браузер користувача | Custom/2.0
+20:22:52 shot 44-user-agent.jpg
+20:22:56 after HTTP-браузер користувача
+20:23:37 focus Оновити
+20:23:42 ok    without it the list gets the usual name 
+20:23:42 ===== phone_browser
+20:24:07 focus Підключити телефон
+20:24:12 shot 45-qr.jpg
+20:24:12 ok    the code is shown again 
+20:24:12 phone connected https://127.0.0.1:8877/pair?... Телефон підключено / Канали / Керувати плеєром
+20:24:13 phone lists https://127.0.0.1:8877/iptv/lists Списки каналів / Тест / http://10.0.2.2:8000/… / Видалити / Адреса списку каналів (M3U) / Адреса телепрограми (XMLTV, необов’язково) / Назва (необов’язково) / Додати / Канали
+20:24:13 ok    the phone sees the channel lists 
+20:24:21 phone remote https://127.0.0.1:8877/index.html#/videos Відео /  / Не знайдено жодного медіафайлу. Перемістіть частину файлів на пристрій або змініть параметри.
+20:24:24 ok    the TV leaves the code screen 
+20:25:02 phone playing https://127.0.0.1:8877/index.html#/videos Відео /  / Не знайдено жодного медіафайлу. Перемістіть частину файлів на пристрій або змініть параметри.
+20:25:05 phone player https://127.0.0.1:8877/index.html#/videos Відео /  / Не знайдено жодного медіафайлу. Перемістіть частину файлів на пристрій або змініть параметри. /  /   /  / Перший канал /  / 0:00 /  / Другий канал HD /  / 0:00 /  / 0:09 /  / 0:00 /  / Перший канал
+20:25:05 ok    the phone knows what is played 
+20:25:05 controls A#.router-link-active router-link-exact-active 
+IMG#logo. 
+DIV#.btn btn-lg image-button 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+BUTTON#.btn btn-lg image-button hidden-arrow 
+IMG#.image-button-image 
+BUTTON#.btn btn-lg image-button Відновити відтворення
+IMG#.image-button-image 
+IMG#. 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.media-artwork 
+IMG#.media-artwork 
+IMG#.player-artwork video 
+IMG#.badge-image 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+IMG#.image-button-image selected 
+BUTTON#.btn-close Close
+BUTTON#.btn-close Close
+IMG#.image-button-image image-button 
+20:25:08 ===== favorite
+20:25:42 ok    the channel is reached 
+20:25:45 shot 51-favorite.jpg
+20:25:47 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity ['Очистити', 'Усі канали', '43', 'Обрані', '1', 'Загальні', '2', 'Новини', '1', 'Спорт', '18', 'Кіно', '18', 'Перевірка', '4', 'Списки каналів', 'Оновити', '1', 'Перший канал', 'Ранкові новини', '21:33 далі: Документальний фільм', '2', 'Другий канал HD', 'Обране', 'Мультфільми', '21:33 далі: Прогноз погоди']
+20:25:47 ok    a long press adds to the favorites 
+20:25:47 ===== tabs
+20:25:51 start 2 | Другий канал HD | Обране | Мультфільми | 21:33 далі: Прогноз погоди tabs shown False
+20:26:09 ok    Канали: the tab opens 
+20:26:14 shot 52-in-0.jpg
+20:26:16 Канали content focus Загальні | 2 tabs shown False
+20:26:24   up 1 Обрані | 1 tabs shown False
+20:26:31   up 2 Усі канали | 43 tabs shown False
+20:26:37   up 3 Канали tabs shown True
+20:26:37 shot 53-out-0.jpg
+20:26:37 ok    Канали: up returns to the tabs 
+20:26:46 ok    Відео: the tab opens 
+20:26:52 shot 54-in-1.jpg
+20:26:54 Відео content focus Відео tabs shown True
+20:26:59   up 1 Відео tabs shown True
+20:27:00 shot 55-out-1.jpg
+20:27:00 ok    Відео: up returns to the tabs 
+20:27:09 ok    Аудіо: the tab opens 
+20:27:14 shot 56-in-2.jpg
+20:27:16 Аудіо content focus Виконавці tabs shown True
+20:27:22   up 1 Аудіо tabs shown True
+20:27:22 shot 57-out-2.jpg
+20:27:22 ok    Аудіо: up returns to the tabs 
+20:27:31 ok    Огляд: the tab opens 
+20:27:38 shot 58-in-3.jpg
+20:27:40 Огляд content focus Внутрішня пам'ять | 13 підтек tabs shown False
+20:27:46   up 1 Огляд tabs shown True
+20:27:46 shot 59-out-3.jpg
+20:27:46 ok    Огляд: up returns to the tabs 
+20:27:55 ok    Списки відтворення: the tab opens 
+20:28:01 shot 60-in-4.jpg
+20:28:03 Списки відтворення content focus Перейти до налаштувань медіабібліотеки tabs shown False
+20:28:09   up 1 Списки відтворення tabs shown True
+20:28:09 shot 61-out-4.jpg
+20:28:09 ok    Списки відтворення: up returns to the tabs 
+20:28:18 ok    Більше: the tab opens 
+20:28:24 shot 62-in-5.jpg
+20:28:26 Більше content focus Параметри tabs shown True
+20:28:31   up 1 Більше tabs shown True
+20:28:32 shot 63-out-5.jpg
+20:28:32 ok    Більше: up returns to the tabs 
+20:28:32 ok    no crash in the tabs 
+20:28:32 ===== typed_address
+20:28:44 focus Загальні | 2
+20:29:20 focus Списки каналів
+20:29:22 shot 64-sources-dialog.jpg
+20:29:26 ДОДАТИ З ТЕЛЕФОНА ['Списки каналів', 'Тест', 'ВИДАЛИТИ', 'ДОДАТИ З ТЕЛЕФОНА', 'Адреса списку каналів (M3U)', 'Адреса телепрограми (XMLTV, необов’язково)', 'Назва (необов’язково)', 'СКАСУВАТИ', 'ДОДАТИ']
+20:29:29 shot 65-address-field.jpg
+20:29:31 Адреса списку каналів (M3U) mInputShown=true
+  mFallbackInputConnection=RemoteInputConnectionImpl{connection=android.view.inputmethod.BaseInputConnection@8bcddc6 mDeactivateRequested=false mServedView=null}
+  mServedView=androidx.compose.ui.platform.AndroidComposeView{78ede8c VFED..... .F...... 0,0-880,1024 aid=1073741826}
+  mServedInputConnection=RemoteInputConnectionImpl{connection=androidx.compose.ui.text.input.NullableInputConnectionWrapperApi34@1185cdd mDeactivateRequested=false mServedView=androidx.compose.ui.platform.AndroidComposeView{78ede8c VFED..... .F...... 0,0-880,1024 aid=1073741826}}
+20:29:34 shot 66-address-typed.jpg
+20:29:37 next Адреса телепрограми (XMLTV, необов’язково)
+20:29:40 next Назва (необов’язково)
+20:29:42 shot 67-name-typed.jpg
+20:29:44 done ДОДАТИ
+20:29:48 focus ДОДАТИ
+20:29:48 shot 68-add-button.jpg
+20:29:48 request /list2.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+20:29:51 shot 69-after-add.jpg
+20:29:53 ['Очистити', 'Усі канали', '44', 'Обрані', '1', 'Загальні', '2', 'Новини', '1', 'Спорт', '18', 'Кіно', '18', 'Перевірка', '4', 'Додатковий', '1', 'Списки каналів', '1', 'Перший канал', 'Ранкові новини', '21:33 далі: Документальний фільм', '2', 'Другий канал HD', 'Обране', 'Мультфільми', '21:33 далі: Прогноз погоди']
+20:29:53 ok    the typed list is added 
+20:30:15 ok    the arrows still work after the keyboard 
+20:30:15 ===== search
+20:30:26 focus Пошук
+20:30:32 io.github.andreyemets_lab.player/org.videolan.television.ui.SearchActivity Пошук
+20:30:34 shot 70-search.jpg
+20:30:38 after abc | Пошук ['mInputShown=false']
+20:30:42 down abc | Пошук
+20:31:03 ok    the arrows still work after the search 
+20:31:03 ===== settings
+20:31:03 SYSTEM_ALERT_WINDOW: default; time=+12m13s916ms ago; rejectTime=+25m41s387ms ago
+20:31:12 ok    the More tab opens 
+20:31:16 focus Параметри
+20:31:20 shot 71-settings.jpg
+20:31:22 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity ['Параметри', 'Пошук', 'General', 'Інтерфейс', 'Відео', 'Субтитри', 'Аудіо', 'Батьківський контроль', 'General', 'МЕДІА БІБЛІОТЕКА', 'Теки медіа бібліотеки', 'Виберіть каталоги для включення у медіа бібліотеку', 'Автоматично сканувати повторно', 'Автоматично перевіряти пристрій на наявність нових або вилучених носіїв під час запуску програми', 'ПІСЛЯ ВВІМКНЕННЯ ТЕЛЕВІЗОРА', 'Продовжувати перегляд', 'Відкриває останній канал або крутить по колу останнє відео чи список', 'ВІДЕО']
+20:31:31 shot 72-autoshow-setting.jpg
+20:31:33 ok    the setting is reachable with the remote 
+20:31:36 shot 73-autoshow-permission.jpg
+20:31:38 ['Потрібен дозвіл', 'Дозвольте застосунку показ поверх інших програм. Без цього Android не дасть йому відкритися самостійно після ввімкнення телевізора.', 'СКАСУВАТИ', 'ВІДКРИТИ НАЛАШТУВАННЯ']
+20:31:38 ok    the permission is explained 
+20:31:40 focus ВІДКРИТИ НАЛАШТУВАННЯ
+20:31:45 shot 74-overlay-settings.jpg
+20:31:49 com.android.tv.settings/.device.apps.specialaccess.SystemAlertActivity Головний екран Android TV | Не дозволено ['Показ поверх інших додатків', 'Дозволити додатку відображатися поверх інших відкритих додатків. Він може заважати користуватись іншими додатками або може змінювати їх вигляд чи поведінку.', 'Головний екран Android TV', 'Не дозволено', 'Мій плеєр', 'Не дозволено', 'Оболонка', 'Дозволено', 'Основні сервіси Android TV', 'Не дозволено', 'Розпізнавання й синтез мовлення від Google', 'Не дозволено']
+20:31:49 ok    the screen of the permission opens 
+20:31:55 focus Мій плеєр | Не дозволено
+20:31:57 shot 75-overlay-allowed.jpg
+20:31:57 SYSTEM_ALERT_WINDOW: allow; time=+13m8s57ms ago; rejectTime=+26m35s528ms ago
+20:31:57 ok    the permission is given with the remote 
+20:31:59 * ServiceRecord{7b6e65e u0 io.github.andreyemets_lab.player/tvfork.autoshow.AutoShowService c:io.github.andreyemets_lab.player}
+    isForeground=true foregroundId=148 types=0x40000000 foregroundNoti=Notification(channel=tvfork_autoshow shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE|SILENT color=0x00000000 vis=PRIVATE)
+  * ServiceRecord{d906a06 u0 io.github.andreyemets_lab.player/org.videolan.vlc.PlaybackService c:io.github.andreyemets_lab.player}
+  * ServiceRecord{c46173d u0 io.github.andreyemets_lab.player/org.videolan.vlc.remoteaccessserver.RemoteAccessService c:io.github.andreyemets_lab.player}
+    isForeground=true foregroundId=44 types=0x40000000 foregroundNoti=Notification(channel=vlc_remote_access shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE|SILENT color=0x00000000 category=service actions=2 vis=PUBLIC)
+20:31:59 ok    the service is running 
+20:31:59 ===== leaving
+20:32:13 BACK 0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:13 ok    BACK 0: the player doesn't come back 
+20:32:18 BACK 1 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:18 ok    BACK 1: the player doesn't come back 
+20:32:23 BACK 2 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:23 ok    BACK 2: the player doesn't come back 
+20:32:28 BACK 3 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:28 ok    BACK 3: the player doesn't come back 
+20:32:34 BACK 4 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:34 ok    BACK 4: the player doesn't come back 
+20:32:39 BACK 5 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:39 ok    BACK 5: the player doesn't come back 
+20:32:45 BACK 6 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:45 ok    BACK 6: the player doesn't come back 
+20:32:50 BACK 7 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:50 ok    BACK 7: the player doesn't come back 
+20:32:56 BACK 8 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:32:56 ok    BACK 8: the player doesn't come back 
+20:33:03 BACK 9 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:33:03 ok    BACK 9: the player doesn't come back 
+20:33:07 HOME 0 com.google.android.tvlauncher/.MainActivity
+20:33:07 ok    HOME 0: the player doesn't come back 
+20:33:12 HOME 1 com.google.android.tvlauncher/.MainActivity
+20:33:12 ok    HOME 1: the player doesn't come back 
+20:33:17 HOME 2 com.google.android.tvlauncher/.MainActivity
+20:33:17 ok    HOME 2: the player doesn't come back 
+20:33:22 HOME 3 com.google.android.tvlauncher/.MainActivity
+20:33:22 ok    HOME 3: the player doesn't come back 
+20:33:28 HOME 4 com.google.android.tvlauncher/.MainActivity
+20:33:28 ok    HOME 4: the player doesn't come back 
+20:33:33 HOME 5 com.google.android.tvlauncher/.MainActivity
+20:33:33 ok    HOME 5: the player doesn't come back 
+20:33:39 HOME 6 com.google.android.tvlauncher/.MainActivity
+20:33:39 ok    HOME 6: the player doesn't come back 
+20:33:45 HOME 7 com.google.android.tvlauncher/.MainActivity
+20:33:45 ok    HOME 7: the player doesn't come back 
+20:33:51 HOME 8 com.google.android.tvlauncher/.MainActivity
+20:33:51 ok    HOME 8: the player doesn't come back 
+20:33:57 HOME 9 com.google.android.tvlauncher/.MainActivity
+20:33:57 ok    HOME 9: the player doesn't come back 
+20:34:08 ok    a channel chosen just before leaving isn't opened 0 
+20:34:13 ok    a channel chosen just before leaving isn't opened 1 
+20:34:18 ok    a channel chosen just before leaving isn't opened 2 
+20:34:24 ok    a channel chosen just before leaving isn't opened 3 
+20:34:29 ok    a channel chosen just before leaving isn't opened 4 
+20:34:34 ok    nothing is playing anymore 
+20:34:34 ===== wake_up
+20:34:37 com.google.android.tvlauncher/.MainActivity
+20:34:39 shot 76-home-before-sleep.jpg
+20:34:41 before (': 22       state=PlaybackState {state=STOPPED(1), position=0', 'Канал 6, null, null')
+20:34:47 mWakefulness=Asleep
+20:34:50 shot 77-wake-1.jpg
+20:35:01 shot 78-wake-2.jpg
+20:35:01 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (': 26       state=PlaybackState {state=PLAYING(3), position=0', 'Канал 6, null, null')
+20:35:01 ok    the last channel opens after the standby 
+20:35:01 ok    with its name 
+20:35:01 ===== standby_while_playing
+20:35:06 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+20:35:48 ok    the channel is reached 
+20:36:20 asleep (': 24       state=PlaybackState {state=STOPPED(1), position=0', 'Другий канал HD, null, null') mWakefulness=Asleep
+20:36:32 shot 79-awake.jpg
+20:36:32 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (': 28       state=PlaybackState {state=PLAYING(3), position=0', 'Другий канал HD, null, null')
+20:36:32 ok    the channel is still there after the standby 
+20:36:35 ===== reboot
+20:37:03 booted SYSTEM_ALERT_WINDOW: allow; time=+2m14s96ms ago; rejectTime=+31m40s762ms ago
+20:37:17 shot 80-after-reboot.jpg
+20:37:17 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity ('s: 7       state=PlaybackState {state=PLAYING(3), position=0', 'Другий канал HD, null, null')
+20:37:17 ok    the last channel opens after a restart 
+20:37:17 200 {"version":"4fxdq-3wmplr-2bp5d8-false-t8ks5-3v3h6y","playing":"dfb2d5df7598"}
+20:37:17 ok    the phone is still connected and knows the channel 
+20:37:17 ok    and sees the channels 
+20:37:17 ===== loop
+20:37:20 Starting: Intent { act=android.intent.action.VIEW dat=file:///... typ=video/mp4 pkg=io.github.andreyemets_lab.player }
+20:37:26 shot 81-file.jpg
+20:37:26 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity ('s: 7       state=PlaybackState {state=PLAYING(3), position=0', 'loop, Невідомий альбом, null')
+20:38:02 shot 82-file-after-wake.jpg
+20:38:02 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity ('8       state=PlaybackState {state=PLAYING(3), position=5903', 'loop, Невідомий альбом, null')
+20:38:02 ok    the last video plays after the standby 
+20:38:18 shot 83-file-loop.jpg
+20:38:18 (True, 'loop, Невідомий альбом, null', 's: 8       state=PlaybackState {state=PLAYING(3), position=0')
+20:38:18 ok    and plays again after its end 
+20:38:18 ===== without_animations
+20:38:47 content focus Усі канали | 44 tabs shown False
+20:38:52   up 1 Канали tabs shown True
+20:38:52 shot 84-without-animations.jpg
+20:38:52 ok    up returns to the tabs without animations 
+20:38:52 ok    no crash at all 
+20:38:52 decoder {'Opened by libVLC': 3}
+20:38:52 ok    libVLC opens its decoder with application/decoder 
+20:38:52 RESULT all good
