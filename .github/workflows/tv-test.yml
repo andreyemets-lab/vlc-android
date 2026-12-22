@@ -44,7 +44,6 @@ jobs:
 
       - name: Unit tests
         run: |
-          set -o pipefail
           (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
           export ANDROID_SDK="$ANDROID_HOME" ANDROID_NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
@@ -52,12 +51,20 @@ jobs:
           git config --global user.email "apk-build@users.noreply.github.com"
           ./buildsystem/compile.sh --init > prepare.log 2>&1 || { tail -50 prepare.log; exit 1; }
           ./buildsystem/compile-remoteaccess.sh --download
-          ./gradlew --build-cache --console=plain --continue \
-            :application:iptv:testDebugUnitTest \
-            :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*' \
-            :application:vlc-android:testDebugUnitTest --tests '*QueueNavigatorTest' 2>&1 | tee unit.log | tail -60 \
+          cat > run.sh <<'EOF'
+          set -o pipefail
+          ./gradlew --build-cache --console=plain "$@" 2>&1 | tee unit.log | tail -60 \
             || { grep -E "^e: |FAILED|went wrong" -A6 unit.log | grep -vE "UP-TO-DATE|SKIPPED|FROM-CACHE" | head -80 \
               | python3 -c "import sys; print('::error::' + sys.stdin.read()[:8000].replace('%', '%25').replace(chr(10), '%0A'))"; exit 1; }
+          EOF
+          bash run.sh :application:iptv:testDebugUnitTest :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*'
+
+      - name: Unit tests of the play queue
+        run: |
+          # Many other tests of this module don't compile in VLC itself
+          find application/vlc-android/test -name "*.kt" ! -name QueueNavigatorTest.kt ! -name BaseTest.kt ! -name VLCTestApplication.kt -delete
+          export ANDROID_SDK="$ANDROID_HOME" ANDROID_NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          bash run.sh :application:vlc-android:testDebugUnitTest --tests '*QueueNavigatorTest'
 
   test:
     runs-on: ubuntu-latest
