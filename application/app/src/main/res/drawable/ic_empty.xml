@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Takes the place of the VLC picture with the same name -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="62dp"
+    android:height="62dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M10,9h28a2,2 0 0 1 2,2v26a2,2 0 0 1 -2,2h-28a2,2 0 0 1 -2,-2v-26a2,2 0 0 1 2,-2z"
+        android:strokeColor="@color/grey400"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M8,27h9c0,4 3,6.500 7,6.500s7,-2.500 7,-6.500h9"
+        android:strokeColor="@color/grey400"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

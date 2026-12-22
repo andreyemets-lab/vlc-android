@@ -89,8 +89,10 @@ class MoreViewModel @Inject constructor(app: Application) : TvMediaViewModel(app
             setLoading(historyLoading, false)
             return
         }
+        // The media library, which holds the history, isn't started without the access to the files
         if (!Permissions.canReadStorage(getContext())) {
-            showPermissionItem(history)
+            history.value = emptyList()
+            setLoading(historyLoading, false)
             return
         }
         getContext().getFromMl {
@@ -107,13 +109,10 @@ class MoreViewModel @Inject constructor(app: Application) : TvMediaViewModel(app
         if (streamsLoaded) return
         streamsLoaded = true
         if (streams.value == null) setLoading(streamsLoading, true)
-        if (!Permissions.canReadStorage(getContext())) {
-            showPermissionItem(streams)
-            return
-        }
-        getContext().getFromMl {
-            history(Medialibrary.HISTORY_TYPE_NETWORK)
-        }.let {
+        // Same for the last streams, but a new one can be opened
+        val canReadStorage = Permissions.canReadStorage(getContext())
+        val lastStreams = if (canReadStorage) getContext().getFromMl { history(Medialibrary.HISTORY_TYPE_NETWORK) } else emptyArray<MediaWrapper>()
+        lastStreams.let {
             streams.value = mutableListOf<MediaLibraryItem>().apply {
                 add(DummyItem(HEADER_ADD_STREAM, getContext().getString(R.string.new_stream), ""))
                 addAll(it)

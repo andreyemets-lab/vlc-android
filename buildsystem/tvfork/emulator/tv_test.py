@@ -49,13 +49,17 @@ def shot(name):
     log("shot", os.path.basename(small))
     return raw
 
+named = set()
 def nodes():
     for _ in range(3):
         sh("rm -f /sdcard/ui.xml"); sh("uiautomator dump /sdcard/ui.xml", timeout=40)
         x = sh("cat /sdcard/ui.xml")
         if "<hierarchy" in x:
-            try: return list(ET.fromstring(x[x.index("<?xml"):] if "<?xml" in x else x).iter("node"))
-            except ET.ParseError: pass
+            try: found = list(ET.fromstring(x[x.index("<?xml"):] if "<?xml" in x else x).iter("node"))
+            except ET.ParseError: found = None
+            if found is not None:
+                named.update(t for n in found if n.get("package") == PKG for t in (n.get("text"), n.get("content-desc")) if t and "VLC" in t)
+                return found
         time.sleep(1)
     return []
 
@@ -267,57 +271,34 @@ def speak_ukrainian():
     sh("settings put system system_locales uk-UA"); time.sleep(3); restart(); time.sleep(25)
     log("locale", re.findall(r"config: \S*?([a-z]{2}-r[A-Z]{2})", sh("am get-config")), top())
 
-@step
-def install():
+def prepare():
     global version
     version = int(sh("getprop ro.build.version.sdk").strip() or 0)
     if "uk" not in sh("settings get system system_locales"): speak_ukrainian()
-    log(run("adb", "install", "-g", "-r", APK, timeout=300).strip())
+
+def installed():
     check("installed", PKG in sh("pm list packages " + PKG))
     log("processor", sh("getprop ro.product.cpu.abilist").strip(), "version", re.findall(r"primaryCpuAbi=(\S+)", sh("dumpsys package " + PKG))[:1], "Android", sh("getprop ro.build.version.release").strip())
-    sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c")
 
 @step
-def permissions():
-    """What a person sees the first time, without any permission given beforehand. Only on demand, before the other steps"""
-    global version
-    version = int(sh("getprop ro.build.version.sdk").strip() or 0)
-    speak_ukrainian(); log(run("adb", "install", "-r", APK, timeout=300).strip()); key("HOME", wait=2)
-    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10)
-    for i in range(8):
-        shot("first-time"); t = texts(); log(top(), "|", focused(), "|", t)
-        if any("Каналів ще немає" in x for x in t): break
-        key("DPAD_CENTER", wait=6)
-    check("the channels are shown at the end", any("Каналів ще немає" in x for x in t), t)
-    run("adb", "uninstall", PKG)
+def install():
+    """Without any permission, as on a real TV"""
+    prepare(); log(run("adb", "install", "-r", APK, timeout=300).strip()); installed()
 
 @step
-def without_files():
-    """The first launch of a person who only wants the channels and gives no permission. Only on demand, instead of install and first_launch"""
-    global version
-    version = int(sh("getprop ro.build.version.sdk").strip() or 0)
-    if "uk" not in sh("settings get system system_locales"): speak_ukrainian()
-    log(run("adb", "install", "-r", APK, timeout=300).strip()); sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c"); key("HOME", wait=2)
-    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10); key("DPAD_CENTER", wait=4); log(texts())
-    key("DPAD_LEFT", "DPAD_LEFT", wait=1.5); shot("no-access"); log(focused(), texts()); key("DPAD_CENTER", wait=4)
-    for i in range(6):
-        shot("after-no-access"); t = texts(); log(top(), "|", focused(), "|", t)
-        if any("Каналів ще немає" in x for x in t): break
-        # The first button of the next page would ask for the permission again
-        if "Наступний" in t and "Наступний" not in (focused() or ""): key("DPAD_DOWN", wait=1.5)
-        key("DPAD_CENTER", wait=5)
-    check("the channels are shown without any permission", any("Каналів ще немає" in x for x in t), t)
-    log([l.strip() for l in sh(f"dumpsys package {PKG}").splitlines() if re.search(r"(STORAGE|MEDIA|NOTIFICATIONS).*granted=", l)])
+def install_with_files():
+    """With the access to the files from the start. Only on demand, instead of install"""
+    prepare(); log(run("adb", "install", "-g", "-r", APK, timeout=300).strip()); installed()
+    sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
 
 @step
 def first_launch():
+    """The channels are there at once, without any greeting or question"""
     key("HOME", wait=2); shot("launcher")
     log(sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1").strip().splitlines()[-1:])
-    time.sleep(10); shot("welcome"); log(top(), texts())
-    key("DPAD_CENTER", wait=4); shot("all-set"); log(texts())
-    key("DPAD_CENTER", wait=8); shot("main"); t = texts(); log(top(), t)
-    check("main screen", "MainActivity" in top(), top())
+    time.sleep(1.5); shot("opening"); time.sleep(8); shot("main"); t = texts(); log(top(), t)
+    check("main screen", "television.ui.MainActivity" in top(), top())
     check("channels tab is shown first", any("Каналів ще немає" in x for x in t), t)
 
 def read_qr():
@@ -841,16 +822,54 @@ def without_animations():
     shot("without-animations"); check("up returns to the tabs without animations", ok and f == "Канали" and shown, (ok, f, shown))
     sh("settings put global animator_duration_scale 1")
 
+@step
+def about():
+    """The only screen which tells that the application comes from VLC"""
+    check("the More tab opens", open_tab("Більше")); key("DPAD_DOWN", wait=1.5)
+    for _ in range(4):
+        if (focused() or "").startswith("Про програму"): break
+        key("DPAD_RIGHT", wait=0.8)
+    before = set(named); key("DPAD_CENTER", wait=3); shot("about"); t = texts(); log(top(), t)
+    check("the application says where it comes from", "AboutActivity" in top() and any("форк VLC" in x for x in t), t)
+    named.clear(); named.update(before); key("BACK", wait=2)
+
+def can_read_files():
+    if version >= 30 and "MANAGE_EXTERNAL_STORAGE: allow" in sh(f"appops get --uid {PKG} MANAGE_EXTERNAL_STORAGE") + sh(f"appops get {PKG} MANAGE_EXTERNAL_STORAGE"): return True
+    return bool(re.search(r"READ_(EXTERNAL_STORAGE|MEDIA_VIDEO): granted=true", sh("dumpsys package " + PKG)))
+
+@step
+def file_access():
+    """Only the tabs which show the files ask for the access to them"""
+    run("adb", "push", os.path.join(MEDIA, "loop.mp4"), "/sdcard/Movies/loop.mp4"); sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/loop.mp4")
+    if can_read_files(): log("already given"); return
+    if "television.ui.MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(6)
+    check("the Video tab opens", open_tab("Відео")); key("DPAD_DOWN", wait=1.5)
+    if "Надати дозвіл" not in (focused() or ""): key("DPAD_DOWN", wait=1.5)
+    f = focused() or ""; shot("no-file-access"); check("it offers to give the access", "Надати дозвіл" in f, (f, texts()))
+    key("DPAD_CENTER", wait=4)
+    for i in range(14):
+        shot("file-access"); f = focused() or ""; log(top(), "|", f, "|", texts())
+        if can_read_files(): break
+        # The last choice of our dialog, or the first one of the system
+        if PKG in top() and "Дозволи" in texts() and not re.search("Повний доступ|усіх файлів|всіх файлів|Доступ до всіх", f): key("DPAD_DOWN", wait=1)
+        else: key("DPAD_CENTER", wait=3)
+    check("the access is given with the remote", can_read_files(), sh(f"appops get {PKG}"))
+    for _ in range(5):
+        if "television.ui.MainActivity" in top() and tabs_shown(): break
+        key("BACK", wait=2)
+    log(top(), focused()); t = wait_text("loop", 40); shot("files"); check("the videos of the device are shown", bool(t), texts())
+
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
-for f in [permissions, without_files] + steps + [stress]:
+for f in [install_with_files] + steps + [stress]:
     if f.__name__ in chosen or not chosen and f in steps: f()
 check("no crash at all", not fatal)
+check("VLC is only named in the About screen", not named, named)
 # See application/decoder: how many times libVLC would have been blocked
 log("decoder", decoder)
 if not chosen or {"play", "stress"} & set(chosen): check("libVLC opens its decoder with application/decoder", "Opened by libVLC" in decoder, decoder)

@@ -167,6 +167,57 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("NativeLibs") }
     }
 }
 
+// The texts of VLC give its name in every language. They get the one of this application, except those about VLC itself
+// and those written for this application in src/main/res
+abstract class RenameTexts : DefaultTask() {
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val texts: ConfigurableFileCollection
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val ownTexts: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun rename() {
+        val text = Regex("<string\\b[^>]*\\bname=\"([^\"]+)\"[^>]*>(.*?)</string>", RegexOption.DOT_MATCHES_ALL)
+        // "VLC for Android™" and its translations too, but not libVLC
+        val vlc = Regex("(?<![A-Za-z])VLC(?:[\\p{L}-]*\\s\\p{L}+\\sAndroid)?™?")
+        val aboutVlc = Regex("about_vlc_text|about_copyright|vlc_authors|donat.*|thank_you_desc|tip_jar|update_text|logs_warning|ml_database_warning|whats_new_.*|welcome_beta_.*")
+        val own = ownTexts.files.flatMap { file -> text.findAll(file.readText()).map { Triple(file.parentFile.name, it.groupValues[1], it.groupValues[2]) } }
+        val ownNames = own.map { it.first to it.second }.toSet()
+        val appName = own.first { it.second == "app_name" }.third
+        output.get().asFile.deleteRecursively()
+        texts.files.forEach { file ->
+            val content = file.readText()
+            val language = file.parentFile.name
+            val renamed = text.findAll(content).mapNotNull {
+                val (name, value) = it.destructured
+                if (!vlc.containsMatchIn(value) || aboutVlc.matches(name) || language to name in ownNames) null
+                else it.value.removeSuffix("$value</string>") + value.replace(vlc) { appName } + "</string>"
+            }.toList()
+            if (renamed.isEmpty()) return@forEach
+            val root = Regex("<resources[^>]*>").find(content)!!.value
+            output.file("$language/strings.xml").get().asFile.apply { parentFile.mkdirs() }
+                .writeText("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n$root\n${renamed.joinToString("\n")}\n</resources>\n")
+        }
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val renameTexts = tasks.register<RenameTexts>("rename${variant.name.replaceFirstChar(Char::uppercase)}Texts") {
+            texts.from(fileTree("../resources/src/main/res") { include("values*/strings.xml") })
+            ownTexts.from(fileTree("src/main/res") { include("values*/*.xml") })
+        }
+        variant.sources.res?.addGeneratedSourceDirectory(renameTexts, RenameTexts::output)
+    }
+}
+
 dependencies {
     implementation(project(":application:decoder"))
     implementation(project(":application:vlc-android"))

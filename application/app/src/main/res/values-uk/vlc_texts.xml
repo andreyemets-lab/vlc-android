@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_vlc_text">Особистий форк VLC для Android, відкритого плеєра від VideoLAN.\nВихідний код: github.com/andreyemets-lab/vlc-android</string>
+    <string name="exit_app">Закрити плеєр</string>
+    <string name="exit_app_msg">Справді закрити плеєр?</string>
+    <string name="restart_vlc">Перезапустити плеєр</string>
+
+    <!-- Settings -->
+    <string name="video_app_switch_summary">Що робити з відео, коли ви переходите в іншу програму</string>
+    <string name="restore_background_video_summary">Повертати відео з фону на екран, коли ви знову відкриваєте плеєр</string>
+    <string name="aout_summary">Змінити спосіб виведення звуку</string>
+    <string name="audio_ducking_title">Стишувати звук під час сповіщень</string>
+    <string name="clear_app_data_summary">Видаляє всі дані плеєра</string>
+    <string name="clear_app_data_message">Ви втратите списки каналів, поступ, закладки, списки відтворення та всі налаштування</string>
+    <string name="clear_media_db_message">Ви втратите поступ, закладки та створені списки відтворення, але налаштування залишаться</string>
+    <string name="log_service_title">Записую журнал плеєра</string>
+    <string name="ra_onboarding_welcome_desc">З віддаленим доступом ви керуватимете відтворенням на цьому пристрої з браузера телефона чи комп’ютера.</string>
+
+    <!-- Files and storages -->
+    <string name="permission_media">Щоб показати файли з цього пристрою, потрібен дозвіл</string>
+    <string name="permission_video">Щоб показати відео з цього пристрою, потрібен дозвіл</string>
+    <string name="permission_audio">Щоб показати музику з цього пристрою, потрібен дозвіл</string>
+    <string name="partial_content">Плеєр бачить не всі ваші файли</string>
+    <string name="player_title_fd_warning">Без доступу до файлів плеєр не знає назви цього файлу й не запам’ятає, де ви зупинилися</string>
+    <string name="ml_external_storage_msg">Додати пристрій %1$s до медіатеки?</string>
+    <string name="device_dialog_message">Ви під’єднали новий накопичувач. Відкрити його у плеєрі?</string>
+    <string name="allow_otg_description">Виберіть свій носій OTG, щоб плеєр міг його читати.</string>
+    <string name="sdcard_permission_dialog_title">Потрібен дозвіл на запис на карту SD</string>
+    <string name="sdcard_permission_dialog_message">Без права на запис цей файл не видалити.\nВідкрийте карту SD і натисніть «Вибрати».\nМожливо, спершу доведеться натиснути «Показати карту SD» у меню вгорі праворуч.</string>
+
+    <!-- Permissions -->
+    <string name="allow_storage_access_title">Доступ до відео й музики</string>
+    <string name="allow_storage_access_description">Щоб показати файли з цього пристрою, плеєру потрібен дозвіл.</string>
+    <string name="allow_settings_access_brightness_title">Дозволити змінювати яскравість</string>
+    <string name="allow_settings_access_brightness_description">Щоб змінювати режим яскравості, плеєру потрібен дозвіл.</string>
+    <string name="allow_draw_overlays_title">Показ відео поверх інших програм</string>
+    <string name="allow_sdraw_overlays_description">Щоб показувати відео у віконці поверх інших програм, плеєру потрібен дозвіл.</string>
+    <string name="allow_pip">Картинка в картинці</string>
+    <string name="allow_pip_description">Щоб показувати відео в режимі «Картинка в картинці», плеєру потрібен дозвіл.</string>
+</resources>

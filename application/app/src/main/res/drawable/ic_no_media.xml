@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Takes the place of the VLC picture with the same name -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/tvfork_launcher_background"
+        android:pathData="M10,0h28a10,10 0 0 1 10,10v28a10,10 0 0 1 -10,10h-28a10,10 0 0 1 -10,-10v-28a10,10 0 0 1 10,-10z" />
+    <group
+        android:scaleX="0.68"
+        android:scaleY="0.68"
+        android:translateX="-12.72"
+        android:translateY="-13.4">
+        <path
+            android:pathData="M36.500,36h35a5.500,5.500 0 0 1 5.500,5.500v20a5.500,5.500 0 0 1 -5.500,5.500h-35a5.500,5.500 0 0 1 -5.500,-5.500v-20a5.500,5.500 0 0 1 5.500,-5.500z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#FF8800"
+            android:pathData="M49.600,45.200v12.600a1.400,1.400 0 0 0 2.100,1.200l10.400,-6.300a1.400,1.400 0 0 0 0,-2.400L51.700,44a1.400,1.400 0 0 0 -2.100,1.200z" />
+        <path
+            android:pathData="M45,74h18"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3.6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

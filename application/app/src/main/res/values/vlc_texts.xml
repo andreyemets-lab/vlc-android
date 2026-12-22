@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texts of VLC which give its name, written for this application. In the other languages and in the texts which aren't
+  here, the name is replaced by the build: see RenameTexts in build.gradle.kts
+-->
+<resources>
+    <string name="about_vlc_text">A personal fork of VLC for Android, the open source media player by VideoLAN.\nSource code: github.com/andreyemets-lab/vlc-android</string>
+    <string name="exit_app">Close the player</string>
+    <string name="exit_app_msg">Are you sure you want to close the player?</string>
+    <string name="restart_vlc">Restart the player</string>
+
+    <!-- Settings -->
+    <string name="video_app_switch_summary">Choose what happens to the video when you switch to another app</string>
+    <string name="restore_background_video_summary">Restore the video from the background when the player is opened again</string>
+    <string name="aout_summary">Change the audio output method</string>
+    <string name="audio_ducking_title">Lower the volume while notifications play</string>
+    <string name="clear_app_data_summary">Clears all the data of the player</string>
+    <string name="clear_app_data_message">You will lose your channel lists, progresses, bookmarks, playlists and all the settings</string>
+    <string name="clear_media_db_message">You will lose your progresses, bookmarks and the playlists you created but you will keep your settings</string>
+    <string name="log_service_title">Recording the logs of the player</string>
+    <string name="ra_onboarding_welcome_desc">Remote access lets you control the playback on this device from the browser of a phone or a computer.</string>
+
+    <!-- Files and storages -->
+    <string name="permission_media">The player needs your permission to show the files of this device</string>
+    <string name="permission_video">The player needs your permission to show the videos of this device</string>
+    <string name="permission_audio">The player needs your permission to show the music of this device</string>
+    <string name="partial_content">The player can\'t access all of your files</string>
+    <string name="player_title_fd_warning">Without the storage permission, the player can\'t get the title of this file or save your playback position</string>
+    <string name="ml_external_storage_msg">Do you want to add the device %1$s to your media library?</string>
+    <string name="device_dialog_message">You just connected a new storage device. Do you want to open it in the player?</string>
+    <string name="allow_otg_description">Select your OTG drive to let the player read it.</string>
+    <string name="sdcard_permission_dialog_title">The player needs the write access to your SD card</string>
+    <string name="sdcard_permission_dialog_message">This file can\'t be deleted without the write access.\nOpen your SD card and tap “Select”.\nYou may first need to tap “Show SD card” in the top-right menu.</string>
+
+    <!-- Permissions -->
+    <string name="allow_storage_access_title">Allow the access to the video and audio files</string>
+    <string name="allow_storage_access_description">The player needs this permission to show the files of this device.</string>
+    <string name="allow_settings_access_brightness_title">Allow the player to change the brightness</string>
+    <string name="allow_settings_access_brightness_description">The player needs this permission to change the brightness mode.</string>
+    <string name="allow_draw_overlays_title">Allow the video over other apps</string>
+    <string name="allow_sdraw_overlays_description">The player needs this permission to show your video in a small window over other apps.</string>
+    <string name="allow_pip">Allow Picture-in-Picture</string>
+    <string name="allow_pip_description">The player needs this permission to show your video in Picture-in-Picture mode.</string>
+</resources>

@@ -182,6 +182,7 @@ jobs:
       - name: Emulator
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump strings test-apk/test.apk | grep VLC > results/names-in-texts.txt || true
           unzip -p test-apk/test.apk "lib/*/libvlc.so" | strings -a | grep -nE "VLC/[0-9]|Player/1|mediandk|tvcodec" > results/names-in-libvlc.txt || true
           unzip -l test-apk/test.apk | grep "\.so" >> results/names-in-libvlc.txt || true
           for image in ${IMAGES:-android-34;android-tv;x86 android-33;android-tv;x86 android-31;android-tv;x86}; do
