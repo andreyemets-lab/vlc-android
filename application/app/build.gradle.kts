@@ -11,7 +11,9 @@ val versionCodeVal = rootProject.extra["versionCode"] as Int
 val versionNameVal = rootProject.extra["versionName"].toString()
 
 // A single APK for the TVs, which have ARM processors: ./gradlew assembleRelease -PtvApk
-val tvApk = providers.gradleProperty("tvApk").isPresent
+// The processors can be given for the other devices, such as the emulators: -PtvApk=x86
+val tvApkAbis = providers.gradleProperty("tvApk").orNull?.let { it.ifBlank { "armeabi-v7a,arm64-v8a" }.split(',') }
+val tvApk = tvApkAbis != null
 
 android {
     namespace = "org.videolan.mobile.app"
@@ -44,7 +46,7 @@ android {
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled = true
 
-        if (tvApk) ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
+        if (tvApkAbis != null) ndk { abiFilters += tvApkAbis }
 
         testInstrumentationRunner = "org.videolan.vlc.MultidexTestRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
