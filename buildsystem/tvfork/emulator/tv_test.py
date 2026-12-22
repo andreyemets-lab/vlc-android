@@ -254,9 +254,12 @@ def open_tab(name):
 
 version = 0
 def speak_ukrainian():
-    """The whole TV speaks the language of its owner. With another language only for the application, the keyboard of Android 16
-    keeps the arrows for itself in the next applications"""
-    if sh("id -u").strip() != "0": log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip()); return
+    """The whole TV speaks the language of its owner"""
+    if sh("id -u").strip() != "0":
+        # Not only the application: the keyboard of Android 16 keeps the arrows for itself after a change of language
+        for package in (PKG, "com.android.tv.settings", "com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"):
+            log("locale", package, sh(f"cmd locale set-app-locales {package} --locales uk-UA; cmd locale get-app-locales {package}").strip())
+        return
     sh("setprop persist.sys.locale uk-UA; setprop ctl.restart zygote"); time.sleep(25)
     for _ in range(60):
         if "package:" in sh("pm path android") and "launcher" in top().lower(): break
