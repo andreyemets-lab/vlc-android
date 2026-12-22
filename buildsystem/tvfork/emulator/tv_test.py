@@ -378,6 +378,22 @@ def typed_address():
         key("DPAD_RIGHT" if "касувати" in f.lower() else "DPAD_DOWN", wait=1)
     log("focus", focused()); shot("add-button"); key("DPAD_CENTER", wait=3); shot("after-add"); t = texts(); log(t)
     check("the typed list is added", any("Додатковий" in x for x in t), t)
+    # The keyboard of Android TV 11 keeps the arrows for itself when it isn't closed as it wants
+    check("the arrows still work after the keyboard", open_tab("Відео") and open_tab("Канали"), focused())
+
+@step
+def search():
+    """Another screen with the keyboard"""
+    open_tab("Канали")
+    for _ in range(4):
+        if (focused() or "").startswith("Пошук"): break
+        key("DPAD_LEFT", wait=0.8)
+    log("focus", focused()); key("DPAD_CENTER", wait=4); log(top(), focused()); sh("input text abc"); time.sleep(2); shot("search")
+    key("ENTER", wait=2); log("after", focused(), sh("dumpsys input_method | grep -oE 'mInputShown=[a-z]+'").split()); key("DPAD_DOWN", wait=1.5); log("down", focused())
+    for _ in range(4):
+        if "television.ui.MainActivity" in top(): break
+        key("BACK", wait=2)
+    check("the arrows still work after the search", open_tab("Відео") and open_tab("Канали"), (top(), focused()))
 
 @step
 def channels():
@@ -823,7 +839,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 for f in [permissions, without_files] + steps + [stress]:

@@ -71,6 +71,7 @@ internal fun IptvSourcesDialog(
     val initialFocusRequester = remember { if (sources.isEmpty()) addressFocusRequester else phoneFocusRequester }
 
     Dialog(onDismissRequest = onDismiss) {
+        val leaveField = rememberFieldExit()
         LaunchedEffect(Unit) {
             withFrameNanos { }
             runCatching { initialFocusRequester.requestFocus() }
@@ -125,11 +126,11 @@ internal fun IptvSourcesDialog(
                     label = { Text(stringResource(R.string.tvfork_list_name)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { addFocusRequester.requestFocus() }),
+                    keyboardActions = KeyboardActions(onDone = { leaveField { addFocusRequester.requestFocus() } }),
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusProperties { down = addFocusRequester }
-                        .exitWithDirectionKeys(LocalFocusManager.current)
+                        .exitWithDirectionKeys(LocalFocusManager.current, leaveField)
                 )
                 if (invalid) Text(
                     text = stringResource(R.string.tvfork_invalid_address),
@@ -161,17 +162,17 @@ private fun AddressField(value: String, label: Int, isError: Boolean, modifier: 
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
         modifier = modifier
             .fillMaxWidth()
-            .exitWithDirectionKeys(LocalFocusManager.current)
+            .exitWithDirectionKeys(LocalFocusManager.current, rememberFieldExit())
     )
 }
 
 /** The text fields keep the up and down keys of some remotes, which would never leave them */
-private fun Modifier.exitWithDirectionKeys(focusManager: FocusManager): Modifier = onPreviewKeyEvent {
+private fun Modifier.exitWithDirectionKeys(focusManager: FocusManager, leaveField: (() -> Unit) -> Unit): Modifier = onPreviewKeyEvent {
     val direction = when (it.key) {
         Key.DirectionUp -> FocusDirection.Up
         Key.DirectionDown -> FocusDirection.Down
         else -> return@onPreviewKeyEvent false
     }
-    if (it.type == KeyEventType.KeyDown) focusManager.moveFocus(direction)
+    if (it.type == KeyEventType.KeyDown) leaveField { focusManager.moveFocus(direction) }
     true
 }
