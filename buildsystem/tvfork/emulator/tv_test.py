@@ -279,7 +279,7 @@ def pairing():
         sh(f"am start -n {PKG}/tvfork.pairing.PhonePairActivity"); time.sleep(3)
     url = read_qr(); log("qr", url); shot("qr-ready"); log(texts())
     if not check("the QR code is readable", bool(url)): return None
-    u = urllib.parse.urlparse(url)
+    u = urllib.parse.urlparse(url); check("the port is the one kept by the phone, Chromecast has 8443", u.port == 8877, u.port)
     # The same port, as the server reads it from the address
     run("adb", "forward", f"tcp:{u.port}", f"tcp:{u.port}")
     base = f"https://127.0.0.1:{u.port}"

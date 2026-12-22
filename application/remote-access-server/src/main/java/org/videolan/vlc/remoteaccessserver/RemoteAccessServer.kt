@@ -132,6 +132,7 @@ import org.videolan.vlc.viewmodels.CallBackDelegate
 import org.videolan.vlc.viewmodels.ICallBackHandler
 import org.videolan.vlc.viewmodels.browser.IPathOperationDelegate
 import org.videolan.vlc.viewmodels.browser.PathOperationDelegate
+import tvfork.pairing.PhonePort
 import java.io.File
 import java.io.IOException
 import java.math.BigInteger
@@ -548,7 +549,7 @@ class RemoteAccessServer(private val context: Context) : PlaybackService.Callbac
                     { password },
                     { password }
             ) {
-                this.port = getFreePort(8443)
+                this.port = PhonePort.choose() ?: getFreePort(0)
             }
             module {
 
