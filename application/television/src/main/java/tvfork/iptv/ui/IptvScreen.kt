@@ -30,6 +30,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
@@ -58,6 +59,9 @@ private const val ALL_CHANNELS = "all"
 private const val FAVORITES = "favorites"
 private const val GROUP_PREFIX = "group:"
 
+/** Frames to wait for the first channel to be displayed */
+private const val FOCUS_ATTEMPTS = 10
+
 /** Opens the QR code connecting a phone */
 fun openPhoneConnection(context: Context) {
     context.startActivity(Intent().setClassName(context, PHONE_PAIR_ACTIVITY))
@@ -74,6 +78,17 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
     val state by repository.state.collectAsStateWithLifecycle()
     val favorites by repository.favorites.collectAsStateWithLifecycle()
     var showSources by rememberSaveable { mutableStateOf(false) }
+    var hasFocus by rememberSaveable { mutableStateOf(false) }
+    val channelsRequester = remember { FocusRequester() }
+    val hasChannels = state.channels.isNotEmpty()
+
+    // The focused button disappears when the first channels arrive
+    LaunchedEffect(hasChannels) {
+        if (hasChannels && hasFocus) repeat(FOCUS_ATTEMPTS) {
+            withFrameNanos { }
+            if (channelsRequester.requestFocus()) return@LaunchedEffect
+        }
+    }
 
     LifecycleResumeEffect(repository) {
         repository.refresh()
@@ -96,14 +111,21 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .focusProperties {
-                onEnter = { onFocusEnter() }
-                onExit = { if (requestedFocusDirection == FocusDirection.Up) onFocusExit() }
+                onEnter = {
+                    hasFocus = true
+                    onFocusEnter()
+                }
+                onExit = {
+                    hasFocus = false
+                    if (requestedFocusDirection == FocusDirection.Up) onFocusExit()
+                }
             }
             .focusGroup()
     ) {
         when {
-            state.channels.isNotEmpty() -> ChannelsPanel(
+            hasChannels -> ChannelsPanel(
                 state = state,
+                channelsRequester = channelsRequester,
                 favorites = favorites,
                 onPlay = { channels, index -> IptvPlayer.play(context, channels, index) },
                 onToggleFavorite = { repository.toggleFavorite(it) },
@@ -147,6 +169,7 @@ private fun IptvMessage(title: String, message: String, buttons: @Composable () 
 @Composable
 private fun ChannelsPanel(
     state: IptvState,
+    channelsRequester: FocusRequester,
     favorites: Set<String>,
     onPlay: (List<IptvChannel>, Int) -> Unit,
     onToggleFavorite: (IptvChannel) -> Unit,
@@ -190,6 +213,7 @@ private fun ChannelsPanel(
                 .weight(1f)
                 .fillMaxHeight()
                 .padding(bottom = VlcTVTheme.dimens.overscanVertical)
+                .focusRequester(channelsRequester)
         ) {
             itemsIndexed(channels) { index, channel ->
                 ChannelRow(

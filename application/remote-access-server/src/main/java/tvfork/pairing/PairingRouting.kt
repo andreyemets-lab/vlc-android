@@ -34,8 +34,8 @@ private const val TAG = "TV/PairingRouting"
  */
 fun Route.publicPairingRouting(appContext: Context, settings: SharedPreferences) {
     get("/pair") {
-        // The session must never be sent without encryption
-        if (!RemoteAccessServer.byPassAuth && !RemoteAccessServer.getInstance(appContext).isHttpsPort(call.request.local.serverPort)) {
+        // The session must never be sent without encryption. serverPort comes from the Host header, localPort doesn't
+        if (!RemoteAccessServer.byPassAuth && !RemoteAccessServer.getInstance(appContext).isHttpsPort(call.request.local.localPort)) {
             call.respond(HttpStatusCode.Forbidden)
             return@get
         }

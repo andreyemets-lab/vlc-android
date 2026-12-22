@@ -39,7 +39,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
@@ -52,7 +51,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -336,7 +334,8 @@ fun Tabs(
                 }, label = "tabs collapsing animation"
             ) { tabsVisible ->
                 if (tabsVisible) {
-                    val forceFocus = (this.transition.isRunning || firstLaunch) && visible && (!hasSubtabs || firstLaunch)
+                    // The transition is never seen running when the animations are disabled on the TV
+                    val forceFocus = (this.transition.isRunning || visibleChangedToTrue || firstLaunch) && visible && (!hasSubtabs || firstLaunch)
                     firstLaunch = false
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Row(
@@ -345,9 +344,6 @@ fun Tabs(
                         ) {
                             LabeledIconButton(stringResource(R.string.search), vectorImage = Icons.Default.Search) {
                                 activity?.startActivity(Intent(context, SearchActivity::class.java))
-                            }
-                            LabeledIconButton(stringResource(R.string.tvfork_connect_phone), painterResource = painterResource(R.drawable.ic_smartphone)) {
-                                activity?.let { openPhoneConnection(it) }
                             }
                             Spacer(modifier = Modifier.weight(1f))
                             Box(modifier = Modifier) {
@@ -418,14 +414,9 @@ fun Tabs(
 
                             }
                             Spacer(modifier = Modifier.weight(1f))
-                            Spacer(modifier = Modifier.width(48.dp))
-                            Image(
-                                painter = painterResource(id = R.drawable.icon),
-                                contentDescription = stringResource(id = R.string.app_name),
-                                modifier = Modifier
-                                    .padding(end = 16.dp)
-                                    .size(48.dp)
-                            )
+                            LabeledIconButton(stringResource(R.string.tvfork_connect_phone), painterResource = painterResource(R.drawable.ic_smartphone)) {
+                                activity?.let { openPhoneConnection(it) }
+                            }
                         }
                         SubTabs(backStack, videoTabs, audioTabs, forceFocus = (visibleChangedToTrue && !firstLaunch) && hasSubtabs, viewModel = viewModel)
                     }
