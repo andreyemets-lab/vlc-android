@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import tvfork.http.UserAgent
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.ConcurrentHashMap
@@ -48,7 +49,7 @@ object ChannelLogos {
         val file = File(folder, sha1(url))
         if (!file.exists()) try {
             folder.mkdirs()
-            IptvDownloader.download(url, file, MAX_FILE_SIZE)
+            IptvDownloader.download(url, file, MAX_FILE_SIZE, UserAgent.current)
         } catch (e: IOException) {
             return null
         }

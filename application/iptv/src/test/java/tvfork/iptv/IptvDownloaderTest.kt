@@ -13,6 +13,7 @@ import java.io.InputStream
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.SocketException
+import java.util.Collections
 import kotlin.concurrent.thread
 
 class IptvDownloaderTest {
@@ -21,6 +22,7 @@ class IptvDownloaderTest {
     private lateinit var directory: File
     private val file by lazy { File(directory, "list.m3u") }
     private val root get() = "http://127.0.0.1:${server.localPort}"
+    private val headers = Collections.synchronizedList(ArrayList<String>())
 
     // The JDK HTTP server isn't available when compiling against the Android API
     private fun answer(path: String) = when (path.substringBefore('?')) {
@@ -50,7 +52,7 @@ class IptvDownloaderTest {
                 while (true) server.accept().use { socket ->
                     val reader = socket.getInputStream().bufferedReader()
                     val path = reader.readLine().split(' ')[1]
-                    while (reader.readLine().isNotEmpty()) Unit
+                    headers.addAll(generateSequence { reader.readLine().ifEmpty { null } })
                     socket.getOutputStream().write(answer(path).toByteArray())
                 }
             } catch (e: SocketException) {
@@ -67,25 +69,27 @@ class IptvDownloaderTest {
 
     @Test
     fun followsRedirections() {
-        IptvDownloader.download("$root/moved", file, 100)
+        IptvDownloader.download("$root/moved", file, 100, "Test/1.0")
         assertEquals("#EXTM3U", file.readText())
         assertEquals(listOf("list.m3u"), directory.list()!!.toList())
+        // The name is sent to both addresses, and nothing else tells who is asking
+        assertEquals(List(2) { "User-Agent: Test/1.0" }, headers.filter { it.startsWith("User-Agent", ignoreCase = true) })
     }
 
     @Test
     fun aFailureKeepsThePreviousFile() {
         file.writeText("previous")
         listOf("denied", "loop", "file", "empty").forEach { path ->
-            assertThrows(path, IOException::class.java) { IptvDownloader.download("$root/$path", file, 100) }
+            assertThrows(path, IOException::class.java) { IptvDownloader.download("$root/$path", file, 100, "Test/1.0") }
         }
-        assertThrows(IOException::class.java) { IptvDownloader.download("$root/list", file, 3) }
+        assertThrows(IOException::class.java) { IptvDownloader.download("$root/list", file, 3, "Test/1.0") }
         assertEquals("previous", file.readText())
         assertFalse(File("${file.path}.tmp").exists())
     }
 
     @Test
     fun errorsDoNotShowTheAddress() {
-        val error = assertThrows(IOException::class.java) { IptvDownloader.download("$root/denied?password=1234", file, 100) }
+        val error = assertThrows(IOException::class.java) { IptvDownloader.download("$root/denied?password=1234", file, 100, "Test/1.0") }
         assertFalse(error.message!!.contains("1234"))
     }
 

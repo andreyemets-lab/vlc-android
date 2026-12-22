@@ -40,6 +40,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.math.floor
 import kotlin.math.max
+import tvfork.http.UserAgent
 
 object HttpImageLoader {
 
@@ -58,6 +59,7 @@ object HttpImageLoader {
             try {
                 val url = URL(imageUrl)
                 urlConnection = url.openConnection() as HttpURLConnection
+                urlConnection.setRequestProperty("User-Agent", UserAgent.current)
                 inputStream = BufferedInputStream(urlConnection.inputStream)
 
                 val options = BitmapFactory.Options()
@@ -70,6 +72,7 @@ object HttpImageLoader {
                 if (ratio > 1) options.inSampleSize = floor(ratio).toInt()
 
                 urlConnection = url.openConnection() as HttpURLConnection
+                urlConnection.setRequestProperty("User-Agent", UserAgent.current)
                 inputStream = BufferedInputStream(urlConnection.inputStream)
                 BitmapFactory.decodeStream(inputStream, null, options).also {
                     BitmapCache.addBitmapToMemCache(imageUrl, it)

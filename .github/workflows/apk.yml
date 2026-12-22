@@ -73,6 +73,12 @@ jobs:
             --out "out/my-player-${{ github.run_number }}.apk" \
             application/app/build/outputs/apk/release/*.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs out/*.apk
+          # The name of libVLC must have been replaced: see application/app/build.gradle.kts
+          for abi in armeabi-v7a arm64-v8a; do
+            unzip -p out/*.apk "lib/$abi/libvlc.so" > libvlc.so
+            grep -aq "Player/1.0" libvlc.so && ! grep -aqE "LibVLC/[0-9]" libvlc.so || { echo "::error::libVLC still has its own name for $abi"; exit 1; }
+          done
+          rm libvlc.so
           ls -lh out
 
       - uses: actions/upload-artifact@v7

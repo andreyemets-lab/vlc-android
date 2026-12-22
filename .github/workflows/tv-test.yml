@@ -57,7 +57,7 @@ jobs:
             || { grep -E "^e: |FAILED|went wrong" -A6 unit.log | grep -vE "UP-TO-DATE|SKIPPED|FROM-CACHE" | head -80 \
               | python3 -c "import sys; print('::error::' + sys.stdin.read()[:8000].replace('%', '%25').replace(chr(10), '%0A'))"; exit 1; }
           EOF
-          bash run.sh :application:iptv:testDebugUnitTest :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*'
+          bash run.sh :application:iptv:testDebugUnitTest :application:tools:testDebugUnitTest --tests 'tvfork.*' :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*'
 
       - name: Unit tests of the play queue
         run: |
@@ -158,6 +158,7 @@ jobs:
       - name: Emulator
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
+          unzip -p test-apk/test.apk lib/x86/libvlc.so | strings -a | grep -nE "VLC/[0-9]|Player/1" > results/names-in-libvlc.txt || true
           for image in "android-34;android-tv;x86" "android-33;android-tv;x86" "android-31;android-tv;x86"; do
             if "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "system-images;$image" > /dev/null; then break; fi
           done
@@ -178,7 +179,8 @@ jobs:
       - name: Test
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          timeout 2400 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens
+          export STEPS="$(git log -1 --format=%B | sed -n 's/.*\[steps: \(.*\)\].*/\1/p')"
+          timeout 2700 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens
 
       - name: Publish the results
         if: always()

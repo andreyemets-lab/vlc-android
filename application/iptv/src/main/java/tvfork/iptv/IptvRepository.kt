@@ -20,6 +20,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import org.videolan.tools.SingletonHolder
+import tvfork.http.UserAgent
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -182,7 +183,7 @@ class IptvRepository private constructor(context: Context) {
         if (force || !file.exists() || age !in 0..maxAge) {
             try {
                 directory.mkdirs()
-                IptvDownloader.download(url, file, maxSize)
+                IptvDownloader.download(url, file, maxSize, UserAgent.current)
             } catch (e: IOException) {
                 Log.w(TAG, "Unable to download a file: ${e.javaClass.simpleName}")
             }

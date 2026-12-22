@@ -142,6 +142,23 @@ android {
     }
 }
 
+// libVLC gives its own name in its old HTTP client, which takes over when the main one can't open an address, and in
+// its RTSP one. There is no option for them, so it's replaced in the library: see tvfork.http.UserAgent
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("NativeLibs") }.configureEach {
+    doLast {
+        val userAgent = "Player/1.0"
+        outputs.files.asFileTree.matching { include("**/libvlc.so") }.forEach { library ->
+            val content = String(library.readBytes(), Charsets.ISO_8859_1)
+            // The size can't change, and both names can share the same end in the library
+            val renamed = Regex("VLC/\\d[\\w.-]* (?=LibVLC/)|LibVLC/\\d[\\w.-]*(?=\\x00)").replace(content) {
+                check(it.value.length > userAgent.length) { "There is no room for the user agent in $library" }
+                userAgent.padEnd(it.value.length, '\u0000')
+            }
+            if (renamed != content) library.writeBytes(renamed.toByteArray(Charsets.ISO_8859_1))
+        }
+    }
+}
+
 dependencies {
     implementation(project(":application:vlc-android"))
     implementation(project(":application:television"))

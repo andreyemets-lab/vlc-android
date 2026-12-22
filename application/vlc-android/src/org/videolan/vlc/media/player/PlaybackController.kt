@@ -55,7 +55,6 @@ import org.videolan.resources.VLCOptions
 import org.videolan.tools.AUDIO_STOP_AFTER
 import org.videolan.tools.AppScope
 import org.videolan.tools.DAV1D_THREAD_NUMBER
-import org.videolan.tools.HTTP_USER_AGENT
 import org.videolan.tools.KEY_AUDIO_FORCE_OPEN_PLAYER
 import org.videolan.tools.Settings
 import org.videolan.tools.isAppStarted
@@ -79,6 +78,7 @@ import org.videolan.vlc.util.FileUtils
 import org.videolan.vlc.util.FontCache
 import org.videolan.vlc.util.setResumeProgram
 import org.videolan.vlc.util.updateNextProgramAfterThumbnailGeneration
+import tvfork.http.UserAgent
 import tvfork.iptv.IptvPlayer
 
 /**
@@ -301,9 +301,7 @@ class PlaybackController(
                 playlistManager.shouldDisableCookieForwarding = false
                 media.addOption(":no-http-forward-cookies")
             }
-            settings.getString(HTTP_USER_AGENT, null)?.let {
-                media.addOption(":http-user-agent=$it")
-            }
+            media.addOption(":http-user-agent=${UserAgent.current}")
             IptvPlayer.optionsFor(mw.uri).forEach { media.addOption(it) }
             val dav1dThreadNumber = settings.getString(DAV1D_THREAD_NUMBER, "")?.toIntOrNull() ?: 0
             if (dav1dThreadNumber >= 1) {

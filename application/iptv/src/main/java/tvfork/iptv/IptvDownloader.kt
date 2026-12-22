@@ -19,17 +19,15 @@ import java.security.MessageDigest
  */
 internal object IptvDownloader {
 
-    // Some providers only answer to known players
-    private const val USER_AGENT = "VLC/3.0.21 LibVLC/3.0.21"
     private const val MAX_REDIRECTS = 5
     private const val CONNECT_TIMEOUT = 15_000
     private const val READ_TIMEOUT = 30_000
 
     @Throws(IOException::class)
-    fun download(address: String, destination: File, maxBytes: Long) {
+    fun download(address: String, destination: File, maxBytes: Long, userAgent: String) {
         val temporary = File("${destination.path}.tmp")
         try {
-            open(address).use { input ->
+            open(address, userAgent).use { input ->
                 temporary.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
                     var total = 0L
@@ -50,7 +48,7 @@ internal object IptvDownloader {
     }
 
     /** HttpURLConnection doesn't follow the redirections between http and https by itself */
-    private fun open(address: String): InputStream {
+    private fun open(address: String, userAgent: String): InputStream {
         var url = URL(address)
         repeat(MAX_REDIRECTS + 1) {
             if (url.protocol != "http" && url.protocol != "https") throw IOException("Unsupported address")
@@ -58,7 +56,7 @@ internal object IptvDownloader {
             connection.instanceFollowRedirects = false
             connection.connectTimeout = CONNECT_TIMEOUT
             connection.readTimeout = READ_TIMEOUT
-            connection.setRequestProperty("User-Agent", USER_AGENT)
+            connection.setRequestProperty("User-Agent", userAgent)
             when (val code = connection.responseCode) {
                 in 200..299 -> return connection.inputStream
                 301, 302, 303, 307, 308 -> {

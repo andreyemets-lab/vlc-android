@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
-import functools, http.server, os, re, subprocess, sys, threading, time, urllib.parse
+import functools, http.server, os, re, socketserver, subprocess, sys, threading, time, urllib.parse
 import datetime
 import xml.etree.ElementTree as ET
 
@@ -113,6 +113,7 @@ def make_media():
              f'#EXTINF:-1 group-title="Новини",Новини без програми', f"{root}/one.ts?copy=1"]
     for i in range(4, 40): lines += [f'#EXTINF:-1 group-title="{"Кіно" if i % 2 else "Спорт"}",Канал {i}', f"{root}/two.ts?n={i}"]
     for name, file in (("Короткий канал", "short.ts"), ("Мертвий канал", "dead.ts"), ("Вкладений канал", "nested.m3u")): lines += [f'#EXTINF:-1 group-title="Перевірка",{name}', f"{root}/{file}"]
+    lines += ['#EXTINF:-1 group-title="Перевірка",Канал RTSP', "rtsp://10.0.2.2:8554/live"]
     open(os.path.join(MEDIA, "list.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     open(os.path.join(MEDIA, "list2.m3u"), "w", encoding="utf-8").write(f'#EXTM3U\n#EXTINF:-1 group-title="Додатковий",Канал другого списку\n{root}/two.ts?second\n')
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -124,10 +125,22 @@ def make_media():
 
 agents = {}
 hits = {}
+last = {}
+def request(path, agent):
+    agents.setdefault(path, set()).add(agent); last[path] = agent
+
+class Rtsp(socketserver.StreamRequestHandler):
+    """Only listens to the name of the player"""
+    def handle(self):
+        for line in iter(self.rfile.readline, b"\r\n"):
+            if not line: break
+            if line.lower().startswith(b"user-agent:"): request("rtsp", line.split(b":", 1)[1].decode(errors="replace").strip())
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=MEDIA, **k)
     def do_GET(self):
-        agents.setdefault(self.path, set()).add(self.headers.get("User-Agent"))
+        request(self.path, self.headers.get("User-Agent"))
+        if self.path not in hits: log("request", self.path, dict(self.headers.items()))
         hits[self.path] = hits.get(self.path, 0) + 1
         path = self.path.split("?")[0]
         if path == "/dead.ts": self.send_error(404); return
@@ -338,7 +351,6 @@ def play():
     key("DPAD_LEFT", wait=2); check("the left key does the same", wait_playing("Перший канал", 15), session()); time.sleep(3)
     key("MEDIA_PREVIOUS", wait=2); check("the previous key goes to the last channel", wait_playing("Другий канал HD", 15), session()); time.sleep(3)
     key("MEDIA_NEXT", wait=2); check("the next key goes back to the first one", wait_playing("Перший канал", 15), session())
-    log("agents", {k: sorted(map(str, v)) for k, v in agents.items()})
     check("the channel user agent is used", any("TestAgent" in str(a) for a in agents.get("/one.ts", ())), agents.get("/one.ts"))
     key("BACK", wait=2.5); shot("after-back");
     if "VideoPlayerActivity" in top(): key("BACK", wait=2.5); shot("after-back-2")
@@ -362,7 +374,45 @@ def unstable():
     check("a dead channel is tried again", b > a > 0 and "VideoPlayerActivity" in top(), (a, b, session(), top()))
     key("CHANNEL_UP", wait=2); check("the next channel can be chosen while loading", wait_playing("Вкладений канал", 20), session()); time.sleep(4); shot("nested")
     log("nested", hits.get("/nested.m3u"), hits.get("/one.ts?nested"), session()); check("a nested list is opened", hits.get("/one.ts?nested", 0) > 0 and current() == "Вкладений канал", (hits, session()))
+    key("CHANNEL_UP", wait=8); log("rtsp", last.get("rtsp"), current())
     key("BACK", wait=2.5); check("back returns to the channels", "MainActivity" in top(), top())
+
+def reload_lists():
+    open_tab("Канали"); key("DPAD_DOWN", wait=1.2)
+    for _ in range(25):
+        f = focused() or ""
+        if f.startswith("Оновити"): break
+        key("DPAD_LEFT" if re.match(r"\d+ \|", f) else "DPAD_DOWN", wait=0.4)
+    log("focus", focused()); key("DPAD_CENTER", wait=5)
+
+def set_user_agent(value):
+    open_tab("Більше"); key("DPAD_DOWN", wait=1.2); key("DPAD_CENTER", wait=4)
+    for _ in range(14):
+        if (focused() or "").startswith("Додатково"): break
+        key("DPAD_DOWN", wait=0.5)
+    log("category", focused()); key("DPAD_RIGHT", wait=1)
+    for _ in range(40):
+        if "HTTP-браузер" in (focused() or ""): break
+        key("DPAD_DOWN", wait=0.35)
+    log("setting", focused()); key("DPAD_CENTER", wait=2)
+    if value: sh(f"input text {value}")
+    else: key("DEL", wait=0.5)
+    time.sleep(1); shot("user-agent"); key("ENTER", wait=2); log("after", focused())
+    for _ in range(4):
+        if "MainActivity" in top(): break
+        key("BACK", wait=1.5)
+
+@step
+def user_agent():
+    """The player has its own name for the servers, or the one of the settings"""
+    log("agents", {k: sorted(map(str, v)) for k, v in agents.items()})
+    names = {str(a) for path, v in agents.items() for a in v}
+    check("no server is told about VLC or the TV", not any(re.search("vlc|dalvik|android", a, re.I) for a in names), names)
+    check("the list, the guide, the logo and the channels get the same name", all(last.get(x) == "Player/1.0" for x in ("/list.m3u", "/guide.xml", "/logo.png", "/two.ts", "/dead.ts")), last)
+    set_user_agent("Custom/2.0"); reload_lists(); check("the list gets the name of the settings", last.get("/list.m3u") == "Custom/2.0", last)
+    select_channel("Загальні", 2); key("DPAD_CENTER", wait=2); wait_playing("Другий канал HD", 30); time.sleep(2)
+    check("the channel too", last.get("/two.ts") == "Custom/2.0", last); key("BACK", wait=2.5)
+    set_user_agent(""); reload_lists(); check("without it the list gets the usual name", last.get("/list.m3u") == "Player/1.0", last)
 
 @step
 def phone_browser():
@@ -507,8 +557,13 @@ def without_animations():
 
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
+rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8554), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-for f in (install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations): f()
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, user_agent, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations]
+# "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
+chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
+for f in steps:
+    if not chosen or f.__name__ in chosen: f()
 check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
