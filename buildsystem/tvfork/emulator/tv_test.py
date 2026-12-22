@@ -196,7 +196,7 @@ def open_tab(name):
         f = focused_tab()
         if f: break
         # Back shows the tabs, up goes from the tabs of the second line to the ones of the first line
-        key("DPAD_UP" if tabs_shown() else "BACK", wait=1.5)
+        key("DPAD_LEFT" if "Підключити телефон" in (focused() or "") else "DPAD_UP" if tabs_shown() else "BACK", wait=1.5)
     if not f: log("not on the tabs:", focused(), texts()[:8]); return False
     d = TABS.index(name) - TABS.index(f)
     for _ in range(abs(d)): key("DPAD_RIGHT" if d > 0 else "DPAD_LEFT", wait=0.9)
@@ -371,12 +371,13 @@ def phone_browser():
         page.goto(f"{base}{u.path}?{u.query}"); photo("connected")
         page.click("text=Канали"); page.wait_for_load_state(); photo("channels")
         check("the phone sees the channel lists", "Тест" in page.inner_text("body"))
-        page.go_back(); page.click("text=Пульт"); page.wait_for_timeout(8000); photo("remote")
+        page.go_back(); page.click("text=Керувати плеєром"); page.wait_for_timeout(8000); photo("remote")
         time.sleep(3); check("the TV leaves the code screen", "PhonePair" not in top(), top())
         select_channel("Загальні", 1); key("DPAD_CENTER", wait=2); wait_playing("Перший канал", 30); page.wait_for_timeout(5000); photo("playing")
-        check("the phone knows what is played", "Перший канал" in page.inner_text("body"))
+        # The player is behind the round button at the bottom
+        page.mouse.click(page.viewport_size["width"] - 40, page.viewport_size["height"] - 40); page.wait_for_timeout(3000); photo("player")
+        check("the phone knows what is played", "Перший канал" in page.inner_text("body"), page.inner_text("body")[:500])
         log("controls", page.evaluate("""() => [...document.querySelectorAll('button, [role=button], a, img, [data-bs-toggle]')].filter(e => e.offsetParent).map(e => e.tagName + '#' + e.id + '.' + e.className + ' ' + (e.title || e.alt || e.getAttribute('aria-label') || e.innerText || '')).join('\\n').slice(0, 6000)"""))
-        log("console", "\n".join(messages)[:3000])
         browser.close()
     key("BACK", wait=2.5)
 
