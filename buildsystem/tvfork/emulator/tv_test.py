@@ -253,28 +253,27 @@ def open_tab(name):
     return focused_tab() == name
 
 version = 0
+def restart():
+    run("adb", "reboot"); time.sleep(15); run("adb", "wait-for-device", timeout=180)
+    for _ in range(90):
+        if sh("getprop sys.boot_completed").strip() == "1": break
+        time.sleep(2)
+
 def speak_ukrainian():
-    """The whole TV speaks the language of its owner"""
-    if sh("id -u").strip() != "0":
-        # Not only the application: the keyboard of Android 16 keeps the arrows for itself after a change of language
-        for package in (PKG, "com.android.tv.settings", "com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"):
-            log("locale", package, sh(f"cmd locale set-app-locales {package} --locales uk-UA; cmd locale get-app-locales {package}").strip())
-        return
-    sh("setprop persist.sys.locale uk-UA; setprop ctl.restart zygote"); time.sleep(25)
-    for _ in range(60):
-        if "package:" in sh("pm path android") and "launcher" in top().lower(): break
-        time.sleep(3)
-    time.sleep(15); log("locale", sh("getprop persist.sys.locale").strip(), top())
+    """The whole TV speaks the language of its owner. With another one for the application only, the keyboard of Android 16 keeps
+    the arrows for itself in the other applications"""
+    sh("settings put system system_locales uk-UA"); time.sleep(3); restart(); time.sleep(25)
+    log("locale", re.findall(r"config: \S*?([a-z]{2}-r[A-Z]{2})", sh("am get-config")), top())
 
 @step
 def install():
     global version
     version = int(sh("getprop ro.build.version.sdk").strip() or 0)
+    speak_ukrainian()
     log(run("adb", "install", "-g", "-r", APK, timeout=300).strip())
     check("installed", PKG in sh("pm list packages " + PKG))
     log("processor", sh("getprop ro.product.cpu.abilist").strip(), "version", re.findall(r"primaryCpuAbi=(\S+)", sh("dumpsys package " + PKG))[:1], "Android", sh("getprop ro.build.version.release").strip())
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
-    speak_ukrainian()
     sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c")
 
 @step
@@ -755,11 +754,7 @@ def standby_while_playing():
 @step
 def reboot():
     sh("appops write-settings"); time.sleep(2)
-    run("adb", "reboot"); time.sleep(15); run("adb", "wait-for-device", timeout=180)
-    for _ in range(90):
-        if sh("getprop sys.boot_completed").strip() == "1": break
-        time.sleep(2)
-    log("booted", sh(f"appops get {PKG} SYSTEM_ALERT_WINDOW").strip()); time.sleep(3)
+    restart(); log("booted", sh(f"appops get {PKG} SYSTEM_ALERT_WINDOW").strip()); time.sleep(3)
     for i in range(12):
         time.sleep(5)
         if "VideoPlayerActivity" in top(): break
