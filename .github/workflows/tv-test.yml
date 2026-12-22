@@ -1,15 +1,20 @@
 # Runs the application on an Android TV emulator: git push -f origin tv:tv-test
-# The log and the screenshots are pushed to the tv-test-results branch. The tv-stress branch does the same at the same
-# time, for a test chosen with "[steps: ...]" in the message of the commit.
+# The log and the screenshots are pushed to the tv-test-results branch. The other branches do the same at the same time.
+#
+# The message of the last commit can choose:
+# [steps: install, first_launch, pairing, channels, play] the steps of the test
+# [apk: 123] the APK made for the TVs, with the id of the artifact: the images of the emulator are able to run it
+# [image: android-36;android-tv;x86_64] the emulator. It runs the 64-bit ARM version, the usual one runs the 32-bit one
 name: TV test
 
 on:
   push:
-    branches: [tv-test, tv-stress]
+    branches: [tv-test, tv-stress, tv-arm32, tv-arm64]
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: ${{ github.ref_name }}
@@ -18,6 +23,7 @@ concurrency:
 jobs:
   # The errors are shown as annotations of the run
   unit:
+    if: ${{ !contains(github.event.head_commit.message, '[apk:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -96,9 +102,25 @@ jobs:
           sudo chmod 666 /dev/kvm
           pip install -q --break-system-packages playwright
 
+      - name: Choices
+        run: |
+          choice() { git log -1 --format=%B | sed -n "s/.*\[$1: \([^]]*\)\].*/\1/p"; }
+          { echo "STEPS=$(choice steps)"; echo "ARTIFACT=$(choice apk)"; echo "IMAGES=$(choice image)"; } | tee -a "$GITHUB_ENV"
+
+      - name: APK of the TVs
+        if: env.ARTIFACT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p test-apk && gh api "repos/${{ github.repository }}/actions/artifacts/$ARTIFACT/zip" > test-apk/test.apk
+          # It's a ZIP file with the APK, or the APK itself
+          if ! unzip -l test-apk/test.apk AndroidManifest.xml > /dev/null; then mv test-apk/test.apk artifact.zip; unzip -p artifact.zip '*.apk' > test-apk/test.apk; fi
+          sha256sum test-apk/test.apk | tee results/apk-file.txt
+
       # Only built again when the application changes
       - name: APK cache
         id: apk
+        if: env.ARTIFACT == ''
         uses: actions/cache/restore@v6
         with:
           path: test-apk
@@ -106,14 +128,14 @@ jobs:
 
       - name: libVLC sources cache
         id: libvlc
-        if: steps.apk.outputs.cache-hit != 'true'
+        if: env.ARTIFACT == '' && steps.apk.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v6
         with:
           path: libvlcjni
           key: libvlcjni-${{ hashFiles('buildsystem/compile.sh') }}
 
       - name: Gradle cache
-        if: steps.apk.outputs.cache-hit != 'true'
+        if: env.ARTIFACT == '' && steps.apk.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v6
         with:
           path: |
@@ -123,7 +145,7 @@ jobs:
           restore-keys: tv-test-gradle-
 
       - name: Build
-        if: steps.apk.outputs.cache-hit != 'true'
+        if: env.ARTIFACT == '' && steps.apk.outputs.cache-hit != 'true'
         run: |
           set -o pipefail
           ./buildsystem/compile.sh --init > prepare.log 2>&1 || { tail -50 prepare.log; exit 1; }
@@ -135,21 +157,21 @@ jobs:
 
       # Saved now, to not build it again when a test fails
       - name: Save the APK
-        if: steps.apk.outputs.cache-hit != 'true'
+        if: env.ARTIFACT == '' && steps.apk.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: test-apk
           key: ${{ steps.apk.outputs.cache-primary-key }}
 
       - name: Save the libVLC sources
-        if: steps.apk.outputs.cache-hit != 'true' && steps.libvlc.outputs.cache-hit != 'true'
+        if: env.ARTIFACT == '' && steps.apk.outputs.cache-hit != 'true' && steps.libvlc.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: libvlcjni
           key: libvlcjni-${{ hashFiles('buildsystem/compile.sh') }}
 
       - name: Save the Gradle cache
-        if: steps.apk.outputs.cache-hit != 'true'
+        if: env.ARTIFACT == '' && steps.apk.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: |
@@ -160,9 +182,9 @@ jobs:
       - name: Emulator
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
-          unzip -p test-apk/test.apk lib/x86/libvlc.so | strings -a | grep -nE "VLC/[0-9]|Player/1|mediandk|tvcodec" > results/names-in-libvlc.txt || true
+          unzip -p test-apk/test.apk "lib/*/libvlc.so" | strings -a | grep -nE "VLC/[0-9]|Player/1|mediandk|tvcodec" > results/names-in-libvlc.txt || true
           unzip -l test-apk/test.apk | grep "\.so" >> results/names-in-libvlc.txt || true
-          for image in "android-34;android-tv;x86" "android-33;android-tv;x86" "android-31;android-tv;x86"; do
+          for image in ${IMAGES:-android-34;android-tv;x86 android-33;android-tv;x86 android-31;android-tv;x86}; do
             if "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "system-images;$image" > /dev/null; then break; fi
           done
           echo "$image" | tee results/image.txt
@@ -182,7 +204,6 @@ jobs:
       - name: Test
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          export STEPS="$(git log -1 --format=%B | sed -n 's/.*\[steps: \(.*\)\].*/\1/p')"
           set -o pipefail
           timeout 3300 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens 2>&1 | tee results/test-output.txt
 

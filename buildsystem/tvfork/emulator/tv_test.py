@@ -246,6 +246,7 @@ def open_tab(name):
 def install():
     log(run("adb", "install", "-g", "-r", APK, timeout=300).strip())
     check("installed", PKG in sh("pm list packages " + PKG))
+    log("processor", sh("getprop ro.product.cpu.abilist").strip(), "version", re.findall(r"primaryCpuAbi=(\S+)", sh("dumpsys package " + PKG))[:1], "Android", sh("getprop ro.build.version.release").strip())
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
     log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip())
     sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c")
