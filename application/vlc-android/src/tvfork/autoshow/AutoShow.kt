@@ -90,6 +90,7 @@ object AutoShow {
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+            .getButton(AlertDialog.BUTTON_POSITIVE).requestFocus()
     }
 
     /** Some TVs don't have the settings screen of this permission */

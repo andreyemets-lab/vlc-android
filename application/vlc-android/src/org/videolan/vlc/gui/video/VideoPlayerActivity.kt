@@ -1768,7 +1768,8 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         handler.removeCallbacks(switchAudioRunnable)
 
         val vlcVout = service?.vout ?: return
-        if (displayManager.isPrimary && vlcVout.areViewsAttached() && voutCount == 0) {
+        // The video of a channel comes back when it's opened again
+        if (displayManager.isPrimary && vlcVout.areViewsAttached() && voutCount == 0 && !IptvPlayer.isChannel(service?.currentMediaWrapper?.uri)) {
             handler.postDelayed(switchAudioRunnable, 4000)
         }
     }

@@ -88,7 +88,7 @@ class PlayerEventHandler(
     }
 
     override suspend fun onEvent(event: MediaPlayer.Event) {
-        if (event.type == MediaPlayer.Event.EncounteredError && IptvPlayer.reconnect(service, playlistManager, playlistManager.getCurrentMedia(), player.getLength())) return
+        if (event.type == MediaPlayer.Event.EncounteredError && IptvPlayer.reconnect(service, playlistManager, player, playlistManager.getCurrentMedia())) return
         when (event.type) {
             MediaPlayer.Event.Playing -> {
                 val mw: MediaWrapper? = withContext(Dispatchers.IO) {
@@ -139,7 +139,7 @@ class PlayerEventHandler(
                             updateNextProgramAfterThumbnailGeneration(service.lifecycleOwner, service.context, it)
                         }
                     }
-                    if (!IptvPlayer.reconnect(service, playlistManager, endedMedia, player.getLength())) playlistManager.next()
+                    if (!IptvPlayer.reconnect(service, playlistManager, player, endedMedia)) playlistManager.next()
                 }
             }
             MediaPlayer.Event.EncounteredError -> {
