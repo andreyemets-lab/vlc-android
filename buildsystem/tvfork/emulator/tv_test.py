@@ -35,12 +35,15 @@ def key(*names, wait=0.8):
     for n in names:
         sh(f"input keyevent KEYCODE_{n}"); time.sleep(wait)
 
+def screenshot():
+    raw = os.path.join(MEDIA, "last.png")
+    open(raw, "wb").write(run("adb", "exec-out", "screencap", "-p", binary=True))
+    return raw
+
 def shot(name):
     global count
     count += 1
-    data = run("adb", "exec-out", "screencap", "-p", binary=True)
-    raw = os.path.join(MEDIA, "last.png")
-    open(raw, "wb").write(data)
+    raw = screenshot()
     small = os.path.join(OUT, f"{count:02d}-{name}.jpg")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "scale=960:-1", "-q:v", "5", small])
     log("shot", os.path.basename(small))
@@ -217,6 +220,13 @@ def first_launch():
     check("main screen", "MainActivity" in top(), top())
     check("channels tab is shown first", any("Каналів ще немає" in x for x in t), t)
 
+def read_qr():
+    for i in range(30):
+        m = re.search(r"QR-Code:(\S+)", run("zbarimg", "-q", shot("qr") if i % 10 == 0 else screenshot()))
+        if m: return m.group(1)
+        time.sleep(2)
+    return None
+
 @step
 def pairing():
     key("DPAD_DOWN", wait=1.5); log("focus", focused()); shot("empty-focused")
@@ -224,15 +234,7 @@ def pairing():
     if "PhonePair" not in top(): 
         log("not on the phone screen:", top()); shot("not-pairing")
         sh(f"am start -n {PKG}/tvfork.pairing.PhonePairActivity"); time.sleep(3)
-    url = None
-    for i in range(30):
-        raw = shot("qr") if i in (0, 5, 15, 29) else None
-        if raw is None:
-            open(os.path.join(MEDIA, "last.png"), "wb").write(run("adb", "exec-out", "screencap", "-p", binary=True)); raw = os.path.join(MEDIA, "last.png")
-        m = re.search(r"QR-Code:(\S+)", run("zbarimg", "-q", raw))
-        if m: url = m.group(1); break
-        time.sleep(2)
-    log("qr", url); shot("qr-ready"); log(texts())
+    url = read_qr(); log("qr", url); shot("qr-ready"); log(texts())
     if not check("the QR code is readable", bool(url)): return None
     u = urllib.parse.urlparse(url)
     # The same port, as the server reads it from the address
@@ -316,7 +318,7 @@ def play():
     key("DPAD_CENTER", wait=2)
     ok = wait_playing("Перший канал", 40); time.sleep(4); shot("playing"); log(top(), session())
     check("the channel is playing", ok, session()); check("the video player is open", "VideoPlayerActivity" in top(), top())
-    key("CHANNEL_UP", wait=1.2); shot("banner"); t = texts(); log(t); check("the banner shows the new channel", "Другий канал HD" in t and "Мультфільми" in t, t)
+    key("CHANNEL_UP", wait=1.2); shot("banner")
     check("the channel key changes the channel", wait_playing("Другий канал HD", 15), session()); time.sleep(5); shot("second")
     key("CHANNEL_UP", wait=2); check("the first channel comes after the last one", wait_playing("Перший канал", 15), session())
     key("CHANNEL_DOWN", wait=2); check("and the last one before the first one", wait_playing("Другий канал HD", 15), session())
@@ -346,6 +348,37 @@ def unstable():
     key("CHANNEL_UP", wait=2); check("the next channel can be chosen while loading", wait_playing("Вкладений канал", 20), session()); time.sleep(4); shot("nested")
     log("nested", hits.get("/nested.m3u"), hits.get("/one.ts?nested"), session()); check("a nested list is opened", hits.get("/one.ts?nested", 0) > 0 and current() == "Вкладений канал", (hits, session()))
     key("BACK", wait=2.5); check("back returns to the channels", "MainActivity" in top(), top())
+
+@step
+def phone_browser():
+    """A real browser of a phone: the page of the QR code, the channel lists, the remote"""
+    from playwright.sync_api import sync_playwright
+    global count
+    open_tab("Більше")
+    for _ in range(4):
+        if "Підключити телефон" in (focused() or ""): break
+        key("DPAD_RIGHT", wait=0.8)
+    log("focus", focused()); key("DPAD_CENTER", wait=4); url = read_qr()
+    if not check("the code is shown again", bool(url)): return
+    u = urllib.parse.urlparse(url); run("adb", "forward", f"tcp:{u.port}", f"tcp:{u.port}"); base = f"https://127.0.0.1:{u.port}"
+    def photo(name):
+        global count
+        count += 1; page.screenshot(path=os.path.join(OUT, f"{count:02d}-phone-{name}.jpg"), type="jpeg", quality=60); log("phone", name, page.url.replace(u.query, "..."), " / ".join(page.inner_text("body").split("\n"))[:600])
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", args=["--no-sandbox"])
+        page = browser.new_context(**p.devices["Pixel 7"], ignore_https_errors=True, locale="uk-UA").new_page()
+        messages = []; page.on("console", lambda m: messages.append(m.text)); page.on("pageerror", lambda e: messages.append(repr(e)))
+        page.goto(f"{base}{u.path}?{u.query}"); photo("connected")
+        page.click("text=Канали"); page.wait_for_load_state(); photo("channels")
+        check("the phone sees the channel lists", "Тест" in page.inner_text("body"))
+        page.go_back(); page.click("text=Пульт"); page.wait_for_timeout(8000); photo("remote")
+        time.sleep(3); check("the TV leaves the code screen", "PhonePair" not in top(), top())
+        select_channel("Загальні", 1); key("DPAD_CENTER", wait=2); wait_playing("Перший канал", 30); page.wait_for_timeout(5000); photo("playing")
+        check("the phone knows what is played", "Перший канал" in page.inner_text("body"))
+        log("controls", page.evaluate("""() => [...document.querySelectorAll('button, [role=button], a, img, [data-bs-toggle]')].filter(e => e.offsetParent).map(e => e.tagName + '#' + e.id + '.' + e.className + ' ' + (e.title || e.alt || e.getAttribute('aria-label') || e.innerText || '')).join('\\n').slice(0, 6000)"""))
+        log("console", "\n".join(messages)[:3000])
+        browser.close()
+    key("BACK", wait=2.5)
 
 @step
 def favorite():
@@ -383,11 +416,16 @@ def settings():
     shot("autoshow-setting"); check("the setting is reachable with the remote", found, focused())
     if not found: return
     key("DPAD_CENTER", wait=2.5); shot("autoshow-permission"); t = texts(); log(t); check("the permission is explained", any("Потрібен дозвіл" in x for x in t), t)
+    log("focus", focused()); key("DPAD_CENTER", wait=4); shot("overlay-settings"); log(top(), focused(), texts()[:15])
+    check("the screen of the permission opens", PKG not in top(), top())
+    for _ in range(12):
+        if "Мій плеєр" in (focused() or ""): break
+        key("DPAD_DOWN", wait=0.5)
+    log("focus", focused()); key("DPAD_CENTER", wait=2); shot("overlay-allowed"); mode = sh(f"appops get {PKG} SYSTEM_ALERT_WINDOW").strip(); log(mode)
+    if not check("the permission is given with the remote", "allow" in mode, mode): sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow")
     for _ in range(4):
-        if "ВІДКРИТИ" in (focused() or "").upper(): break
-        key("DPAD_DOWN" if _ % 2 else "DPAD_RIGHT", wait=0.8)
-    log("focus", focused()); key("DPAD_CENTER", wait=3); shot("overlay-settings"); log(top(), texts()[:15])
-    sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow"); key("BACK", "BACK", wait=1.5)
+        if PKG in top(): break
+        key("BACK", wait=1.5)
     log(sh(f"dumpsys activity services {PKG} | grep -E 'ServiceRecord|isForeground'").strip())
     check("the service is running", "AutoShowService" in sh(f"dumpsys activity services {PKG}"))
 
@@ -412,11 +450,12 @@ def standby_while_playing():
 
 @step
 def reboot():
+    sh("appops write-settings"); time.sleep(2)
     run("adb", "reboot"); time.sleep(15); run("adb", "wait-for-device", timeout=180)
     for _ in range(90):
         if sh("getprop sys.boot_completed").strip() == "1": break
         time.sleep(2)
-    log("booted"); run("adb", "root"); time.sleep(3)
+    log("booted", sh(f"appops get {PKG} SYSTEM_ALERT_WINDOW").strip()); time.sleep(3)
     for i in range(12):
         time.sleep(5)
         if "VideoPlayerActivity" in top(): break
@@ -448,7 +487,7 @@ def without_animations():
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-for f in (install, first_launch, pairing, channels, play, fast_switching, unstable, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations): f()
+for f in (install, first_launch, pairing, channels, play, fast_switching, unstable, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations): f()
 check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)

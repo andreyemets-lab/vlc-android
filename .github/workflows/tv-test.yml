@@ -39,6 +39,7 @@ jobs:
           git config --global user.email "apk-build@users.noreply.github.com"
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zbar-tools > /dev/null
           sudo chmod 666 /dev/kvm
+          pip install -q --break-system-packages playwright
 
       # Only built again when the application changes
       - name: APK cache
