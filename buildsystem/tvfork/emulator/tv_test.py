@@ -84,7 +84,9 @@ def window():
     return " ".join(re.findall(r"(mCurrentFocus=\S+ \S+ [^}\s]+|mFocusedApp=\S+ \S+ \S+)", sh("dumpsys window displays | grep -E 'mCurrentFocus|mFocusedApp'"))).replace(PKG, "")
 
 def session():
-    d = sh("dumpsys media_session")
+    # The old versions only tell the number of the state
+    names = {"1": "STOPPED(1)", "2": "PAUSED(2)", "3": "PLAYING(3)"}
+    d = re.sub(r"PlaybackState \{state=(\d+),", lambda m: "PlaybackState {state=" + names.get(m.group(1), m.group(1)) + ",", sh("dumpsys media_session"))
     part = d.split(PKG, 1)
     state = re.search(r"package=" + re.escape(PKG) + r".*?state=PlaybackState \{state=(\w+)(?:\((\d+)\))?, position=(\d+)", d, re.S)
     desc = re.search(r"package=" + re.escape(PKG) + r".*?description=([^\n]*)", d, re.S)
@@ -289,6 +291,22 @@ def permissions():
         key("DPAD_CENTER", wait=6)
     check("the channels are shown at the end", any("Каналів ще немає" in x for x in t), t)
     run("adb", "uninstall", PKG)
+
+@step
+def without_files():
+    """The first launch of a person who only wants the channels and gives no permission. Only on demand, instead of install and first_launch"""
+    global version
+    version = int(sh("getprop ro.build.version.sdk").strip() or 0)
+    if "uk" not in sh("settings get system system_locales"): speak_ukrainian()
+    log(run("adb", "install", "-r", APK, timeout=300).strip()); sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c"); key("HOME", wait=2)
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10); key("DPAD_CENTER", wait=4); log(texts())
+    key("DPAD_LEFT", "DPAD_LEFT", wait=1.5); shot("no-access"); log(focused(), texts()); key("DPAD_CENTER", wait=4)
+    for i in range(6):
+        shot("after-no-access"); t = texts(); log(top(), "|", focused(), "|", t)
+        if any("Каналів ще немає" in x for x in t): break
+        key("DPAD_CENTER", wait=5)
+    check("the channels are shown without any permission", any("Каналів ще немає" in x for x in t), t)
+    log([l.strip() for l in sh(f"dumpsys package {PKG}").splitlines() if re.search(r"(STORAGE|MEDIA|NOTIFICATIONS).*granted=", l)])
 
 @step
 def first_launch():
@@ -808,7 +826,7 @@ log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
 steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
-for f in [permissions] + steps + [stress]:
+for f in [permissions, without_files] + steps + [stress]:
     if f.__name__ in chosen or not chosen and f in steps: f()
 check("no crash at all", not fatal)
 # See application/decoder: how many times libVLC would have been blocked
