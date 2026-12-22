@@ -22,6 +22,7 @@ import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
 import org.videolan.vlc.media.MediaUtils
 import org.videolan.vlc.media.PlaybackServiceCallback
+import org.videolan.vlc.media.PlayerController
 import org.videolan.vlc.media.PlaylistOrchestrator
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -129,12 +130,11 @@ object IptvPlayer {
      * Opens again a live channel which has stopped: VLC goes to the next one as soon as the connection is lost.
      *
      * @param media the media which was being played
-     * @param length its length, 0 if it's unknown
      * @return false if VLC must do what it usually does at the end of a media
      */
     @MainThread
-    fun reconnect(service: PlaybackServiceCallback, playlistManager: PlaylistOrchestrator, media: MediaWrapper?, length: Long): Boolean {
-        if (media == null || !isChannel(media.uri) || canEnd(media.uri, length)) return false
+    fun reconnect(service: PlaybackServiceCallback, playlistManager: PlaylistOrchestrator, player: PlayerController, media: MediaWrapper?): Boolean {
+        if (media == null || !isChannel(media.uri) || canEnd(media.uri, player.getLength())) return false
         val current = playlistManager.getCurrentMedia()
         if (current !== media) {
             // The address was the one of a playlist, whose content has taken the place of the channel in the queue
@@ -157,7 +157,10 @@ object IptvPlayer {
         reconnection = playlistManager.launch {
             delay(waiting)
             // Another channel can have been chosen in the meantime
-            if (playlistManager.getCurrentMedia() === media) playlistManager.playIndex(playlistManager.currentIndex)
+            if (playlistManager.getCurrentMedia() !== media) return@launch
+            // Without its screen, the video player would open by itself
+            if (media.type == MediaWrapper.TYPE_VIDEO && !player.isVideoPlaying() && !playlistManager.videoBackground) playlistManager.stop()
+            else playlistManager.playIndex(playlistManager.currentIndex)
         }
         return true
     }
