@@ -18,6 +18,7 @@
     <string name="tvfork_invalid_address">Адреса має починатися з http:// або https://</string>
     <string name="tvfork_lists_failed">Не вдалося прочитати: %1$s</string>
     <string name="tvfork_next_program">%1$s далі: %2$s</string>
+    <string name="tvfork_channel_not_responding">Канал не відповідає, пробую ще раз</string>
 
     <!-- Playback when the TV is turned on -->
     <string name="tvfork_autoshow_header">Після ввімкнення телевізора</string>

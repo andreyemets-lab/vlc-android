@@ -27,6 +27,7 @@ package org.videolan.vlc.media.queue
 import android.support.v4.media.session.PlaybackStateCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.videolan.medialibrary.interfaces.media.MediaWrapper
+import tvfork.iptv.IptvPlayer
 import java.security.SecureRandom
 import java.util.Stack
 
@@ -115,6 +116,11 @@ class QueueNavigator(
                     currentIndex + 1 < size -> currentIndex + 1
                     repeating.value == PlaybackStateCompat.REPEAT_MODE_NONE -> -1
                     else -> 0
+                }
+                // The channels are switched in a loop, like on a TV
+                if (size > 1 && IptvPlayer.isChannel(media?.uri)) {
+                    if (nextIndex == -1) nextIndex = 0
+                    if (prevIndex == -1) prevIndex = size - 1
                 }
             }
         }

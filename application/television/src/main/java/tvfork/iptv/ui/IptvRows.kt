@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -115,12 +114,12 @@ internal fun ChannelRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .height(72.dp)
+            .heightIn(min = 64.dp)
             .clip(rowShape)
             .background(rowBackground(focused, false))
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(
             text = number.toString(),
@@ -133,7 +132,7 @@ internal fun ChannelRow(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 16.dp)
+                .padding(start = 16.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -153,28 +152,30 @@ internal fun ChannelRow(
                         .size(16.dp)
                 )
             }
-            if (current != null) Text(
-                text = current.title,
-                style = MaterialTheme.typography.bodyMedium,
-                color = contentColor.copy(alpha = 0.8f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (current != null) {
+                Text(
+                    text = current.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = contentColor.copy(alpha = 0.8f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                ProgramTimes(current, next, now, contentColor)
+            }
         }
-        if (current != null) ProgramTimes(current, next, now, contentColor)
     }
 }
 
 @Composable
 private fun ProgramTimes(current: EpgProgram, next: EpgProgram?, now: Long, contentColor: Color) {
     val timeFormat = DateFormat.getTimeFormat(LocalContext.current)
-    Column(modifier = Modifier.width(260.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
         LinearProgressIndicator(
             progress = { current.progress(now) },
             color = MaterialTheme.colorScheme.primary,
             trackColor = contentColor.copy(alpha = 0.2f),
             drawStopIndicator = {},
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.width(96.dp)
         )
         Text(
             text = if (next == null) timeFormat.format(Date(current.stop))
@@ -183,7 +184,7 @@ private fun ProgramTimes(current: EpgProgram, next: EpgProgram?, now: Long, cont
             color = contentColor.copy(alpha = 0.7f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 6.dp)
+            modifier = Modifier.padding(start = 12.dp)
         )
     }
 }

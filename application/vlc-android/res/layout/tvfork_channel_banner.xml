@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tvfork_channel_banner"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:accessibilityLiveRegion="polite"
+    android:background="@drawable/tvfork_channel_banner_background"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="56dp"
+    android:paddingTop="72dp"
+    android:paddingEnd="56dp"
+    android:paddingBottom="32dp">
+
+    <TextView
+        android:id="@+id/tvfork_channel_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="32dp"
+        android:minWidth="56dp"
+        android:textColor="#B3FFFFFF"
+        android:textSize="40sp"
+        tools:text="12" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvfork_channel_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            tools:text="1+1 HD" />
+
+        <LinearLayout
+            android:id="@+id/tvfork_channel_programs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvfork_channel_current"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                tools:text="News" />
+
+            <ProgressBar
+                android:id="@+id/tvfork_channel_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="240dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:max="1000"
+                android:progressBackgroundTint="#80FFFFFF"
+                android:progressTint="#FF8800"
+                tools:progress="400" />
+
+            <TextView
+                android:id="@+id/tvfork_channel_next"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#B3FFFFFF"
+                android:textSize="16sp"
+                tools:text="19:30 next: Movie" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
