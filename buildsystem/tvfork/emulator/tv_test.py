@@ -227,6 +227,8 @@ def read_qr():
         time.sleep(2)
     return None
 
+connected = {}
+
 @step
 def pairing():
     key("DPAD_DOWN", wait=1.5); log("focus", focused()); shot("empty-focused")
@@ -240,7 +242,7 @@ def pairing():
     # The same port, as the server reads it from the address
     run("adb", "forward", f"tcp:{u.port}", f"tcp:{u.port}")
     base = f"https://127.0.0.1:{u.port}"
-    phone = Phone()
+    phone = Phone(); connected.update(phone=phone, base=base)
     for name, options in (("like a browser", ()), ("http/1.1", ("--http1.1",)), ("without negotiation", ("--no-alpn",)), ("tls 1.2", ("--tls-max", "1.2"))):
         s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
     s, body = phone.open(base + "/iptv"); check("the channels need a connected phone", s == 401, (s, body[:200]))
@@ -289,6 +291,17 @@ def channels():
     check("the group has its channels only", any("Другий канал" in x for x in t) and not any("Канал 4" == x for x in t), t)
     key("DPAD_RIGHT", wait=1.5); f = focused(); log("focus", f); shot("channel-focus")
     check("right goes to the channels", bool(f) and "канал" in f.lower(), f)
+
+@step
+def arrival():
+    """The first channels take the focus of the button that they replace"""
+    phone, base = connected["phone"], connected["base"]
+    for i in range(6):
+        for source in re.findall(r'name="id" value="([^"]+)"', phone.open(base + "/iptv")[1]): phone.open(base + "/iptv/remove", {"id": source})
+        time.sleep(2); open_tab("Канали"); key("DPAD_DOWN", wait=1.2); f = focused() or ""
+        if not check(f"{i + 1}: the list is removed", "Додати з телефона" in f, f): shot("arrival-error")
+        phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); time.sleep(3); f = focused() or ""
+        if not check(f"{i + 1}: the first channel gets the focus", "Перший канал" in f and not tabs_shown(), f): shot("arrival-focus-error")
 
 def select_channel(group, number):
     """Focuses a channel of a group with the remote"""
@@ -386,7 +399,12 @@ def phone_browser():
 @step
 def favorite():
     check("the channel is reached", select_channel("Загальні", 2), focused())
-    sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(2); shot("favorite"); t = texts(); log(top(), t)
+    for _ in range(4):
+        # The simulated press is sometimes a little too short
+        sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(2)
+        if "VideoPlayerActivity" not in top(): break
+        key("BACK", wait=2.5)
+    shot("favorite"); t = texts(); log(top(), t)
     check("a long press adds to the favorites", any("Обрані" == x for x in t), t)
     if "VideoPlayerActivity" in top(): key("BACK", "BACK", wait=2)
 
@@ -490,7 +508,7 @@ def without_animations():
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-for f in (install, first_launch, pairing, channels, play, fast_switching, unstable, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations): f()
+for f in (install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations): f()
 check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)

@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -78,16 +79,19 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
     val state by repository.state.collectAsStateWithLifecycle()
     val favorites by repository.favorites.collectAsStateWithLifecycle()
     var showSources by rememberSaveable { mutableStateOf(false) }
-    var hasFocus by rememberSaveable { mutableStateOf(false) }
+    var hasFocus by remember { mutableStateOf(false) }
     val channelsRequester = remember { FocusRequester() }
     val hasChannels = state.channels.isNotEmpty()
 
-    // The focused button disappears when the first channels arrive
+    // When the first channels arrive, the message stays there until they have the focus of its button:
+    // Android would choose the next focused item by itself if the focused one disappeared
+    var showMessage by remember { mutableStateOf(!hasChannels) }
     LaunchedEffect(hasChannels) {
-        if (hasChannels && hasFocus) repeat(FOCUS_ATTEMPTS) {
+        if (hasChannels && showMessage && hasFocus) for (attempt in 1..FOCUS_ATTEMPTS) {
             withFrameNanos { }
-            if (channelsRequester.requestFocus()) return@LaunchedEffect
+            if (channelsRequester.requestFocus()) break
         }
+        showMessage = !hasChannels
     }
 
     LifecycleResumeEffect(repository) {
@@ -122,47 +126,67 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
             }
             .focusGroup()
     ) {
-        when {
-            hasChannels -> ChannelsPanel(
-                state = state,
-                channelsRequester = channelsRequester,
-                favorites = favorites,
-                onPlay = { channels, index -> IptvPlayer.play(context, channels, index) },
-                onToggleFavorite = { repository.toggleFavorite(it) },
-                onRefresh = { repository.refresh(force = true) },
-                onShowSources = { showSources = true }
-            )
-            sources.isEmpty() -> IptvMessage(
-                title = stringResource(R.string.tvfork_no_channels_title),
-                message = stringResource(R.string.tvfork_no_channels_message)
-            ) {
-                VLCButton(R.drawable.ic_smartphone, R.string.tvfork_add_from_phone) { openPhoneConnection(context) }
-                VLCButton(R.drawable.ic_add, R.string.tvfork_enter_address) { showSources = true }
-            }
-            state.loading || !state.loaded -> CircularProgressIndicator()
-            else -> IptvMessage(
-                title = stringResource(R.string.tvfork_no_channels_title),
-                message = stringResource(R.string.tvfork_lists_failed, state.failedSources.joinToString())
-            ) {
-                VLCButton(R.drawable.ic_refresh, R.string.refresh) { repository.refresh(force = true) }
-                VLCButton(R.drawable.ic_playlist, R.string.tvfork_channel_lists) { showSources = true }
-            }
-        }
+        if (hasChannels) ChannelsPanel(
+            state = state,
+            channelsRequester = channelsRequester,
+            favorites = favorites,
+            onPlay = { channels, index -> IptvPlayer.play(context, channels, index) },
+            onToggleFavorite = { repository.toggleFavorite(it) },
+            onRefresh = { repository.refresh(force = true) },
+            onShowSources = { showSources = true }
+        )
+        if (showMessage || !hasChannels) IptvMessage(
+            state = state,
+            isEmpty = sources.isEmpty(),
+            onAddFromPhone = { openPhoneConnection(context) },
+            onRefresh = { repository.refresh(force = true) },
+            onShowSources = { showSources = true },
+            modifier = Modifier.alpha(if (hasChannels) 0f else 1f)
+        )
     }
 }
 
+/**
+ * Shown while there isn't any channel. The buttons are the same ones in all the cases: the focus would be lost
+ * if they were replaced while the lists are loading.
+ */
 @Composable
-private fun IptvMessage(title: String, message: String, buttons: @Composable () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.widthIn(max = 640.dp)) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
+private fun IptvMessage(
+    state: IptvState,
+    isEmpty: Boolean,
+    onAddFromPhone: () -> Unit,
+    onRefresh: () -> Unit,
+    onShowSources: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val loading = !isEmpty && (state.loading || !state.loaded)
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier.widthIn(max = 640.dp)) {
+        if (loading) CircularProgressIndicator(modifier = Modifier.padding(bottom = 16.dp))
         Text(
-            text = message,
+            text = stringResource(if (loading) R.string.tvfork_loading_channels else R.string.tvfork_no_channels_title),
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        if (!loading) Text(
+            text = if (isEmpty) stringResource(R.string.tvfork_no_channels_message)
+            else stringResource(R.string.tvfork_lists_failed, state.failedSources.joinToString()),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp, bottom = 24.dp)
+            modifier = Modifier.padding(top = 8.dp)
         )
-        Row { buttons() }
+        Row(modifier = Modifier.padding(top = 24.dp)) {
+            VLCButton(
+                icon = if (isEmpty) R.drawable.ic_smartphone else R.drawable.ic_refresh,
+                text = if (isEmpty) R.string.tvfork_add_from_phone else R.string.refresh,
+                onClick = if (isEmpty) onAddFromPhone else onRefresh
+            )
+            VLCButton(
+                icon = if (isEmpty) R.drawable.ic_add else R.drawable.ic_playlist,
+                text = if (isEmpty) R.string.tvfork_enter_address else R.string.tvfork_channel_lists,
+                onClick = onShowSources
+            )
+        }
     }
 }
 

@@ -10,6 +10,7 @@
     <string name="tvfork_channel_lists">Channel lists</string>
     <string name="tvfork_no_channels_title">No channels yet</string>
     <string name="tvfork_no_channels_message">Add an M3U channel list. It\'s easier to paste its address from a phone.</string>
+    <string name="tvfork_loading_channels">Loading the channels…</string>
     <string name="tvfork_add_from_phone">Add from phone</string>
     <string name="tvfork_enter_address">Enter the address</string>
     <string name="tvfork_list_name">Name (optional)</string>
