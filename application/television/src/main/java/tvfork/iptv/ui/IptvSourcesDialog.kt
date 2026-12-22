@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +26,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -54,11 +65,15 @@ internal fun IptvSourcesDialog(
     var guide by rememberSaveable { mutableStateOf("") }
     var invalid by rememberSaveable { mutableStateOf(false) }
     val phoneFocusRequester = remember { FocusRequester() }
+    val addressFocusRequester = remember { FocusRequester() }
+    val addFocusRequester = remember { FocusRequester() }
+    // Without any list, the dialog is opened to type an address
+    val initialFocusRequester = remember { if (sources.isEmpty()) addressFocusRequester else phoneFocusRequester }
 
     Dialog(onDismissRequest = onDismiss) {
         LaunchedEffect(Unit) {
             withFrameNanos { }
-            runCatching { phoneFocusRequester.requestFocus() }
+            runCatching { initialFocusRequester.requestFocus() }
         }
         Surface(
             shape = RoundedCornerShape(24.dp),
@@ -96,7 +111,7 @@ internal fun IptvSourcesDialog(
                     focusRequester = phoneFocusRequester,
                     modifier = Modifier.fillMaxWidth()
                 )
-                AddressField(address, R.string.tvfork_list_address, invalid) {
+                AddressField(address, R.string.tvfork_list_address, invalid, Modifier.focusRequester(addressFocusRequester)) {
                     address = it
                     invalid = false
                 }
@@ -110,7 +125,11 @@ internal fun IptvSourcesDialog(
                     label = { Text(stringResource(R.string.tvfork_list_name)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    modifier = Modifier.fillMaxWidth()
+                    keyboardActions = KeyboardActions(onDone = { addFocusRequester.requestFocus() }),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusProperties { down = addFocusRequester }
+                        .exitWithDirectionKeys(LocalFocusManager.current)
                 )
                 if (invalid) Text(
                     text = stringResource(R.string.tvfork_invalid_address),
@@ -122,6 +141,7 @@ internal fun IptvSourcesDialog(
                     VlcDialogButton(
                         text = stringResource(R.string.tvfork_add),
                         onClick = { if (onAdd(name, address, guide)) onDismiss() else invalid = true },
+                        focusRequester = addFocusRequester,
                         modifier = Modifier.padding(start = 8.dp)
                     )
                 }
@@ -131,7 +151,7 @@ internal fun IptvSourcesDialog(
 }
 
 @Composable
-private fun AddressField(value: String, label: Int, isError: Boolean, onValueChange: (String) -> Unit) {
+private fun AddressField(value: String, label: Int, isError: Boolean, modifier: Modifier = Modifier, onValueChange: (String) -> Unit) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -139,6 +159,19 @@ private fun AddressField(value: String, label: Int, isError: Boolean, onValueCha
         singleLine = true,
         isError = isError,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier
+            .fillMaxWidth()
+            .exitWithDirectionKeys(LocalFocusManager.current)
     )
+}
+
+/** The text fields keep the up and down keys of some remotes, which would never leave them */
+private fun Modifier.exitWithDirectionKeys(focusManager: FocusManager): Modifier = onPreviewKeyEvent {
+    val direction = when (it.key) {
+        Key.DirectionUp -> FocusDirection.Up
+        Key.DirectionDown -> FocusDirection.Down
+        else -> return@onPreviewKeyEvent false
+    }
+    if (it.type == KeyEventType.KeyDown) focusManager.moveFocus(direction)
+    true
 }

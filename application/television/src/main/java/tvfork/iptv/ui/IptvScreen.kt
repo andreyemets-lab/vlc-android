@@ -247,7 +247,7 @@ private fun GroupsColumn(
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier
-            .width(280.dp)
+            .width(232.dp)
             .fillMaxHeight()
             .padding(bottom = VlcTVTheme.dimens.overscanVertical)
             // Come back to the selected group, not to the closest one

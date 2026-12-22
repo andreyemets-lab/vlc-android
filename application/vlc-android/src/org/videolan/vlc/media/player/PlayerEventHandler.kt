@@ -47,6 +47,7 @@ import org.videolan.vlc.media.PlaylistManager
 import org.videolan.vlc.media.PlaylistOrchestrator
 import org.videolan.vlc.util.setResumeProgram
 import org.videolan.vlc.util.updateNextProgramAfterThumbnailGeneration
+import tvfork.iptv.IptvPlayer
 
 /**
  * Encapsulates [IMedia.EventListener] and [MediaPlayerEventListener] handling for media player events.
@@ -87,6 +88,7 @@ class PlayerEventHandler(
     }
 
     override suspend fun onEvent(event: MediaPlayer.Event) {
+        if (event.type == MediaPlayer.Event.EncounteredError && IptvPlayer.reconnect(service, playlistManager, playlistManager.getCurrentMedia(), player.getLength())) return
         when (event.type) {
             MediaPlayer.Event.Playing -> {
                 val mw: MediaWrapper? = withContext(Dispatchers.IO) {
@@ -129,6 +131,7 @@ class PlayerEventHandler(
                     playlistManager.stop()
                 } else {
                     if (playlistManager.isBenchmark) player.setCurrentStats()
+                    val endedMedia = playlistManager.getCurrentMedia()
                     playlistManager.determinePrevAndNextIndices(true)
                     if (!playlistManager.hasNext()) playlistManager.getCurrentMedia()?.let {
                         if (AndroidDevices.isAndroidTv && AndroidUtil.isOOrLater && !playlistManager.isAudioList()) {
@@ -136,7 +139,7 @@ class PlayerEventHandler(
                             updateNextProgramAfterThumbnailGeneration(service.lifecycleOwner, service.context, it)
                         }
                     }
-                    playlistManager.next()
+                    if (!IptvPlayer.reconnect(service, playlistManager, endedMedia, player.getLength())) playlistManager.next()
                 }
             }
             MediaPlayer.Event.EncounteredError -> {
