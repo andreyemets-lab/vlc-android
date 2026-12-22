@@ -322,7 +322,9 @@ def play():
     check("the channel key changes the channel", wait_playing("Другий канал HD", 15), session()); time.sleep(5); shot("second")
     key("CHANNEL_UP", wait=2); check("the first channel comes after the last one", wait_playing("Перший канал", 15), session())
     key("CHANNEL_DOWN", wait=2); check("and the last one before the first one", wait_playing("Другий канал HD", 15), session())
-    key("DPAD_LEFT", wait=2); check("the left key does the same", wait_playing("Перший канал", 15), session())
+    key("DPAD_LEFT", wait=2); check("the left key does the same", wait_playing("Перший канал", 15), session()); time.sleep(3)
+    key("MEDIA_PREVIOUS", wait=2); check("the previous key goes to the last channel", wait_playing("Другий канал HD", 15), session()); time.sleep(3)
+    key("MEDIA_NEXT", wait=2); check("the next key goes back to the first one", wait_playing("Перший канал", 15), session())
     log("agents", {k: sorted(map(str, v)) for k, v in agents.items()})
     check("the channel user agent is used", any("TestAgent" in str(a) for a in agents.get("/one.ts", ())), agents.get("/one.ts"))
     key("BACK", wait=2.5); shot("after-back");
