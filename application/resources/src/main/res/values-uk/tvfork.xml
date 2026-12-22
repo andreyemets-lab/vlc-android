@@ -40,7 +40,7 @@
     <string name="tvfork_pair_no_network">Телевізор не підключено до локальної мережі</string>
     <string name="tvfork_pair_error">Не вдалося запустити підключення. Закрийте цей екран і спробуйте ще раз.</string>
     <string name="tvfork_phone_connected">Телефон підключено</string>
-    <string name="tvfork_page_remote">Пульт</string>
+    <string name="tvfork_page_remote">Керувати плеєром</string>
     <string name="tvfork_page_expired">Цей код уже не діє. Відкрийте «Підключити телефон» на телевізорі та відскануйте новий.</string>
     <string name="tvfork_page_back">Назад</string>
 </resources>
