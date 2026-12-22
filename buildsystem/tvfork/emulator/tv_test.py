@@ -79,6 +79,10 @@ def top():
     m = re.findall(r"(?:mResumedActivity|topResumedActivity|ResumedActivity)[=:]\s*ActivityRecord\{\S+ \S+ (\S+)", sh("dumpsys activity activities"))
     return m[0] if m else "?"
 
+def window():
+    """What receives the keys"""
+    return " ".join(re.findall(r"(mCurrentFocus=\S+ \S+ [^}\s]+|mFocusedApp=\S+ \S+ \S+)", sh("dumpsys window displays | grep -E 'mCurrentFocus|mFocusedApp'"))).replace(PKG, "")
+
 def session():
     d = sh("dumpsys media_session")
     part = d.split(PKG, 1)
@@ -204,9 +208,13 @@ def save_log(name):
     for m in re.finditer(r"FATAL EXCEPTION.*?(?=\n\S+ \S+ +\d+ +\d+ [^E])", text, re.S):
         if PKG in m.group(0): fatal.append(m.group(0)); check("no crash in " + name, False, m.group(0)[:5000])
     if "ANR in " + PKG in text: check("no freeze in " + name, False); save_freezes(name)
+    # Everything the device has said, when something has failed
+    if len(failures) > saved[0]: open(os.path.join(OUT, "..", "logs", f"all-{name}.txt"), "w", encoding="utf-8").write(text[-5000000:])
+    saved[0] = len(failures)
     for m in re.findall(r" I TvDecoder: (.*)", text): decoder[m.strip()] = decoder.get(m.strip(), 0) + 1
 known = set()
 decoder = {}
+saved = [0]
 
 def save_freezes(name):
     """What each thread was doing when the application has frozen"""
@@ -236,7 +244,9 @@ def open_tab(name):
         f = focused_tab()
         if f: break
         # Back shows the tabs, up goes from the tabs of the second line to the ones of the first line
-        key("DPAD_LEFT" if "Підключити телефон" in (focused() or "") else "DPAD_UP" if tabs_shown() else "BACK", wait=1.5)
+        k = "DPAD_LEFT" if "Підключити телефон" in (focused() or "") else "DPAD_UP" if tabs_shown() else "BACK"
+        if i > 1: log("to the tabs", i, k, "from", focused(), top().split("/")[-1], window())
+        key(k, wait=1.5)
     if not f: log("not on the tabs:", focused(), texts()[:8]); return False
     d = TABS.index(name) - TABS.index(f)
     for _ in range(abs(d)): key("DPAD_RIGHT" if d > 0 else "DPAD_LEFT", wait=0.9)
@@ -667,8 +677,10 @@ def settings():
     key("DPAD_CENTER", wait=2.5); shot("autoshow-permission"); t = texts(); log(t); check("the permission is explained", any("Потрібен дозвіл" in x for x in t), t)
     log("focus", focused()); key("DPAD_CENTER", wait=4); shot("overlay-settings"); log(top(), focused(), texts()[:15])
     check("the screen of the permission opens", PKG not in top(), top())
-    for _ in range(12):
-        if "Мій плеєр" in (focused() or ""): break
+    for i in range(12):
+        f = focused() or ""
+        if "Мій плеєр" in f: break
+        if i > 6: log("in the list", f, window())
         key("DPAD_DOWN", wait=0.5)
     log("focus", focused()); key("DPAD_CENTER", wait=2); shot("overlay-allowed"); mode = sh(f"appops get {PKG} SYSTEM_ALERT_WINDOW").strip(); log(mode)
     if not check("the permission is given with the remote", "allow" in mode, mode): sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow")
