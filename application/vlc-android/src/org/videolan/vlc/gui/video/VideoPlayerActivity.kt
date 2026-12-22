@@ -1242,10 +1242,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         if (isPlaybackSettingActive && keyCode != KeyEvent.KEYCODE_J && keyCode != KeyEvent.KEYCODE_K
                 && keyCode != KeyEvent.KEYCODE_G && keyCode != KeyEvent.KEYCODE_H) return false
         val freeKeys = !isShowing && !isNavMenu && !isLocked && !overlayDelegate.playlistContainer.isVisible() && !resizeDelegate.isShowing()
-        if (ChannelKeys.onKeyDown(this, service!!, event, freeKeys)) {
-            if (isShowing) overlayDelegate.hideOverlay(true)
-            return true
-        }
+        if (ChannelKeys.onKeyDown(this, service!!, event, freeKeys)) return true
         if (isLoading) {
             when (keyCode) {
                 KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_MEDIA_STOP -> {

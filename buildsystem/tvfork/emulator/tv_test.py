@@ -475,10 +475,15 @@ def phone_channels():
         check("and the logo", page.evaluate("document.querySelector('#channels li:first-child img')?.naturalWidth") == 200, page.inner_html("#channels li:first-child")); check("or a letter without it", page.inner_text("#channels li:nth-child(2) .logo") == "Д", page.inner_html("#channels li:nth-child(2)"))
         a = time.time(); tap("Перший канал"); ok = wait_playing("Перший канал", 20); log("opened in", round(time.time() - a, 1), "s"); check("the channel opens on the TV", ok and "VideoPlayerActivity" in top(), (session(), top())); time.sleep(3); shot("chosen-on-the-phone"); page.wait_for_timeout(3000); check("the phone shows it", wait_highlighted("Перший канал"), highlighted())
         page.fill("#search", "канал 1"); page.wait_for_timeout(300); photo("search"); names = page.eval_on_selector_all("#channels .name", "e => e.map(x => x.textContent)"); check("the search finds channels", names[:2] == ["Канал 10", "Канал 11"] and names[-2:] == ["Канал 21", "Канал 31"], names)
-        tap("Канал 12"); expect("another channel is chosen", "Канал 12", 8); page.wait_for_timeout(500); photo("chosen"); page.fill("#search", ""); time.sleep(5)
+        key("DPAD_CENTER", wait=1.5); tap("Канал 12"); time.sleep(0.6); shot("banner-from-the-phone"); expect("another channel is chosen, even while paused", "Канал 12", 8); page.wait_for_timeout(500); photo("chosen"); page.fill("#search", ""); time.sleep(5)
         key("CHANNEL_UP", wait=1); expect("the remote goes to the next one", "Канал 13"); check("the phone follows the remote", wait_highlighted("Канал 13"), highlighted())
         key("0", wait=0.1); expect("the previous channel is the one of the phone", "Канал 12", 6)
         tap("Канал 20"); page.wait_for_timeout(100); tap("Канал 21"); page.wait_for_timeout(100); tap("Канал 22"); expect("the last one of several fast choices", "Канал 22", 10); time.sleep(3); check("and it stays", current() == "Канал 22" and playing()[0], session())
+        for first, second, pause in ((23, 24, 30), (25, 26, 80), (27, 28, 160), (29, 30, 300)):
+            page.evaluate("""async ([a, b, pause]) => {
+                const play = name => fetch('/iptv/play', { method: 'POST', body: new URLSearchParams({ group: 'all', id: [...document.querySelectorAll('#channels button')].find(e => e.querySelector('.name').textContent === name).dataset.id }) });
+                const one = play(a); await new Promise(done => setTimeout(done, pause)); await Promise.all([one, play(b)]); }""", [f"Канал {first}", f"Канал {second}", pause])
+            expect(f"two choices {pause} ms apart", f"Канал {second}", 10); time.sleep(2); check("the second one stays", current() == f"Канал {second}" and playing()[0], session())
         page.click("#groups button:has-text('Перевірка')"); page.wait_for_timeout(300); photo("group"); tap("Вкладений канал"); expect("a channel of a group", "Вкладений канал", 20); time.sleep(8); key("CHANNEL_DOWN", wait=6); key("0", wait=1); expect("the remote stays in this group", "Вкладений канал", 12)
         page.click("#groups button:has-text('Усі канали')")
         key("HOME", wait=4); log("home", top(), session()); before = top()

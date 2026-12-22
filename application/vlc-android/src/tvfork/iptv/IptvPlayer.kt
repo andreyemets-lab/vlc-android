@@ -22,8 +22,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.videolan.medialibrary.MLServiceLocator
 import org.videolan.medialibrary.Tools
 import org.videolan.medialibrary.interfaces.media.MediaWrapper
+import org.videolan.resources.AppContextProvider
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
+import org.videolan.vlc.gui.video.VideoPlayerActivity
 import org.videolan.vlc.media.MediaUtils
 import org.videolan.vlc.media.PlaybackServiceCallback
 import org.videolan.vlc.media.PlayerController
@@ -117,7 +119,10 @@ object IptvPlayer {
         if (PlaybackService.instance == null) PlaybackService.start(context)
         val service = withTimeoutOrNull(SERVICE_TIMEOUT) { PlaybackService.serviceFlow.filterNotNull().first() } ?: return
         IptvRepository.getInstance(context).lastGroup = group
-        open(service, ChannelChoice(channels, index))
+        val next = ChannelChoice(channels, index)
+        // As with the keys of the remote
+        (AppContextProvider.currentActivity as? VideoPlayerActivity)?.showChannelBanner(next)
+        open(service, next)
     }
 
     /**
@@ -201,7 +206,8 @@ object IptvPlayer {
     @MainThread
     fun onOpening(uri: Uri, position: Int): List<String> {
         val channel = queuedChannels[uri.toString()]
-        if (channel?.url != choice?.channel?.url) choice = channel?.let {
+        // While a channel waits to be opened, this one can only be the one chosen before
+        if (opening?.isActive != true && channel?.url != choice?.channel?.url) choice = channel?.let {
             val expected = queueStart + position
             val index = if (queuedList.getOrNull(expected)?.url == it.url) expected else queuedList.indexOfFirst { other -> other.url == it.url }
             if (index >= 0) ChannelChoice(queuedList, index) else ChannelChoice(listOf(it), 0)

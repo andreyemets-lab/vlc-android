@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 package tvfork.iptv
 
-import android.app.Activity
 import android.graphics.Color
 import android.text.format.DateFormat
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
 import org.videolan.vlc.R
+import org.videolan.vlc.gui.video.VideoPlayerActivity
 import java.util.Date
 
 private const val DURATION = 4_000L
@@ -17,14 +17,14 @@ private val typedNumberColor = Color.rgb(0xFF, 0x88, 0x00)
 /**
  * Shows the chosen channel and its programmes at the bottom of the video for a few seconds.
  */
-internal fun Activity.showChannelBanner(choice: ChannelChoice) =
+internal fun VideoPlayerActivity.showChannelBanner(choice: ChannelChoice) =
     showChannelBanner(choice.number.toString(), choice.channel.name, choice.channel)
 
 /**
  * @param title name of the channel, or what is wrong
  * @param isTyped true while the number is being typed
  */
-internal fun Activity.showChannelBanner(number: String, title: String, channel: IptvChannel? = null, isTyped: Boolean = false) {
+internal fun VideoPlayerActivity.showChannelBanner(number: String, title: String, channel: IptvChannel? = null, isTyped: Boolean = false) {
     val banner = findViewById<View>(R.id.tvfork_channel_banner)
         ?: layoutInflater.inflate(R.layout.tvfork_channel_banner, findViewById(android.R.id.content)).findViewById(R.id.tvfork_channel_banner)
     val guide = IptvRepository.getInstance(this).state.value.guide
@@ -48,6 +48,8 @@ internal fun Activity.showChannelBanner(number: String, title: String, channel: 
             else getString(R.string.tvfork_next_program, timeFormat.format(Date(next.start)), next.title)
     }
 
+    // The controls are at the same place
+    if (isShowing) overlayDelegate.hideOverlay(true)
     (banner.tag as? Runnable)?.let { banner.removeCallbacks(it) }
     val hide = Runnable { banner.visibility = View.GONE }
     banner.tag = hide
@@ -55,6 +57,6 @@ internal fun Activity.showChannelBanner(number: String, title: String, channel: 
     banner.postDelayed(hide, DURATION)
 }
 
-internal fun Activity.hideChannelBanner() {
+internal fun VideoPlayerActivity.hideChannelBanner() {
     findViewById<View>(R.id.tvfork_channel_banner)?.visibility = View.GONE
 }

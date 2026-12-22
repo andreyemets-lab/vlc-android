@@ -2,7 +2,6 @@
 package tvfork.iptv
 
 import android.view.KeyEvent
-import androidx.activity.ComponentActivity
 import androidx.annotation.MainThread
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -11,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
+import org.videolan.vlc.gui.video.VideoPlayerActivity
 
 /**
  * Keys of the remote which change the channel in the video player, even while it's loading:
@@ -32,7 +32,7 @@ object ChannelKeys {
      * @param freeKeys true if the player doesn't need the left, right and OK keys for something it shows
      * @return true if the key has been used
      */
-    fun onKeyDown(activity: ComponentActivity, service: PlaybackService, event: KeyEvent, freeKeys: Boolean): Boolean {
+    fun onKeyDown(activity: VideoPlayerActivity, service: PlaybackService, event: KeyEvent, freeKeys: Boolean): Boolean {
         val current = IptvPlayer.currentChoice() ?: return false
         val isFirst = event.repeatCount == 0
         val digit = digitOf(event.keyCode)
@@ -55,7 +55,7 @@ object ChannelKeys {
         return true
     }
 
-    fun onKeyLongPress(activity: ComponentActivity, service: PlaybackService, keyCode: Int): Boolean {
+    fun onKeyLongPress(activity: VideoPlayerActivity, service: PlaybackService, keyCode: Int): Boolean {
         if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER) return false
         openPrevious(activity, service)
         return true
@@ -65,14 +65,14 @@ object ChannelKeys {
     fun isShortPress(event: KeyEvent) = event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER && event.isTracking && !event.isCanceled
 
     /** @return false if no number is being typed */
-    fun cancelNumber(activity: ComponentActivity): Boolean {
+    fun cancelNumber(activity: VideoPlayerActivity): Boolean {
         if (!isTyping) return false
         stopTyping()
         activity.hideChannelBanner()
         return true
     }
 
-    private fun move(activity: ComponentActivity, service: PlaybackService, current: ChannelChoice, step: Int): Boolean {
+    private fun move(activity: VideoPlayerActivity, service: PlaybackService, current: ChannelChoice, step: Int): Boolean {
         if (current.channels.size < 2) return false
         stopTyping()
         val next = current.move(step)
@@ -81,14 +81,14 @@ object ChannelKeys {
         return true
     }
 
-    private fun openPrevious(activity: ComponentActivity, service: PlaybackService) {
+    private fun openPrevious(activity: VideoPlayerActivity, service: PlaybackService) {
         stopTyping()
         val previous = IptvPlayer.openPrevious(service)
         if (previous == null) activity.showChannelBanner("", activity.getString(R.string.tvfork_no_previous_channel))
         else activity.showChannelBanner(previous)
     }
 
-    private fun type(activity: ComponentActivity, service: PlaybackService, digit: Int) {
+    private fun type(activity: VideoPlayerActivity, service: PlaybackService, digit: Int) {
         val channels = IptvPlayer.currentChoice()?.channels ?: return
         if (!isTyping) number.clear()
         typing?.cancel()
@@ -102,7 +102,7 @@ object ChannelKeys {
         }
     }
 
-    private fun openNumber(activity: ComponentActivity, service: PlaybackService) {
+    private fun openNumber(activity: VideoPlayerActivity, service: PlaybackService) {
         val index = number.value - 1
         stopTyping()
         val current = IptvPlayer.currentChoice() ?: return
