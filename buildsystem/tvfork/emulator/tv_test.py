@@ -254,11 +254,12 @@ def open_tab(name):
 
 version = 0
 def speak_ukrainian():
-    """Android 13 has a language for each application, the older ones only have the one of the system"""
-    if version >= 33: log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip()); return
-    log("user", sh("id -u").strip()); sh("setprop persist.sys.locale uk-UA; setprop ctl.restart zygote"); time.sleep(25)
+    """The whole TV speaks the language of its owner. With another language only for the application, the keyboard of Android 16
+    keeps the arrows for itself in the next applications"""
+    if sh("id -u").strip() != "0": log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip()); return
+    sh("setprop persist.sys.locale uk-UA; setprop ctl.restart zygote"); time.sleep(25)
     for _ in range(60):
-        if "package:" in sh("pm path android") and "Error" not in sh("dumpsys activity activities | head -5") and "launcher" in top().lower(): break
+        if "package:" in sh("pm path android") and "launcher" in top().lower(): break
         time.sleep(3)
     time.sleep(15); log("locale", sh("getprop persist.sys.locale").strip(), top())
 
