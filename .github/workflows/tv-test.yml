@@ -180,7 +180,8 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           export STEPS="$(git log -1 --format=%B | sed -n 's/.*\[steps: \(.*\)\].*/\1/p')"
-          timeout 2700 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens
+          set -o pipefail
+          timeout 2700 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens 2>&1 | tee results/test-output.txt
 
       - name: Publish the results
         if: always()

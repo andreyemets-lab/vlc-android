@@ -113,7 +113,7 @@ def make_media():
              f'#EXTINF:-1 group-title="Новини",Новини без програми', f"{root}/one.ts?copy=1"]
     for i in range(4, 40): lines += [f'#EXTINF:-1 group-title="{"Кіно" if i % 2 else "Спорт"}",Канал {i}', f"{root}/two.ts?n={i}"]
     for name, file in (("Короткий канал", "short.ts"), ("Мертвий канал", "dead.ts"), ("Вкладений канал", "nested.m3u")): lines += [f'#EXTINF:-1 group-title="Перевірка",{name}', f"{root}/{file}"]
-    lines += ['#EXTINF:-1 group-title="Перевірка",Канал RTSP', "rtsp://10.0.2.2:8554/live"]
+    lines += ['#EXTINF:-1 group-title="Перевірка",Канал RTSP', "rtsp://10.0.2.2:8600/live"]
     open(os.path.join(MEDIA, "list.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     open(os.path.join(MEDIA, "list2.m3u"), "w", encoding="utf-8").write(f'#EXTM3U\n#EXTINF:-1 group-title="Додатковий",Канал другого списку\n{root}/two.ts?second\n')
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -557,7 +557,7 @@ def without_animations():
 
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
-rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8554), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
+rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
 steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, user_agent, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
