@@ -123,6 +123,15 @@ def make_media():
         epg += f'<programme start="{f(-90)}" stop="{f(90)}" channel="{ch}"><title>{a}</title></programme><programme start="{f(90)}" stop="{f(200)}" channel="{ch}"><title>{b}</title></programme>'
     open(os.path.join(MEDIA, "guide.xml"), "w", encoding="utf-8").write(epg + "</tv>")
 
+HLS = os.path.join(MEDIA, "hls")
+def make_hls():
+    """Only for the tests which need it"""
+    os.makedirs(HLS, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(MEDIA, "one.ts"), "-c", "copy", "-f", "hls", "-hls_time", "2", "-hls_list_size", "0", "-hls_segment_filename", os.path.join(HLS, "%04d.ts"), os.path.join(MEDIA, "files.m3u8")], check=True)
+    lines = ["#EXTM3U"]
+    for i in range(1, 9): lines += [f'#EXTINF:-1 group-title="HLS",Канал HLS {i}', f"http://10.0.2.2:8000/hls/{i}.m3u8"]
+    open(os.path.join(MEDIA, "hls.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
 agents = {}
 hits = {}
 last = {}
@@ -146,10 +155,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path == "/dead.ts": self.send_error(404); return
         if path == "/short.ts": self.reply("video/mp2t", open(os.path.join(MEDIA, "one.ts"), "rb").read(188 * 3200)); return
         if path == "/nested.m3u": self.reply("audio/x-mpegurl", b"#EXTM3U\n#EXTINF:-1,inner title\nhttp://10.0.2.2:8000/one.ts?nested\n"); return
+        if path.startswith("/hls/"): self.hls(path); return
         try: super().do_GET()
         except (BrokenPipeError, ConnectionResetError): pass
-    def reply(self, kind, data):
-        self.send_response(200); self.send_header("Content-Type", kind); self.send_header("Connection", "close"); self.end_headers()
+    def hls(self, path):
+        """A live channel made of small files, as most of the channels of the providers: /hls/5.m3u8, then /hls/<number>.ts"""
+        count = len(os.listdir(HLS)); m = re.match(r"/hls/(\d+)\.(m3u8|ts)$", path)
+        def reply(kind, data): self.reply(kind, data, ("Content-Length", str(len(data))))
+        if m.group(2) == "ts": reply("video/mp2t", open(os.path.join(HLS, f"{int(m.group(1)) % count:04d}.ts"), "rb").read()); return
+        first = int(time.time() / 2) - 5
+        lines = ["#EXTM3U", "#EXT-X-VERSION:3", "#EXT-X-TARGETDURATION:2", f"#EXT-X-MEDIA-SEQUENCE:{first}"]
+        for i in range(first, first + 5): lines += (["#EXT-X-DISCONTINUITY"] if i % count == 0 else []) + ["#EXTINF:2.0,", f"{i}.ts"]
+        reply("application/vnd.apple.mpegurl", ("\n".join(lines) + "\n").encode())
+    def reply(self, kind, data, *headers):
+        self.send_response(200); self.send_header("Content-Type", kind); self.send_header("Connection", "close")
+        for name, value in headers: self.send_header(name, value)
+        self.end_headers()
         try: self.wfile.write(data)
         except (BrokenPipeError, ConnectionResetError): pass
     def log_message(self, *a): pass
@@ -515,15 +536,23 @@ def stress():
     """Changes the channel at any moment of its opening. It's long: only run on demand, with [steps: ..., stress]"""
     import random
     phone, base = connected["phone"], connected["base"]
-    ids = [i for i, _ in re.findall(r'"id":"(\w+)","name":"(Канал \d+)"', phone.open(base + "/iptv/channels")[1])]
-    chance = random.Random(int(os.environ.get("SEED", "7"))); end = time.time() + 60 * float(os.environ.get("STRESS_MINUTES", "20")); n = 0
+    make_hls(); s, _ = phone.open(base + "/iptv/add", {"name": "HLS", "url": "http://10.0.2.2:8000/hls.m3u"}); check("the HLS channels are added", s == 200, s); time.sleep(3)
+    names = dict(re.findall(r'"id":"(\w+)","name":"([^"]+)"', phone.open(base + "/iptv/channels")[1])); kinds = {}
+    for i, name in names.items(): kinds.setdefault("HLS" if " HLS " in name else "TS" if re.match(r"Канал \d", name) else "other", []).append(i)
+    log("channels", {k: len(v) for k, v in kinds.items()}); check("all kinds of channels are there", len(kinds) == 3 and len(kinds["HLS"]) == 8, kinds.keys())
+    for i in kinds["HLS"][:2]: phone.open(base + "/iptv/play", {"id": i, "group": "all"}); check("an HLS channel plays", wait_playing(names[i], 20), session()); time.sleep(6); shot("hls"); log(session())
+    chance = random.Random(int(os.environ.get("SEED", "7"))); end = time.time() + 60 * float(os.environ.get("STRESS_MINUTES", "20")); n = 0; slowest = 0
     while time.time() < end:
-        a = time.time(); s, body = phone.open(base + "/iptv/play", {"id": chance.choice(ids), "group": "all"}, "--max-time", "8"); n += 1; duration = time.time() - a
+        kind = chance.choices(["TS", "HLS", "other"], [5, 4, 1])[0]; i = chance.choice(kinds[kind])
+        a = time.time(); s, body = phone.open(base + "/iptv/play", {"id": i, "group": "all"}, "--max-time", "8"); n += 1; duration = time.time() - a; slowest = max(slowest, duration)
         if s != 204 or duration > 4:
-            log("change", n, "status", s, "after", round(duration, 1), "s", body[:200]); shot("frozen"); key("DPAD_UP", wait=12); check("the application still answers", False, n); break
+            log("change", n, names[i], "status", s, "after", round(duration, 1), "s", body[:200]); shot("frozen"); key("DPAD_UP", wait=12); check("the application still answers", False, n); break
         time.sleep(chance.uniform(0.1, 1.8))
-        if n % 50 == 0: log("changes", n, current(), top().split("/")[-1])
-    log("changes of channel", n); check("a channel is playing", wait_playing(None, 15), session())
+        if n % 50 == 0: log("changes", n, current(), top().split("/")[-1], "slowest answer", round(slowest, 1), "s")
+        # Also from time to time a channel which is really watched
+        if n % 100 == 0:
+            i = chance.choice(kinds["TS"] + kinds["HLS"]); phone.open(base + "/iptv/play", {"id": i, "group": "all"}); check("the chosen channel plays", wait_playing(names[i], 25), (names[i], session()))
+    log("changes of channel", n); i = kinds["TS"][0]; phone.open(base + "/iptv/play", {"id": i, "group": "all"}); check("a channel is playing", wait_playing(names[i], 25), session())
 
 def reload_lists():
     open_tab("Канали"); key("DPAD_DOWN", wait=1.2)
