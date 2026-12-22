@@ -1,17 +1,18 @@
 # Runs the application on an Android TV emulator: git push -f origin tv:tv-test
-# The log and the screenshots are pushed to the tv-test-results branch.
+# The log and the screenshots are pushed to the tv-test-results branch. The tv-stress branch does the same at the same
+# time, for a test chosen with "[steps: ...]" in the message of the commit.
 name: TV test
 
 on:
   push:
-    branches: [tv-test]
+    branches: [tv-test, tv-stress]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: tv-test
+  group: ${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -57,6 +58,7 @@ jobs:
             || { grep -E "^e: |FAILED|went wrong" -A6 unit.log | grep -vE "UP-TO-DATE|SKIPPED|FROM-CACHE" | head -80 \
               | python3 -c "import sys; print('::error::' + sys.stdin.read()[:8000].replace('%', '%25').replace(chr(10), '%0A'))"; exit 1; }
           EOF
+          application/decoder/src/test/c/run.sh
           bash run.sh :application:iptv:testDebugUnitTest :application:tools:testDebugUnitTest --tests 'tvfork.*' :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*'
 
       - name: Unit tests of the play queue
@@ -158,7 +160,8 @@ jobs:
       - name: Emulator
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
-          unzip -p test-apk/test.apk lib/x86/libvlc.so | strings -a | grep -nE "VLC/[0-9]|Player/1" > results/names-in-libvlc.txt || true
+          unzip -p test-apk/test.apk lib/x86/libvlc.so | strings -a | grep -nE "VLC/[0-9]|Player/1|mediandk|tvcodec" > results/names-in-libvlc.txt || true
+          unzip -l test-apk/test.apk | grep "\.so" >> results/names-in-libvlc.txt || true
           for image in "android-34;android-tv;x86" "android-33;android-tv;x86" "android-31;android-tv;x86"; do
             if "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "system-images;$image" > /dev/null; then break; fi
           done
@@ -181,11 +184,11 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           export STEPS="$(git log -1 --format=%B | sed -n 's/.*\[steps: \(.*\)\].*/\1/p')"
           set -o pipefail
-          timeout 2700 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens 2>&1 | tee results/test-output.txt
+          timeout 3300 python3 buildsystem/tvfork/emulator/tv_test.py test-apk/test.apk results/screens 2>&1 | tee results/test-output.txt
 
       - name: Publish the results
         if: always()
         run: |
           cp -r results /tmp/results && cd /tmp/results && head -c 200000 emulator.txt > e.txt 2>/dev/null && mv e.txt emulator.txt || true
-          git init -q -b tv-test-results && git add -A && git commit -q -m "Results of run ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tv-test-results
+          git init -q -b ${{ github.ref_name }}-results && git add -A && git commit -q -m "Results of run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ${{ github.ref_name }}-results

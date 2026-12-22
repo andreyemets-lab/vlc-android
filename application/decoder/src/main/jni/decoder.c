@@ -19,9 +19,11 @@
 #include <pthread.h>
 #include <stdbool.h>
 
+#include <android/log.h>
 #include <media/NdkMediaCodec.h>
 
 #define EXPORT __attribute__((visibility("default")))
+#define LOG(message) __android_log_write(ANDROID_LOG_INFO, "TvDecoder", message)
 
 /* The state of the codec is checked with this period during the wait, in microseconds */
 #define WAITING_STEP 100000
@@ -150,15 +152,22 @@ EXPORT ssize_t AMediaCodec_dequeueOutputBuffer(AMediaCodec *codec, AMediaCodecBu
         if (index != AMEDIACODEC_INFO_TRY_AGAIN_LATER)
             return index;
         if (!is_fed(codec))
+        {
+            LOG("Nothing to wait for after a flush");
             /* What the system answers to a wait ended by a flush */
             return AMEDIA_ERROR_UNKNOWN;
+        }
     }
 }
 
-/* Called when libVLC opens this library. The functions exist since Android 6, the oldest version of the application */
+/*
+ * Called when libVLC opens this library. The functions exist since Android 6, the oldest version of the application.
+ * Without the system library this one can't be opened either, see Android.mk: libVLC then uses its other decoder
+ */
 __attribute__((constructor))
 static void find_functions(void)
 {
+    LOG("Opened by libVLC");
     library = dlopen("libmediandk.so", RTLD_NOW);
     if (library == NULL)
         return;

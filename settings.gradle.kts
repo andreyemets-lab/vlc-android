@@ -23,6 +23,7 @@ include(":libvlcjni:libvlc", ":medialibrary")
 include(
     ":application:tools",
     ":application:iptv",
+    ":application:decoder",
     ":application:resources",
     ":application:mediadb",
     ":application:app",

@@ -19,6 +19,7 @@ static media_status_t (*queue)(AMediaCodec *, size_t, off_t, size_t, uint64_t, u
 static media_status_t (*flush)(AMediaCodec *);
 static AMediaCodec *const codec = (AMediaCodec *) 0x1000;
 static AMediaCodecBufferInfo info;
+static int *messages;
 static int failures;
 
 static double seconds(void)
@@ -92,6 +93,7 @@ static void *out_thread(void *data)
 
 static void change_channels(int count)
 {
+    int before = *messages;
     pthread_t thread;
     pthread_create(&thread, NULL, out_thread, NULL);
     unsigned seed = 2;
@@ -128,7 +130,7 @@ static void change_channels(int count)
             exit(1);
         }
     }
-    printf("%d changes\n", i);
+    printf("%d changes, %d times a flush came just before a wait\n", i, *messages - before);
     check("the threads never wait for each other", i == count);
     check("libVLC never gives up decoding", !b_aborted);
     pthread_mutex_lock(&lock);
@@ -150,6 +152,7 @@ int main(int count, char **arguments)
     *(void **) &dequeue = dlsym(library, "AMediaCodec_dequeueOutputBuffer");
     *(void **) &queue = dlsym(library, "AMediaCodec_queueInputBuffer");
     *(void **) &flush = dlsym(library, "AMediaCodec_flush");
+    messages = dlsym(library, "logged_messages");
     int32_t (*get)(AMediaFormat *, const char *, int32_t *);
     *(void **) &get = dlsym(library, "AMediaFormat_getInt32");
     int32_t value = 0;

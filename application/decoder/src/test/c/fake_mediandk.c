@@ -3,6 +3,7 @@
 #include <pthread.h>
 #include <time.h>
 
+#include <android/log.h>
 #include <media/NdkMediaCodec.h>
 
 #define DECODING_TIME 350000 /* microseconds */
@@ -66,6 +67,13 @@ ssize_t AMediaCodec_dequeueOutputBuffer(AMediaCodec *codec, AMediaCodecBufferInf
     }
     pthread_mutex_unlock(&lock);
     return index;
+}
+
+int logged_messages;
+int __android_log_write(int priority, const char *tag, const char *message)
+{
+    (void) priority; (void) tag; (void) message;
+    return ++logged_messages;
 }
 
 media_status_t AMediaCodec_stop(AMediaCodec *codec) { return AMediaCodec_flush(codec); }

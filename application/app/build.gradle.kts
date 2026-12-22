@@ -144,9 +144,13 @@ android {
 
 // libVLC gives its own name in its old HTTP client, which takes over when the main one can't open an address, and in
 // its RTSP one. There is no option for them, so it's replaced in the library: see tvfork.http.UserAgent
+//
+// It opens its video decoder with application/decoder too, which removes a deadlock
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("NativeLibs") }.configureEach {
     doLast {
         val userAgent = "Player/1.0"
+        val systemDecoder = "\u0000libmediandk.so\u0000"
+        val decoder = "\u0000libtvcodec.so\u0000"
         outputs.files.asFileTree.matching { include("**/libvlc.so") }.forEach { library ->
             val content = String(library.readBytes(), Charsets.ISO_8859_1)
             // The size can't change, and both names can share the same end in the library
@@ -154,12 +158,17 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("NativeLibs") }
                 check(it.value.length > userAgent.length) { "There is no room for the user agent in $library" }
                 userAgent.padEnd(it.value.length, '\u0000')
             }
-            if (renamed != content) library.writeBytes(renamed.toByteArray(Charsets.ISO_8859_1))
+            // The first ones are the libraries needed by libVLC, the last one is the library opened by its decoder
+            val position = renamed.lastIndexOf(systemDecoder)
+            check(position >= 0 || decoder in renamed) { "The decoder isn't found in $library" }
+            val result = if (position < 0) renamed else renamed.replaceRange(position, position + systemDecoder.length, decoder.padEnd(systemDecoder.length, '\u0000'))
+            if (result != content) library.writeBytes(result.toByteArray(Charsets.ISO_8859_1))
         }
     }
 }
 
 dependencies {
+    implementation(project(":application:decoder"))
     implementation(project(":application:vlc-android"))
     implementation(project(":application:television"))
     implementation(project(":application:remote-access-server"))

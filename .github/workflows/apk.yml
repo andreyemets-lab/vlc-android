@@ -60,7 +60,9 @@ jobs:
           ./buildsystem/compile-remoteaccess.sh --download
 
       - name: Unit tests
-        run: ./gradlew :application:iptv:testDebugUnitTest --console=plain
+        run: |
+          application/decoder/src/test/c/run.sh
+          ./gradlew :application:iptv:testDebugUnitTest --console=plain
 
       - name: Build
         run: ./gradlew :application:app:assembleRelease -PtvApk --console=plain
@@ -77,6 +79,7 @@ jobs:
           for abi in armeabi-v7a arm64-v8a; do
             unzip -p out/*.apk "lib/$abi/libvlc.so" > libvlc.so
             grep -aq "Player/1.0" libvlc.so && ! grep -aqE "LibVLC/[0-9]" libvlc.so || { echo "::error::libVLC still has its own name for $abi"; exit 1; }
+            grep -aq "libtvcodec.so" libvlc.so && unzip -l out/*.apk "lib/$abi/libtvcodec.so" || { echo "::error::libVLC doesn't use application/decoder for $abi"; exit 1; }
           done
           rm libvlc.so
           ls -lh out

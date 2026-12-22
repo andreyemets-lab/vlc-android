@@ -183,7 +183,9 @@ def save_log(name):
     for m in re.finditer(r"FATAL EXCEPTION.*?(?=\n\S+ \S+ +\d+ +\d+ [^E])", text, re.S):
         if PKG in m.group(0): fatal.append(m.group(0)); check("no crash in " + name, False, m.group(0)[:5000])
     if "ANR in " + PKG in text: check("no freeze in " + name, False); save_freezes(name)
+    for m in re.findall(r" I TvDecoder: (.*)", text): decoder[m.strip()] = decoder.get(m.strip(), 0) + 1
 known = set()
+decoder = {}
 
 def save_freezes(name):
     """What each thread was doing when the application has frozen"""
@@ -738,5 +740,8 @@ chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 for f in steps + [stress]:
     if f.__name__ in chosen or not chosen and f != stress: f()
 check("no crash at all", not fatal)
+# See application/decoder: how many times libVLC would have been blocked
+log("decoder", decoder)
+if not chosen or {"play", "stress"} & set(chosen): check("libVLC opens its decoder with application/decoder", "Opened by libVLC" in decoder, decoder)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
