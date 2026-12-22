@@ -304,6 +304,8 @@ def without_files():
     for i in range(6):
         shot("after-no-access"); t = texts(); log(top(), "|", focused(), "|", t)
         if any("Каналів ще немає" in x for x in t): break
+        # The first button of the next page would ask for the permission again
+        if "Наступний" in t and "Наступний" not in (focused() or ""): key("DPAD_DOWN", wait=1.5)
         key("DPAD_CENTER", wait=5)
     check("the channels are shown without any permission", any("Каналів ще немає" in x for x in t), t)
     log([l.strip() for l in sh(f"dumpsys package {PKG}").splitlines() if re.search(r"(STORAGE|MEDIA|NOTIFICATIONS).*granted=", l)])
