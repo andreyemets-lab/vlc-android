@@ -25,6 +25,7 @@ import org.videolan.vlc.gui.dialogs.VideoTracksDialog
 import org.videolan.vlc.gui.dialogs.adapters.VlcTrack
 import org.videolan.vlc.repository.EqualizerRepository
 import org.videolan.vlc.repository.SlaveRepository
+import tvfork.iptv.IptvPlayer
 import kotlin.math.absoluteValue
 
 class PlayerController(val context: Context) : IVLCVout.Callback, MediaPlayer.EventListener, CoroutineScope {
@@ -260,6 +261,7 @@ class PlayerController(val context: Context) : IVLCVout.Callback, MediaPlayer.Ev
     internal fun updateCurrentMeta(id: Int, mw: MediaWrapper?): Boolean {
         if (id == IMedia.Meta.Publisher) return false
         mw?.updateMeta(mediaplayer)
+        mw?.let { IptvPlayer.restoreName(it) }
         return id != IMedia.Meta.NowPlaying || mw?.nowPlaying !== null
     }
 

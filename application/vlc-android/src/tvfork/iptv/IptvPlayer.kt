@@ -210,6 +210,16 @@ object IptvPlayer {
         return channel?.options.orEmpty()
     }
 
+    /**
+     * libVLC names a stream after the end of its address, with its parameters: neither readable, nor
+     * always meant to be seen. The channels keep the name that they have in their list.
+     */
+    fun restoreName(media: MediaWrapper) {
+        val name = queuedChannels[media.uri.toString()]?.name ?: return
+        media.title = name
+        media.setDisplayTitle(name)
+    }
+
     /** The media opened last is playing */
     @MainThread
     fun onPlaying() = history.playing(SystemClock.elapsedRealtime())

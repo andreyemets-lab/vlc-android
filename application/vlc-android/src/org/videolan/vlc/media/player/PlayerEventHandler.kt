@@ -196,6 +196,7 @@ class PlayerEventHandler(
 
     fun refreshTrackMeta(mw: MediaWrapper) {
         mw.updateMeta(player.mediaplayer)
+        IptvPlayer.restoreName(mw)
         service.onMediaListChanged()
         service.showNotification()
     }

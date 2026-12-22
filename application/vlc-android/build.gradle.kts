@@ -158,7 +158,8 @@ android {
     buildTypes {
         getByName("release") {
             proguardFile("proguard.cfg")
-            buildConfigField("boolean", "BETA", isBeta())
+            // The beta versions write the addresses that they play in the system log: they hold the passwords of the IPTV providers
+            buildConfigField("boolean", "BETA", "false")
             resValue("string", "benchmark_package_name", "org.videolan.vlcbenchmark")
         }
         getByName("debug") {

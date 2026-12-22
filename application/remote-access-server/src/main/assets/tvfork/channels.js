@@ -9,6 +9,8 @@
     const LOADING_DELAY = 1000;
     // The current programmes change, even if the channels don't
     const PROGRAMS_DELAY = 5 * 60000;
+    // The TV is asked to update its lists when the page is opened, then from time to time
+    const UPDATE_DELAY = 60 * 60000;
     const TIMEOUT = 10000;
     const PROBLEM_DURATION = 7000;
 
@@ -25,6 +27,7 @@
 
     let data = { version: null, loading: true, failed: [], groups: [], channels: [] };
     let loadedAt = 0;
+    let updatedAt = 0;
     // The group stays selected when coming back from another page
     let group = history.state && history.state.group || 'all';
     let playing = null;
@@ -34,7 +37,7 @@
     let problemTimer = 0;
 
     // Neither the case nor the accents matter
-    const simplify = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const simplify = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 
     function add(parent, tag, className, text) {
         const child = document.createElement(tag);
@@ -71,21 +74,25 @@
 
     // --- Channels ---------------------------------------------------------------------------
 
-    /** Channels of the selected group, with the same numbers as on the TV */
+    /** Channels of the selected group, with the same numbers as on the TV. The closest ones to the searched text come first */
     function selectChannels() {
-        const words = simplify(search.value).split(/\s+/).filter(Boolean);
+        const query = simplify(search.value);
+        const words = query.split(' ');
+        const results = [[], [], [], []];
         const known = new Set();
         let number = 0;
-        found = [];
         for (const channel of data.channels) {
             if (group === 'favorites') {
                 if (!channel.favorite || known.has(channel.id)) continue;
                 known.add(channel.id);
             } else if (group !== 'all' && data.groups[channel.group].key !== group) continue;
             number++;
-            if (words.length === 1 && words[0] === String(number)) found.unshift({ channel, number });
-            else if (words.every(word => channel.search.includes(word))) found.push({ channel, number });
+            if (query === String(number)) results[0].push({ channel, number });
+            else if (channel.search.startsWith(query)) results[1].push({ channel, number });
+            else if (channel.search.includes(query)) results[2].push({ channel, number });
+            else if (words.every(word => channel.search.includes(word))) results[3].push({ channel, number });
         }
+        found = results.flat();
         list.style.setProperty('--digits', String(number).length);
     }
 
@@ -191,7 +198,9 @@
     // --- TV ---------------------------------------------------------------------------------
 
     async function readChannels() {
-        const answer = await request('/iptv/channels');
+        const isOld = Date.now() - updatedAt > UPDATE_DELAY;
+        const answer = await request('/iptv/channels' + (isOld ? '?update=1' : ''));
+        if (isOld) updatedAt = Date.now();
         // Nothing to choose: add a list first
         if (answer.lists === 0) return location.replace('/iptv/lists');
         for (const channel of answer.channels) channel.search = simplify(channel.name);

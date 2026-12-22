@@ -8,12 +8,14 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.support.v4.media.session.PlaybackStateCompat
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.getSystemService
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -73,9 +75,10 @@ class AutoShowActivity : AppCompatActivity() {
     private fun start() {
         val location = intent.getStringExtra(EXTRA_LOCATION)
         messageView.text = intent.getStringExtra(EXTRA_TITLE) ?: getString(R.string.tvfork_autoshow_starting)
-        if (location != null) turnScreenOn()
         starting?.cancel()
         starting = lifecycleScope.launch {
+            // The phone can choose a channel while the TV is in standby
+            if (location != null) turnScreenOn()
             if (play(location)) delay(PLAYER_OPENING_DELAY)
             else startActivity(Intent(this@AutoShowActivity, StartActivity::class.java))
             finish()
@@ -83,9 +86,19 @@ class AutoShowActivity : AppCompatActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun turnScreenOn() {
+    private suspend fun turnScreenOn() {
+        val manager = getSystemService<PowerManager>() ?: return
+        if (manager.isInteractive) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) setTurnScreenOn(true)
         else window.addFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        // The video would be stopped if it was started before
+        withTimeoutOrNull(SCREEN_TIMEOUT) { while (!manager.isInteractive) delay(100L) }
+        delay(HOME_SCREEN_DELAY)
+        // The TV has shown its home screen above this one
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            startActivity(Intent(this, AutoShowActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            withTimeoutOrNull(SCREEN_TIMEOUT) { while (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) delay(100L) }
+        }
     }
 
     /**
@@ -132,5 +145,7 @@ class AutoShowActivity : AppCompatActivity() {
         private const val NETWORK_TIMEOUT = 60_000L
         private const val SERVICE_TIMEOUT = 10_000L
         private const val PLAYER_OPENING_DELAY = 5_000L
+        private const val SCREEN_TIMEOUT = 5_000L
+        private const val HOME_SCREEN_DELAY = 1_500L
     }
 }

@@ -76,8 +76,9 @@ internal fun Route.channelsRouting(appContext: Context) {
     val repository by lazy { IptvRepository.getInstance(appContext) }
 
     get("/iptv/channels") {
-        // Only reads the lists again if they are too old
-        repository.refresh()
+        // Reads the lists again only if they are too old or if one of them has failed. The phone doesn't ask it each
+        // time: it asks for the channels as soon as they change, and reading them again changes them
+        if ("update" in call.request.queryParameters) repository.refresh()
         val version = repository.version()
         val state = repository.state.value
         val channels = phoneChannelsOf(state.channels)
