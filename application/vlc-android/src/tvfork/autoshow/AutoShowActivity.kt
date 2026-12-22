@@ -32,6 +32,7 @@ import org.videolan.tools.KEY_CURRENT_MEDIA_RESUME
 import org.videolan.tools.Settings
 import org.videolan.tools.VIDEO_PAUSED
 import org.videolan.tools.getContextWithLocale
+import org.videolan.tools.isAppStarted
 import org.videolan.tools.putSingle
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
@@ -88,6 +89,8 @@ class AutoShowActivity : AppCompatActivity() {
         starting = lifecycleScope.launch {
             // The phone can choose a channel while the TV is in standby
             if (location != null) turnScreenOn()
+            // This screen isn't visible yet: VLC would only play the sound of the video
+            withTimeoutOrNull(SCREEN_TIMEOUT) { while (!isAppStarted()) delay(50L) }
             val isPlayed = play(location)
             Journal.add(if (isPlayed) "Auto-show: the player has been asked to play" else "Auto-show: there is nothing to play")
             if (isPlayed) delay(PLAYER_OPENING_DELAY)

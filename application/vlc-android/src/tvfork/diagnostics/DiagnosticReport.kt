@@ -54,8 +54,8 @@ object DiagnosticReport {
         "AAC" to "audio/mp4a-latm", "MP2" to "audio/mpeg-L2", "AC-3" to "audio/ac3", "E-AC-3" to "audio/eac3"
     )
 
-    /** Date, time, process, thread, level and tag */
-    private val logLine = Regex("""^\S+ \S+ +\d+ +\d+ ([A-Z]) (.*?) *: .*""")
+    /** Date, time, process, thread, level, tag and message */
+    private val logLine = Regex("""^\S+ \S+ +\d+ +\d+ ([A-Z]) (.*?) *: (.*)""")
 
     /** It takes a moment: the log is read by another program */
     suspend fun create(context: Context): String {
@@ -211,11 +211,23 @@ object DiagnosticReport {
 
     /** The warnings of the application and of libVLC, and everything that this fork tells */
     private fun StringBuilder.log() {
-        readLog("-b", "main").filter { text ->
-            val (level, tag) = logLine.matchEntire(text)?.destructured ?: return@filter false
+        val lines = ArrayList<String>()
+        var last = ""
+        var repetitions = 0
+        readLog("-b", "main").forEach { text ->
+            val (level, tag, message) = logLine.matchEntire(text)?.destructured ?: return@forEach
             // The journal is already there
-            (level in "WEF" || tag.startsWith("TV/") || tag == "TvDecoder") && tag != "TV/Journal"
-        }.takeLast(LOG_LINES).forEach { line(it) }
+            if ((level !in "WEF" && !tag.startsWith("TV/") && tag != "TvDecoder") || tag == "TV/Journal") return@forEach
+            if (tag + message == last) {
+                repetitions++
+                return@forEach
+            }
+            if (repetitions > 0) lines.add("  (again $repetitions times)")
+            repetitions = 0
+            last = tag + message
+            lines.add(text)
+        }
+        lines.takeLast(LOG_LINES).forEach { line(it) }
     }
 
     /** Android only gives the messages of this application */

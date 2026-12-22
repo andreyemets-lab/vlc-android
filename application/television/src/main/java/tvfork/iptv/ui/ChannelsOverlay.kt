@@ -29,6 +29,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.videolan.television.ui.compose.theme.VlcTVTheme
+import org.videolan.television.util.EventThrottler
 import tvfork.iptv.IptvChannel
 import tvfork.iptv.IptvPlayer
 import tvfork.iptv.IptvRepository
@@ -50,6 +51,9 @@ class ChannelsOverlay private constructor(private val player: ComponentActivity)
 
     private val repository = IptvRepository.getInstance(player)
     private var hiding: Job? = null
+
+    /** As in the other screens: a slow TV can't follow a key which stays pressed */
+    private val throttler = EventThrottler(100L)
 
     /** The key which has opened the list can still be pressed */
     private var isOpeningKeyReleased = false
@@ -84,7 +88,8 @@ class ChannelsOverlay private constructor(private val player: ComponentActivity)
             if (event.action == KeyEvent.ACTION_DOWN) dismiss()
             return !isForPlayer || player.dispatchKeyEvent(event)
         }
-        return super.dispatchKeyEvent(event)
+        val isArrow = event.keyCode in KeyEvent.KEYCODE_DPAD_UP..KeyEvent.KEYCODE_DPAD_RIGHT
+        return isArrow && event.action == KeyEvent.ACTION_DOWN && throttler.throttleEvent() || super.dispatchKeyEvent(event)
     }
 
     private fun hideLater() {

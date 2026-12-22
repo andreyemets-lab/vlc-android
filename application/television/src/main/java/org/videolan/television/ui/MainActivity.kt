@@ -51,6 +51,7 @@ import org.videolan.vlc.gui.dialogs.UpdateDialog
 import org.videolan.vlc.reloadLibrary
 import org.videolan.vlc.util.AutoUpdate
 import org.videolan.vlc.util.Util
+import tvfork.files.FirstScan
 
 
 @AndroidEntryPoint
@@ -83,6 +84,11 @@ class MainActivity : DefaultTvActivity() {
                 updateDialog.show(supportFragmentManager, "fragment_update")
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        FirstScan.startIfAllowed(this)
     }
 
     @Deprecated("Deprecated in Java")

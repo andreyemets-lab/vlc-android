@@ -868,7 +868,7 @@ def loop():
     log(sh(f"am start -a android.intent.action.VIEW -d file:///sdcard/Movies/loop.mp4 -t video/mp4 {PKG}").strip()); time.sleep(6); shot("file"); log(top(), session())
     key("HOME", wait=2); sh("cmd media_session dispatch stop"); time.sleep(20)
     key("SLEEP", wait=5); key("WAKEUP", wait=8); shot("file-after-wake"); log(top(), session())
-    check("the last video plays after the standby", playing()[0], (top(), session()))
+    check("the last video plays after the standby", playing()[0] and "VideoPlayerActivity" in top(), (top(), session()))
     time.sleep(16); a = playing(); shot("file-loop"); log(a)
     check("and plays again after its end", a[0] and "VideoPlayerActivity" in top(), (top(), a))
 
