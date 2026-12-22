@@ -110,6 +110,7 @@ def make_media():
              f'#EXTINF:-1 group-title="Новини",Новини без програми', f"{root}/one.ts?copy=1"]
     for i in range(4, 40): lines += [f'#EXTINF:-1 group-title="{"Кіно" if i % 2 else "Спорт"}",Канал {i}', f"{root}/two.ts?n={i}"]
     open(os.path.join(MEDIA, "list.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(MEDIA, "list2.m3u"), "w", encoding="utf-8").write(f'#EXTM3U\n#EXTINF:-1 group-title="Додатковий",Канал другого списку\n{root}/two.ts?second\n')
     now = datetime.datetime.now(datetime.timezone.utc)
     f = lambda m: (now + datetime.timedelta(minutes=m)).strftime("%Y%m%d%H%M%S +0000")
     epg = "<?xml version='1.0' encoding='UTF-8'?><!DOCTYPE tv SYSTEM 'xmltv.dtd'><tv>"
@@ -170,15 +171,17 @@ TABS = ["Канали", "Відео", "Аудіо", "Огляд", "Списки 
 def tabs_shown(ns=None): return "Підключити телефон" in texts(ns)
 
 def focused_tab():
-    f = (focused() or "").split(" | ")[-1]
-    return f if f in TABS else None
+    """The main tabs have an icon, the ones below them don't"""
+    f = (focused() or "").split(" | ")
+    return f[1] if len(f) == 2 and f[0] == "Очистити" and f[1] in TABS else None
 
 def open_tab(name):
     """Goes to a tab with the remote"""
-    for _ in range(3):
+    for i in range(5):
         f = focused_tab()
         if f: break
-        key("BACK", wait=1.5)
+        # Back shows the tabs, up goes from the tabs of the second line to the ones of the first line
+        key("DPAD_UP" if tabs_shown() else "BACK", wait=1.5)
     if not f: log("not on the tabs:", focused(), texts()[:8]); return False
     d = TABS.index(name) - TABS.index(f)
     for _ in range(abs(d)): key("DPAD_RIGHT" if d > 0 else "DPAD_LEFT", wait=0.9)
@@ -220,8 +223,9 @@ def pairing():
     log("qr", url); shot("qr-ready"); log(texts())
     if not check("the QR code is readable", bool(url)): return None
     u = urllib.parse.urlparse(url)
-    run("adb", "forward", "tcp:18443", f"tcp:{u.port}")
-    base = "https://127.0.0.1:18443"
+    # The same port, as the server reads it from the address
+    run("adb", "forward", f"tcp:{u.port}", f"tcp:{u.port}")
+    base = f"https://127.0.0.1:{u.port}"
     phone = Phone()
     for name, options in (("like a browser", ()), ("http/1.1", ("--http1.1",)), ("without negotiation", ("--no-alpn",)), ("tls 1.2", ("--tls-max", "1.2"))):
         s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
@@ -242,24 +246,33 @@ def pairing():
 @step
 def typed_address():
     """The address can be typed on the TV too"""
-    if any("Перший канал" in x for x in texts()): 
-        log("already there"); return
-    if not any("Ввести адресу" in x for x in texts()): log("no button", top(), texts()); return
-    for _ in range(4):
-        if "Ввести адресу" in (focused() or ""): break
-        key("DPAD_DOWN" if tabs_shown() else "DPAD_RIGHT", wait=1)
-    key("DPAD_CENTER", wait=2); shot("sources-dialog"); log(focused(), texts())
-    sh("input text http://10.0.2.2:8000/list.m3u"); time.sleep(1); shot("typed"); log(focused(), texts())
+    open_tab("Канали"); key("DPAD_DOWN", wait=1.5); log("focus", focused())
+    for _ in range(25):
+        if "Списки каналів" in (focused() or ""): break
+        key("DPAD_LEFT" if " " in (focused() or "") and "канал" in (focused() or "") else "DPAD_DOWN", wait=0.4)
+    log("focus", focused()); key("DPAD_CENTER", wait=2); shot("sources-dialog"); log(focused(), texts())
+    key("DPAD_DOWN", wait=2); shot("address-field"); log(focused(), sh("dumpsys input_method | grep -E 'mInputShown|mServedView'").strip())
+    sh("input text http://10.0.2.2:8000/list2.m3u"); time.sleep(1); shot("address-typed")
+    key("ENTER", wait=1); log("next", focused()); key("ENTER", wait=1); log("next", focused())
+    sh("input text Second"); key("ENTER", wait=1.5); shot("name-typed"); log("done", focused())
+    for _ in range(6):
+        f = focused() or ""
+        if f.strip() in ("Додати", "ДОДАТИ"): break
+        key("DPAD_RIGHT" if "касувати" in f.lower() else "DPAD_DOWN", wait=1)
+    log("focus", focused()); shot("add-button"); key("DPAD_CENTER", wait=3); shot("after-add"); t = texts(); log(t)
+    check("the typed list is added", any("Додатковий" in x for x in t), t)
 
 @step
 def channels():
     t = wait_text("Перший канал", 30); shot("channels"); log(t)
+    log("focus after the phone", focused(), "tabs shown", tabs_shown())
     if not check("the channels are shown", bool(t)): return
     check("the groups are shown", all(any(g == x for x in t) for g in ("Усі канали", "Загальні", "Новини", "Кіно", "Спорт")), t)
     t = wait_text("Ранкові новини", 15); check("the current programme is shown", bool(t)); check("the next programme is shown", any("Документальний фільм" in x for x in t or []))
-    log("focus", focused())
-    key("DPAD_DOWN", wait=1.2); log("focus", focused()); shot("groups-focus")
+    f = focused(); check("the first channel gets the focus", "Перший канал" in (f or ""), f)
+    key("DPAD_LEFT", wait=1.2); f = focused(); check("left goes to the selected group", "Усі канали" in (f or ""), f); shot("groups-focus")
     key("DPAD_DOWN", wait=1.2); log("focus", focused()); key("DPAD_CENTER", wait=1.5); shot("group-selected"); t = texts(); log(t)
+    check("the group has its channels only", any("Другий канал" in x for x in t) and not any("Канал 4" == x for x in t), t)
     key("DPAD_RIGHT", wait=1.5); f = focused(); log("focus", f); shot("channel-focus")
     check("right goes to the channels", bool(f) and "канал" in f.lower(), f)
 
@@ -351,10 +364,22 @@ def loop():
     time.sleep(16); a = playing(); shot("file-loop"); log(a)
     check("and plays again after its end", a[0] and "VideoPlayerActivity" in top(), (top(), a))
 
+@step
+def without_animations():
+    """Many people disable the animations on a slow TV"""
+    sh("settings put global animator_duration_scale 0"); sh(f"am force-stop {PKG}")
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(8)
+    ok = open_tab("Канали"); key("DPAD_DOWN", wait=1.5); a, shown = focused(), tabs_shown(); log("content focus", a, "tabs shown", shown)
+    for i in range(12):
+        key("DPAD_UP", wait=1); f, shown = focused_tab(), tabs_shown(); log("  up", i + 1, f or focused(), "tabs shown", shown)
+        if f: break
+    shot("without-animations"); check("up returns to the tabs without animations", ok and f == "Канали" and shown, (ok, f, shown))
+    sh("settings put global animator_duration_scale 1")
+
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-for f in (install, first_launch, pairing, typed_address, channels, play, favorite, tabs, settings, wake_up, reboot, loop): f()
+for f in (install, first_launch, pairing, channels, play, favorite, tabs, typed_address, settings, wake_up, reboot, loop, without_animations): f()
 check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
