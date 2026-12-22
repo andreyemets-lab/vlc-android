@@ -252,13 +252,25 @@ def open_tab(name):
     for _ in range(abs(d)): key("DPAD_RIGHT" if d > 0 else "DPAD_LEFT", wait=0.9)
     return focused_tab() == name
 
+version = 0
+def speak_ukrainian():
+    """Android 13 has a language for each application, the older ones only have the one of the system"""
+    if version >= 33: log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip()); return
+    log("user", sh("id -u").strip()); sh("setprop persist.sys.locale uk-UA; setprop ctl.restart zygote"); time.sleep(25)
+    for _ in range(60):
+        if "package:" in sh("pm path android") and "Error" not in sh("dumpsys activity activities | head -5") and "launcher" in top().lower(): break
+        time.sleep(3)
+    time.sleep(15); log("locale", sh("getprop persist.sys.locale").strip(), top())
+
 @step
 def install():
+    global version
+    version = int(sh("getprop ro.build.version.sdk").strip() or 0)
     log(run("adb", "install", "-g", "-r", APK, timeout=300).strip())
     check("installed", PKG in sh("pm list packages " + PKG))
     log("processor", sh("getprop ro.product.cpu.abilist").strip(), "version", re.findall(r"primaryCpuAbi=(\S+)", sh("dumpsys package " + PKG))[:1], "Android", sh("getprop ro.build.version.release").strip())
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
-    log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip())
+    speak_ukrainian()
     sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c")
 
 @step
@@ -525,7 +537,9 @@ def phone_channels():
         page.click("#groups button:has-text('Перевірка')"); page.wait_for_timeout(300); photo("group"); tap("Вкладений канал"); expect("a channel of a group", "Вкладений канал", 20); time.sleep(8); key("CHANNEL_DOWN", wait=6); key("0", wait=1); expect("the remote stays in this group", "Вкладений канал", 12)
         page.click("#groups button:has-text('Усі канали')")
         key("HOME", wait=4); log("home", top(), session()); before = top()
-        tap("Канал 15"); page.wait_for_timeout(1500); photo("needs-the-player"); check("without the permission the phone tells what to do", "Відкрийте «Мій плеєр»" in page.inner_text("#problem"), page.inner_text("body")[-300:]); check("and nothing opens", top() == before, top())
+        # Before Android 10 no permission is needed
+        if version >= 29:
+            tap("Канал 15"); page.wait_for_timeout(1500); photo("needs-the-player"); check("without the permission the phone tells what to do", "Відкрийте «Мій плеєр»" in page.inner_text("#problem"), page.inner_text("body")[-300:]); check("and nothing opens", top() == before, top())
         sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow"); page.wait_for_timeout(1000)
         tap("Канал 16"); time.sleep(1.2); shot("from-home"); expect("with it the channel opens over the home screen", "Канал 16", 20); check("in the video player", "VideoPlayerActivity" in top(), top()); time.sleep(3); shot("from-home-playing")
         key("CHANNEL_UP", wait=1); expect("with its neighbours", "Канал 17"); time.sleep(6)
@@ -674,7 +688,9 @@ def settings():
         key("DPAD_DOWN" if i else "DPAD_RIGHT", wait=0.4)
     shot("autoshow-setting"); check("the setting is reachable with the remote", found, focused())
     if not found: return
-    key("DPAD_CENTER", wait=2.5); shot("autoshow-permission"); t = texts(); log(t); check("the permission is explained", any("Потрібен дозвіл" in x for x in t), t)
+    key("DPAD_CENTER", wait=2.5); shot("autoshow-permission"); t = texts(); log(t)
+    if version < 29: check("no permission is needed", PKG in top() and not any("Потрібен дозвіл" in x for x in t), t); check("the service is running", "AutoShowService" in sh(f"dumpsys activity services {PKG}")); return
+    check("the permission is explained", any("Потрібен дозвіл" in x for x in t), t)
     log("focus", focused()); key("DPAD_CENTER", wait=4); shot("overlay-settings"); log(top(), focused(), texts()[:15])
     check("the screen of the permission opens", PKG not in top(), top())
     for i in range(12):
