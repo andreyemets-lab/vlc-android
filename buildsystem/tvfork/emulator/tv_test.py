@@ -269,12 +269,26 @@ def speak_ukrainian():
 def install():
     global version
     version = int(sh("getprop ro.build.version.sdk").strip() or 0)
-    speak_ukrainian()
+    if "uk" not in sh("settings get system system_locales"): speak_ukrainian()
     log(run("adb", "install", "-g", "-r", APK, timeout=300).strip())
     check("installed", PKG in sh("pm list packages " + PKG))
     log("processor", sh("getprop ro.product.cpu.abilist").strip(), "version", re.findall(r"primaryCpuAbi=(\S+)", sh("dumpsys package " + PKG))[:1], "Android", sh("getprop ro.build.version.release").strip())
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c")
+
+@step
+def permissions():
+    """What a person sees the first time, without any permission given beforehand. Only on demand, before the other steps"""
+    global version
+    version = int(sh("getprop ro.build.version.sdk").strip() or 0)
+    speak_ukrainian(); log(run("adb", "install", "-r", APK, timeout=300).strip()); key("HOME", wait=2)
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10)
+    for i in range(8):
+        shot("first-time"); t = texts(); log(top(), "|", focused(), "|", t)
+        if any("Каналів ще немає" in x for x in t): break
+        key("DPAD_CENTER", wait=6)
+    check("the channels are shown at the end", any("Каналів ще немає" in x for x in t), t)
+    run("adb", "uninstall", PKG)
 
 @step
 def first_launch():
@@ -794,8 +808,8 @@ log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
 steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
-for f in steps + [stress]:
-    if f.__name__ in chosen or not chosen and f != stress: f()
+for f in [permissions] + steps + [stress]:
+    if f.__name__ in chosen or not chosen and f in steps: f()
 check("no crash at all", not fatal)
 # See application/decoder: how many times libVLC would have been blocked
 log("decoder", decoder)
