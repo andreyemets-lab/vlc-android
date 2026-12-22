@@ -56,7 +56,8 @@ jobs:
             :application:iptv:testDebugUnitTest \
             :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*' \
             :application:vlc-android:testDebugUnitTest --tests '*QueueNavigatorTest' 2>&1 | tee unit.log | tail -60 \
-            || { grep -E "^e: |FAILED|went wrong|Exception|Error|expected" -A2 unit.log | head -40 | sed 's/^/::error::/'; exit 1; }
+            || { grep -E "^e: |FAILED|went wrong" -A6 unit.log | grep -vE "UP-TO-DATE|SKIPPED|FROM-CACHE" | head -80 \
+              | python3 -c "import sys; print('::error::' + sys.stdin.read()[:8000].replace('%', '%25').replace(chr(10), '%0A'))"; exit 1; }
 
   test:
     runs-on: ubuntu-latest
