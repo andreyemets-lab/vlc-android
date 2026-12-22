@@ -705,8 +705,12 @@ def phone_browser():
 def favorite():
     check("the channel is reached", select_channel("Загальні", 2), focused())
     for _ in range(4):
-        # The simulated press is sometimes a little too short
-        sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(2)
+        # The simulated press is sometimes a little too short, and has no length at all on the old versions
+        if version >= 30: sh("input keyevent --longpress KEYCODE_DPAD_CENTER")
+        else:
+            log(run("adb", "emu", "event", "send", "EV_KEY:232:1", "EV_SYN:0:0").strip()); time.sleep(0.9)
+            log(run("adb", "emu", "event", "send", "EV_KEY:232:0", "EV_SYN:0:0").strip())
+        time.sleep(2)
         if "VideoPlayerActivity" not in top(): break
         key("BACK", wait=2.5)
     shot("favorite"); t = texts(); log(top(), t)
