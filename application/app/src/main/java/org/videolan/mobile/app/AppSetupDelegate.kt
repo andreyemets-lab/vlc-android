@@ -64,6 +64,8 @@ import org.videolan.vlc.util.VersionMigration
 import org.videolan.vlc.widget.MiniPlayerAppWidgetProvider
 import tvfork.autoshow.AutoShow
 import tvfork.diagnostics.Journal
+import tvfork.iptv.ChannelKeys
+import tvfork.iptv.ui.ChannelsOverlay
 import java.io.File
 import java.io.IOException
 
@@ -117,6 +119,7 @@ class AppSetupDelegate : AppDelegate,
         if (settings.getBoolean(KEY_ENABLE_REMOTE_ACCESS, false))
             startRemoteAccess()
         AutoShow.startService(this)
+        ChannelKeys.channelList = { player -> ChannelsOverlay.show(player) }
 
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityResumed(activity: Activity) {

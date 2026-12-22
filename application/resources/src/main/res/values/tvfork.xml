@@ -21,11 +21,14 @@
     <string name="tvfork_invalid_address">The address must start with http:// or https://</string>
     <string name="tvfork_lists_failed">Unable to read: %1$s</string>
     <string name="tvfork_next_program">%1$s next: %2$s</string>
+    <string name="tvfork_no_programs">No guide for this channel</string>
+    <string name="tvfork_on_the_screen">On the screen now</string>
     <string name="tvfork_channel_not_responding">The channel isn’t responding, trying again</string>
 
     <!-- Remote -->
     <string name="tvfork_no_such_channel">There is no such channel</string>
     <string name="tvfork_no_previous_channel">There is no previous channel yet</string>
+    <string name="tvfork_list_hint">▲ Channel list</string>
 
     <!-- Playback when the TV is turned on -->
     <string name="tvfork_autoshow_header">When the TV is turned on</string>

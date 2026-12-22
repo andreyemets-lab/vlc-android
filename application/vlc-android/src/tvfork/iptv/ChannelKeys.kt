@@ -16,10 +16,14 @@ import org.videolan.vlc.gui.video.VideoPlayerActivity
  * Keys of the remote which change the channel in the video player, even while it's loading:
  * - channel up and down, or right and left when there is nowhere to seek;
  * - the digits: they type the number of a channel;
- * - 0 alone, last channel or a long press on OK: back to the channel watched before.
+ * - 0 alone, last channel or a long press on OK: back to the channel watched before;
+ * - up or guide: the list of the channels over the video.
  */
 @MainThread
 object ChannelKeys {
+
+    /** Shows the channels over the video. It's written with Compose, which this module doesn't have */
+    var channelList: ((VideoPlayerActivity) -> Unit)? = null
 
     /** Another digit is expected during this time */
     private const val TYPING_DELAY = 2_000L
@@ -44,7 +48,10 @@ object ChannelKeys {
             isTyping && isConfirmation(event.keyCode) -> openNumber(activity, service)
             event.keyCode == KeyEvent.KEYCODE_CHANNEL_UP -> return move(activity, service, current, 1)
             event.keyCode == KeyEvent.KEYCODE_CHANNEL_DOWN -> return move(activity, service, current, -1)
+            event.keyCode == KeyEvent.KEYCODE_GUIDE -> if (isFirst) showList(activity)
             !freeKeys -> return false
+            // With Ctrl, it's the volume key of the keyboards
+            event.keyCode == KeyEvent.KEYCODE_DPAD_UP && !event.isCtrlPressed -> if (isFirst) showList(activity)
             // Whether it's a long press is only known later
             event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER -> if (isFirst) event.startTracking()
             service.isSeekable && service.length > 0L -> return false
@@ -79,6 +86,13 @@ object ChannelKeys {
         activity.showChannelBanner(next)
         IptvPlayer.open(service, next, wait = true)
         return true
+    }
+
+    private fun showList(activity: VideoPlayerActivity) {
+        stopTyping()
+        activity.hideChannelBanner()
+        IptvRepository.getInstance(activity).isListKnown = true
+        channelList?.invoke(activity)
     }
 
     private fun openPrevious(activity: VideoPlayerActivity, service: PlaybackService) {

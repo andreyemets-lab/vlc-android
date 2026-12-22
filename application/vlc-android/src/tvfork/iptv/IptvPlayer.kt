@@ -117,10 +117,10 @@ object IptvPlayer {
     }
 
     /**
-     * Plays a channel chosen on a phone. A screen of the application must be visible on the TV.
+     * Plays a channel chosen on a phone or over the video. A screen of the application must be visible on the TV.
      */
     @MainThread
-    suspend fun playFromPhone(context: Context, group: String, channels: List<IptvChannel>, index: Int) {
+    suspend fun change(context: Context, group: String, channels: List<IptvChannel>, index: Int) {
         if (index !in channels.indices) return
         if (PlaybackService.instance == null) PlaybackService.start(context)
         val service = withTimeoutOrNull(SERVICE_TIMEOUT) { PlaybackService.serviceFlow.filterNotNull().first() } ?: return

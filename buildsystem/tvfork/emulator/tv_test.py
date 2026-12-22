@@ -133,6 +133,8 @@ def make_media():
     epg = "<?xml version='1.0' encoding='UTF-8'?><!DOCTYPE tv SYSTEM 'xmltv.dtd'><tv>"
     for ch, a, b in (("one", "Ранкові новини", "Документальний фільм"), ("two", "Мультфільми", "Прогноз погоди")):
         epg += f'<programme start="{f(-90)}" stop="{f(90)}" channel="{ch}"><title>{a}</title></programme><programme start="{f(90)}" stop="{f(200)}" channel="{ch}"><title>{b}</title></programme>'
+        # The rest of the day, and more than what is kept
+        for i in range(28): epg += f'<programme start="{f(200 + 60 * i)}" stop="{f(260 + 60 * i)}" channel="{ch}"><title>{"Дуже довга назва передачі, яка не вміщується у два рядки, але її видно цілком, коли на ній фокус" if i == 1 else f"Передача {i + 1}"}</title></programme>'
     open(os.path.join(MEDIA, "guide.xml"), "w", encoding="utf-8").write(epg + "</tv>")
 
 HLS = os.path.join(MEDIA, "hls")
@@ -512,6 +514,61 @@ def previous_channel():
     key("CHANNEL_UP", wait=1); expect("whose channels are around it again", "Канал 9"); key("BACK", wait=2.5)
 
 @step
+def programs():
+    """The programmes of the day, on the right of the channels"""
+    check("the first channel is reached", select_channel("Усі канали", 1), focused()); time.sleep(1); shot("programs"); t = texts(); log(t)
+    check("its programmes are shown", all(any(p == x for x in t) for p in ("Ранкові новини", "Документальний фільм", "Передача 1")), t)
+    key("DPAD_RIGHT", wait=1.2); f = focused() or ""; check("right goes to the current programme", "Ранкові новини" in f and "Перший канал" not in f, f); shot("programs-focus")
+    key("DPAD_DOWN", "DPAD_DOWN", "DPAD_DOWN", wait=0.5); f = focused() or ""; check("a long title is entirely shown", "коли на ній фокус" in f, f); shot("program-title")
+    days = []
+    for _ in range(6):
+        for _ in range(5): key("DPAD_DOWN", wait=0.25)
+        t = texts(); days += [x for x in t if x.lower() == "завтра"]
+    shot("programs-end"); log(focused(), t); last = [int(x.split()[1]) for x in t if re.fullmatch(r"Передача \d+", x)]
+    check("the programmes of the next 24 hours are there, not the ones after", last and 20 <= max(last) <= 22, last); check("the next day is told", bool(days), t)
+    key("DPAD_LEFT", wait=1.2); f = focused() or ""; check("left goes back to the same channel", "Перший канал" in f, f)
+    key("DPAD_DOWN", "DPAD_DOWN", wait=0.5); time.sleep(0.8); f = focused() or ""; t = texts(); check("a channel without guide tells it", f.startswith("3 |") and "Програми передач немає" in t, (f, t)); shot("no-programs")
+    key("DPAD_RIGHT", wait=1); f = focused() or ""; check("and keeps the focus", f.startswith("3 |"), f)
+    # Faster than the programmes can change
+    sh("input keyevent KEYCODE_DPAD_UP KEYCODE_DPAD_RIGHT"); time.sleep(1.5); f = focused(); log("fast keys", f); check("the focus isn't lost", bool(f) and f != "android.view.View", f)
+    if f and not re.match(r"\d+ \|", f): key("DPAD_LEFT", wait=1)
+    key("DPAD_LEFT", wait=1.2); f = focused() or ""; check("left goes to the groups", f.startswith("Усі канали"), f)
+
+def list_open(): return "Усі канали" in texts() and "VideoPlayerActivity" in top()
+
+@step
+def list_over_video():
+    """The channels over the video, which goes on"""
+    check("the channel is reached", select_channel("Спорт", 2), focused()); key("DPAD_CENTER", wait=3); check("it plays", wait_playing("Канал 6", 30), session()); time.sleep(5)
+    key("CHANNEL_UP", wait=1.2); shot("list-hint"); t = texts(); log(t); expect("the next channel plays", "Канал 8"); time.sleep(5)
+    key("DPAD_UP", wait=2.5); shot("list-over-video"); f, t = focused() or "", texts(); log(window(), f, t)
+    check("the list opens over the video", list_open(), (top(), t)); check("on the current channel, in its group", "Канал 8" in f and f.startswith("3 |"), f); check("it says that it's on the screen", "Зараз на екрані" in t or "Зараз на екрані" in f, (f, t))
+    p, d, a = playing(); time.sleep(3); q, e, b = playing(); check("the video goes on", p and q and d == e and a != b, (a, b))
+    key("DPAD_DOWN", "DPAD_DOWN", wait=0.6); log("focus", focused()); key("DPAD_CENTER", wait=1.5); shot("chosen-in-the-list"); expect("another channel is chosen", "Канал 12"); check("the list is closed", not list_open(), texts()); time.sleep(5)
+    key("CHANNEL_UP", wait=1); expect("with the neighbours of this group", "Канал 14"); time.sleep(5)
+    key("DPAD_UP", wait=2); check("it opens again", list_open(), top()); key("DPAD_CENTER", wait=1.5); check("the current channel only closes it", not list_open() and playing()[0] and current() == "Канал 14", (texts(), session()))
+    key("DPAD_UP", wait=2); key("BACK", wait=1.5); check("back closes it", not list_open() and "VideoPlayerActivity" in top() and playing()[0] and current() == "Канал 14", (top(), session()))
+    key("DPAD_UP", wait=2); key("CHANNEL_DOWN", wait=1); expect("the keys of the channels work in it", "Канал 12"); check("and close it", not list_open(), texts()); time.sleep(4)
+    key("DPAD_UP", wait=2); key("DPAD_LEFT", wait=1.2); f = focused() or ""; check("left goes to the group of the channel", f.startswith("Спорт"), f)
+    for _ in range(8):
+        if (focused() or "").startswith("Кіно"): break
+        key("DPAD_DOWN", wait=0.6)
+    key("DPAD_CENTER", wait=1.2); key("DPAD_RIGHT", wait=1.2); log("focus", focused()); key("DPAD_DOWN", wait=0.6); shot("list-other-group"); key("DPAD_CENTER", wait=1.5); expect("a channel of another group", "Канал 7"); time.sleep(4)
+    key("CHANNEL_UP", wait=1); expect("the remote stays in this group", "Канал 9"); time.sleep(4)
+    key("DPAD_UP", wait=2); key("5", wait=0.8); shot("number-in-the-list"); expect("a number can be typed", "Канал 13", 12); check("the list is closed", not list_open(), texts()); time.sleep(4)
+    key("CHANNEL_UP", wait=1.2); t = texts(); check("the key isn't told anymore", not any("Список каналів" in x for x in t), t); time.sleep(4)
+    # Also while a channel doesn't answer
+    s, body = connected["phone"].open(connected["base"] + "/iptv/channels"); dead = re.search(r'"id":"(\w+)","name":"Мертвий канал"', body).group(1); connected["phone"].open(connected["base"] + "/iptv/play", {"id": dead, "group": "all"}); time.sleep(4)
+    key("DPAD_UP", wait=2.5); shot("list-over-dead-channel"); f = focused() or ""; check("it opens while a channel is loading", list_open() and "Мертвий канал" in f, (top(), f)); key("DPAD_UP", "DPAD_UP", wait=0.6); log("focus", focused()); key("DPAD_CENTER", wait=1.5); ok = wait_playing(None, 15) and "Мертвий" not in current(); check("and leads to another one", ok, session()); time.sleep(4)
+    before = current(); key("DPAD_UP", wait=2); check("it's open", list_open(), top()); time.sleep(31); shot("list-later"); check("it goes away by itself", not list_open() and playing()[0] and current() == before, (texts(), session()))
+    key("DPAD_UP", wait=2); key("HOME", wait=3); check("the home screen opens over it", "tvlauncher" in top(), top())
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5); log(top(), focused())
+    for _ in range(3):
+        if "television.ui.MainActivity" in top(): break
+        key("BACK", wait=2.5)
+    check("the application comes back", "television.ui.MainActivity" in top(), top())
+
+@step
 def many_channels():
     """More channels than the play queue can have"""
     phone, base = connected["phone"], connected["base"]
@@ -887,7 +944,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 for f in [install_with_files] + steps + [stress]:

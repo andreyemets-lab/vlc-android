@@ -121,7 +121,7 @@ internal fun Route.channelsRouting(appContext: Context) {
             ?: channels.indexOfFirst { it.url == channel.url }
         val isOpened = withContext(Dispatchers.Main) {
             if (isAppStarted()) {
-                IptvPlayer.playFromPhone(appContext, group, channels, index)
+                IptvPlayer.change(appContext, group, channels, index)
                 true
             } else AutoShow.openChannel(appContext, group, channel)
         }

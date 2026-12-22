@@ -27,7 +27,8 @@ internal fun VideoPlayerActivity.showChannelBanner(choice: ChannelChoice) =
 internal fun VideoPlayerActivity.showChannelBanner(number: String, title: String, channel: IptvChannel? = null, isTyped: Boolean = false) {
     val banner = findViewById<View>(R.id.tvfork_channel_banner)
         ?: layoutInflater.inflate(R.layout.tvfork_channel_banner, findViewById(android.R.id.content)).findViewById(R.id.tvfork_channel_banner)
-    val guide = IptvRepository.getInstance(this).state.value.guide
+    val repository = IptvRepository.getInstance(this)
+    val guide = repository.state.value.guide
     val now = System.currentTimeMillis()
     val current = channel?.let { guide.current(it, now) }
     val next = channel?.let { guide.next(it, now) }
@@ -38,6 +39,7 @@ internal fun VideoPlayerActivity.showChannelBanner(number: String, title: String
         visibility = if (number.isEmpty()) View.GONE else View.VISIBLE
     }
     banner.findViewById<TextView>(R.id.tvfork_channel_name).text = title
+    banner.findViewById<View>(R.id.tvfork_channel_hint).visibility = if (channel == null || isTyped || repository.isListKnown) View.GONE else View.VISIBLE
     banner.findViewById<View>(R.id.tvfork_channel_programs).visibility = if (current == null) View.GONE else View.VISIBLE
     if (current != null) {
         val timeFormat = DateFormat.getTimeFormat(this)

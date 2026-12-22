@@ -80,4 +80,14 @@
                 tools:text="19:30 next: Movie" />
         </LinearLayout>
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvfork_channel_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="32dp"
+        android:text="@string/tvfork_list_hint"
+        android:textColor="#B3FFFFFF"
+        android:textSize="16sp" />
 </LinearLayout>

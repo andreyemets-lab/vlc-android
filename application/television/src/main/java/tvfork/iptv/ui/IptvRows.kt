@@ -3,6 +3,7 @@ package tvfork.iptv.ui
 
 import android.graphics.Bitmap
 import android.text.format.DateFormat
+import android.text.format.DateUtils
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -52,6 +54,7 @@ import tvfork.iptv.EpgGuide
 import tvfork.iptv.EpgProgram
 import tvfork.iptv.IptvChannel
 import java.util.Date
+import java.util.TimeZone
 
 private val rowShape = RoundedCornerShape(12.dp)
 
@@ -96,6 +99,11 @@ internal fun GroupRow(
     }
 }
 
+/**
+ * @param playing true for the channel on the screen
+ * @param selected true when the programmes on the right are the ones of this channel, while the focus is somewhere else
+ * @param compact true if the next programmes are already shown somewhere else
+ */
 @Composable
 internal fun ChannelRow(
     number: Int,
@@ -104,7 +112,12 @@ internal fun ChannelRow(
     now: Long,
     favorite: Boolean,
     onClick: () -> Unit,
-    onLongClick: () -> Unit
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    playing: Boolean = false,
+    selected: Boolean = false,
+    compact: Boolean = false,
+    onFocused: () -> Unit = {}
 ) {
     var focused by remember { mutableStateOf(false) }
     val contentColor = if (focused) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface
@@ -112,12 +125,15 @@ internal fun ChannelRow(
     val next = remember(channel, guide, now) { guide.next(channel, now) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .clip(rowShape)
-            .background(rowBackground(focused, false))
-            .onFocusChanged { focused = it.isFocused }
+            .background(rowBackground(focused, selected))
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused) onFocused()
+            }
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
@@ -126,7 +142,7 @@ internal fun ChannelRow(
             style = MaterialTheme.typography.bodyMedium,
             color = contentColor.copy(alpha = 0.7f),
             maxLines = 1,
-            modifier = Modifier.width(44.dp)
+            modifier = Modifier.width(if (compact) 36.dp else 44.dp)
         )
         ChannelLogo(channel.logo)
         Column(
@@ -138,10 +154,18 @@ internal fun ChannelRow(
                 Text(
                     text = channel.name,
                     style = MaterialTheme.typography.titleMedium,
-                    color = contentColor,
+                    color = if (playing && !focused) MaterialTheme.colorScheme.primary else contentColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
+                )
+                if (playing) Icon(
+                    painter = painterResource(R.drawable.ic_play_tv),
+                    contentDescription = stringResource(R.string.tvfork_on_the_screen),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .padding(start = 8.dp)
+                        .size(16.dp)
                 )
                 if (favorite) Icon(
                     painter = painterResource(R.drawable.ic_favorite),
@@ -160,7 +184,8 @@ internal fun ChannelRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                ProgramTimes(current, next, now, contentColor)
+                if (compact) ProgramProgress(current, now, contentColor, Modifier.padding(top = 6.dp))
+                else ProgramTimes(current, next, now, contentColor)
             }
         }
     }
@@ -170,13 +195,7 @@ internal fun ChannelRow(
 private fun ProgramTimes(current: EpgProgram, next: EpgProgram?, now: Long, contentColor: Color) {
     val timeFormat = DateFormat.getTimeFormat(LocalContext.current)
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-        LinearProgressIndicator(
-            progress = { current.progress(now) },
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = contentColor.copy(alpha = 0.2f),
-            drawStopIndicator = {},
-            modifier = Modifier.width(96.dp)
-        )
+        ProgramProgress(current, now, contentColor)
         Text(
             text = if (next == null) timeFormat.format(Date(current.stop))
             else stringResource(R.string.tvfork_next_program, timeFormat.format(Date(next.start)), next.title),
@@ -188,6 +207,66 @@ private fun ProgramTimes(current: EpgProgram, next: EpgProgram?, now: Long, cont
         )
     }
 }
+
+@Composable
+private fun ProgramProgress(program: EpgProgram, now: Long, contentColor: Color, modifier: Modifier = Modifier) {
+    LinearProgressIndicator(
+        progress = { program.progress(now) },
+        color = MaterialTheme.colorScheme.primary,
+        trackColor = contentColor.copy(alpha = 0.2f),
+        drawStopIndicator = {},
+        modifier = modifier.width(96.dp)
+    )
+}
+
+/**
+ * A programme of the guide, with its day when it's not the one of the [previous] programme.
+ */
+@Composable
+internal fun ProgramRow(program: EpgProgram, previous: EpgProgram?, now: Long, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    var focused by remember { mutableStateOf(false) }
+    val contentColor = if (focused) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface
+    val isCurrent = program.isOn(now)
+    val timeFormat = DateFormat.getTimeFormat(LocalContext.current)
+    Column {
+        if (previous != null && dayOf(previous.start) != dayOf(program.start)) Text(
+            // Such as "Tomorrow"
+            text = DateUtils.getRelativeTimeSpanString(program.start, now, DateUtils.DAY_IN_MILLIS).toString().replaceFirstChar { it.titlecase() },
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 12.dp, top = 12.dp, bottom = 4.dp)
+        )
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(rowShape)
+                .background(rowBackground(focused, false))
+                .onFocusChanged { focused = it.isFocused }
+                .clickable(onClick = onClick)
+                .padding(horizontal = 12.dp, vertical = 6.dp)
+        ) {
+            Text(
+                text = timeFormat.format(Date(program.start)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (isCurrent && !focused) MaterialTheme.colorScheme.primary else contentColor.copy(alpha = 0.7f),
+                modifier = Modifier.widthIn(min = 40.dp)
+            )
+            Text(
+                text = program.title,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
+                color = contentColor,
+                // The long ones can be read entirely
+                maxLines = if (focused) 6 else 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 12.dp)
+            )
+        }
+    }
+}
+
+/** Number of the day in the time zone of the TV */
+private fun dayOf(time: Long) = (time + TimeZone.getDefault().getOffset(time)).floorDiv(DateUtils.DAY_IN_MILLIS)
 
 @Composable
 private fun ChannelLogo(url: String?) {
@@ -231,6 +310,8 @@ private fun RowsPreview() {
         Column {
             GroupRow(name = "All channels", count = 120, selected = true) {}
             ChannelRow(1, channel, guide, now, favorite = true, onClick = {}, onLongClick = {})
+            ChannelRow(2, channel, guide, now, favorite = false, onClick = {}, onLongClick = {}, playing = true, compact = true)
+            guide.programs(channel).forEach { ProgramRow(it, previous = null, now = now, onClick = {}) }
         }
     }
 }

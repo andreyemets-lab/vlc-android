@@ -2,6 +2,7 @@
 package tvfork.iptv
 
 import android.content.Context
+import android.os.Process
 import android.util.Log
 import androidx.core.content.edit
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +31,7 @@ private const val TAG = "TV/IptvRepository"
 private const val KEY_SOURCES = "sources"
 private const val KEY_FAVORITES = "favorites"
 private const val KEY_LAST_GROUP = "last_group"
+private const val KEY_LIST_KNOWN = "list_known"
 private const val HOUR = 3_600_000L
 
 /** The files are read again after this delay when the channels are shown */
@@ -104,6 +106,11 @@ class IptvRepository private constructor(context: Context) {
         get() = preferences.getString(KEY_LAST_GROUP, null) ?: ChannelGroups.ALL
         set(value) = preferences.edit { putString(KEY_LAST_GROUP, value) }
 
+    /** True once the list has been opened over a video: the key doing it doesn't have to be told anymore */
+    var isListKnown: Boolean
+        get() = preferences.getBoolean(KEY_LIST_KNOWN, false)
+        set(value) = preferences.edit { putBoolean(KEY_LIST_KNOWN, value) }
+
     fun toggleFavorite(channel: IptvChannel) {
         _favorites.update { if (channel.url in it) it - channel.url else it + channel.url }
         preferences.edit { putStringSet(KEY_FAVORITES, _favorites.value) }
@@ -153,9 +160,20 @@ class IptvRepository private constructor(context: Context) {
             _state.update { it.copy(guide = EpgGuide.EMPTY) }
             return
         }
-        val guide = guideUrls.fold(EpgGuide.EMPTY) { guide, url -> guide + readGuide(url, channels, force) }
+        val guide = inBackground { guideUrls.fold(EpgGuide.EMPTY) { guide, url -> guide + readGuide(url, channels, force) } }
         _state.update { it.copy(loading = false, guide = guide) }
         Journal.add("The guide has the programmes of ${channels.count { guide.programs(it).isNotEmpty() }} channels")
+    }
+
+    /** A guide can be huge, and a channel can be on the screen: a slow TV has to keep its strength for the video */
+    private inline fun <T> inBackground(read: () -> T): T {
+        val priority = Process.getThreadPriority(Process.myTid())
+        Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
+        try {
+            return read()
+        } finally {
+            Process.setThreadPriority(priority)
+        }
     }
 
     private fun readPlaylist(source: IptvSource, force: Boolean): M3uPlaylist? {

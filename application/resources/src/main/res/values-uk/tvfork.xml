@@ -19,11 +19,14 @@
     <string name="tvfork_invalid_address">Адреса має починатися з http:// або https://</string>
     <string name="tvfork_lists_failed">Не вдалося прочитати: %1$s</string>
     <string name="tvfork_next_program">%1$s далі: %2$s</string>
+    <string name="tvfork_no_programs">Програми передач немає</string>
+    <string name="tvfork_on_the_screen">Зараз на екрані</string>
     <string name="tvfork_channel_not_responding">Канал не відповідає, пробую ще раз</string>
 
     <!-- Remote -->
     <string name="tvfork_no_such_channel">Немає такого каналу</string>
     <string name="tvfork_no_previous_channel">Попереднього каналу ще немає</string>
+    <string name="tvfork_list_hint">▲ Список каналів</string>
 
     <!-- Playback when the TV is turned on -->
     <string name="tvfork_autoshow_header">Після ввімкнення телевізора</string>

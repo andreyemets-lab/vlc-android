@@ -4,21 +4,14 @@ package tvfork.iptv.ui
 import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -37,24 +29,18 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.delay
 import org.videolan.television.R
 import org.videolan.television.ui.compose.composable.components.VLCButton
-import org.videolan.television.ui.compose.theme.VlcTVTheme
 import tvfork.iptv.ChannelGroups
-import tvfork.iptv.IptvChannel
-import tvfork.iptv.IptvGroup
 import tvfork.iptv.IptvPlayer
 import tvfork.iptv.IptvRepository
 import tvfork.iptv.IptvState
-import tvfork.iptv.channelsOf
 
 private const val PHONE_PAIR_ACTIVITY = "tvfork.pairing.PhonePairActivity"
 
@@ -67,7 +53,7 @@ fun openPhoneConnection(context: Context) {
 }
 
 /**
- * Tab with the IPTV channels: their groups on the left, the channels of the selected one on the right.
+ * Tab with the IPTV channels
  */
 @Composable
 fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
@@ -77,6 +63,7 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
     val state by repository.state.collectAsStateWithLifecycle()
     val favorites by repository.favorites.collectAsStateWithLifecycle()
     var showSources by rememberSaveable { mutableStateOf(false) }
+    var group by rememberSaveable { mutableStateOf(ChannelGroups.ALL) }
     var hasFocus by remember { mutableStateOf(false) }
     val channelsRequester = remember { FocusRequester() }
     val hasChannels = state.channels.isNotEmpty()
@@ -126,13 +113,21 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
     ) {
         if (hasChannels) ChannelsPanel(
             state = state,
-            channelsRequester = channelsRequester,
             favorites = favorites,
-            onPlay = { group, channels, index -> IptvPlayer.play(context, group, channels, index) },
+            group = group,
+            onSelectGroup = { group = it },
+            onPlay = { channels, index -> IptvPlayer.play(context, group, channels, index) },
             onToggleFavorite = { repository.toggleFavorite(it) },
-            onRefresh = { repository.refresh(force = true) },
-            onShowSources = { showSources = true }
-        )
+            requester = channelsRequester
+        ) {
+            item(key = "separator") { Spacer(Modifier.height(16.dp)) }
+            item(key = "sources") {
+                GroupRow(name = stringResource(R.string.tvfork_channel_lists), count = null, selected = false) { showSources = true }
+            }
+            item(key = "refresh") {
+                GroupRow(name = stringResource(R.string.refresh), count = null, selected = false, loading = state.loading) { repository.refresh(force = true) }
+            }
+        }
         if (showMessage || !hasChannels) IptvMessage(
             state = state,
             isEmpty = sources.isEmpty(),
@@ -184,124 +179,6 @@ private fun IptvMessage(
                 text = if (isEmpty) R.string.tvfork_enter_address else R.string.tvfork_channel_lists,
                 onClick = onShowSources
             )
-        }
-    }
-}
-
-@Composable
-private fun ChannelsPanel(
-    state: IptvState,
-    channelsRequester: FocusRequester,
-    favorites: Set<String>,
-    onPlay: (String, List<IptvChannel>, Int) -> Unit,
-    onToggleFavorite: (IptvChannel) -> Unit,
-    onRefresh: () -> Unit,
-    onShowSources: () -> Unit
-) {
-    var selectedKey by rememberSaveable { mutableStateOf(ChannelGroups.ALL) }
-    val favoritesCount = remember(state.channels, favorites) { state.channels.asSequence().map { it.url }.filter { it in favorites }.distinct().count() }
-    // A group can disappear when the lists change
-    val channels = remember(state.channels, favorites, selectedKey) { state.channelsOf(selectedKey, favorites) }
-    val now by produceState(System.currentTimeMillis()) {
-        while (true) {
-            delay(30_000L)
-            value = System.currentTimeMillis()
-        }
-    }
-
-    Row(modifier = Modifier.fillMaxSize()) {
-        GroupsColumn(
-            groups = state.groups,
-            channelsCount = state.channels.size,
-            favoritesCount = favoritesCount,
-            selectedKey = selectedKey,
-            loading = state.loading,
-            onSelect = { selectedKey = it },
-            onRefresh = onRefresh,
-            onShowSources = onShowSources
-        )
-        Spacer(Modifier.width(24.dp))
-        val listState = rememberLazyListState()
-        LaunchedEffect(selectedKey) { listState.scrollToItem(0) }
-        LazyColumn(
-            state = listState,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight()
-                .padding(bottom = VlcTVTheme.dimens.overscanVertical)
-                .focusRequester(channelsRequester)
-        ) {
-            itemsIndexed(channels) { index, channel ->
-                ChannelRow(
-                    number = index + 1,
-                    channel = channel,
-                    guide = state.guide,
-                    now = now,
-                    favorite = channel.url in favorites,
-                    onClick = { onPlay(selectedKey, channels, index) },
-                    onLongClick = { onToggleFavorite(channel) }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun GroupsColumn(
-    groups: List<IptvGroup>,
-    channelsCount: Int,
-    favoritesCount: Int,
-    selectedKey: String,
-    loading: Boolean,
-    onSelect: (String) -> Unit,
-    onRefresh: () -> Unit,
-    onShowSources: () -> Unit
-) {
-    val selectedRequester = remember { FocusRequester() }
-    fun Modifier.selectable(key: String) = if (key == selectedKey) focusRequester(selectedRequester) else this
-
-    LazyColumn(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier
-            .width(232.dp)
-            .fillMaxHeight()
-            .padding(bottom = VlcTVTheme.dimens.overscanVertical)
-            // Come back to the selected group, not to the closest one
-            .focusProperties { onEnter = { runCatching { selectedRequester.requestFocus() } } }
-            .focusGroup()
-    ) {
-        item(key = ChannelGroups.ALL) {
-            GroupRow(
-                name = stringResource(R.string.tvfork_all_channels),
-                count = channelsCount,
-                selected = selectedKey == ChannelGroups.ALL,
-                modifier = Modifier.selectable(ChannelGroups.ALL)
-            ) { onSelect(ChannelGroups.ALL) }
-        }
-        if (favoritesCount > 0) item(key = ChannelGroups.FAVORITES) {
-            GroupRow(
-                name = stringResource(R.string.tvfork_favorite_channels),
-                count = favoritesCount,
-                selected = selectedKey == ChannelGroups.FAVORITES,
-                modifier = Modifier.selectable(ChannelGroups.FAVORITES)
-            ) { onSelect(ChannelGroups.FAVORITES) }
-        }
-        if (groups.size > 1) items(groups, key = { ChannelGroups.keyOf(it) }) { group ->
-            val key = ChannelGroups.keyOf(group)
-            GroupRow(
-                name = group.name.ifEmpty { stringResource(R.string.tvfork_other_channels) },
-                count = group.channels.size,
-                selected = selectedKey == key,
-                modifier = Modifier.selectable(key)
-            ) { onSelect(key) }
-        }
-        item(key = "separator") { Spacer(Modifier.height(16.dp)) }
-        item(key = "sources") {
-            GroupRow(name = stringResource(R.string.tvfork_channel_lists), count = null, selected = false, onClick = onShowSources)
-        }
-        item(key = "refresh") {
-            GroupRow(name = stringResource(R.string.refresh), count = null, selected = false, loading = loading, onClick = onRefresh)
         }
     }
 }
