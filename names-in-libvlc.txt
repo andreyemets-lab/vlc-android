@@ -1,0 +1,12 @@
+294903:%s Player/1.0
+295255:Player/1.0
+295256:Player/1.0
+306785:libtvcodec.so
+311861:Player/1.0
+     9284  1981-01-01 01:01   lib/x86/libandroidx.graphics.path.so
+   931652  1981-01-01 01:01   lib/x86/libc++_shared.so
+  5960616  1981-01-01 01:01   lib/x86/libmla.so
+    22692  1981-01-01 01:01   lib/x86/libtvcodec.so
+ 49799728  1981-01-01 01:01   lib/x86/libvlc.so
+   116200  1981-01-01 01:01   lib/x86/libvlcjni.so
+    92388  1981-01-01 01:01   assets/hrtfs/dodeca_and_7channel_3DSL_HRTF.sofa
