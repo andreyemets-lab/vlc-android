@@ -246,7 +246,7 @@ def open_tab(name):
         f = focused_tab()
         if f: break
         # Back shows the tabs, up goes from the tabs of the second line to the ones of the first line
-        k = "DPAD_LEFT" if "Підключити телефон" in (focused() or "") else "DPAD_UP" if tabs_shown() else "BACK"
+        k = "DPAD_LEFT" if "Підключити телефон" in (focused() or "") else "DPAD_RIGHT" if focused() == "Пошук" else "DPAD_UP" if tabs_shown() else "BACK"
         if i > 1: log("to the tabs", i, k, "from", focused(), top().split("/")[-1], window())
         key(k, wait=1.5)
     if not f: log("not on the tabs:", focused(), texts()[:8]); return False
