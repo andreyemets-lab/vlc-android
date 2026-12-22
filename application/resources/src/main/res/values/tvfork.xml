@@ -42,7 +42,7 @@
     <string name="tvfork_pair_no_network">The TV isn\'t connected to a local network</string>
     <string name="tvfork_pair_error">Unable to start the connection. Close this screen and try again.</string>
     <string name="tvfork_phone_connected">The phone is connected</string>
-    <string name="tvfork_page_remote">Remote control</string>
+    <string name="tvfork_page_remote">Control the player</string>
     <string name="tvfork_page_expired">This code isn\'t valid anymore. Open “Connect a phone” on the TV and scan the new one.</string>
     <string name="tvfork_page_back">Back</string>
 </resources>
