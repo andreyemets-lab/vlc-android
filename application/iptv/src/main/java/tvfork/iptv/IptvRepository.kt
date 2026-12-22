@@ -28,6 +28,7 @@ import java.util.UUID
 private const val TAG = "TV/IptvRepository"
 private const val KEY_SOURCES = "sources"
 private const val KEY_FAVORITES = "favorites"
+private const val KEY_LAST_GROUP = "last_group"
 private const val HOUR = 3_600_000L
 
 /** The files are read again after this delay when the channels are shown */
@@ -96,6 +97,11 @@ class IptvRepository private constructor(context: Context) {
         playlistFile(id).delete()
         refresh()
     }
+
+    /** Key of the list where the last channel was chosen, see [ChannelGroups] */
+    var lastGroup: String
+        get() = preferences.getString(KEY_LAST_GROUP, null) ?: ChannelGroups.ALL
+        set(value) = preferences.edit { putString(KEY_LAST_GROUP, value) }
 
     fun toggleFavorite(channel: IptvChannel) {
         _favorites.update { if (channel.url in it) it - channel.url else it + channel.url }

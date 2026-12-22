@@ -23,6 +23,10 @@
     <string name="tvfork_next_program">%1$s next: %2$s</string>
     <string name="tvfork_channel_not_responding">The channel isn’t responding, trying again</string>
 
+    <!-- Remote -->
+    <string name="tvfork_no_such_channel">There is no such channel</string>
+    <string name="tvfork_no_previous_channel">There is no previous channel yet</string>
+
     <!-- Playback when the TV is turned on -->
     <string name="tvfork_autoshow_header">When the TV is turned on</string>
     <string name="tvfork_autoshow">Continue the playback</string>
@@ -46,4 +50,16 @@
     <string name="tvfork_page_remote">Control the player</string>
     <string name="tvfork_page_expired">This code isn\'t valid anymore. Open “Connect a phone” on the TV and scan the new one.</string>
     <string name="tvfork_page_back">Back</string>
+
+    <!-- Channels on the phone -->
+    <string name="tvfork_search_channels">Find a channel</string>
+    <string name="tvfork_nothing_found">Nothing found</string>
+    <string name="tvfork_search_everywhere">Search in all channels</string>
+    <string name="tvfork_now_on_tv">Now: %1$s</string>
+    <string name="tvfork_lists">Lists</string>
+    <string name="tvfork_remote">Remote</string>
+    <string name="tvfork_tv_not_answering">The TV doesn’t answer. Check that it’s turned on and that the phone is on the same network.</string>
+    <string name="tvfork_phone_not_connected">This phone isn’t connected. Open “Connect a phone” on the TV and scan the code.</string>
+    <string name="tvfork_open_player_first">Open “%1$s” on the TV and tap the channel again.</string>
+    <string name="tvfork_channel_removed">This channel isn’t in the list anymore.</string>
 </resources>

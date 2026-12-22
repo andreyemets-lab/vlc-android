@@ -258,7 +258,9 @@ def pairing():
     phone = Phone(); connected.update(phone=phone, base=base)
     for name, options in (("like a browser", ()), ("http/1.1", ("--http1.1",)), ("without negotiation", ("--no-alpn",)), ("tls 1.2", ("--tls-max", "1.2"))):
         s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
-    s, body = phone.open(base + "/iptv"); check("the channels need a connected phone", s == 401, (s, body[:200]))
+    for path in ("/iptv/channels", "/iptv/now", "/iptv/lists", "/iptv/logo?id=1"): s, body = phone.open(base + path); check(f"{path} needs a connected phone", s == 401, (s, body[:200]))
+    s, body = phone.open(base + "/iptv/play", {"id": "1"}); check("choosing a channel too", s == 401, (s, body[:200]))
+    s, body = phone.open(base + "/iptv"); check("the page of the channels opens to explain it", s == 200 and "Телефон не підключено" in body, (s, body[:200]))
     s, body = phone.open(base + "/pair?code=" + "0" * 32); check("a wrong code is refused", s == 403, (s, body[:200]))
     s, body = phone.open(base + u.path + "?" + u.query)
     check("the phone is accepted", s == 200 and "Телефон підключено" in body, (s, body[:300]))
@@ -268,8 +270,9 @@ def pairing():
     s, body = Phone().open(base + u.path + "?" + u.query); check("the used code doesn't work anymore", s == 403, (s, body[:200]))
     s, body = phone.open(base + "/index.html"); check("the VLC remote opens", s == 200 and "<html" in body.lower(), (s, body[:200]))
     s, body = phone.open(base + "/iptv/add", {"url": "tv.example/list", "epg": "", "name": ""}); check("a bad address is explained", "http://" in body and "role=\"alert\"" in body, (s, body[-600:]))
-    s, body = phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); check("the list is added", s == 200 and "Тест" in body, (s, body[-600:]))
-    s, body = Phone().open(base + "/iptv"); check("another phone is refused", s == 401, (s, body[:200]))
+    s, body = phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); check("the list is added", s == 200 and 'id="channels"' in body, (s, body[-600:]))
+    s, body = phone.open(base + "/iptv/lists"); check("it's in the lists", s == 200 and "Тест" in body and "list.m3u" not in body, (s, body[-600:]))
+    s, body = Phone().open(base + "/iptv/lists"); check("another phone is refused", s == 401, (s, body[:200]))
     return phone
 
 @step
@@ -310,7 +313,7 @@ def arrival():
     """The first channels take the focus of the button that they replace"""
     phone, base = connected["phone"], connected["base"]
     for i in range(6):
-        for source in re.findall(r'name="id" value="([^"]+)"', phone.open(base + "/iptv")[1]): phone.open(base + "/iptv/remove", {"id": source})
+        for source in re.findall(r'name="id" value="([^"]+)"', phone.open(base + "/iptv/lists")[1]): phone.open(base + "/iptv/remove", {"id": source})
         time.sleep(2); open_tab("Канали"); key("DPAD_DOWN", wait=1.2); f = focused() or ""
         if not check(f"{i + 1}: the list is removed", "Додати з телефона" in f, f): shot("arrival-error")
         phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); time.sleep(3); f = focused() or ""
@@ -377,6 +380,121 @@ def unstable():
     key("CHANNEL_UP", wait=8); log("rtsp", last.get("rtsp"), current())
     key("BACK", wait=2.5); check("back returns to the channels", "MainActivity" in top(), top())
 
+def start(group, number, title):
+    """Watches a channel long enough for it to be the previous one later"""
+    if "VideoPlayerActivity" in top(): key("BACK", wait=2.5)
+    check(f"{title}: the channel is reached", select_channel(group, number), focused()); key("DPAD_CENTER", wait=2)
+    check(f"{title}: it's playing", wait_playing(title, 40), session()); time.sleep(7)
+
+def expect(name, title, timeout=15): 
+    ok = check(name, wait_playing(title, timeout) and current() == title, session())
+    if not ok: shot("error")
+    return ok
+
+@step
+def numbers():
+    """The digits of the remote"""
+    start("Усі канали", 1, "Перший канал")
+    key("2", wait=0.5); shot("number-typed"); check("another digit is expected first", current() == "Перший канал", session())
+    expect("the typed channel opens after a while", "Другий канал HD"); shot("number-opened"); time.sleep(2)
+    key("5", wait=0.1); expect("at once if no other digit is possible", "Канал 5", 4)
+    sh("input keyevent KEYCODE_3 KEYCODE_9"); expect("two digits", "Канал 39", 5); time.sleep(2)
+    sh("input keyevent KEYCODE_4 KEYCODE_9"); time.sleep(0.5); shot("number-unknown"); time.sleep(3); check("an unknown number changes nothing", current() == "Канал 39" and playing()[0], session())
+    sh("input keyevent KEYCODE_1 KEYCODE_DPAD_CENTER"); expect("OK opens it without waiting", "Перший канал", 4); time.sleep(2)
+    sh("input keyevent KEYCODE_3 KEYCODE_BACK"); time.sleep(4); check("back forgets the number", current() == "Перший канал" and "VideoPlayerActivity" in top(), (session(), top()))
+    key("NUMPAD_7", wait=0.1); expect("the digits of a keyboard", "Канал 7", 5)
+    key("CHANNEL_UP", wait=1); expect("the next channel is the one after", "Канал 8"); time.sleep(3)
+    key("DPAD_CENTER", wait=1.5); a = session(); shot("paused"); key("DPAD_CENTER", wait=1.5); b = playing()
+    check("OK still pauses and plays", "PAUSED" in str(a[0]) and b[0], (a, b)); time.sleep(4)
+    key("DPAD_CENTER", wait=1.5); key("CHANNEL_UP", wait=1); shot("paused-then-changed"); expect("a channel can be chosen while paused", "Канал 9"); key("BACK", wait=2.5); check("one press on back leaves the player", "MainActivity" in top(), top())
+
+@step
+def previous_channel():
+    start("Усі канали", 6, "Канал 6")
+    key("8", wait=0.1); expect("another channel", "Канал 8", 5); time.sleep(8)
+    key("0", wait=0.7); shot("previous"); expect("0 goes back to the previous channel", "Канал 6", 5); time.sleep(3)
+    key("0", wait=0.1); expect("and again to the other one", "Канал 8", 5); time.sleep(3)
+    key("LAST_CHANNEL", wait=0.1); expect("the key of some remotes does the same", "Канал 6", 5); time.sleep(8)
+    key("CHANNEL_UP", wait=2.5); key("CHANNEL_UP", wait=2.5); expect("other channels are passed through", "Канал 8"); key("0", wait=0.1); expect("they are not the previous one", "Канал 6", 5); time.sleep(8)
+    for _ in range(3):
+        # The simulated press is sometimes a little too short: it pauses then
+        sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(1.5)
+        if current() != "Канал 6": break
+        log("too short", session()); key("DPAD_CENTER", wait=1.5)
+    shot("long-press"); expect("a long press on OK does it too", "Канал 8", 8)
+    start("Новини", 1, "Новини без програми"); key("0", wait=0.1); expect("it can be in another list", "Канал 8", 6); time.sleep(2)
+    key("CHANNEL_UP", wait=1); expect("whose channels are around it again", "Канал 9"); key("BACK", wait=2.5)
+
+@step
+def many_channels():
+    """More channels than the play queue can have"""
+    phone, base = connected["phone"], connected["base"]
+    lines = ["#EXTM3U"]
+    for i in range(1, 5001): lines += [f'#EXTINF:-1 group-title="Багато",Номер {i}', f"http://10.0.2.2:8000/two.ts?many={i}"]
+    open(os.path.join(MEDIA, "many.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/many.m3u", "epg": "", "name": "Великий"}); time.sleep(8)
+    a = time.time(); s, body = phone.open(base + "/iptv/channels"); log("5 000 channels for the phone:", round(time.time() - a, 2), "s", len(body), "bytes"); check("the phone gets all of them", s == 200 and body.count('"name":"Номер ') == 5000, (s, body[:300]))
+    check("without their addresses", "10.0.2.2" not in body and "two.ts" not in body)
+    start("Багато", 2, "Номер 2")
+    sh("input keyevent KEYCODE_4 KEYCODE_0 KEYCODE_0 KEYCODE_0"); expect("a far channel", "Номер 4000", 12); shot("far"); time.sleep(6)
+    key("CHANNEL_UP", wait=1); expect("with its neighbours", "Номер 4001"); time.sleep(6)
+    key("0", wait=0.1); expect("the previous one", "Номер 4000", 8); key("0", wait=0.1); expect("and back", "Номер 4001", 8)
+    sh("input keyevent KEYCODE_1 KEYCODE_DPAD_CENTER"); expect("the first one", "Номер 1", 8); key("CHANNEL_DOWN", wait=1); expect("the last one is before the first one", "Номер 5000", 12)
+    key("BACK", wait=2.5)
+    s, body = phone.open(base + "/iptv/lists"); m = re.search(r'value="([^"]+)"[^>]*>\s*<div><b>Великий', body)
+    if check("the list can be removed", bool(m), body[-900:]): phone.open(base + "/iptv/remove", {"id": m.group(1)})
+    time.sleep(3)
+
+@step
+def phone_channels():
+    """Channels chosen on the phone"""
+    from playwright.sync_api import sync_playwright
+    sh(f"pm revoke {PKG} android.permission.SYSTEM_ALERT_WINDOW; appops set {PKG} SYSTEM_ALERT_WINDOW default")
+    phone, base = connected["phone"], connected["base"]
+    def photo(name):
+        global count
+        count += 1; page.screenshot(path=os.path.join(OUT, f"{count:02d}-phone-{name}.jpg"), type="jpeg", quality=70); log("phone", name, page.url)
+    def tap(name): page.click(f"#channels button:has(.name:text-is('{name}'))")
+    def highlighted(): return page.eval_on_selector_all("#channels [aria-current] .name", "e => e.map(x => x.textContent)")
+    def wait_highlighted(name, timeout=9):
+        end = time.time() + timeout
+        while time.time() < end and highlighted() != [name]: page.wait_for_timeout(300)
+        return highlighted() == [name] and name in page.inner_text("#now")
+    if "VideoPlayerActivity" in top(): key("BACK", wait=2.5)
+    open_tab("Відео")
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome", args=["--no-sandbox"])
+        context = browser.new_context(**p.devices["Pixel 7"], ignore_https_errors=True, locale="uk-UA"); page = context.new_page()
+        messages = []; page.on("console", lambda m: messages.append(m.text)); page.on("pageerror", lambda e: messages.append(repr(e)))
+        page.goto(base + "/iptv"); page.wait_for_timeout(1500); photo("not-connected"); check("an unknown phone gets an explanation", "не підключено" in page.inner_text("#problem"), page.inner_text("body"))
+        # The session of the phone connected at the beginning
+        line = [l.split("\t") for l in open(phone.jar) if "user_session" in l][-1]; context.add_cookies([{"name": line[5], "value": line[6].strip(), "url": base, "secure": True, "httpOnly": True}])
+        page.wait_for_selector("#channels li", timeout=15000); page.wait_for_timeout(1500); photo("channels")
+        names = page.eval_on_selector_all("#channels .name", "e => e.map(x => x.textContent)"); check("all the channels are there", len(names) == 43 and names[:2] == ["Перший канал", "Другий канал HD"], names)
+        check("with the current programme", "Ранкові новини" in page.inner_text("#channels li:first-child"), page.inner_text("#channels li:first-child"))
+        check("and the logo", page.evaluate("document.querySelector('#channels li:first-child img')?.naturalWidth") == 200, page.inner_html("#channels li:first-child")); check("or a letter without it", page.inner_text("#channels li:nth-child(2) .logo") == "Д", page.inner_html("#channels li:nth-child(2)"))
+        a = time.time(); tap("Перший канал"); ok = wait_playing("Перший канал", 20); log("opened in", round(time.time() - a, 1), "s"); check("the channel opens on the TV", ok and "VideoPlayerActivity" in top(), (session(), top())); time.sleep(3); shot("chosen-on-the-phone"); page.wait_for_timeout(3000); check("the phone shows it", wait_highlighted("Перший канал"), highlighted())
+        page.fill("#search", "канал 1"); page.wait_for_timeout(300); photo("search"); names = page.eval_on_selector_all("#channels .name", "e => e.map(x => x.textContent)"); check("the search finds channels", names[:2] == ["Канал 10", "Канал 11"] and len(names) == 10, names)
+        tap("Канал 12"); expect("another channel is chosen", "Канал 12", 8); page.wait_for_timeout(500); photo("chosen"); page.fill("#search", ""); time.sleep(5)
+        key("CHANNEL_UP", wait=1); expect("the remote goes to the next one", "Канал 13"); check("the phone follows the remote", wait_highlighted("Канал 13"), highlighted())
+        key("0", wait=0.1); expect("the previous channel is the one of the phone", "Канал 12", 6)
+        tap("Канал 20"); page.wait_for_timeout(100); tap("Канал 21"); page.wait_for_timeout(100); tap("Канал 22"); expect("the last one of several fast choices", "Канал 22", 10); time.sleep(3); check("and it stays", current() == "Канал 22" and playing()[0], session())
+        page.click("#groups button:has-text('Перевірка')"); page.wait_for_timeout(300); photo("group"); tap("Вкладений канал"); expect("a channel of a group", "Вкладений канал", 20); key("CHANNEL_DOWN", wait=6); key("0", wait=1); expect("the remote stays in this group", "Вкладений канал", 12)
+        page.click("#groups button:has-text('Усі канали')")
+        key("HOME", wait=4); log("home", top(), session()); before = top()
+        tap("Канал 15"); page.wait_for_timeout(1500); photo("needs-the-player"); check("without the permission the phone tells what to do", "Відкрийте «Мій плеєр»" in page.inner_text("#problem"), page.inner_text("body")[-300:]); check("and nothing opens", top() == before, top())
+        sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow"); page.wait_for_timeout(1000)
+        tap("Канал 16"); time.sleep(1.2); shot("from-home"); expect("with it the channel opens over the home screen", "Канал 16", 20); check("in the video player", "VideoPlayerActivity" in top(), top()); time.sleep(3); shot("from-home-playing")
+        key("CHANNEL_UP", wait=1); expect("with its neighbours", "Канал 17"); time.sleep(6)
+        key("SLEEP", wait=7); log("asleep", session(), sh("dumpsys power | grep -E 'mWakefulness='").strip())
+        tap("Канал 18"); time.sleep(8); shot("from-standby"); w = sh("dumpsys power | grep -E 'mWakefulness='").strip(); expect("the channel opens from the standby", "Канал 18", 15); check("the TV is awake", "Awake" in w, w); check("in the video player", "VideoPlayerActivity" in top(), top())
+        if "Awake" not in w: key("WAKEUP", wait=6)
+        key("BACK", wait=2.5); page.wait_for_timeout(6000); photo("stopped"); check("nothing is highlighted once the player is closed", highlighted() == [] and page.inner_text("#now") == "", (highlighted(), page.inner_text("#now")))
+        log("console", [m for m in messages if "401" not in m and "404" not in m and "409" not in m])
+        browser.close()
+    sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW default")
+    if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5)
+
 def reload_lists():
     open_tab("Канали"); key("DPAD_DOWN", wait=1.2)
     for _ in range(25):
@@ -434,9 +552,9 @@ def phone_browser():
         page = browser.new_context(**p.devices["Pixel 7"], ignore_https_errors=True, locale="uk-UA").new_page()
         messages = []; page.on("console", lambda m: messages.append(m.text)); page.on("pageerror", lambda e: messages.append(repr(e)))
         page.goto(f"{base}{u.path}?{u.query}"); photo("connected")
-        page.click("text=Канали"); page.wait_for_load_state(); photo("channels")
+        page.click("text=Канали"); page.wait_for_selector("#channels li"); page.click("text=Списки"); page.wait_for_load_state(); photo("lists")
         check("the phone sees the channel lists", "Тест" in page.inner_text("body"))
-        page.go_back(); page.click("text=Керувати плеєром"); page.wait_for_timeout(8000); photo("remote")
+        page.goto(base + "/pair/done"); page.click("text=Керувати плеєром"); page.wait_for_timeout(8000); photo("remote")
         time.sleep(3); check("the TV leaves the code screen", "PhonePair" not in top(), top())
         select_channel("Загальні", 1); key("DPAD_CENTER", wait=2); wait_playing("Перший канал", 30); page.wait_for_timeout(5000); photo("playing")
         # The player is behind the round button at the bottom
@@ -532,6 +650,10 @@ def reboot():
         if "VideoPlayerActivity" in top(): break
     time.sleep(5); shot("after-reboot"); log(top(), session())
     check("the last channel opens after a restart", "VideoPlayerActivity" in top() and playing()[0], (top(), session()))
+    if connected:
+        port = connected["base"].rsplit(":", 1)[1]; run("adb", "forward", f"tcp:{port}", f"tcp:{port}")
+        s, body = connected["phone"].open(connected["base"] + "/iptv/now"); log(s, body); check("the phone is still connected and knows the channel", s == 200 and '"playing":"' in body, (s, body))
+        s, body = connected["phone"].open(connected["base"] + "/iptv/channels"); check("and sees the channels", s == 200 and "Перший канал" in body, (s, body[:300]))
 
 @step
 def loop():
@@ -559,7 +681,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, user_agent, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations]
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 for f in steps:

@@ -21,6 +21,10 @@
     <string name="tvfork_next_program">%1$s далі: %2$s</string>
     <string name="tvfork_channel_not_responding">Канал не відповідає, пробую ще раз</string>
 
+    <!-- Remote -->
+    <string name="tvfork_no_such_channel">Немає такого каналу</string>
+    <string name="tvfork_no_previous_channel">Попереднього каналу ще немає</string>
+
     <!-- Playback when the TV is turned on -->
     <string name="tvfork_autoshow_header">Після ввімкнення телевізора</string>
     <string name="tvfork_autoshow">Продовжувати перегляд</string>
@@ -44,4 +48,16 @@
     <string name="tvfork_page_remote">Керувати плеєром</string>
     <string name="tvfork_page_expired">Цей код уже не діє. Відкрийте «Підключити телефон» на телевізорі та відскануйте новий.</string>
     <string name="tvfork_page_back">Назад</string>
+
+    <!-- Channels on the phone -->
+    <string name="tvfork_search_channels">Пошук каналу</string>
+    <string name="tvfork_nothing_found">Нічого не знайдено</string>
+    <string name="tvfork_search_everywhere">Шукати в усіх каналах</string>
+    <string name="tvfork_now_on_tv">Зараз: %1$s</string>
+    <string name="tvfork_lists">Списки</string>
+    <string name="tvfork_remote">Пульт</string>
+    <string name="tvfork_tv_not_answering">Телевізор не відповідає. Перевірте, чи він увімкнений і чи телефон у тій самій мережі.</string>
+    <string name="tvfork_phone_not_connected">Телефон не підключено. Відкрийте «Підключити телефон» на телевізорі та відскануйте код.</string>
+    <string name="tvfork_open_player_first">Відкрийте «%1$s» на телевізорі й натисніть канал ще раз.</string>
+    <string name="tvfork_channel_removed">Цього каналу вже немає у списку.</string>
 </resources>

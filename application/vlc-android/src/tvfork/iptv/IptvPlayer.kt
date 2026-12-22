@@ -1,20 +1,24 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 package tvfork.iptv
 
-import android.app.Activity
 import android.content.Context
 import android.net.Uri
 import android.os.SystemClock
-import android.view.KeyEvent
 import android.widget.Toast
 import androidx.annotation.MainThread
 import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.videolan.medialibrary.MLServiceLocator
 import org.videolan.medialibrary.Tools
 import org.videolan.medialibrary.interfaces.media.MediaWrapper
@@ -28,8 +32,23 @@ import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /**
+ * A channel with the list where it has been chosen: the keys of the remote go to its neighbours,
+ * or to the ones having the typed number.
+ */
+internal class ChannelChoice(val channels: List<IptvChannel>, val index: Int) {
+    val channel: IptvChannel get() = channels[index]
+    val number: Int get() = index + 1
+
+    /** After the last channel comes the first one */
+    fun move(step: Int) = ChannelChoice(channels, (index + step).mod(channels.size))
+
+    override fun equals(other: Any?) = other is ChannelChoice && other.channel.url == channel.url
+    override fun hashCode() = channel.url.hashCode()
+}
+
+/**
  * Plays the IPTV channels with the VLC player. The channels around the played one are put in the
- * play queue, so that the channel and next / previous keys of the remote switch between them.
+ * play queue, so that the next / previous keys of the remote switch between them.
  */
 object IptvPlayer {
 
@@ -38,6 +57,10 @@ object IptvPlayer {
 
     /** The keys can be pressed faster than the channels can be opened: only the last one is */
     private const val SWITCHING_DELAY = 400L
+
+    /** A chosen channel is said to be playing during this time, even if the player hasn't got it yet */
+    private const val OPENING_TIME = 8_000L
+    private const val SERVICE_TIMEOUT = 10_000L
 
     /** Waiting times before opening again a channel which has stopped */
     private val RECONNECTION_DELAYS = longArrayOf(500L, 2_000L, 5_000L, 10_000L, 15_000L)
@@ -53,78 +76,143 @@ object IptvPlayer {
     /** Channels put in the play queue, by address */
     private val queuedChannels = ConcurrentHashMap<String, IptvChannel>()
 
-    /** Number of the first channel of the play queue in its group */
-    private var firstNumber = 1
+    /** List whose channels are in the play queue, and position in this list of the first one of the queue */
+    private var queuedList = emptyList<IptvChannel>()
+    private var queueStart = 0
 
-    private var switching: Job? = null
-    private var switchingIndex = 0
+    /** Last chosen channel. It can still be loading, or something else can have been played since */
+    private var choice: ChannelChoice? = null
+    private var chosenAt = 0L
+    private val history = ChannelHistory<ChannelChoice>()
+
+    private var opening: Job? = null
+
+    /** The player can't open two channels at the same time */
+    private val openingLock = Mutex()
 
     private var reconnection: Job? = null
     private var attempts = 0
     private var lastAttempt = 0L
 
-    fun play(context: Context, channels: List<IptvChannel>, index: Int) {
+    /**
+     * Plays a channel of the list shown on the TV.
+     *
+     * @param group key of the list, see [ChannelGroups]
+     */
+    @MainThread
+    fun play(context: Context, group: String, channels: List<IptvChannel>, index: Int) {
         if (index !in channels.indices) return
-        val start = (index - MAX_QUEUE_SIZE / 2).coerceIn(0, (channels.size - MAX_QUEUE_SIZE).coerceAtLeast(0))
-        val queue = channels.subList(start, (start + MAX_QUEUE_SIZE).coerceAtMost(channels.size))
-        firstNumber = start + 1
-        MediaUtils.openList(context, queue.map { it.toMedia() }, index - start)
+        IptvRepository.getInstance(context).lastGroup = group
+        choose(ChannelChoice(channels, index))
+        val queue = fillQueue(channels, index)
+        MediaUtils.openList(context, queue, index - queueStart)
     }
 
     /**
-     * Finds the channel played at [location], and the channels of its group.
+     * Plays a channel chosen on a phone. A screen of the application must be visible on the TV.
      */
-    suspend fun find(context: Context, location: String): Pair<List<IptvChannel>, Int>? {
+    @MainThread
+    suspend fun playFromPhone(context: Context, group: String, channels: List<IptvChannel>, index: Int) {
+        if (index !in channels.indices) return
+        if (PlaybackService.instance == null) PlaybackService.start(context)
+        val service = withTimeoutOrNull(SERVICE_TIMEOUT) { PlaybackService.serviceFlow.filterNotNull().first() } ?: return
+        IptvRepository.getInstance(context).lastGroup = group
+        open(service, ChannelChoice(channels, index))
+    }
+
+    /**
+     * Plays the channel having this [location] as it was before: in the same list, with the same number.
+     *
+     * @return false if there is no such channel
+     */
+    suspend fun playAgain(context: Context, location: String): Boolean {
         val repository = IptvRepository.getInstance(context)
-        if (repository.sources.value.isEmpty()) return null
+        if (repository.sources.value.isEmpty()) return false
         val state = repository.awaitLoaded()
-        return withContext(Dispatchers.Default) {
-            val channel = state.channels.firstOrNull { it.url == location || Tools.encodeVLCMrl(it.url) == location }
-                ?: return@withContext null
-            val group = state.groups.first { it.name == channel.group }.channels
-            group to group.indexOf(channel)
+        val group = repository.lastGroup
+        val (list, index) = withContext(Dispatchers.Default) {
+            val url = state.channels.firstOrNull { it.url == location || Tools.encodeVLCMrl(it.url) == location }?.url
+            val channels = state.channelsOf(group, repository.favorites.value)
+            val index = channels.indexOfFirst { it.url == url }
+            if (index >= 0) channels to index else state.channels to state.channels.indexOfFirst { it.url == url }
         }
+        if (index < 0) return false
+        withContext(Dispatchers.Main) { play(context, group, list, index) }
+        return true
     }
 
     fun isChannel(uri: Uri?): Boolean = uri != null && queuedChannels.containsKey(uri.toString())
 
-    /** libVLC options needed to open this address, empty if it's not a channel */
-    fun optionsFor(uri: Uri): List<String> = queuedChannels[uri.toString()]?.options.orEmpty()
+    /** The channel on the screen or about to be there, null if something else is played */
+    @MainThread
+    internal fun currentChoice(): ChannelChoice? = choice?.takeIf {
+        isChannel(PlaybackService.instance?.currentMediaWrapper?.uri) || SystemClock.elapsedRealtime() - chosenAt < OPENING_TIME
+    }
+
+    @MainThread
+    fun currentChannel(): IptvChannel? = currentChoice()?.channel
+
+    /** Opens another channel, or this one again. If [wait] is true, only the last one of several fast changes is opened */
+    @MainThread
+    internal fun open(service: PlaybackService, next: ChannelChoice, wait: Boolean = false) {
+        choose(next)
+        opening = service.lifecycleScope.launch {
+            if (wait) delay(SWITCHING_DELAY)
+            withContext(NonCancellable) {
+                openingLock.withLock {
+                    // Another channel can have been chosen while the previous one was being opened
+                    if (choice !== next) return@withLock
+                    val position = next.index - queueStart
+                    val queued = service.media.getOrNull(position)?.let { queuedChannels[it.uri.toString()] }
+                    if (queued?.url == next.channel.url && queuedList == next.channels) service.playlistManager.playIndex(position)
+                    else {
+                        val queue = fillQueue(next.channels, next.index)
+                        service.playlistManager.load(queue, next.index - queueStart)
+                    }
+                }
+            }
+        }
+    }
 
     /**
-     * Switches to another channel with the keys of the remote, even while the current one is loading.
+     * Goes back to the last channel which has been watched.
      *
-     * @param directionKeys true if the left and right keys can be used too. They do it only when there is nowhere to seek
-     * @return true if the key has been used
+     * @return this channel, null if there isn't any
      */
     @MainThread
-    fun switchChannel(activity: Activity, service: PlaybackService, keyCode: Int, directionKeys: Boolean): Boolean {
-        val queue = service.media
-        if (queue.size < 2 || !isChannel(service.currentMediaWrapper?.uri)) return false
-        val step = when (keyCode) {
-            KeyEvent.KEYCODE_CHANNEL_UP -> 1
-            KeyEvent.KEYCODE_CHANNEL_DOWN -> -1
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> when {
-                !directionKeys || (service.isSeekable && service.length > 0L) -> return false
-                keyCode == KeyEvent.KEYCODE_DPAD_RIGHT -> 1
-                else -> -1
-            }
-            else -> return false
-        }
-        val index = ((if (switching?.isActive == true) switchingIndex else service.currentMediaPosition) + step).mod(queue.size)
-        queuedChannels[queue[index].uri.toString()]?.let {
-            activity.showChannelBanner(firstNumber + index, it, IptvRepository.getInstance(activity).state.value.guide)
-        }
+    internal fun openPrevious(service: PlaybackService): ChannelChoice? = history.back()?.also { open(service, it) }
+
+    private fun choose(next: ChannelChoice) {
+        opening?.cancel()
         reconnection?.cancel()
         attempts = 0
-        switching?.cancel()
-        switchingIndex = index
-        switching = service.lifecycleScope.launch {
-            delay(SWITCHING_DELAY)
-            service.playIndex(index)
-        }
-        return true
+        choice = next
+        chosenAt = SystemClock.elapsedRealtime()
+        history.open(next, chosenAt)
     }
+
+    /**
+     * Called each time a media is about to be opened, even when nothing here has chosen it: the
+     * play queue, the media keys and the end of a media can do it too.
+     *
+     * @param position the one of the media in the play queue
+     * @return the libVLC options needed by this address, none if it's not a channel
+     */
+    @MainThread
+    fun onOpening(uri: Uri, position: Int): List<String> {
+        val channel = queuedChannels[uri.toString()]
+        if (channel?.url != choice?.channel?.url) choice = channel?.let {
+            val expected = queueStart + position
+            val index = if (queuedList.getOrNull(expected)?.url == it.url) expected else queuedList.indexOfFirst { other -> other.url == it.url }
+            if (index >= 0) ChannelChoice(queuedList, index) else ChannelChoice(listOf(it), 0)
+        }
+        history.open(choice, SystemClock.elapsedRealtime())
+        return channel?.options.orEmpty()
+    }
+
+    /** The media opened last is playing */
+    @MainThread
+    fun onPlaying() = history.playing(SystemClock.elapsedRealtime())
 
     /**
      * Opens again a live channel which has stopped: VLC goes to the next one as soon as the connection is lost.
@@ -156,11 +244,13 @@ object IptvPlayer {
         reconnection?.cancel()
         reconnection = playlistManager.launch {
             delay(waiting)
-            // Another channel can have been chosen in the meantime
-            if (playlistManager.getCurrentMedia() !== media) return@launch
-            // Without its screen, the video player would open by itself
-            if (media.type == MediaWrapper.TYPE_VIDEO && !player.isVideoPlaying() && !playlistManager.videoBackground) playlistManager.stop()
-            else playlistManager.playIndex(playlistManager.currentIndex)
+            openingLock.withLock {
+                // Another channel can have been chosen in the meantime
+                if (playlistManager.getCurrentMedia() !== media) return@withLock
+                // Without its screen, the video player would open by itself
+                if (media.type == MediaWrapper.TYPE_VIDEO && !player.isVideoPlaying() && !playlistManager.videoBackground) playlistManager.stop()
+                else playlistManager.playIndex(playlistManager.currentIndex)
+            }
         }
         return true
     }
@@ -168,6 +258,13 @@ object IptvPlayer {
     /** The lists can have films and clips too */
     private fun canEnd(uri: Uri, length: Long) =
         length > MAX_LIVE_LENGTH || uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase(Locale.ROOT) in fileExtensions
+
+    /** Prepares the play queue for a channel of this list */
+    private fun fillQueue(channels: List<IptvChannel>, index: Int): List<MediaWrapper> {
+        queueStart = (index - MAX_QUEUE_SIZE / 2).coerceIn(0, (channels.size - MAX_QUEUE_SIZE).coerceAtLeast(0))
+        queuedList = channels
+        return channels.subList(queueStart, (queueStart + MAX_QUEUE_SIZE).coerceAtMost(channels.size)).map { it.toMedia() }
+    }
 
     private fun IptvChannel.toMedia(): MediaWrapper {
         val media = MLServiceLocator.getAbstractMediaWrapper(url.toUri())

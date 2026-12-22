@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.Bundle
 import android.support.v4.media.session.PlaybackStateCompat
 import android.view.Gravity
@@ -14,6 +15,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.getSystemService
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -35,11 +37,14 @@ import org.videolan.vlc.media.PLAYLIST_VIDEO_REPEAT_MODE_KEY
 import tvfork.iptv.IptvPlayer
 
 /**
- * Screen shown while the last playback is being started.
+ * Screen shown while the last playback, or the channel chosen on a phone, is being started.
  *
  * It's needed as VLC only plays the audio of a video when none of its screens is visible.
  */
 class AutoShowActivity : AppCompatActivity() {
+
+    private lateinit var messageView: TextView
+    private var starting: Job? = null
 
     override fun attachBaseContext(newBase: Context?) {
         super.attachBaseContext(newBase?.getContextWithLocale(AppContextProvider.locale))
@@ -48,34 +53,54 @@ class AutoShowActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        setContentView(TextView(this).apply {
-            setText(R.string.tvfork_autoshow_starting)
+        messageView = TextView(this).apply {
             setTextColor(Color.WHITE)
             setBackgroundColor(Color.BLACK)
             textSize = 28F
             gravity = Gravity.CENTER
-        })
-        lifecycleScope.launch {
-            if (playLast()) delay(PLAYER_OPENING_DELAY)
+        }
+        setContentView(messageView)
+        start()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (!intent.hasExtra(EXTRA_LOCATION)) return
+        setIntent(intent)
+        start()
+    }
+
+    private fun start() {
+        val location = intent.getStringExtra(EXTRA_LOCATION)
+        messageView.text = intent.getStringExtra(EXTRA_TITLE) ?: getString(R.string.tvfork_autoshow_starting)
+        if (location != null) turnScreenOn()
+        starting?.cancel()
+        starting = lifecycleScope.launch {
+            if (play(location)) delay(PLAYER_OPENING_DELAY)
             else startActivity(Intent(this@AutoShowActivity, StartActivity::class.java))
             finish()
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun turnScreenOn() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) setTurnScreenOn(true)
+        else window.addFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+    }
+
     /**
+     * @param chosen address of the channel to open, null for the last playback
      * @return false if there is nothing to play
      */
-    private suspend fun playLast(): Boolean {
+    private suspend fun play(chosen: String?): Boolean {
         val settings = Settings.getInstance(this)
-        val location = settings.getString(KEY_CURRENT_MEDIA_RESUME, null).orEmpty()
+        val location = chosen ?: settings.getString(KEY_CURRENT_MEDIA_RESUME, null).orEmpty()
         if (location.isEmpty()) return false
         if (!location.startsWith("file:")) awaitNetwork()
         if (!Medialibrary.getInstance().isStarted) startMedialibrary(firstRun = false, upgrade = false, parse = true)
 
-        IptvPlayer.find(this, location)?.let { (channels, index) ->
-            IptvPlayer.play(this, channels, index)
-            return true
-        }
+        if (IptvPlayer.playAgain(this, location)) return true
+        if (chosen != null) return false
 
         // Play in a loop, even if the playback was paused when the TV was turned off
         settings.putSingle(PLAYLIST_VIDEO_REPEAT_MODE_KEY, PlaybackStateCompat.REPEAT_MODE_ALL)
@@ -101,9 +126,11 @@ class AutoShowActivity : AppCompatActivity() {
         return manager.getNetworkCapabilities(manager.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
     }
 
-    private companion object {
-        const val NETWORK_TIMEOUT = 60_000L
-        const val SERVICE_TIMEOUT = 10_000L
-        const val PLAYER_OPENING_DELAY = 5_000L
+    companion object {
+        const val EXTRA_LOCATION = "location"
+        const val EXTRA_TITLE = "title"
+        private const val NETWORK_TIMEOUT = 60_000L
+        private const val SERVICE_TIMEOUT = 10_000L
+        private const val PLAYER_OPENING_DELAY = 5_000L
     }
 }

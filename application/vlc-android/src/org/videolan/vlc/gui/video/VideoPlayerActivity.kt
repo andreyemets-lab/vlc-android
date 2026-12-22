@@ -244,6 +244,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import kotlin.math.roundToInt
+import tvfork.iptv.ChannelKeys
 import tvfork.iptv.IptvPlayer
 
 
@@ -659,6 +660,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (ChannelKeys.cancelNumber(this@VideoPlayerActivity)) return
                 if (optionsDelegate?.isShowing() == true) {
                     optionsDelegate?.hide()
                 } else if (resizeDelegate.isShowing()) {
@@ -1239,8 +1241,11 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         if (isOptionsListShowing) return false
         if (isPlaybackSettingActive && keyCode != KeyEvent.KEYCODE_J && keyCode != KeyEvent.KEYCODE_K
                 && keyCode != KeyEvent.KEYCODE_G && keyCode != KeyEvent.KEYCODE_H) return false
-        val directionKeys = !isShowing && !isNavMenu && !isLocked && !overlayDelegate.playlistContainer.isVisible() && !resizeDelegate.isShowing()
-        if (IptvPlayer.switchChannel(this, service!!, keyCode, directionKeys)) return true
+        val freeKeys = !isShowing && !isNavMenu && !isLocked && !overlayDelegate.playlistContainer.isVisible() && !resizeDelegate.isShowing()
+        if (ChannelKeys.onKeyDown(this, service!!, event, freeKeys)) {
+            if (isShowing) overlayDelegate.hideOverlay(true)
+            return true
+        }
         if (isLoading) {
             when (keyCode) {
                 KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_MEDIA_STOP -> {
@@ -1437,6 +1442,15 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         }
         if (playerKeyListenerDelegate.onKeyDown(keyCode, event)) return true
         return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onKeyLongPress(keyCode: Int, event: KeyEvent): Boolean =
+        service?.let { ChannelKeys.onKeyLongPress(this, it, keyCode) } == true || super.onKeyLongPress(keyCode, event)
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
+        if (!ChannelKeys.isShortPress(event)) return super.onKeyUp(keyCode, event)
+        if (!isLoading) doPlayPause()
+        return true
     }
 
     override fun showEqualizer() {

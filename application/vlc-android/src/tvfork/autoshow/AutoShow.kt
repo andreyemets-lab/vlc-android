@@ -14,6 +14,8 @@ import org.videolan.tools.Settings
 import org.videolan.tools.putSingle
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
+import tvfork.iptv.IptvChannel
+import tvfork.iptv.IptvRepository
 import android.provider.Settings as AndroidSettings
 
 private const val TAG = "TV/AutoShow"
@@ -69,6 +71,26 @@ object AutoShow {
         }
         lastOpening = now
         context.startActivity(Intent(context, AutoShowActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    /**
+     * Opens a channel chosen on a phone while the application isn't on the screen. It turns on the
+     * screen of the TV if it's in standby.
+     *
+     * @return false if Android doesn't let the application open by itself
+     */
+    fun openChannel(context: Context, group: String, channel: IptvChannel): Boolean {
+        if (!canOpenByItself(context)) return false
+        // The TV leaving the standby doesn't have to open the last channel at the same time
+        lastOpening = SystemClock.elapsedRealtime()
+        IptvRepository.getInstance(context).lastGroup = group
+        context.startActivity(
+            Intent(context, AutoShowActivity::class.java)
+                .putExtra(AutoShowActivity.EXTRA_LOCATION, channel.url)
+                .putExtra(AutoShowActivity.EXTRA_TITLE, channel.name)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+        return true
     }
 
     /** Since Android 10, only the applications allowed to display over the other ones can open a screen by themselves */

@@ -302,7 +302,7 @@ class PlaybackController(
                 media.addOption(":no-http-forward-cookies")
             }
             media.addOption(":http-user-agent=${UserAgent.current}")
-            IptvPlayer.optionsFor(mw.uri).forEach { media.addOption(it) }
+            IptvPlayer.onOpening(mw.uri, playlistManager.currentIndex).forEach { media.addOption(it) }
             val dav1dThreadNumber = settings.getString(DAV1D_THREAD_NUMBER, "")?.toIntOrNull() ?: 0
             if (dav1dThreadNumber >= 1) {
                 media.addOption(":dav1d-thread-frames=$dav1dThreadNumber")

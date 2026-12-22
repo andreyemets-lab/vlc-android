@@ -10,21 +10,17 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.application.call
 import io.ktor.server.plugins.origin
-import io.ktor.server.request.receiveParameters
 import io.ktor.server.response.header
 import io.ktor.server.response.respond
-import io.ktor.server.response.respondRedirect
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
-import io.ktor.server.routing.post
 import org.videolan.resources.AppContextProvider
 import org.videolan.tools.getContextWithLocale
 import org.videolan.vlc.remoteaccessserver.R
 import org.videolan.vlc.remoteaccessserver.RemoteAccessServer
 import org.videolan.vlc.remoteaccessserver.RemoteAccessSession
 import org.videolan.vlc.remoteaccessserver.routing.isFlooding
-import tvfork.iptv.IptvRepository
 import java.util.Locale
 
 private const val TAG = "TV/PairingRouting"
@@ -34,11 +30,7 @@ private const val TAG = "TV/PairingRouting"
  */
 fun Route.publicPairingRouting(appContext: Context, settings: SharedPreferences) {
     get("/pair") {
-        // The session must never be sent without encryption. serverPort comes from the Host header, localPort doesn't
-        if (!RemoteAccessServer.byPassAuth && !RemoteAccessServer.getInstance(appContext).isHttpsPort(call.request.local.localPort)) {
-            call.respond(HttpStatusCode.Forbidden)
-            return@get
-        }
+        if (call.refuseWithoutEncryption(appContext)) return@get
         val texts = appContext.localized()
         if (!PhonePairing.accepts(call.request.queryParameters["code"])) {
             val address = call.request.origin.remoteAddress
@@ -53,6 +45,7 @@ fun Route.publicPairingRouting(appContext: Context, settings: SharedPreferences)
         PhonePairing.onPaired?.invoke()
         call.respondConnected(texts)
     }
+    channelsPageRouting(appContext)
 }
 
 /**
@@ -62,53 +55,35 @@ fun Route.authenticatedPairingRouting(appContext: Context) {
     get("/pair/done") {
         call.respondConnected(appContext.localized())
     }
-    get("/iptv") {
-        call.respondChannels(appContext)
-    }
-    post("/iptv/add") {
-        val parameters = call.receiveParameters()
-        val added = IptvRepository.getInstance(appContext)
-            .addSource(parameters["name"].orEmpty(), parameters["url"].orEmpty(), parameters["epg"])
-        if (added) call.respondRedirect("/iptv")
-        else call.respondChannels(appContext, appContext.localized().getString(R.string.tvfork_invalid_address))
-    }
-    post("/iptv/remove") {
-        call.receiveParameters()["id"]?.let { IptvRepository.getInstance(appContext).removeSource(it) }
-        call.respondRedirect("/iptv")
-    }
+    channelsRouting(appContext)
+}
+
+/** The session must never be sent without encryption. serverPort comes from the Host header, localPort doesn't */
+internal suspend fun ApplicationCall.refuseWithoutEncryption(appContext: Context): Boolean {
+    if (RemoteAccessServer.byPassAuth || RemoteAccessServer.getInstance(appContext).isHttpsPort(request.local.localPort)) return false
+    respond(HttpStatusCode.Forbidden)
+    return true
 }
 
 private suspend fun ApplicationCall.respondConnected(texts: Context) {
-    val links = listOf(texts.getString(R.string.tvfork_page_remote) to "/index.html", texts.getString(R.string.tvfork_channels) to "/iptv")
+    val links = listOf(texts.getString(R.string.tvfork_channels) to "/iptv", texts.getString(R.string.tvfork_page_remote) to "/index.html")
     respondPage(PhonePages.message(texts.language(), texts.getString(R.string.tvfork_phone_connected), links))
 }
 
-private suspend fun ApplicationCall.respondChannels(appContext: Context, error: String? = null) {
-    val texts = appContext.localized()
-    val lists = IptvRepository.getInstance(appContext).sources.value.map { PhonePages.ChannelList(it.id, it.name, it.url) }
-    val labels = PhonePages.ChannelTexts(
-        title = texts.getString(R.string.tvfork_channel_lists),
-        name = texts.getString(R.string.tvfork_list_name),
-        address = texts.getString(R.string.tvfork_list_address),
-        guide = texts.getString(R.string.tvfork_guide_address),
-        add = texts.getString(R.string.tvfork_add),
-        remove = texts.getString(R.string.tvfork_remove),
-        back = texts.getString(R.string.tvfork_page_back)
-    )
-    respondPage(PhonePages.channels(texts.language(), labels, lists, error))
-}
-
-private suspend fun ApplicationCall.respondPage(html: String, status: HttpStatusCode = HttpStatusCode.OK) {
+internal suspend fun ApplicationCall.respondPage(html: String, status: HttpStatusCode = HttpStatusCode.OK) {
     // The pages depend on the session and the address of the first one holds the code
     response.header(HttpHeaders.CacheControl, "no-store")
     response.header("Referrer-Policy", "no-referrer")
-    response.header("X-Frame-Options", "DENY")
+    response.header(
+        "Content-Security-Policy",
+        "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    )
     respondText(html, ContentType.Text.Html, status)
 }
 
-private fun Context.localized(): Context = getContextWithLocale(AppContextProvider.locale)
+internal fun Context.localized(): Context = getContextWithLocale(AppContextProvider.locale)
 
-private fun Context.language(): String {
+internal fun Context.language(): String {
     @Suppress("DEPRECATION")
     val locale: Locale = resources.configuration.locale
     return locale.language

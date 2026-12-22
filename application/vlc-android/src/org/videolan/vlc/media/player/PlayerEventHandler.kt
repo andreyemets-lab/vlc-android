@@ -91,6 +91,7 @@ class PlayerEventHandler(
         if (event.type == MediaPlayer.Event.EncounteredError && IptvPlayer.reconnect(service, playlistManager, player, playlistManager.getCurrentMedia())) return
         when (event.type) {
             MediaPlayer.Event.Playing -> {
+                IptvPlayer.onPlaying()
                 val mw: MediaWrapper? = withContext(Dispatchers.IO) {
                     playlistManager.getCurrentMedia()?.let { media ->
                         medialibrary.findMedia(media).apply {

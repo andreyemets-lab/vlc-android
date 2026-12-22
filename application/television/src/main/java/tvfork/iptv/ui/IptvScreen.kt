@@ -48,17 +48,15 @@ import kotlinx.coroutines.delay
 import org.videolan.television.R
 import org.videolan.television.ui.compose.composable.components.VLCButton
 import org.videolan.television.ui.compose.theme.VlcTVTheme
+import tvfork.iptv.ChannelGroups
 import tvfork.iptv.IptvChannel
 import tvfork.iptv.IptvGroup
 import tvfork.iptv.IptvPlayer
 import tvfork.iptv.IptvRepository
 import tvfork.iptv.IptvState
+import tvfork.iptv.channelsOf
 
 private const val PHONE_PAIR_ACTIVITY = "tvfork.pairing.PhonePairActivity"
-
-private const val ALL_CHANNELS = "all"
-private const val FAVORITES = "favorites"
-private const val GROUP_PREFIX = "group:"
 
 /** Frames to wait for the first channel to be displayed */
 private const val FOCUS_ATTEMPTS = 10
@@ -130,7 +128,7 @@ fun IptvScreen(onFocusExit: () -> Unit, onFocusEnter: () -> Unit) {
             state = state,
             channelsRequester = channelsRequester,
             favorites = favorites,
-            onPlay = { channels, index -> IptvPlayer.play(context, channels, index) },
+            onPlay = { group, channels, index -> IptvPlayer.play(context, group, channels, index) },
             onToggleFavorite = { repository.toggleFavorite(it) },
             onRefresh = { repository.refresh(force = true) },
             onShowSources = { showSources = true }
@@ -195,20 +193,15 @@ private fun ChannelsPanel(
     state: IptvState,
     channelsRequester: FocusRequester,
     favorites: Set<String>,
-    onPlay: (List<IptvChannel>, Int) -> Unit,
+    onPlay: (String, List<IptvChannel>, Int) -> Unit,
     onToggleFavorite: (IptvChannel) -> Unit,
     onRefresh: () -> Unit,
     onShowSources: () -> Unit
 ) {
-    var selectedKey by rememberSaveable { mutableStateOf(ALL_CHANNELS) }
-    val favoriteChannels = remember(state.channels, favorites) { state.channels.filter { it.url in favorites }.distinctBy { it.url } }
+    var selectedKey by rememberSaveable { mutableStateOf(ChannelGroups.ALL) }
+    val favoritesCount = remember(state.channels, favorites) { state.channels.asSequence().map { it.url }.filter { it in favorites }.distinct().count() }
     // A group can disappear when the lists change
-    val selectedGroup = state.groups.firstOrNull { GROUP_PREFIX + it.name == selectedKey }
-    val channels = when {
-        selectedKey == FAVORITES && favoriteChannels.isNotEmpty() -> favoriteChannels
-        selectedGroup != null -> selectedGroup.channels
-        else -> state.channels
-    }
+    val channels = remember(state.channels, favorites, selectedKey) { state.channelsOf(selectedKey, favorites) }
     val now by produceState(System.currentTimeMillis()) {
         while (true) {
             delay(30_000L)
@@ -220,7 +213,7 @@ private fun ChannelsPanel(
         GroupsColumn(
             groups = state.groups,
             channelsCount = state.channels.size,
-            favoritesCount = favoriteChannels.size,
+            favoritesCount = favoritesCount,
             selectedKey = selectedKey,
             loading = state.loading,
             onSelect = { selectedKey = it },
@@ -246,7 +239,7 @@ private fun ChannelsPanel(
                     guide = state.guide,
                     now = now,
                     favorite = channel.url in favorites,
-                    onClick = { onPlay(channels, index) },
+                    onClick = { onPlay(selectedKey, channels, index) },
                     onLongClick = { onToggleFavorite(channel) }
                 )
             }
@@ -278,24 +271,24 @@ private fun GroupsColumn(
             .focusProperties { onEnter = { runCatching { selectedRequester.requestFocus() } } }
             .focusGroup()
     ) {
-        item(key = ALL_CHANNELS) {
+        item(key = ChannelGroups.ALL) {
             GroupRow(
                 name = stringResource(R.string.tvfork_all_channels),
                 count = channelsCount,
-                selected = selectedKey == ALL_CHANNELS,
-                modifier = Modifier.selectable(ALL_CHANNELS)
-            ) { onSelect(ALL_CHANNELS) }
+                selected = selectedKey == ChannelGroups.ALL,
+                modifier = Modifier.selectable(ChannelGroups.ALL)
+            ) { onSelect(ChannelGroups.ALL) }
         }
-        if (favoritesCount > 0) item(key = FAVORITES) {
+        if (favoritesCount > 0) item(key = ChannelGroups.FAVORITES) {
             GroupRow(
                 name = stringResource(R.string.tvfork_favorite_channels),
                 count = favoritesCount,
-                selected = selectedKey == FAVORITES,
-                modifier = Modifier.selectable(FAVORITES)
-            ) { onSelect(FAVORITES) }
+                selected = selectedKey == ChannelGroups.FAVORITES,
+                modifier = Modifier.selectable(ChannelGroups.FAVORITES)
+            ) { onSelect(ChannelGroups.FAVORITES) }
         }
-        if (groups.size > 1) items(groups, key = { GROUP_PREFIX + it.name }) { group ->
-            val key = GROUP_PREFIX + group.name
+        if (groups.size > 1) items(groups, key = { ChannelGroups.keyOf(it) }) { group ->
+            val key = ChannelGroups.keyOf(group)
             GroupRow(
                 name = group.name.ifEmpty { stringResource(R.string.tvfork_other_channels) },
                 count = group.channels.size,
