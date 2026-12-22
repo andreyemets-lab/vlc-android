@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
-import functools, http.server, json, os, re, ssl, subprocess, sys, threading, time, urllib.parse, urllib.request, urllib.error, http.cookiejar
+import functools, http.server, os, re, subprocess, sys, threading, time, urllib.parse
 import datetime
 import xml.etree.ElementTree as ET
 
@@ -127,16 +127,34 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 # --- phone ---------------------------------------------------------------------------
 class Phone:
+    """Browser of a phone: curl negotiates HTTP/2 the same way"""
+    n = 0
     def __init__(self):
-        ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
-        self.jar = http.cookiejar.CookieJar()
-        self.o = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx), urllib.request.HTTPCookieProcessor(self.jar))
-    def open(self, url, data=None):
-        body = urllib.parse.urlencode(data).encode() if data is not None else None
-        try:
-            with self.o.open(urllib.request.Request(url, body), timeout=30) as r: return r.status, r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e: return e.code, e.read().decode("utf-8", "replace")
-        except Exception as e: return 0, repr(e)
+        Phone.n += 1
+        self.jar = os.path.join(MEDIA, f"jar{Phone.n}"); self.headers = ""; self.version = None
+    def open(self, url, data=None, *options):
+        out, head = os.path.join(MEDIA, "page"), os.path.join(MEDIA, "head")
+        for f in (out, head): open(f, "w").close()
+        cmd = ["curl", "-sSk", "-L", "--max-time", "30", "--compressed", "-c", self.jar, "-b", self.jar, "-o", out, "-D", head, "-w", "%{http_code} %{http_version}", *options]
+        if data is not None: cmd += ["-d", urllib.parse.urlencode(data)]
+        r = run(*cmd, url)
+        self.headers = open(head, encoding="utf-8", errors="replace").read()
+        m = re.search(r"(\d{3}) (\S+)$", r.strip())
+        self.version = m.group(2) if m else None
+        return (int(m.group(1)) if m else 0), open(out, encoding="utf-8", errors="replace").read() or r
+
+fatal = []
+def save_log(name):
+    """Messages of the application during a step"""
+    text = run("adb", "logcat", "-d", "-v", "threadtime", timeout=120); sh("logcat -c")
+    pids = set(re.findall(r"Start proc (\d+):" + re.escape(PKG), text)) | set(sh("pidof " + PKG).split()) | known; known.update(pids)
+    mine = [l for l in text.splitlines() if (len(l.split()) > 4 and l.split()[2] in pids and not re.search(r" D VLC +:| V ", l)) or "AndroidRuntime" in l or PKG in l]
+    os.makedirs(os.path.join(OUT, "..", "logs"), exist_ok=True)
+    open(os.path.join(OUT, "..", "logs", f"{len(os.listdir(os.path.join(OUT, '..', 'logs'))) + 1:02d}-{name}.txt"), "w", encoding="utf-8").write("\n".join(mine)[-300000:])
+    for m in re.finditer(r"FATAL EXCEPTION.*?(?=\n\S+ \S+ +\d+ +\d+ [^E])", text, re.S):
+        if PKG in m.group(0): fatal.append(m.group(0)); check("no crash in " + name, False, m.group(0)[:5000])
+    if "ANR in " + PKG in text: check("no freeze in " + name, False)
+known = set()
 
 def step(f):
     @functools.wraps(f)
@@ -145,7 +163,26 @@ def step(f):
         try: return f(*a)
         except Exception as e:
             check(f.__name__ + " finished", False, repr(e)); shot("error-" + f.__name__)
+        finally: save_log(f.__name__)
     return g
+
+TABS = ["Канали", "Відео", "Аудіо", "Огляд", "Списки відтворення", "Більше"]
+def tabs_shown(ns=None): return "Підключити телефон" in texts(ns)
+
+def focused_tab():
+    f = (focused() or "").split(" | ")[-1]
+    return f if f in TABS else None
+
+def open_tab(name):
+    """Goes to a tab with the remote"""
+    for _ in range(3):
+        f = focused_tab()
+        if f: break
+        key("BACK", wait=1.5)
+    if not f: log("not on the tabs:", focused(), texts()[:8]); return False
+    d = TABS.index(name) - TABS.index(f)
+    for _ in range(abs(d)): key("DPAD_RIGHT" if d > 0 else "DPAD_LEFT", wait=0.9)
+    return focused_tab() == name
 
 @step
 def install():
@@ -153,8 +190,7 @@ def install():
     check("installed", PKG in sh("pm list packages " + PKG))
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
     log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip())
-    for s in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {s} 0")
-    sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -c; logcat -G 8M")
+    sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -G 16M; logcat -c")
 
 @step
 def first_launch():
@@ -187,18 +223,33 @@ def pairing():
     run("adb", "forward", "tcp:18443", f"tcp:{u.port}")
     base = "https://127.0.0.1:18443"
     phone = Phone()
-    check("the channels need a connected phone", phone.open(base + "/iptv")[0] == 401)
-    check("a wrong code is refused", phone.open(base + "/pair?code=" + "0" * 32)[0] == 403)
+    for name, options in (("like a browser", ()), ("http/1.1", ("--http1.1",)), ("without negotiation", ("--no-alpn",)), ("tls 1.2", ("--tls-max", "1.2"))):
+        s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
+    s, body = phone.open(base + "/iptv"); check("the channels need a connected phone", s == 401, (s, body[:200]))
+    s, body = phone.open(base + "/pair?code=" + "0" * 32); check("a wrong code is refused", s == 403, (s, body[:200]))
     s, body = phone.open(base + u.path + "?" + u.query)
     check("the phone is accepted", s == 200 and "Телефон підключено" in body, (s, body[:300]))
-    check("the session has a secure cookie", any(c.name == "user_session" and c.secure for c in phone.jar), list(phone.jar))
+    check("the session has a secure cookie", bool(re.search(r"(?im)^set-cookie: user_session=[^\n]*secure", phone.headers)), re.sub(r"=[^;\s]{12,}", "=...", phone.headers))
     time.sleep(1); shot("phone-connected"); time.sleep(4)
     check("the TV leaves the code screen", "PhonePair" not in top(), top())
-    check("the used code doesn't work anymore", Phone().open(base + u.path + "?" + u.query)[0] == 403)
+    s, body = Phone().open(base + u.path + "?" + u.query); check("the used code doesn't work anymore", s == 403, (s, body[:200]))
     s, body = phone.open(base + "/index.html"); check("the VLC remote opens", s == 200 and "<html" in body.lower(), (s, body[:200]))
     s, body = phone.open(base + "/iptv/add", {"url": "tv.example/list", "epg": "", "name": ""}); check("a bad address is explained", "http://" in body and "role=\"alert\"" in body, (s, body[-600:]))
     s, body = phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); check("the list is added", s == 200 and "Тест" in body, (s, body[-600:]))
+    s, body = Phone().open(base + "/iptv"); check("another phone is refused", s == 401, (s, body[:200]))
     return phone
+
+@step
+def typed_address():
+    """The address can be typed on the TV too"""
+    if any("Перший канал" in x for x in texts()): 
+        log("already there"); return
+    if not any("Ввести адресу" in x for x in texts()): log("no button", top(), texts()); return
+    for _ in range(4):
+        if "Ввести адресу" in (focused() or ""): break
+        key("DPAD_DOWN" if tabs_shown() else "DPAD_RIGHT", wait=1)
+    key("DPAD_CENTER", wait=2); shot("sources-dialog"); log(focused(), texts())
+    sh("input text http://10.0.2.2:8000/list.m3u"); time.sleep(1); shot("typed"); log(focused(), texts())
 
 @step
 def channels():
@@ -235,15 +286,23 @@ def favorite():
 
 @step
 def tabs():
-    for _ in range(14): key("DPAD_UP", wait=0.3)
-    shot("tabs"); log("focus", focused())
-    for i in range(5):
-        key("DPAD_RIGHT", wait=2.5); shot(f"tab-{i + 1}"); log("focus", focused(), texts()[:12])
+    log("start", focused(), "tabs shown", tabs_shown())
+    for name in TABS:
+        ok = open_tab(name); check(f"{name}: the tab opens", ok, (focused(), texts()[:12]))
+        if not ok: shot("tab-error"); continue
+        key("DPAD_DOWN", wait=1.5); a, shown = focused(), tabs_shown(); shot("in-" + str(TABS.index(name)))
+        if focused_tab(): key("DPAD_DOWN", wait=1.5); a, shown = focused(), tabs_shown()
+        log(name, "content focus", a, "tabs shown", shown)
+        for i in range(4):
+            key("DPAD_UP", wait=1.5); f, shown = focused_tab(), tabs_shown(); log("  up", i + 1, f or focused(), "tabs shown", shown)
+            if f: break
+        shot("out-" + str(TABS.index(name))); check(f"{name}: up returns to the tabs", f == name and shown, (f, shown))
     check("no crash in the tabs", "MainActivity" in top(), top())
 
 @step
 def settings():
-    log(sh(f"am start -n {PKG}/org.videolan.television.ui.preferences.PreferencesActivity").strip()); time.sleep(4); shot("settings"); log(top(), texts())
+    check("the More tab opens", open_tab("Більше")); key("DPAD_DOWN", wait=1.5); log("focus", focused())
+    key("DPAD_CENTER", wait=4); shot("settings"); log(top(), texts())
     found = False
     for i in range(45):
         f = focused() or ""
@@ -292,18 +351,10 @@ def loop():
     time.sleep(16); a = playing(); shot("file-loop"); log(a)
     check("and plays again after its end", a[0] and "VideoPlayerActivity" in top(), (top(), a))
 
-def crashes():
-    text = run("adb", "logcat", "-d", "-v", "threadtime", timeout=120)
-    open(os.path.join(OUT, "logcat-errors.txt"), "w", encoding="utf-8").write("\n".join(l for l in text.splitlines() if re.search(r" [EF] |AndroidRuntime|TV/|VLC", l))[-400000:])
-    fatal = [m.group(0) for m in re.finditer(r"FATAL EXCEPTION.*?(?=\n\S+ \S+ +\d+ +\d+ [^E])", text, re.S) if PKG in m.group(0)]
-    check("no crash", not fatal, "\n".join(fatal)[:6000])
-    check("no freeze", "ANR in " + PKG not in text)
-
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-for f in (install, first_launch, pairing, channels, play, favorite, tabs, settings, wake_up): f()
-crashes()
-reboot(); loop(); crashes()
+for f in (install, first_launch, pairing, typed_address, channels, play, favorite, tabs, settings, wake_up, reboot, loop): f()
+check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
