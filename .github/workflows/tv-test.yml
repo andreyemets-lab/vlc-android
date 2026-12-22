@@ -43,7 +43,7 @@ jobs:
       # Only built again when the application changes
       - name: APK cache
         id: apk
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: test-apk
           key: tv-test-apk-${{ hashFiles('application/**', 'gradle/libs.versions.toml', '*.kts', 'build-logic/**') }}
@@ -76,6 +76,14 @@ jobs:
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks buildsystem/tvfork/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android \
             --out test-apk/test.apk application/app/build/outputs/apk/release/*.apk
 
+      # Saved now, to not build it again when a test fails
+      - name: Save the APK
+        if: steps.apk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: test-apk
+          key: ${{ steps.apk.outputs.cache-primary-key }}
+
       - name: Emulator
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
@@ -86,8 +94,11 @@ jobs:
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n tv -k "system-images;$image" -d tv_1080p --force
           printf 'hw.ramSize=3072\ndisk.dataPartition.size=6G\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/tv.avd/config.ini"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd tv -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -cores 3 > results/emulator.txt 2>&1 &
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          # The emulator only trusts the key existing when it starts
+          mkdir -p ~/.android; [ -f ~/.android/adbkey ] || adb keygen ~/.android/adbkey
+          adb start-server
+          nohup "$ANDROID_HOME/emulator/emulator" -avd tv -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -cores 3 > results/emulator.txt 2>&1 &
           timeout 300 adb wait-for-device
           for i in $(seq 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done
           adb shell getprop ro.build.fingerprint
