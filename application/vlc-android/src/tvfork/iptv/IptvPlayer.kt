@@ -10,10 +10,10 @@ import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -87,7 +87,9 @@ object IptvPlayer {
     private var chosenAt = 0L
     private val history = ChannelHistory<ChannelChoice>()
 
+    /** Opening of the last chosen channel: it waits for the end of the [currentOpening] */
     private var opening: Job? = null
+    private var currentOpening: Job? = null
 
     /** The player can't open two channels at the same time */
     private val openingLock = Mutex()
@@ -163,17 +165,16 @@ object IptvPlayer {
         choose(next)
         opening = service.lifecycleScope.launch {
             if (wait) delay(SWITCHING_DELAY)
-            withContext(NonCancellable) {
-                openingLock.withLock {
-                    // Another channel can have been chosen while the previous one was being opened
-                    if (choice !== next) return@withLock
-                    val position = next.index - queueStart
-                    val queued = service.media.getOrNull(position)?.let { queuedChannels[it.uri.toString()] }
-                    if (queued?.url == next.channel.url && queuedList == next.channels) service.playlistManager.playIndex(position)
-                    else {
-                        val queue = fillQueue(next.channels, next.index)
-                        service.playlistManager.load(queue, next.index - queueStart)
-                    }
+            openingLock.withLock {
+                // Another channel can have been chosen in the meantime, or the player closed
+                if (choice !== next) return@withLock
+                currentOpening = coroutineContext.job
+                val position = next.index - queueStart
+                val queued = service.media.getOrNull(position)?.let { queuedChannels[it.uri.toString()] }
+                if (queued?.url == next.channel.url && queuedList == next.channels) service.playlistManager.playIndex(position)
+                else {
+                    val queue = fillQueue(next.channels, next.index)
+                    service.playlistManager.load(queue, next.index - queueStart)
                 }
             }
         }
@@ -187,8 +188,22 @@ object IptvPlayer {
     @MainThread
     internal fun openPrevious(service: PlaybackService): ChannelChoice? = history.back()?.also { open(service, it) }
 
-    private fun choose(next: ChannelChoice) {
+    /** The screen of the player is being left: a channel opened at the same time would bring it back */
+    @MainThread
+    fun onLeaving() {
         opening?.cancel()
+        currentOpening?.cancel()
+        reconnection?.cancel()
+    }
+
+    @MainThread
+    fun onStopped() {
+        onLeaving()
+        choice = null
+        history.open(null, SystemClock.elapsedRealtime())
+    }
+
+    private fun choose(next: ChannelChoice) {
         reconnection?.cancel()
         attempts = 0
         choice = next

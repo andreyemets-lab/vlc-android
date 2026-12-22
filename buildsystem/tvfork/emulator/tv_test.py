@@ -628,6 +628,27 @@ def settings():
     check("the service is running", "AutoShowService" in sh(f"dumpsys activity services {PKG}"))
 
 @step
+def leaving():
+    """Leaving a channel which doesn't answer, at any time between two attempts: it must not come back by itself"""
+    phone, base = connected["phone"], connected["base"]
+    body = phone.open(base + "/iptv/channels")[1]; dead = re.search(r'"id":"(\w+)","name":"Мертвий канал"', body).group(1); alive = re.search(r'"id":"(\w+)","name":"Канал 6"', body).group(1)
+    def choose(channel): return phone.open(base + "/iptv/play", {"id": channel, "group": "all"})
+    if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5)
+    if "VideoPlayerActivity" in top(): key("BACK", wait=2.5)
+    for name, home in (("BACK", False), ("HOME", True)):
+        for i in range(10):
+            choose(dead); time.sleep(1.2 + i * 0.17)
+            if "VideoPlayerActivity" not in top(): check(f"{name} {i}: the player is open", False, top())
+            sh(f"input keyevent KEYCODE_{name}"); time.sleep(3.2); t = top(); log(name, i, t)
+            if not check(f"{name} {i}: the player doesn't come back", ("tvlauncher" if home else "MainActivity") in t, t): shot("came-back"); key("BACK", wait=2)
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
+    choose(alive); wait_playing("Канал 6", 20); time.sleep(2)
+    for i in range(5):
+        sh("input keyevent KEYCODE_CHANNEL_UP KEYCODE_BACK"); time.sleep(3); t = top(); check(f"a channel chosen just before leaving isn't opened {i}", "MainActivity" in t, t)
+        choose(alive); wait_playing("Канал 6", 20); time.sleep(1)
+    key("BACK", wait=2.5); s, body = phone.open(base + "/iptv/now"); check("nothing is playing anymore", '"playing":null' in body, body)
+
+@step
 def wake_up():
     key("HOME", wait=3); log(top()); shot("home-before-sleep")
     sh("cmd media_session dispatch stop"); time.sleep(2); log("before", session())
@@ -690,7 +711,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations]
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 for f in steps:

@@ -139,6 +139,7 @@ class PlaybackController(
     }
 
     fun stop(systemExit: Boolean = false, video: Boolean = false) {
+        IptvPlayer.onStopped()
         playlistManager.clearABRepeat()
         if (playlistManager.stopAfter != -1) settings.putSingle(AUDIO_STOP_AFTER, playlistManager.stopAfter)
         playlistManager.stopAfter = -1

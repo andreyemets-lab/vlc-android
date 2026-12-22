@@ -816,6 +816,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
     @TargetApi(Build.VERSION_CODES.O)
     override fun onUserLeaveHint() {
+        IptvPlayer.onLeaving()
         if (!isInPictureInPictureMode && displayManager.isPrimary && !isShowingDialog &&
                 "2" == settings.getString(KEY_VIDEO_APP_SWITCH, "0") && isInteractive && service?.hasRenderer() == false)
             switchToPopup()
@@ -1205,6 +1206,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
 
     open fun exit(resultCode: Int) {
         if (isFinishing) return
+        IptvPlayer.onLeaving()
         val resultIntent = Intent(ACTION_RESULT)
         videoUri?.let { uri ->
             service?.run {
