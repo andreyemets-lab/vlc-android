@@ -41,6 +41,9 @@ class PhonePairActivity : BaseActivity() {
     private lateinit var codeView: ImageView
     private lateinit var statusView: TextView
 
+    /** The default one changes the night mode, which restarts the main screen and loses its focus */
+    override fun forcedTheme() = R.style.Theme_VLC_Black
+
     override fun getSnackAnchorView(overAudioPlayer: Boolean): View? = findViewById(android.R.id.content)
 
     override fun onCreate(savedInstanceState: Bundle?) {
