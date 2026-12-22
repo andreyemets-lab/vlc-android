@@ -4,10 +4,12 @@ package tvfork.autoshow
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import tvfork.diagnostics.Journal
 
 class AutoShowReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        Journal.add("Received ${intent.action}")
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED, ACTION_QUICK_BOOT -> AutoShow.startService(context, open = true)
             Intent.ACTION_MY_PACKAGE_REPLACED -> AutoShow.startService(context)

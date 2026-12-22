@@ -60,4 +60,11 @@
     <string name="tvfork_phone_not_connected">Телефон не підключено. Відкрийте «Підключити телефон» на телевізорі та відскануйте код.</string>
     <string name="tvfork_open_player_first">Відкрийте «%1$s» на телевізорі й натисніть канал ще раз.</string>
     <string name="tvfork_channel_removed">Цього каналу вже немає у списку.</string>
+
+    <!-- Diagnostics on the phone -->
+    <string name="tvfork_diagnostics">Діагностика</string>
+    <string name="tvfork_diagnostics_explanation">Якщо щось не працює, скопіюйте цей текст і надішліть розробнику. Адрес каналів і паролів у ньому немає.</string>
+    <string name="tvfork_copy">Скопіювати</string>
+    <string name="tvfork_copied">Скопійовано</string>
+    <string name="tvfork_share">Поділитися файлом</string>
 </resources>

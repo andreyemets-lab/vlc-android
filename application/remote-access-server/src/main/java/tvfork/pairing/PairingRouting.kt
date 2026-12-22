@@ -21,6 +21,7 @@ import org.videolan.vlc.remoteaccessserver.R
 import org.videolan.vlc.remoteaccessserver.RemoteAccessServer
 import org.videolan.vlc.remoteaccessserver.RemoteAccessSession
 import org.videolan.vlc.remoteaccessserver.routing.isFlooding
+import tvfork.diagnostics.Journal
 import java.util.Locale
 
 private const val TAG = "TV/PairingRouting"
@@ -42,6 +43,7 @@ fun Route.publicPairingRouting(appContext: Context, settings: SharedPreferences)
             return@get
         }
         RemoteAccessSession.injectCookie(call, settings)
+        Journal.add("A phone has been connected")
         PhonePairing.onPaired?.invoke()
         call.respondConnected(texts)
     }
@@ -56,6 +58,7 @@ fun Route.authenticatedPairingRouting(appContext: Context) {
         call.respondConnected(appContext.localized())
     }
     channelsRouting(appContext)
+    diagnosticsRouting(appContext)
 }
 
 /** The session must never be sent without encryption. serverPort comes from the Host header, localPort doesn't */

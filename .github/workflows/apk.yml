@@ -65,7 +65,7 @@ jobs:
           ./gradlew :application:iptv:testDebugUnitTest --console=plain
 
       - name: Build
-        run: ./gradlew :application:app:assembleRelease -PtvApk --console=plain
+        run: ./gradlew :application:app:assembleRelease -PtvApk -PtvBuild=${{ github.run_number }} --console=plain
 
       - name: Sign
         run: |

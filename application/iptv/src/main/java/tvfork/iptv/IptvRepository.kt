@@ -20,6 +20,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import org.videolan.tools.SingletonHolder
+import tvfork.diagnostics.Journal
 import tvfork.http.UserAgent
 import java.io.File
 import java.io.IOException
@@ -147,34 +148,36 @@ class IptvRepository private constructor(context: Context) {
         _state.update {
             it.copy(loaded = true, loading = guideUrls.isNotEmpty(), channels = channels, groups = channels.toGroups(), failedSources = failed)
         }
+        Journal.add("${channels.size} channels in ${sources.size} lists, not read: ${failed.size}")
         if (guideUrls.isEmpty()) {
             _state.update { it.copy(guide = EpgGuide.EMPTY) }
             return
         }
         val guide = guideUrls.fold(EpgGuide.EMPTY) { guide, url -> guide + readGuide(url, channels, force) }
         _state.update { it.copy(loading = false, guide = guide) }
+        Journal.add("The guide has the programmes of ${channels.count { guide.programs(it).isNotEmpty() }} channels")
     }
 
     private fun readPlaylist(source: IptvSource, force: Boolean): M3uPlaylist? {
         val file = playlistFile(source.id)
-        if (!update(file, source.url, PLAYLIST_MAX_AGE, PLAYLIST_MAX_SIZE, force)) return null
+        if (!update("channel list", file, source.url, PLAYLIST_MAX_AGE, PLAYLIST_MAX_SIZE, force)) return null
         return try {
             val charset = file.inputStream().use { detectCharset(it) }
             file.bufferedReader(charset).use { M3uParser.parse(it, source.url, source.name) }
         } catch (e: IOException) {
-            Log.w(TAG, "Unable to read a playlist: ${e.message}")
+            Journal.add("Unable to read a channel list: ${e.javaClass.simpleName}")
             null
         }
     }
 
     private fun readGuide(url: String, channels: List<IptvChannel>, force: Boolean): EpgGuide {
         val file = File(directory, "${sha1(url)}.epg")
-        if (!update(file, url, GUIDE_MAX_AGE, GUIDE_MAX_SIZE, force)) return EpgGuide.EMPTY
+        if (!update("guide", file, url, GUIDE_MAX_AGE, GUIDE_MAX_SIZE, force)) return EpgGuide.EMPTY
         val now = System.currentTimeMillis()
         return try {
             file.inputStream().use { XmltvParser.parse(it, channels, now - HOUR, now + 24 * HOUR) }
         } catch (e: IOException) {
-            Log.w(TAG, "Unable to read a TV guide: ${e.message}")
+            Journal.add("Unable to read a guide: ${e.javaClass.simpleName}")
             EpgGuide.EMPTY
         }
     }
@@ -184,14 +187,15 @@ class IptvRepository private constructor(context: Context) {
      *
      * @return true if there is a file to read
      */
-    private fun update(file: File, url: String, maxAge: Long, maxSize: Long, force: Boolean): Boolean {
+    private fun update(name: String, file: File, url: String, maxAge: Long, maxSize: Long, force: Boolean): Boolean {
         val age = System.currentTimeMillis() - file.lastModified()
         if (force || !file.exists() || age !in 0..maxAge) {
             try {
                 directory.mkdirs()
                 IptvDownloader.download(url, file, maxSize, UserAgent.current)
             } catch (e: IOException) {
-                Log.w(TAG, "Unable to download a file: ${e.javaClass.simpleName}")
+                val reason = (e as? DownloadException)?.message ?: e.javaClass.simpleName
+                Journal.add("Unable to download a $name: $reason")
             }
         }
         return file.exists()

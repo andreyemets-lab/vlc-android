@@ -62,4 +62,11 @@
     <string name="tvfork_phone_not_connected">This phone isn’t connected. Open “Connect a phone” on the TV and scan the code.</string>
     <string name="tvfork_open_player_first">Open “%1$s” on the TV and tap the channel again.</string>
     <string name="tvfork_channel_removed">This channel isn’t in the list anymore.</string>
+
+    <!-- Diagnostics on the phone -->
+    <string name="tvfork_diagnostics">Diagnostics</string>
+    <string name="tvfork_diagnostics_explanation">If something doesn\'t work, copy this text and send it to the developer. It has neither the addresses of the channels nor their passwords.</string>
+    <string name="tvfork_copy">Copy</string>
+    <string name="tvfork_copied">Copied</string>
+    <string name="tvfork_share">Share as a file</string>
 </resources>

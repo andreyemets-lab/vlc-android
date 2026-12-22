@@ -25,7 +25,9 @@ val remoteAccessVersions = Properties().apply {
 extra["appId"] = "io.github.andreyemets_lab.player"
 extra["versionCode"] = versionCodeVal
 extra["vlcMajorVersion"] = vlcMajorVersionVal
-extra["versionName"] = if (vlcMajorVersionVal == 3) "3.80.0 Alpha 7" else "4.0.0-preview - $versionCodeVal"
+val vlcVersionName = if (vlcMajorVersionVal == 3) "3.80.0 Alpha 7" else "4.0.0-preview - $versionCodeVal"
+// The builds of this fork have their own number: -PtvBuild=14
+extra["versionName"] = providers.gradleProperty("tvBuild").orNull?.let { "$it (VLC $vlcVersionName)" } ?: vlcVersionName
 extra["remoteAccessVersion"] = remoteAccessVersions.getProperty(if (vlcMajorVersionVal == 3) "remoteAccessVersionVlc3" else "remoteAccessVersionVlc4")
 extra["libvlcVersion"] = if (vlcMajorVersionVal == 3) "3.7.8" else "4.0.0-eap29"
 extra["medialibraryVersion"] = if (vlcMajorVersionVal == 3) "0.13.25" else "0.13.22-vlc4"

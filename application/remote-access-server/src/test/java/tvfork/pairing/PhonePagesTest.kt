@@ -8,7 +8,7 @@ import org.junit.Test
 
 class PhonePagesTest {
 
-    private val texts = PhonePages.ListTexts("Списки", "Назва", "Адреса", "Телепрограма", "Додати", "Видалити", "Канали", "Назад")
+    private val texts = PhonePages.ListTexts("Списки", "Назва", "Адреса", "Телепрограма", "Додати", "Видалити", "Канали", "Назад", "Діагностика")
 
     @Test
     fun namesCannotInjectHtml() {
@@ -39,6 +39,15 @@ class PhonePagesTest {
         val list = PhonePages.ChannelList("1", "TV", "http://tv.example/")
         assertTrue(PhonePages.lists("uk", texts, listOf(list), null).contains("href=\"/iptv\">Канали</a>"))
         assertTrue(PhonePages.lists("uk", texts, emptyList(), null).contains("href=\"/pair/done\">Назад</a>"))
+    }
+
+    @Test
+    fun theReportIsShownAsItIs() {
+        val texts = PhonePages.DiagnosticTexts("Діагностика", "Пояснення", "Скопіювати", "Скопійовано", "Поділитися", "Назад")
+        val html = PhonePages.diagnostics("uk", texts, "Channel </textarea><script>alert(1)</script>", "/script.js?1")
+        assertTrue(html.contains("readonly>Channel &lt;/textarea&gt;&lt;script&gt;alert(1)&lt;/script&gt;</textarea>"))
+        assertEquals("only the script of the application", 1, Regex("<script").findAll(html).count())
+        assertFalse("the other pages have no script", PhonePages.message("uk", "Телефон підключено").contains("<script"))
     }
 
     @Test

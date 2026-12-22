@@ -20,6 +20,7 @@ import androidx.core.content.getSystemService
 import org.videolan.resources.util.registerReceiverCompat
 import org.videolan.vlc.R
 import org.videolan.vlc.StartActivity
+import tvfork.diagnostics.Journal
 
 /**
  * Keeps the application running to know when the TV leaves the standby: the system only tells it
@@ -31,14 +32,19 @@ class AutoShowService : Service() {
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            openLater(WAKE_UP_DELAY)
+            val isOn = intent.action == Intent.ACTION_SCREEN_ON
+            Journal.add(if (isOn) "Screen on" else "Screen off")
+            if (isOn) openLater(WAKE_UP_DELAY)
         }
     }
 
     override fun onCreate() {
         super.onCreate()
         ServiceCompat.startForeground(this, NOTIFICATION_ID, createNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        registerReceiverCompat(screenReceiver, IntentFilter(Intent.ACTION_SCREEN_ON), false)
+        val events = IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) }
+        registerReceiverCompat(screenReceiver, events, false)
+        isRunning = true
+        Journal.add("Auto-show: waiting for the TV to be turned on")
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -49,6 +55,8 @@ class AutoShowService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        isRunning = false
+        Journal.add("Auto-show: not waiting anymore")
         handler.removeCallbacksAndMessages(null)
         unregisterReceiver(screenReceiver)
         super.onDestroy()
@@ -75,6 +83,10 @@ class AutoShowService : Service() {
 
     companion object {
         const val EXTRA_OPEN = "open"
+
+        var isRunning = false
+            private set
+
         private const val CHANNEL_ID = "tvfork_autoshow"
         private const val NOTIFICATION_ID = 148
         private const val BOOT_DELAY = 6_000L

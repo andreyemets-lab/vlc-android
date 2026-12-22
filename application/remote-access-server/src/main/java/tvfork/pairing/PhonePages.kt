@@ -16,6 +16,16 @@ internal object PhonePages {
         val add: String,
         val remove: String,
         val channels: String,
+        val back: String,
+        val diagnostics: String
+    )
+
+    class DiagnosticTexts(
+        val title: String,
+        val explanation: String,
+        val copy: String,
+        val copied: String,
+        val share: String,
         val back: String
     )
 
@@ -60,7 +70,22 @@ internal object PhonePages {
             append("""<button>${escape(texts.add)}</button></form>""")
             if (lists.isEmpty()) append("""<a class="button quiet" href="/pair/done">${escape(texts.back)}</a>""")
             else append("""<a class="button quiet" href="/iptv">${escape(texts.channels)}</a>""")
+            append("""<a class="button quiet" href="/iptv/diagnostics">${escape(texts.diagnostics)}</a>""")
         }
+    )
+
+    /**
+     * @param report what the phone copies or shares
+     * @param script address of the script doing it
+     */
+    fun diagnostics(language: String, texts: DiagnosticTexts, report: String, script: String) = page(
+        language, texts.title,
+        """<p>${escape(texts.explanation)}</p>
+<button id="copy" type="button" aria-live="polite" data-done="${escape(texts.copied)}">${escape(texts.copy)}</button>
+<button id="share" class="quiet" type="button" hidden>${escape(texts.share)}</button>
+<textarea id="report" aria-label="${escape(texts.title)}" readonly>${escape(report)}</textarea>
+<a class="button quiet" href="/iptv/lists">${escape(texts.back)}</a>""",
+        script
     )
 
     /**
@@ -122,13 +147,14 @@ $CHANNELS_STYLE
 <meta name="theme-color" content="#011422">
 <title>${escape(title)}</title>"""
 
-    private fun page(language: String, title: String, content: String) = """<!DOCTYPE html>
+    private fun page(language: String, title: String, content: String, script: String? = null) = """<!DOCTYPE html>
 <html lang="${escape(language)}">
 <head>
 ${head(title)}
 <style>
 $STYLE
 </style>
+${if (script == null) "" else """<script src="${escape(script)}" defer></script>"""}
 </head>
 <body>
 <h1>${escape(title)}</h1>
@@ -142,9 +168,11 @@ $content
 [hidden] { display: none !important; }
 body { margin: 0 auto; max-width: 32rem; padding: 2rem 1.25rem; background: #011422; color: #fff; font: 1.0625rem/1.5 system-ui, sans-serif; }
 h1 { margin: 0 0 1.5rem; font-size: 1.5rem; line-height: 1.25; }
+p { margin: 0 0 1rem; color: #c3ccd3; }
 form { display: grid; gap: 1rem; margin: 0 0 1rem; }
 label { display: grid; gap: .375rem; color: #c3ccd3; }
 input { width: 100%; min-height: 3rem; padding: .5rem .875rem; border: 1px solid #5c6d7a; border-radius: .75rem; background: #152836; color: #fff; font: inherit; }
+textarea { display: block; width: 100%; height: 50vh; margin: 0 0 .75rem; padding: .75rem; border: 1px solid #5c6d7a; border-radius: .75rem; background: #152836; color: #fff; font: .75rem/1.5 ui-monospace, monospace; white-space: pre; }
 ::placeholder { color: #a4b2bd; opacity: 1; }
 button, .button { display: block; width: 100%; min-height: 3rem; margin: 0 0 .75rem; padding: .6875rem 1rem; border: 0; border-radius: 1.5rem; background: #ff8800; color: #011422; font: inherit; font-weight: 600; text-align: center; text-decoration: none; touch-action: manipulation; }
 .quiet { background: #34434e; color: #fff; }
@@ -152,7 +180,7 @@ button, .button { display: block; width: 100%; min-height: 3rem; margin: 0 0 .75
 .list div { min-width: 0; }
 .list small { display: block; overflow: hidden; color: #c3ccd3; text-overflow: ellipsis; white-space: nowrap; }
 .list button { width: auto; margin: 0; }
-.error { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: .75rem; background: #5c1f1f; }
+.error { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: .75rem; background: #5c1f1f; color: #fff; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }"""
 
     private const val CHANNELS_STYLE = """.channels { padding: 0 0 2rem; }

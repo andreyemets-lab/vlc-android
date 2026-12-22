@@ -132,6 +132,7 @@ import org.videolan.vlc.viewmodels.CallBackDelegate
 import org.videolan.vlc.viewmodels.ICallBackHandler
 import org.videolan.vlc.viewmodels.browser.IPathOperationDelegate
 import org.videolan.vlc.viewmodels.browser.PathOperationDelegate
+import tvfork.diagnostics.Journal
 import tvfork.pairing.PhonePort
 import java.io.File
 import java.io.IOException
@@ -550,6 +551,7 @@ class RemoteAccessServer(private val context: Context) : PlaybackService.Callbac
                     { password }
             ) {
                 this.port = PhonePort.choose() ?: getFreePort(0)
+                Journal.add("The phone is expected on the port $port")
             }
             module {
 

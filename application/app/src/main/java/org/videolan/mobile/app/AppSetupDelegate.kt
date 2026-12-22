@@ -28,6 +28,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Log
 import kotlinx.coroutines.DEBUG_PROPERTY_NAME
 import kotlinx.coroutines.DEBUG_PROPERTY_VALUE_ON
@@ -62,6 +63,7 @@ import org.videolan.vlc.util.NetworkConnectionManager
 import org.videolan.vlc.util.VersionMigration
 import org.videolan.vlc.widget.MiniPlayerAppWidgetProvider
 import tvfork.autoshow.AutoShow
+import tvfork.diagnostics.Journal
 import java.io.File
 import java.io.IOException
 
@@ -82,6 +84,10 @@ class AppSetupDelegate : AppDelegate,
     @TargetApi(Build.VERSION_CODES.O)
     override fun Application.setupApplication() {
         appContextProvider.init(this)
+        if (isMainProcess()) {
+            Journal.open(this)
+            Journal.add("Application ${BuildConfig.VLC_VERSION_NAME} started ${SystemClock.elapsedRealtime() / 1_000L} s after Android")
+        }
         NotificationHelper.createNotificationChannels(this)
 
         // Service loaders
@@ -122,8 +128,8 @@ class AppSetupDelegate : AppDelegate,
             }
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-            override fun onActivityStarted(activity: Activity) {}
-            override fun onActivityStopped(activity: Activity) {}
+            override fun onActivityStarted(activity: Activity) = Journal.add("Shown: ${activity.javaClass.simpleName}")
+            override fun onActivityStopped(activity: Activity) = Journal.add("Hidden: ${activity.javaClass.simpleName}")
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
             override fun onActivityDestroyed(activity: Activity) {}
         })

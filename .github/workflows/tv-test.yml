@@ -150,7 +150,7 @@ jobs:
           set -o pipefail
           ./buildsystem/compile.sh --init > prepare.log 2>&1 || { tail -50 prepare.log; exit 1; }
           ./buildsystem/compile-remoteaccess.sh --download
-          ./gradlew :application:app:assembleRelease -PtvApk=x86 --build-cache --console=plain 2>&1 | tee build.log | tail -40 || { grep -E "^e: |error:|FAILED|What went wrong" -A4 build.log | head -150 > results/build-errors.txt; exit 1; }
+          ./gradlew :application:app:assembleRelease -PtvApk=x86 -PtvBuild=test --build-cache --console=plain 2>&1 | tee build.log | tail -40 || { grep -E "^e: |error:|FAILED|What went wrong" -A4 build.log | head -150 > results/build-errors.txt; exit 1; }
           mkdir -p test-apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks buildsystem/tvfork/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android \
             --out test-apk/test.apk application/app/build/outputs/apk/release/*.apk

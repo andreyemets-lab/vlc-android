@@ -9,6 +9,7 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.os.SystemClock
 import android.support.v4.media.session.PlaybackStateCompat
 import android.view.Gravity
 import android.view.WindowManager
@@ -37,6 +38,7 @@ import org.videolan.vlc.R
 import org.videolan.vlc.StartActivity
 import org.videolan.vlc.gui.video.VideoPlayerActivity
 import org.videolan.vlc.media.PLAYLIST_VIDEO_REPEAT_MODE_KEY
+import tvfork.diagnostics.Journal
 import tvfork.iptv.IptvPlayer
 
 /**
@@ -86,7 +88,9 @@ class AutoShowActivity : AppCompatActivity() {
         starting = lifecycleScope.launch {
             // The phone can choose a channel while the TV is in standby
             if (location != null) turnScreenOn()
-            if (play(location)) delay(PLAYER_OPENING_DELAY)
+            val isPlayed = play(location)
+            Journal.add(if (isPlayed) "Auto-show: the player has been asked to play" else "Auto-show: there is nothing to play")
+            if (isPlayed) delay(PLAYER_OPENING_DELAY)
             else startActivity(Intent(this@AutoShowActivity, StartActivity::class.java))
             finish()
         }
@@ -134,11 +138,13 @@ class AutoShowActivity : AppCompatActivity() {
     /** The network is often not ready yet when the TV has just been turned on */
     private suspend fun awaitNetwork() {
         if (hasNetwork()) return
+        val start = SystemClock.elapsedRealtime()
         withTimeoutOrNull(NETWORK_TIMEOUT) {
             while (!hasNetwork()) delay(1_000L)
             // The address resolution can need a little more time
             delay(2_000L)
         }
+        Journal.add("Auto-show: ${if (hasNetwork()) "the network was ready" else "no network"} after ${(SystemClock.elapsedRealtime() - start) / 1_000L} s")
     }
 
     private fun hasNetwork(): Boolean {

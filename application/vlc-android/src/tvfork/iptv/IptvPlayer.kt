@@ -30,6 +30,7 @@ import org.videolan.vlc.media.MediaUtils
 import org.videolan.vlc.media.PlaybackServiceCallback
 import org.videolan.vlc.media.PlayerController
 import org.videolan.vlc.media.PlaylistOrchestrator
+import tvfork.diagnostics.Journal
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
@@ -93,6 +94,9 @@ object IptvPlayer {
 
     /** The player can't open two channels at the same time */
     private val openingLock = Mutex()
+
+    /** When the player has been asked for the channel which isn't on the screen yet, 0 when there isn't any */
+    private var waitingSince = 0L
 
     private var reconnection: Job? = null
     private var attempts = 0
@@ -199,7 +203,9 @@ object IptvPlayer {
     @MainThread
     fun onStopped() {
         onLeaving()
+        if (choice != null) Journal.add("Player closed")
         choice = null
+        waitingSince = 0L
         history.open(null, SystemClock.elapsedRealtime())
     }
 
@@ -209,6 +215,12 @@ object IptvPlayer {
         choice = next
         chosenAt = SystemClock.elapsedRealtime()
         history.open(next, chosenAt)
+        wait(next)
+    }
+
+    private fun wait(next: ChannelChoice) {
+        waitingSince = SystemClock.elapsedRealtime()
+        Journal.add("Channel ${next.number} of ${next.channels.size}: ${next.channel.name}")
     }
 
     /**
@@ -222,10 +234,13 @@ object IptvPlayer {
     fun onOpening(uri: Uri, position: Int): List<String> {
         val channel = queuedChannels[uri.toString()]
         // While a channel waits to be opened, this one can only be the one chosen before
-        if (opening?.isActive != true && channel?.url != choice?.channel?.url) choice = channel?.let {
-            val expected = queueStart + position
-            val index = if (queuedList.getOrNull(expected)?.url == it.url) expected else queuedList.indexOfFirst { other -> other.url == it.url }
-            if (index >= 0) ChannelChoice(queuedList, index) else ChannelChoice(listOf(it), 0)
+        if (opening?.isActive != true && channel?.url != choice?.channel?.url) {
+            choice = channel?.let {
+                val expected = queueStart + position
+                val index = if (queuedList.getOrNull(expected)?.url == it.url) expected else queuedList.indexOfFirst { other -> other.url == it.url }
+                if (index >= 0) ChannelChoice(queuedList, index) else ChannelChoice(listOf(it), 0)
+            }
+            choice?.let { wait(it) }
         }
         history.open(choice, SystemClock.elapsedRealtime())
         return channel?.options.orEmpty()
@@ -243,7 +258,12 @@ object IptvPlayer {
 
     /** The media opened last is playing */
     @MainThread
-    fun onPlaying() = history.playing(SystemClock.elapsedRealtime())
+    fun onPlaying() {
+        val now = SystemClock.elapsedRealtime()
+        history.playing(now)
+        if (waitingSince != 0L) Journal.add("Playing after ${(now - waitingSince) / 100L / 10.0} s")
+        waitingSince = 0L
+    }
 
     /**
      * Opens again a live channel which has stopped: VLC goes to the next one as soon as the connection is lost.
@@ -272,6 +292,8 @@ object IptvPlayer {
         if (attempts > 0) service.showToast(service.getString(R.string.tvfork_channel_not_responding), Toast.LENGTH_SHORT)
         attempts++
         lastAttempt = now + waiting
+        waitingSince = lastAttempt
+        Journal.add("The channel has stopped, attempt $attempts in ${waiting / 1_000.0} s")
         reconnection?.cancel()
         reconnection = playlistManager.launch {
             delay(waiting)

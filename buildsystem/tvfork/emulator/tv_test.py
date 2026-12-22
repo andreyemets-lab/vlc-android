@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
-import functools, http.server, os, re, socketserver, subprocess, sys, threading, time, urllib.parse
+import functools, html, http.server, os, re, socketserver, subprocess, sys, threading, time, urllib.parse
 import datetime
 import xml.etree.ElementTree as ET
 
@@ -126,6 +126,8 @@ def make_media():
     lines += ['#EXTINF:-1 group-title="Перевірка",Канал RTSP', "rtsp://10.0.2.2:8600/live"]
     open(os.path.join(MEDIA, "list.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     open(os.path.join(MEDIA, "list2.m3u"), "w", encoding="utf-8").write(f'#EXTM3U\n#EXTINF:-1 group-title="Додатковий",Канал другого списку\n{root}/two.ts?second\n')
+    login = "username=SecretUser&password=SecretPass"
+    open(os.path.join(MEDIA, "secret.m3u"), "w", encoding="utf-8").write(f'#EXTM3U\n#EXTINF:-1 group-title="З паролем",Канал з паролем\n{root}/two.ts?{login}\n#EXTINF:-1 group-title="З паролем",Мертвий канал з паролем\n{root}/live/SecretUser/SecretPass/77.ts\n')
     now = datetime.datetime.now(datetime.timezone.utc)
     f = lambda m: (now + datetime.timedelta(minutes=m)).strftime("%Y%m%d%H%M%S +0000")
     epg = "<?xml version='1.0' encoding='UTF-8'?><!DOCTYPE tv SYSTEM 'xmltv.dtd'><tv>"
@@ -326,7 +328,7 @@ def pairing():
     phone = Phone(); connected.update(phone=phone, base=base)
     for name, options in (("like a browser", ()), ("http/1.1", ("--http1.1",)), ("without negotiation", ("--no-alpn",)), ("tls 1.2", ("--tls-max", "1.2"))):
         s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
-    for path in ("/iptv/channels", "/iptv/now", "/iptv/lists", "/iptv/logo?id=1"): s, body = phone.open(base + path); check(f"{path} needs a connected phone", s == 401, (s, body[:200]))
+    for path in ("/iptv/channels", "/iptv/now", "/iptv/lists", "/iptv/logo?id=1", "/iptv/diagnostics"): s, body = phone.open(base + path); check(f"{path} needs a connected phone", s == 401, (s, body[:200]))
     s, body = phone.open(base + "/iptv/play", {"id": "1"}); check("choosing a channel too", s == 401, (s, body[:200]))
     s, body = phone.open(base + "/iptv"); check("the page of the channels opens to explain it", s == 200 and "Телефон не підключено" in body, (s, body[:200]))
     s, body = phone.open(base + "/pair?code=" + "0" * 32); check("a wrong code is refused", s == 403, (s, body[:200]))
@@ -585,6 +587,9 @@ def phone_channels():
         before = dict(hits); page.reload(); page.wait_for_timeout(20000); reads = {k: hits.get(k, 0) - before.get(k, 0) for k in ("/absent.m3u", "/list.m3u")}; log("reads in 20 s", reads); check("it's not read again all the time", reads["/absent.m3u"] <= 2, reads)
         m = re.search(r'value="([^"]+)"[^>]*>\s*<div><b>Зниклий', phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else check("the failed list is removed", False)
         key("BACK", wait=2.5); page.wait_for_timeout(6000); photo("stopped"); check("nothing is highlighted once the player is closed", highlighted() == [] and page.inner_text("#now") == "", (highlighted(), page.inner_text("#now")))
+        page.goto(base + "/iptv/lists"); page.click("text=Діагностика"); page.wait_for_selector("#report", timeout=30000); photo("diagnostics")
+        context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base); page.click("#copy"); page.wait_for_timeout(500)
+        check("the diagnostics are copied", page.inner_text("#copy") == "Скопійовано" and page.evaluate("navigator.clipboard.readText()") == page.input_value("#report"), (page.inner_text("#copy"), page.evaluate("isSecureContext")))
         log("console", [m for m in messages if "401" not in m and "404" not in m and "409" not in m])
         browser.close()
     sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW default")
@@ -823,6 +828,24 @@ def without_animations():
     sh("settings put global animator_duration_scale 1")
 
 @step
+def diagnostics():
+    """What the user can send when something doesn't work. The TV has been turned off and on before it"""
+    phone, base = connected["phone"], connected["base"]
+    phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/secret.m3u?username=SecretUser&password=SecretPass", "epg": "", "name": "Таємний"}); time.sleep(4)
+    ids = {name: i for i, name in re.findall(r'"id":"(\w+)","name":"([^"]+)"', phone.open(base + "/iptv/channels")[1])}
+    for name in ("Мертвий канал з паролем", "Канал з паролем"): log(name, phone.open(base + "/iptv/play", {"id": ids[name], "group": "all"})[0]); time.sleep(9)
+    a = time.time(); s, body = phone.open(base + "/iptv/diagnostics", None, "--max-time", "60"); log("made in", round(time.time() - a, 1), "s")
+    m = re.search(r"<textarea[^>]*>(.*)</textarea>", body, re.S); report = html.unescape(m.group(1)) if m else ""
+    open(os.path.join(OUT, "..", "diagnostics.txt"), "w", encoding="utf-8").write(report); log(len(report), "characters")
+    check("the report opens", s == 200 and len(report) > 2000, (s, body[:300]))
+    check("nothing is missing in it", "Unavailable" not in report, [l for l in report.splitlines() if "Unavailable" in l])
+    for text in ("== TV\n", "Android " + sh("getprop ro.build.version.release").strip(), ": Канал з паролем", "The channel has stopped", "Playing after", "Playing: true", "Video: ", "waiting: true"): check(f"it tells: {text.strip()}", text in report)
+    for text in ("Screen on", "Screen off", "BOOT_COMPLETED", "Auto-show: opening", "Shown: VideoPlayerActivity"): check(f"it remembers: {text}", text in report)
+    leaks = [l for l in report.splitlines() if re.search(r"Secret|:8000|secret\.m3u|two\.ts|list\.m3u", l)]; check("it has no address and no password", not leaks, leaks[:10])
+    for i in re.findall(r'value="([^"]+)"[^>]*>\s*<div><b>Таємний', phone.open(base + "/iptv/lists")[1]): phone.open(base + "/iptv/remove", {"id": i})
+    key("BACK", wait=2.5)
+
+@step
 def about():
     """The only screen which tells that the application comes from VLC"""
     check("the More tab opens", open_tab("Більше")); key("DPAD_DOWN", wait=1.5)
@@ -847,12 +870,13 @@ def file_access():
     if "Надати дозвіл" not in (focused() or ""): key("DPAD_DOWN", wait=1.5)
     f = focused() or ""; shot("no-file-access"); check("it offers to give the access", "Надати дозвіл" in f, (f, texts()))
     key("DPAD_CENTER", wait=4)
-    for i in range(14):
-        shot("file-access"); f = focused() or ""; log(top(), "|", f, "|", texts())
+    for i in range(24):
+        f, t = focused() or "", texts(); log(top(), "|", f, "|", t[:8])
         if can_read_files(): break
-        # The last choice of our dialog, or the first one of the system
-        if PKG in top() and "Дозволи" in texts() and not re.search("Повний доступ|усіх файлів|всіх файлів|Доступ до всіх", f): key("DPAD_DOWN", wait=1)
-        else: key("DPAD_CENTER", wait=3)
+        # The last choice of our dialog, then the application in the list of the system, or the first answer of its question
+        ours = "Дозволи" in t and PKG in top(); listed = "com.android.tv.settings" in top() and "Мій плеєр" in t
+        if ours and "усіх файлів" not in f or listed and "Мій плеєр" not in f: key("DPAD_DOWN", wait=1)
+        else: shot("file-access"); key("DPAD_CENTER", wait=3)
     check("the access is given with the remote", can_read_files(), sh(f"appops get {PKG}"))
     for _ in range(5):
         if "television.ui.MainActivity" in top() and tabs_shown(): break
@@ -863,7 +887,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 for f in [install_with_files] + steps + [stress]:

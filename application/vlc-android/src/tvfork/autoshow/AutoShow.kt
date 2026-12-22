@@ -5,20 +5,20 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.PowerManager
 import android.os.SystemClock
-import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import org.videolan.tools.Settings
 import org.videolan.tools.putSingle
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
+import tvfork.diagnostics.Journal
 import tvfork.iptv.IptvChannel
 import tvfork.iptv.IptvRepository
 import android.provider.Settings as AndroidSettings
-
-private const val TAG = "TV/AutoShow"
 
 /**
  * Plays again what was last played when the TV is turned on.
@@ -56,20 +56,28 @@ object AutoShow {
             ContextCompat.startForegroundService(context, intent)
         } catch (e: IllegalStateException) {
             // Not allowed when the application isn't visible. It will be started with the application or the TV
-            Log.w(TAG, "Unable to start the service now", e)
+            Journal.add("Auto-show: Android doesn't let the service start now, ${e.javaClass.simpleName}")
         }
     }
 
     /** Opens the last playback, unless something is already playing */
     fun open(context: Context) {
+        if (!isEnabled(context)) return
         val now = SystemClock.elapsedRealtime()
-        if (!isEnabled(context) || (lastOpening != 0L && now - lastOpening < MIN_DELAY_BETWEEN_OPENINGS)) return
-        if (PlaybackService.instance?.isPlaying == true) return
-        if (!canOpenByItself(context)) {
-            Log.w(TAG, "The permission to display over other apps is missing")
+        val obstacle = when {
+            lastOpening != 0L && now - lastOpening < MIN_DELAY_BETWEEN_OPENINGS -> "it has just been done"
+            // Some TVs start in standby when the power comes back
+            context.getSystemService<PowerManager>()?.isInteractive == false -> "the screen is off"
+            PlaybackService.instance?.isPlaying == true -> "something is already playing"
+            !canOpenByItself(context) -> "the permission to display over other apps is missing"
+            else -> null
+        }
+        if (obstacle != null) {
+            Journal.add("Auto-show: nothing to do, $obstacle")
             return
         }
         lastOpening = now
+        Journal.add("Auto-show: opening")
         context.startActivity(Intent(context, AutoShowActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
@@ -94,7 +102,7 @@ object AutoShow {
     }
 
     /** Since Android 10, only the applications allowed to display over the other ones can open a screen by themselves */
-    private fun canOpenByItself(context: Context) =
+    internal fun canOpenByItself(context: Context) =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || AndroidSettings.canDrawOverlays(context)
 
     private fun askPermission(context: Context) {

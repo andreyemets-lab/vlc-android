@@ -162,7 +162,8 @@ private suspend fun ApplicationCall.respondLists(appContext: Context, error: Str
         add = texts.getString(R.string.tvfork_add),
         remove = texts.getString(R.string.tvfork_remove),
         channels = texts.getString(R.string.tvfork_channels),
-        back = texts.getString(R.string.tvfork_page_back)
+        back = texts.getString(R.string.tvfork_page_back),
+        diagnostics = texts.getString(R.string.tvfork_diagnostics)
     )
     respondPage(PhonePages.lists(texts.language(), labels, lists, error))
 }

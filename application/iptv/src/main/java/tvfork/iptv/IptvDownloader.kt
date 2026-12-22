@@ -12,6 +12,9 @@ import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
 
+/** Tells what is wrong without giving the address, unlike the exceptions of Android */
+internal class DownloadException(message: String) : IOException(message)
+
 /**
  * Saves the playlists and guides to files, so that the channels are still there without network.
  *
@@ -35,13 +38,13 @@ internal object IptvDownloader {
                         val read = input.read(buffer)
                         if (read < 0) break
                         total += read
-                        if (total > maxBytes) throw IOException("The file is too large")
+                        if (total > maxBytes) throw DownloadException("The file is too large")
                         output.write(buffer, 0, read)
                     }
-                    if (total == 0L) throw IOException("The file is empty")
+                    if (total == 0L) throw DownloadException("The file is empty")
                 }
             }
-            if (!temporary.renameTo(destination)) throw IOException("Unable to save the file")
+            if (!temporary.renameTo(destination)) throw DownloadException("Unable to save the file")
         } finally {
             temporary.delete()
         }
@@ -51,7 +54,7 @@ internal object IptvDownloader {
     private fun open(address: String, userAgent: String): InputStream {
         var url = URL(address)
         repeat(MAX_REDIRECTS + 1) {
-            if (url.protocol != "http" && url.protocol != "https") throw IOException("Unsupported address")
+            if (url.protocol != "http" && url.protocol != "https") throw DownloadException("Unsupported address")
             val connection = url.openConnection() as HttpURLConnection
             connection.instanceFollowRedirects = false
             connection.connectTimeout = CONNECT_TIMEOUT
@@ -62,15 +65,15 @@ internal object IptvDownloader {
                 301, 302, 303, 307, 308 -> {
                     val location = connection.getHeaderField("Location")
                     connection.disconnect()
-                    url = URL(url, location ?: throw IOException("Redirection without address"))
+                    url = URL(url, location ?: throw DownloadException("Redirection without address"))
                 }
                 else -> {
                     connection.disconnect()
-                    throw IOException("HTTP error $code")
+                    throw DownloadException("HTTP error $code")
                 }
             }
         }
-        throw IOException("Too many redirections")
+        throw DownloadException("Too many redirections")
     }
 }
 
