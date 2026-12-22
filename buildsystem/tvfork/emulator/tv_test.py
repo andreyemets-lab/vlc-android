@@ -182,8 +182,12 @@ def save_log(name):
     open(os.path.join(OUT, "..", "logs", f"{len(os.listdir(os.path.join(OUT, '..', 'logs'))) + 1:02d}-{name}.txt"), "w", encoding="utf-8").write("\n".join(mine)[-300000:])
     for m in re.finditer(r"FATAL EXCEPTION.*?(?=\n\S+ \S+ +\d+ +\d+ [^E])", text, re.S):
         if PKG in m.group(0): fatal.append(m.group(0)); check("no crash in " + name, False, m.group(0)[:5000])
-    if "ANR in " + PKG in text: check("no freeze in " + name, False)
+    if "ANR in " + PKG in text: check("no freeze in " + name, False); save_freezes(name)
 known = set()
+
+def save_freezes(name):
+    """What each thread was doing when the application has frozen"""
+    open(os.path.join(OUT, "..", "logs", f"freeze-{name}.txt"), "w", encoding="utf-8").write(run("adb", "shell", "dumpsys dropbox --print data_app_anr", timeout=120)[-3000000:])
 
 def step(f):
     @functools.wraps(f)
@@ -504,6 +508,21 @@ def phone_channels():
     sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW default")
     if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5)
 
+@step
+def stress():
+    """Changes the channel at any moment of its opening. It's long: only run on demand, with [steps: ..., stress]"""
+    import random
+    phone, base = connected["phone"], connected["base"]
+    ids = [i for i, _ in re.findall(r'"id":"(\w+)","name":"(Канал \d+)"', phone.open(base + "/iptv/channels")[1])]
+    chance = random.Random(int(os.environ.get("SEED", "7"))); end = time.time() + 60 * float(os.environ.get("STRESS_MINUTES", "20")); n = 0
+    while time.time() < end:
+        a = time.time(); s, body = phone.open(base + "/iptv/play", {"id": chance.choice(ids), "group": "all"}, "--max-time", "8"); n += 1; duration = time.time() - a
+        if s != 204 or duration > 4:
+            log("change", n, "status", s, "after", round(duration, 1), "s", body[:200]); shot("frozen"); key("DPAD_UP", wait=12); check("the application still answers", False, n); break
+        time.sleep(chance.uniform(0.1, 1.8))
+        if n % 50 == 0: log("changes", n, current(), top().split("/")[-1])
+    log("changes of channel", n); check("a channel is playing", wait_playing(None, 15), session())
+
 def reload_lists():
     open_tab("Канали"); key("DPAD_DOWN", wait=1.2)
     for _ in range(25):
@@ -716,8 +735,8 @@ log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
 steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, typed_address, settings, leaving, wake_up, standby_while_playing, reboot, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
-for f in steps:
-    if not chosen or f.__name__ in chosen: f()
+for f in steps + [stress]:
+    if f.__name__ in chosen or not chosen and f != stress: f()
 check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
