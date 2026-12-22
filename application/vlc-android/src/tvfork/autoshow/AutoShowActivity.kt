@@ -35,6 +35,7 @@ import org.videolan.tools.putSingle
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
 import org.videolan.vlc.StartActivity
+import org.videolan.vlc.gui.video.VideoPlayerActivity
 import org.videolan.vlc.media.PLAYLIST_VIDEO_REPEAT_MODE_KEY
 import tvfork.iptv.IptvPlayer
 
@@ -70,6 +71,12 @@ class AutoShowActivity : AppCompatActivity() {
         if (!intent.hasExtra(EXTRA_LOCATION)) return
         setIntent(intent)
         start()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // The player has taken its place
+        if (AppContextProvider.currentActivity is VideoPlayerActivity) finish()
     }
 
     private fun start() {

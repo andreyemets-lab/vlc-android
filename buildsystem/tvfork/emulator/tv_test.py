@@ -421,7 +421,7 @@ def previous_channel():
         sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(1.5)
         if current() != "Канал 6": break
         log("too short", session()); key("DPAD_CENTER", wait=1.5)
-    shot("long-press"); expect("a long press on OK does it too", "Канал 8", 8)
+    shot("long-press"); expect("a long press on OK does it too", "Канал 8", 8); time.sleep(7)
     start("Новини", 1, "Новини без програми"); key("0", wait=0.1); expect("it can be in another list", "Канал 8", 6); time.sleep(2)
     key("CHANNEL_UP", wait=1); expect("whose channels are around it again", "Канал 9"); key("BACK", wait=2.5)
 
@@ -633,14 +633,16 @@ def leaving():
     phone, base = connected["phone"], connected["base"]
     body = phone.open(base + "/iptv/channels")[1]; dead = re.search(r'"id":"(\w+)","name":"Мертвий канал"', body).group(1); alive = re.search(r'"id":"(\w+)","name":"Канал 6"', body).group(1)
     def choose(channel): return phone.open(base + "/iptv/play", {"id": channel, "group": "all"})
-    if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5)
-    if "VideoPlayerActivity" in top(): key("BACK", wait=2.5)
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5)
+    for _ in range(4):
+        if "television.ui.MainActivity" in top(): break
+        key("BACK", wait=2)
     for name, home in (("BACK", False), ("HOME", True)):
         for i in range(10):
             choose(dead); time.sleep(1.2 + i * 0.17)
             if "VideoPlayerActivity" not in top(): check(f"{name} {i}: the player is open", False, top())
             sh(f"input keyevent KEYCODE_{name}"); time.sleep(3.2); t = top(); log(name, i, t)
-            if not check(f"{name} {i}: the player doesn't come back", ("tvlauncher" if home else "MainActivity") in t, t): shot("came-back"); key("BACK", wait=2)
+            if not check(f"{name} {i}: the player doesn't come back", ("tvlauncher" if home else "television.ui.MainActivity") in t, t): shot("came-back"); key("BACK", wait=2)
     sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
     choose(alive); wait_playing("Канал 6", 20); time.sleep(2)
     for i in range(5):
