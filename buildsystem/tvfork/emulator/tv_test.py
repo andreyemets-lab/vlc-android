@@ -109,6 +109,7 @@ def make_media():
              f'#EXTINF:-1 tvg-id="two" tvg-logo="{root}/missing.png" group-title="Загальні",Другий канал HD', f"{root}/two.ts",
              f'#EXTINF:-1 group-title="Новини",Новини без програми', f"{root}/one.ts?copy=1"]
     for i in range(4, 40): lines += [f'#EXTINF:-1 group-title="{"Кіно" if i % 2 else "Спорт"}",Канал {i}', f"{root}/two.ts?n={i}"]
+    for name, file in (("Короткий канал", "short.ts"), ("Мертвий канал", "dead.ts"), ("Вкладений канал", "nested.m3u")): lines += [f'#EXTINF:-1 group-title="Перевірка",{name}', f"{root}/{file}"]
     open(os.path.join(MEDIA, "list.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     open(os.path.join(MEDIA, "list2.m3u"), "w", encoding="utf-8").write(f'#EXTM3U\n#EXTINF:-1 group-title="Додатковий",Канал другого списку\n{root}/two.ts?second\n')
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -119,11 +120,22 @@ def make_media():
     open(os.path.join(MEDIA, "guide.xml"), "w", encoding="utf-8").write(epg + "</tv>")
 
 agents = {}
+hits = {}
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=MEDIA, **k)
     def do_GET(self):
         agents.setdefault(self.path, set()).add(self.headers.get("User-Agent"))
-        super().do_GET()
+        hits[self.path] = hits.get(self.path, 0) + 1
+        path = self.path.split("?")[0]
+        if path == "/dead.ts": self.send_error(404); return
+        if path == "/short.ts": self.reply("video/mp2t", open(os.path.join(MEDIA, "one.ts"), "rb").read(188 * 3200)); return
+        if path == "/nested.m3u": self.reply("audio/x-mpegurl", b"#EXTM3U\n#EXTINF:-1,inner title\nhttp://10.0.2.2:8000/one.ts?nested\n"); return
+        try: super().do_GET()
+        except (BrokenPipeError, ConnectionResetError): pass
+    def reply(self, kind, data):
+        self.send_response(200); self.send_header("Content-Type", kind); self.send_header("Connection", "close"); self.end_headers()
+        try: self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError): pass
     def log_message(self, *a): pass
 
 # --- phone ---------------------------------------------------------------------------
@@ -267,7 +279,7 @@ def channels():
     t = wait_text("Перший канал", 30); shot("channels"); log(t)
     log("focus after the phone", focused(), "tabs shown", tabs_shown())
     if not check("the channels are shown", bool(t)): return
-    check("the groups are shown", all(any(g == x for x in t) for g in ("Усі канали", "Загальні", "Новини", "Кіно", "Спорт")), t)
+    check("the groups are shown", all(any(g == x for x in t) for g in ("Усі канали", "Загальні", "Новини", "Кіно", "Спорт", "Перевірка")), t)
     t = wait_text("Ранкові новини", 15); check("the current programme is shown", bool(t)); check("the next programme is shown", any("Документальний фільм" in x for x in t or []))
     f = focused(); check("the first channel gets the focus", "Перший канал" in (f or ""), f)
     key("DPAD_LEFT", wait=1.2); f = focused(); check("left goes to the selected group", "Усі канали" in (f or ""), f); shot("groups-focus")
@@ -276,23 +288,68 @@ def channels():
     key("DPAD_RIGHT", wait=1.5); f = focused(); log("focus", f); shot("channel-focus")
     check("right goes to the channels", bool(f) and "канал" in f.lower(), f)
 
+def select_channel(group, number):
+    """Focuses a channel of a group with the remote"""
+    open_tab("Канали"); key("DPAD_DOWN", wait=1.2)
+    for _ in range(3):
+        if re.match(r"\d+ \|", focused() or ""): key("DPAD_LEFT", wait=1)
+        else: break
+    for _ in range(8):
+        if (focused() or "").startswith("Усі канали"): break
+        key("DPAD_UP", wait=0.5)
+    for _ in range(10):
+        if (focused() or "").startswith(group): break
+        key("DPAD_DOWN", wait=0.5)
+    key("DPAD_CENTER", wait=1.2); key("DPAD_RIGHT", wait=1)
+    for _ in range(10):
+        f = focused() or ""; m = re.match(r"(\d+) \|", f)
+        if not m: log("not on a channel:", f); return False
+        if int(m.group(1)) == number: return True
+        key("DPAD_UP" if int(m.group(1)) > number else "DPAD_DOWN", wait=0.5)
+    return False
+
+def current(): return (session()[1] or "").split(",")[0]
+
 @step
 def play():
+    check("the first channel is reached", select_channel("Загальні", 1), focused())
     key("DPAD_CENTER", wait=2)
-    ok = wait_playing(timeout=40); time.sleep(4); shot("playing"); log(top(), session())
+    ok = wait_playing("Перший канал", 40); time.sleep(4); shot("playing"); log(top(), session())
     check("the channel is playing", ok, session()); check("the video player is open", "VideoPlayerActivity" in top(), top())
-    first = session()[1]
-    key("CHANNEL_UP", wait=8); shot("channel-up"); second = session()[1]; log(session())
-    check("the channel key changes the channel", second != first and bool(second), (first, second))
-    key("CHANNEL_DOWN", wait=8); shot("channel-down"); log(session()); check("and back", session()[1] == first, (first, session()[1]))
+    key("CHANNEL_UP", wait=1.2); shot("banner"); t = texts(); log(t); check("the banner shows the new channel", "Другий канал HD" in t and "Мультфільми" in t, t)
+    check("the channel key changes the channel", wait_playing("Другий канал HD", 15), session()); time.sleep(5); shot("second")
+    key("CHANNEL_UP", wait=2); check("the first channel comes after the last one", wait_playing("Перший канал", 15), session())
+    key("CHANNEL_DOWN", wait=2); check("and the last one before the first one", wait_playing("Другий канал HD", 15), session())
+    key("DPAD_LEFT", wait=2); check("the left key does the same", wait_playing("Перший канал", 15), session())
     log("agents", {k: sorted(map(str, v)) for k, v in agents.items()})
     check("the channel user agent is used", any("TestAgent" in str(a) for a in agents.get("/one.ts", ())), agents.get("/one.ts"))
-    key("BACK", wait=2.5); shot("after-back"); 
+    key("BACK", wait=2.5); shot("after-back");
     if "VideoPlayerActivity" in top(): key("BACK", wait=2.5); shot("after-back-2")
     log(top(), "focus", focused()); check("back returns to the channels", "MainActivity" in top(), top())
 
 @step
+def fast_switching():
+    check("the channel is reached", select_channel("Усі канали", 1), focused()); key("DPAD_CENTER", wait=2); wait_playing("Перший канал", 30); time.sleep(2)
+    before = dict(hits)
+    sh("input keyevent KEYCODE_CHANNEL_UP KEYCODE_CHANNEL_UP KEYCODE_CHANNEL_UP KEYCODE_CHANNEL_UP"); time.sleep(1); shot("fast"); 
+    check("the last chosen channel is played", wait_playing("Канал 5", 15), session())
+    log("opened", {k: v - before.get(k, 0) for k, v in hits.items() if v != before.get(k, 0)}); key("BACK", wait=2.5)
+
+@step
+def unstable():
+    check("the channel is reached", select_channel("Перевірка", 1), focused()); key("DPAD_CENTER", wait=2)
+    check("the short channel is playing", wait_playing("Короткий канал", 30), session())
+    a = hits.get("/short.ts"); time.sleep(25); b = hits.get("/short.ts"); log("short", a, b, current(), top()); shot("short")
+    check("a channel losing its connection is opened again", b > a and current() == "Короткий канал" and "VideoPlayerActivity" in top(), (a, b, session(), top()))
+    key("CHANNEL_UP", wait=6); a = hits.get("/dead.ts", 0); shot("dead"); time.sleep(12); shot("dead-later"); b = hits.get("/dead.ts", 0); log("dead", a, b, current(), top())
+    check("a dead channel is tried again", b > a > 0 and "VideoPlayerActivity" in top(), (a, b, session(), top()))
+    key("CHANNEL_UP", wait=2); check("the next channel can be chosen while loading", wait_playing("Вкладений канал", 20), session()); time.sleep(4); shot("nested")
+    log("nested", hits.get("/nested.m3u"), hits.get("/one.ts?nested"), session()); check("a nested list is opened", hits.get("/one.ts?nested", 0) > 0 and current() == "Вкладений канал", (hits, session()))
+    key("BACK", wait=2.5); check("back returns to the channels", "MainActivity" in top(), top())
+
+@step
 def favorite():
+    check("the channel is reached", select_channel("Загальні", 2), focused())
     sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(2); shot("favorite"); t = texts(); log(top(), t)
     check("a long press adds to the favorites", any("Обрані" == x for x in t), t)
     if "VideoPlayerActivity" in top(): key("BACK", "BACK", wait=2)
@@ -314,6 +371,8 @@ def tabs():
 
 @step
 def settings():
+    log(sh(f"pm revoke {PKG} android.permission.SYSTEM_ALERT_WINDOW; appops set {PKG} SYSTEM_ALERT_WINDOW default; appops get {PKG} SYSTEM_ALERT_WINDOW").strip())
+    if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(6)
     check("the More tab opens", open_tab("Більше")); key("DPAD_DOWN", wait=1.5); log("focus", focused())
     key("DPAD_CENTER", wait=4); shot("settings"); log(top(), texts())
     found = False
@@ -324,9 +383,9 @@ def settings():
     shot("autoshow-setting"); check("the setting is reachable with the remote", found, focused())
     if not found: return
     key("DPAD_CENTER", wait=2.5); shot("autoshow-permission"); t = texts(); log(t); check("the permission is explained", any("Потрібен дозвіл" in x for x in t), t)
-    for _ in range(3):
+    for _ in range(4):
         if "ВІДКРИТИ" in (focused() or "").upper(): break
-        key("DPAD_RIGHT", wait=0.6)
+        key("DPAD_DOWN" if _ % 2 else "DPAD_RIGHT", wait=0.8)
     log("focus", focused()); key("DPAD_CENTER", wait=3); shot("overlay-settings"); log(top(), texts()[:15])
     sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow"); key("BACK", "BACK", wait=1.5)
     log(sh(f"dumpsys activity services {PKG} | grep -E 'ServiceRecord|isForeground'").strip())
@@ -340,6 +399,16 @@ def wake_up():
     key("WAKEUP", wait=2); shot("wake-1"); time.sleep(10); shot("wake-2"); log(top(), session())
     check("the last channel opens after the standby", "VideoPlayerActivity" in top() and playing()[0], (top(), session()))
     check("with its name", "канал" in (session()[1] or "").lower(), session()[1])
+
+@step
+def standby_while_playing():
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5); log(top())
+    if "VideoPlayerActivity" in top(): key("BACK", wait=2.5)
+    check("the channel is reached", select_channel("Загальні", 2), focused()); key("DPAD_CENTER", wait=2); wait_playing("Другий канал HD", 30); time.sleep(22)
+    key("SLEEP", wait=8); log("asleep", session(), sh("dumpsys power | grep -E 'mWakefulness='").strip())
+    key("WAKEUP", wait=12); shot("awake"); log(top(), session())
+    check("the channel is still there after the standby", "VideoPlayerActivity" in top() and playing()[0] and current() == "Другий канал HD", (top(), session()))
+    key("HOME", wait=2)
 
 @step
 def reboot():
@@ -379,7 +448,7 @@ def without_animations():
 make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-for f in (install, first_launch, pairing, channels, play, favorite, tabs, typed_address, settings, wake_up, reboot, loop, without_animations): f()
+for f in (install, first_launch, pairing, channels, play, fast_switching, unstable, favorite, tabs, typed_address, settings, wake_up, standby_while_playing, reboot, loop, without_animations): f()
 check("no crash at all", not fatal)
 log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
