@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
+import functools, http.server, json, os, re, ssl, subprocess, sys, threading, time, urllib.parse, urllib.request, urllib.error, http.cookiejar
+import datetime
+import xml.etree.ElementTree as ET
+
+PKG = "io.github.andreyemets_lab.player"
+OUT = os.path.abspath(sys.argv[2])
+APK = sys.argv[1]
+MEDIA = os.path.join(OUT, "..", "media")
+os.makedirs(OUT, exist_ok=True); os.makedirs(MEDIA, exist_ok=True)
+log_file = open(os.path.join(OUT, "log.txt"), "w", encoding="utf-8")
+failures = []
+count = 0
+
+def log(*a):
+    line = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(line, flush=True); log_file.write(line + "\n"); log_file.flush()
+
+def check(name, ok, detail=""):
+    log("ok   " if ok else "FAIL ", name, detail if not ok else "")
+    if not ok: failures.append(name)
+    return ok
+
+def run(*cmd, timeout=60, binary=False):
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=timeout)
+        return r.stdout if binary else (r.stdout + r.stderr).decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        log("timeout", cmd); return b"" if binary else ""
+
+def sh(cmd, timeout=60): return run("adb", "shell", cmd, timeout=timeout)
+
+def key(*names, wait=0.8):
+    for n in names:
+        sh(f"input keyevent KEYCODE_{n}"); time.sleep(wait)
+
+def shot(name):
+    global count
+    count += 1
+    data = run("adb", "exec-out", "screencap", "-p", binary=True)
+    raw = os.path.join(MEDIA, "last.png")
+    open(raw, "wb").write(data)
+    small = os.path.join(OUT, f"{count:02d}-{name}.jpg")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-vf", "scale=960:-1", "-q:v", "5", small])
+    log("shot", os.path.basename(small))
+    return raw
+
+def nodes():
+    for _ in range(3):
+        sh("rm -f /sdcard/ui.xml"); sh("uiautomator dump /sdcard/ui.xml", timeout=40)
+        x = sh("cat /sdcard/ui.xml")
+        if "<hierarchy" in x:
+            try: return list(ET.fromstring(x[x.index("<?xml"):] if "<?xml" in x else x).iter("node"))
+            except ET.ParseError: pass
+        time.sleep(1)
+    return []
+
+def texts(ns=None): return [n.get("text") or n.get("content-desc") for n in (nodes() if ns is None else ns) if n.get("text") or n.get("content-desc")]
+
+def focused():
+    for n in nodes():
+        if n.get("focused") == "true":
+            return " | ".join(t for t in texts(list(n.iter("node")))) or n.get("class")
+    return None
+
+def wait_text(text, timeout=30):
+    end = time.time() + timeout
+    while time.time() < end:
+        t = texts()
+        if any(text in x for x in t): return t
+        time.sleep(1)
+    return None
+
+def top(): 
+    m = re.findall(r"(?:mResumedActivity|topResumedActivity|ResumedActivity)[=:]\s*ActivityRecord\{\S+ \S+ (\S+)", sh("dumpsys activity activities"))
+    return m[0] if m else "?"
+
+def session():
+    d = sh("dumpsys media_session")
+    part = d.split(PKG, 1)
+    state = re.search(r"package=" + re.escape(PKG) + r".*?state=PlaybackState \{state=(\w+)(?:\((\d+)\))?, position=(\d+)", d, re.S)
+    desc = re.search(r"package=" + re.escape(PKG) + r".*?description=([^\n]*)", d, re.S)
+    return (state.group(0)[-60:].replace("\n", " ") if state else None, desc.group(1) if desc else None)
+
+def playing(): 
+    s, d = session()
+    return bool(s and re.search(r"state=(PLAYING|3)", s)), d, s
+
+def wait_playing(title=None, timeout=30):
+    end = time.time() + timeout
+    while time.time() < end:
+        p, d, _ = playing()
+        if p and (title is None or (d and title in d)): return True
+        time.sleep(1)
+    return False
+
+# --- content served to the emulator -------------------------------------------------
+def make_media():
+    def ff(*a): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], check=True)
+    enc = ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "25", "-c:a", "aac"]
+    ff("-f", "lavfi", "-i", "testsrc2=s=640x360:r=25", "-f", "lavfi", "-i", "sine=440", "-t", "900", *enc, "-b:v", "500k", os.path.join(MEDIA, "one.ts"))
+    ff("-f", "lavfi", "-i", "smptehdbars=s=640x360:r=25", "-f", "lavfi", "-i", "sine=880", "-t", "900", *enc, "-b:v", "300k", os.path.join(MEDIA, "two.ts"))
+    ff("-f", "lavfi", "-i", "testsrc=s=640x360:r=25", "-f", "lavfi", "-i", "sine=300", "-t", "12", *enc, os.path.join(MEDIA, "loop.mp4"))
+    ff("-f", "lavfi", "-i", "color=c=orange:s=200x120", "-frames:v", "1", os.path.join(MEDIA, "logo.png"))
+    root = "http://10.0.2.2:8000"
+    lines = [f'#EXTM3U url-tvg="{root}/guide.xml"',
+             f'#EXTINF:-1 tvg-id="one" tvg-logo="{root}/logo.png" group-title="Загальні",Перший канал', "#EXTVLCOPT:http-user-agent=TestAgent/1.0", f"{root}/one.ts",
+             f'#EXTINF:-1 tvg-id="two" tvg-logo="{root}/missing.png" group-title="Загальні",Другий канал HD', f"{root}/two.ts",
+             f'#EXTINF:-1 group-title="Новини",Новини без програми', f"{root}/one.ts?copy=1"]
+    for i in range(4, 40): lines += [f'#EXTINF:-1 group-title="{"Кіно" if i % 2 else "Спорт"}",Канал {i}', f"{root}/two.ts?n={i}"]
+    open(os.path.join(MEDIA, "list.m3u"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    f = lambda m: (now + datetime.timedelta(minutes=m)).strftime("%Y%m%d%H%M%S +0000")
+    epg = "<?xml version='1.0' encoding='UTF-8'?><!DOCTYPE tv SYSTEM 'xmltv.dtd'><tv>"
+    for ch, a, b in (("one", "Ранкові новини", "Документальний фільм"), ("two", "Мультфільми", "Прогноз погоди")):
+        epg += f'<programme start="{f(-90)}" stop="{f(90)}" channel="{ch}"><title>{a}</title></programme><programme start="{f(90)}" stop="{f(200)}" channel="{ch}"><title>{b}</title></programme>'
+    open(os.path.join(MEDIA, "guide.xml"), "w", encoding="utf-8").write(epg + "</tv>")
+
+agents = {}
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k): super().__init__(*a, directory=MEDIA, **k)
+    def do_GET(self):
+        agents.setdefault(self.path, set()).add(self.headers.get("User-Agent"))
+        super().do_GET()
+    def log_message(self, *a): pass
+
+# --- phone ---------------------------------------------------------------------------
+class Phone:
+    def __init__(self):
+        ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+        self.jar = http.cookiejar.CookieJar()
+        self.o = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx), urllib.request.HTTPCookieProcessor(self.jar))
+    def open(self, url, data=None):
+        body = urllib.parse.urlencode(data).encode() if data is not None else None
+        try:
+            with self.o.open(urllib.request.Request(url, body), timeout=30) as r: return r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e: return e.code, e.read().decode("utf-8", "replace")
+        except Exception as e: return 0, repr(e)
+
+def step(f):
+    @functools.wraps(f)
+    def g(*a):
+        log("=====", f.__name__)
+        try: return f(*a)
+        except Exception as e:
+            check(f.__name__ + " finished", False, repr(e)); shot("error-" + f.__name__)
+    return g
+
+@step
+def install():
+    log(run("adb", "install", "-g", "-r", APK, timeout=300).strip())
+    check("installed", PKG in sh("pm list packages " + PKG))
+    sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    log("locale", sh(f"cmd locale set-app-locales {PKG} --locales uk-UA").strip())
+    for s in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"): sh(f"settings put global {s} 0")
+    sh("settings put system screen_off_timeout 1800000; settings put secure sleep_timeout -1; logcat -c; logcat -G 8M")
+
+@step
+def first_launch():
+    key("HOME", wait=2); shot("launcher")
+    log(sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1").strip().splitlines()[-1:])
+    time.sleep(10); shot("welcome"); log(top(), texts())
+    key("DPAD_CENTER", wait=4); shot("all-set"); log(texts())
+    key("DPAD_CENTER", wait=8); shot("main"); t = texts(); log(top(), t)
+    check("main screen", "MainActivity" in top(), top())
+    check("channels tab is shown first", any("Каналів ще немає" in x for x in t), t)
+
+@step
+def pairing():
+    key("DPAD_DOWN", wait=1.5); log("focus", focused()); shot("empty-focused")
+    key("DPAD_CENTER", wait=3)
+    if "PhonePair" not in top(): 
+        log("not on the phone screen:", top()); shot("not-pairing")
+        sh(f"am start -n {PKG}/tvfork.pairing.PhonePairActivity"); time.sleep(3)
+    url = None
+    for i in range(30):
+        raw = shot("qr") if i in (0, 5, 15, 29) else None
+        if raw is None:
+            open(os.path.join(MEDIA, "last.png"), "wb").write(run("adb", "exec-out", "screencap", "-p", binary=True)); raw = os.path.join(MEDIA, "last.png")
+        m = re.search(r"QR-Code:(\S+)", run("zbarimg", "-q", raw))
+        if m: url = m.group(1); break
+        time.sleep(2)
+    log("qr", url); shot("qr-ready"); log(texts())
+    if not check("the QR code is readable", bool(url)): return None
+    u = urllib.parse.urlparse(url)
+    run("adb", "forward", "tcp:18443", f"tcp:{u.port}")
+    base = "https://127.0.0.1:18443"
+    phone = Phone()
+    check("the channels need a connected phone", phone.open(base + "/iptv")[0] == 401)
+    check("a wrong code is refused", phone.open(base + "/pair?code=" + "0" * 32)[0] == 403)
+    s, body = phone.open(base + u.path + "?" + u.query)
+    check("the phone is accepted", s == 200 and "Телефон підключено" in body, (s, body[:300]))
+    check("the session has a secure cookie", any(c.name == "user_session" and c.secure for c in phone.jar), list(phone.jar))
+    time.sleep(1); shot("phone-connected"); time.sleep(4)
+    check("the TV leaves the code screen", "PhonePair" not in top(), top())
+    check("the used code doesn't work anymore", Phone().open(base + u.path + "?" + u.query)[0] == 403)
+    s, body = phone.open(base + "/index.html"); check("the VLC remote opens", s == 200 and "<html" in body.lower(), (s, body[:200]))
+    s, body = phone.open(base + "/iptv/add", {"url": "tv.example/list", "epg": "", "name": ""}); check("a bad address is explained", "http://" in body and "role=\"alert\"" in body, (s, body[-600:]))
+    s, body = phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); check("the list is added", s == 200 and "Тест" in body, (s, body[-600:]))
+    return phone
+
+@step
+def channels():
+    t = wait_text("Перший канал", 30); shot("channels"); log(t)
+    if not check("the channels are shown", bool(t)): return
+    check("the groups are shown", all(any(g == x for x in t) for g in ("Усі канали", "Загальні", "Новини", "Кіно", "Спорт")), t)
+    t = wait_text("Ранкові новини", 15); check("the current programme is shown", bool(t)); check("the next programme is shown", any("Документальний фільм" in x for x in t or []))
+    log("focus", focused())
+    key("DPAD_DOWN", wait=1.2); log("focus", focused()); shot("groups-focus")
+    key("DPAD_DOWN", wait=1.2); log("focus", focused()); key("DPAD_CENTER", wait=1.5); shot("group-selected"); t = texts(); log(t)
+    key("DPAD_RIGHT", wait=1.5); f = focused(); log("focus", f); shot("channel-focus")
+    check("right goes to the channels", bool(f) and "канал" in f.lower(), f)
+
+@step
+def play():
+    key("DPAD_CENTER", wait=2)
+    ok = wait_playing(timeout=40); time.sleep(4); shot("playing"); log(top(), session())
+    check("the channel is playing", ok, session()); check("the video player is open", "VideoPlayerActivity" in top(), top())
+    first = session()[1]
+    key("CHANNEL_UP", wait=8); shot("channel-up"); second = session()[1]; log(session())
+    check("the channel key changes the channel", second != first and bool(second), (first, second))
+    key("CHANNEL_DOWN", wait=8); shot("channel-down"); log(session()); check("and back", session()[1] == first, (first, session()[1]))
+    log("agents", {k: sorted(map(str, v)) for k, v in agents.items()})
+    check("the channel user agent is used", any("TestAgent" in str(a) for a in agents.get("/one.ts", ())), agents.get("/one.ts"))
+    key("BACK", wait=2.5); shot("after-back"); 
+    if "VideoPlayerActivity" in top(): key("BACK", wait=2.5); shot("after-back-2")
+    log(top(), "focus", focused()); check("back returns to the channels", "MainActivity" in top(), top())
+
+@step
+def favorite():
+    sh("input keyevent --longpress KEYCODE_DPAD_CENTER"); time.sleep(2); shot("favorite"); t = texts(); log(top(), t)
+    check("a long press adds to the favorites", any("Обрані" == x for x in t), t)
+    if "VideoPlayerActivity" in top(): key("BACK", "BACK", wait=2)
+
+@step
+def tabs():
+    for _ in range(14): key("DPAD_UP", wait=0.3)
+    shot("tabs"); log("focus", focused())
+    for i in range(5):
+        key("DPAD_RIGHT", wait=2.5); shot(f"tab-{i + 1}"); log("focus", focused(), texts()[:12])
+    check("no crash in the tabs", "MainActivity" in top(), top())
+
+@step
+def settings():
+    log(sh(f"am start -n {PKG}/org.videolan.television.ui.preferences.PreferencesActivity").strip()); time.sleep(4); shot("settings"); log(top(), texts())
+    found = False
+    for i in range(45):
+        f = focused() or ""
+        if "Продовжувати перегляд" in f: found = True; break
+        key("DPAD_DOWN" if i else "DPAD_RIGHT", wait=0.4)
+    shot("autoshow-setting"); check("the setting is reachable with the remote", found, focused())
+    if not found: return
+    key("DPAD_CENTER", wait=2.5); shot("autoshow-permission"); t = texts(); log(t); check("the permission is explained", any("Потрібен дозвіл" in x for x in t), t)
+    for _ in range(3):
+        if "ВІДКРИТИ" in (focused() or "").upper(): break
+        key("DPAD_RIGHT", wait=0.6)
+    log("focus", focused()); key("DPAD_CENTER", wait=3); shot("overlay-settings"); log(top(), texts()[:15])
+    sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow"); key("BACK", "BACK", wait=1.5)
+    log(sh(f"dumpsys activity services {PKG} | grep -E 'ServiceRecord|isForeground'").strip())
+    check("the service is running", "AutoShowService" in sh(f"dumpsys activity services {PKG}"))
+
+@step
+def wake_up():
+    key("HOME", wait=3); log(top()); shot("home-before-sleep")
+    sh("cmd media_session dispatch stop"); time.sleep(2); log("before", session())
+    key("SLEEP", wait=6); log(sh("dumpsys power | grep -E 'mWakefulness='").strip())
+    key("WAKEUP", wait=2); shot("wake-1"); time.sleep(10); shot("wake-2"); log(top(), session())
+    check("the last channel opens after the standby", "VideoPlayerActivity" in top() and playing()[0], (top(), session()))
+    check("with its name", "канал" in (session()[1] or "").lower(), session()[1])
+
+@step
+def reboot():
+    run("adb", "reboot"); time.sleep(15); run("adb", "wait-for-device", timeout=180)
+    for _ in range(90):
+        if sh("getprop sys.boot_completed").strip() == "1": break
+        time.sleep(2)
+    log("booted"); run("adb", "root"); time.sleep(3)
+    for i in range(12):
+        time.sleep(5)
+        if "VideoPlayerActivity" in top(): break
+    time.sleep(5); shot("after-reboot"); log(top(), session())
+    check("the last channel opens after a restart", "VideoPlayerActivity" in top() and playing()[0], (top(), session()))
+
+@step
+def loop():
+    key("HOME", wait=2); run("adb", "push", os.path.join(MEDIA, "loop.mp4"), "/sdcard/Movies/loop.mp4")
+    log(sh(f"am start -a android.intent.action.VIEW -d file:///sdcard/Movies/loop.mp4 -t video/mp4 {PKG}").strip()); time.sleep(6); shot("file"); log(top(), session())
+    key("HOME", wait=2); sh("cmd media_session dispatch stop"); time.sleep(20)
+    key("SLEEP", wait=5); key("WAKEUP", wait=8); shot("file-after-wake"); log(top(), session())
+    check("the last video plays after the standby", playing()[0], (top(), session()))
+    time.sleep(16); a = playing(); shot("file-loop"); log(a)
+    check("and plays again after its end", a[0] and "VideoPlayerActivity" in top(), (top(), a))
+
+def crashes():
+    text = run("adb", "logcat", "-d", "-v", "threadtime", timeout=120)
+    open(os.path.join(OUT, "logcat-errors.txt"), "w", encoding="utf-8").write("\n".join(l for l in text.splitlines() if re.search(r" [EF] |AndroidRuntime|TV/|VLC", l))[-400000:])
+    fatal = [m.group(0) for m in re.finditer(r"FATAL EXCEPTION.*?(?=\n\S+ \S+ +\d+ +\d+ [^E])", text, re.S) if PKG in m.group(0)]
+    check("no crash", not fatal, "\n".join(fatal)[:6000])
+    check("no freeze", "ANR in " + PKG not in text)
+
+make_media()
+server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
+log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
+for f in (install, first_launch, pairing, channels, play, favorite, tabs, settings, wake_up): f()
+crashes()
+reboot(); loop(); crashes()
+log("RESULT", "all good" if not failures else "failed: " + "; ".join(failures))
+sys.exit(1 if failures else 0)
