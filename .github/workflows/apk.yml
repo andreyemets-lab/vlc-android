@@ -60,13 +60,21 @@ jobs:
           ./buildsystem/compile.sh --init
           ./buildsystem/compile-remoteaccess.sh --download
 
+      # The tests of what is added to VLC, such as hiding the addresses and the passwords in the diagnostics
       - name: Unit tests
         run: |
+          # The errors are shown above the log too
+          cat > gradle.sh <<'EOF'
+          set -o pipefail
+          ./gradlew --console=plain "$@" 2>&1 | tee gradle.log \
+            || { grep -E "^e: |FAILED|went wrong" -A6 gradle.log | grep -vE "UP-TO-DATE|SKIPPED|FROM-CACHE" | head -80 \
+              | python3 -c "import sys; print('::error::' + sys.stdin.read()[:8000].replace('%', '%25').replace(chr(10), '%0A'))"; exit 1; }
+          EOF
           application/decoder/src/test/c/run.sh
-          ./gradlew :application:iptv:testDebugUnitTest --console=plain
+          bash gradle.sh :application:iptv:testDebugUnitTest :application:tools:testDebugUnitTest --tests 'tvfork.*' :application:remote-access-server:testDebugUnitTest --tests 'tvfork.*'
 
       - name: Build
-        run: ./gradlew :application:app:assembleRelease -PtvApk -PtvBuild=${{ github.run_number }} --console=plain
+        run: bash gradle.sh :application:app:assembleRelease -PtvApk -PtvBuild=${{ github.run_number }}
 
       - name: Sign
         run: |
