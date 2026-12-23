@@ -1,0 +1,594 @@
+String #4039 : A personal fork of VLC for Android, the open source media player by VideoLAN.
+String #4272 : Custom libVLC options
+String #4273 : Invalid libVLC options!
+String #4334 : Help VLC
+String #4336 : Support the volunteers building VLC
+Improve the VLC app for Android
+String #4565 : Logs may contain information about media you have played. The logs will be shared with VLC's developers.
+String #4681 : Your database contains the list of all of your media. It will be shared with VLC's developers
+It will help us a lot improving VLC!
+String #5460 : A new nightly release of VLC for Android is available!
+String #5494 : and VLC Authors.
+String #5501 : Welcome in VLC beta program.
+String #5504 : VLC Beta
+String #5514 : From now on, the nightly builds will move faster and get the new features first. They will switch to VLC 4 soon. Expect some instability along the way.
+String #5515 : Faster nightlies, VLC 4 is coming
+String #5516 : What's new in VLC for Android %s
+String #5622 : Tinefrunin libVLC yugnen
+String #5623 : Tinefrunin tirmeɣta n libVLC
+String #6056 : ᱠᱟᱹᱥᱴᱚᱢ libVLC ᱚᱯᱥᱚᱱᱠᱚ
+String #6057 : ᱵᱷᱩᱞ libVLC ᱚᱯᱥᱚᱱᱠᱚ!
+String #6092 : VLC ᱜᱚᱲᱚᱟᱭ ᱢᱮ
+ᱱᱚᱶᱟ VLC ᱟᱨᱦᱚᱸ ᱵᱮᱥ ᱪᱚᱨᱚᱠ ᱞᱟᱦᱟ ᱦᱚ ᱪᱷᱚᱭᱟᱭ!
+String #6446 : VLC ᱜᱚᱲᱚ ᱞᱮᱢ
+String #6494 : ᱟᱨ VLC ᱚᱱᱚᱞᱤᱭᱟᱹᱠᱚ ᱾
+String #6498 : VLC ᱵᱮᱴᱟ ᱯᱨᱚᱜᱽᱨᱟᱢ ᱨᱮ ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ ᱾
+String #6499 : VLC ᱵᱤᱴᱟ
+String #6545 : Personalizar les opciones de libVLC
+String #6723 : y los autores de VLC.
+String #6725 : Afáyate nel programa beta de VLC.
+String #6759 : VLC per a l'Android™ és una versió portada del reproductor multimèdia VLC, el popular reproductor de codi obert. La versió per l'Android™ permet llegir tota mena de fitxers i fluxos de xarxa.
+String #6968 : Opcions personalitzades libVLC
+String #6969 : Opcions invàlides libVLC!
+String #7024 : ajut VLC
+String #7026 : Donar suport als voluntaris en la creació de VLC
+Millorar l’aplicació VLC per a Android
+String #7239 : Pot contenir informació sobre els fitxers multimèdia que heu reproduït. Es compartirà amb els desenvolupadors del VLC.
+String #7334 : La vostra base de dades conté la llista de tots els vostres continguts multimèdia. Es compartirà amb els desenvolupadors del VLC.
+It ens ajudarà molt a millorar VLC!
+String #7959 : Ajut VLC
+String #8006 : Hi ha disponible un nou llançament nocturn del VLC per a Android!
+String #8040 : i autors del VLC
+String #8046 : Benvingut al programa beta de VLC.
+String #8054 : Què hi ha de nou al VLC per a Android %s
+String #8108 : VLC til Android™ er afledt af medieafspilleren VLC, den populære open source-medieafspiller. Versionen til Android™ kan læse alle filer og netværksstreams.
+String #8310 : Brugerdefinerede libVLC-indstillinger
+String #8311 : Ugyldige libVLC-indstillinger!
+String #8366 : Hjælp VLC
+String #8368 : Støt de frivillige som bygger VLC
+Forbedre VLC programmet til Android
+String #8581 : Kan indeholde oplysninger om de medier, du har afspillet. De deles med VLCs udviklere.
+String #8674 : Din database indeholder en liste over alle dine medier. Den vil blive delt med VLCs udviklere.
+Det vil hjælpe til forbedring af VLC!
+String #9342 : Der er en ny natlig version af VLC til Android tilgængelig!
+String #9375 : og VLC-forfattere.
+String #9382 : Velkommen i VLCs betaprogram.
+String #9390 : Hvad er nyt i VLC til Android %s
+String #10305 : پخش کننده VLC نسخه آزمایشی
+String #10478 : Cabhraigh le VLC
+String #10480 : Tacaigh leis na daoine atá ag tógáil VLC go deonach
+String #10988 : agus Údáir VLC.
+String #10992 : Fáilte go ríomhchlár béite VLC.
+String #10994 : VLC Béite
+String #11032 : VLC for Android™ はポピュラーなオープンソースのメディアプレイヤーであるVLCメディアプレイヤーの移植版です。Android™ 版は多くのファイルとネットワークストリームを読み込むことが可能です。
+String #11240 : libVLCのカスタムオプション
+String #11241 : libVLCのオプションが不正です!
+String #11295 : VLCを支援
+String #11297 : ボランティアがVLCを開発することを支援します
+アンドロイド用VLCアプリの改善を
+String #11513 : あなたが再生したメディアの情報が含まれている可能性があり、それらもVLCの開発者に共有されます。
+String #11607 : あなたのメディアはすべてデータベースに含まれており、VLCの開発者に共有されます。
+VLCの改善に役立てさせて頂きます!
+String #12263 : VLC for Androidの新しいナイトリーリリースがあります!
+String #12296 : およびVLCの著作者。
+String #12303 : VLCのベータプログラムへようこそ。
+String #12305 : バグやクラッシュに遭遇した場合、「VLCについて」を開いてフィードバックフォームからサポートチームにコンタクトしてください。
+String #12306 : VLCベータ
+String #12312 : VLC for Android %s の更新情報
+String #12363 : VLC Android™ არის ამ სისტემისთვის მორგებული ცნობილი და ღია წყაროს მქონე მედიაფაილების დამკვრელი VLC media player. მოცემულ Android™-ვერსიას შეუძლია ყველა სახის ფაილისა და ქსელური ნაკადის გაშვება.
+String #12571 : libVLC-პარამეტრების მითითება
+String #12572 : არასწორი libVLC-პარამეტრები!
+String #12627 : დაეხმარეთ VLC-ს
+String #12629 : მხარი დაუჭირეთ VLC-ს მოხალისეებს
+გავაუმჯობესოთ VLC-პროგრამა ანდროიდისთვის
+String #12844 : შეიძლება შეიცავდეს მონაცემებს თქვენ მიერ გაშვებული ფაილების შესახებ. გაზიარების შედეგად იხილავენ VLC-ს შემმუშავებლები
+String #12934 : თქვენი მონაცემთა კრებული შეიცავს ყველა თქვენს გასაშვებ ფაილს. გაზიარების შედეგად იხილავენ VLC-ს შემმუშავებლები
+მეტად დაგვეხმარება VLC-ს განვითარებაში!
+String #13606 : ხელმისაწვდომია ახალი საცდელი Nightly-ვერსიის VLC Android!
+String #13639 : და VLC-ს ავტორები.
+String #13646 : მოგესალმებათ საცდელი VLC.
+String #13649 : VLC Beta (საცდელი)
+String #13655 : რა სიახლეებითაა VLC Android %s
+String #14063 : VLC-ஐ உதவு
+String #14064 : VLC-ஐ கட்டும் தன்னார்வலர்களை ஆதரி
+String #14443 : மற்றும் VLC ஆசிரியர்கள்.
+String #14518 : VLC for Android™ er en port av VLC mediespiller, den populære åpen-kildekodede mediespilleren. Android™-versjonen kan lese alle filer og nettverksstrømmer.
+String #14665 : Tilpassede libVLC-innstillinger
+String #14666 : Ugyldige libVLC-innstillinger!
+String #14713 : Hjelp VLC
+String #15332 : og VLC-utviklere.
+String #15334 : Velkommen til VLC-betaprogrammet.
+String #15337 : Hva er nytt i VLC for Android %s
+String #15354 : VLC pro Android™ est una versione mòbile de su leghidore multimediale VLC, su populare leghidore multimediale a mitza aberta. Sa versione pro Android™ podet lèghere totu sos documentos e de sos flussos de retza.
+String #15539 : Optziones libVLC personalizadas
+String #15540 : Optziones libVLC non vàlidas!
+String #15593 : Agiuda VLC
+String #15595 : Suporta sos voluntàrios chi fraigant VLC
+megiorare s'aplicatzione de VLC pro Android
+String #15799 : Diat pòdere cuntènnere informatziones subra de sos elementos multimediales riproduidos. Ant a èssere cumpartzidas cun sos isvilupadores de VLC.
+String #15825 : Sa base de datos tua cuntenet sa lista de totu sos elementos multimediales tuos. At a èssere cumpartzida cun sos isvilupadores de VLC.
+Nos at a a agiudare meda a megiorare VLC!
+String #16458 : B'at una versione de isvilupu de VLC pro Android noa a disponimentu!n
+String #16490 : Autores de VLC.
+String #16496 : Bene bènnidu in su programma beta de VLC.
+String #16504 : Ite b'at de nou in VLC pro Android %s
+String #16542 : VLC untuk Android™ merupakan bagian dari VLC media player, pemutar media terbuka yang populer. Versi Android™ dapat membuka semua jenis file dan salurang media langsung.
+String #16705 : Opsi kustom libVLC
+String #16706 : Opsi libVLC tidak sah!
+String #16752 : Bantu VLC
+String #16754 : Dukung relawan membangun VLC
+ meningkatkan aplikasi VLC untuk android
+Ini sangat membantu kami meningkatkan VLC!
+String #17377 : dan Para Pengembang VLC
+String #17381 : Selamat datang di program beta VLC.
+String #17385 : Apa hal yang baru di VLC untuk Android %s
+String #17438 : VLC для Android™ - порт медыяплеэра VLC (папулярнага прайгравальніка з адкрытым зыходным кодам). Версія для Android™ можа чытаць усе файлы і сеткавыя патокі.
+String #17629 : Дадатковыя параметры libVLC
+String #17630 : Недапушчальныя параметры libVLC
+String #17678 : Дапамагчы VLC
+String #17679 : Падтрымайце добраахвотнікаў, якія ствараюць VLC
+Паляпшаць VLC для Android
+String #18545 : Даступны начны выпуск VLC для Android!
+String #18571 : і аўтары VLC.
+String #18576 : Вітаем у бэта-версіі праграмы VLC.
+String #18579 : Што новага ў VLC для Android %s
+String #18634 : VLC für Android™ ist eine Portierung des VLC media players, dem beliebten quelloffenen Mediaplayer. Die Android™-Version kann alle Dateien und Netzwerk-Streams lesen.
+String #18838 : Benutzerdefinierte libVLC-Optionen
+String #18839 : Ungültige libVLC-Optionen!
+String #18892 : VLC helfen
+String #18894 : Die Freiwilligen unterstützen, die VLC entwickeln
+die VLC-App für Android zu verbessern
+String #19102 : Kann Informationen über Ihre abgespielten Medien enthalten. Diese werden an die Entwickler von VLC weitergegeben.
+String #19195 : Ihre Datenbank enthält die Liste all Ihrer Mediendateien. Sie wird mit den Entwicklern von VLC geteilt.
+Dies wird uns bei der Verbesserung von VLC helfen.
+String #19840 : Eine neue Nightly-Version von VLC für Android ist verfügbar!
+String #19872 : und VLC-Autoren.
+String #19879 : Willkommen im VLC-Beta-Programm.
+String #19882 : VLC-Beta
+String #19888 : Was gibt es Neues in VLC für Android %s
+String #19921 : VLC ל־Android™‎ הוא הסבה של נגן המדיה הפופולרית בקוד פתוחVLC. הגירסה ל־Android™‎ יכולה לקרוא את כל הקבצים ותזרימי הרשת.
+String #20113 : אפשרויות מיוחדות ל־libVLC
+String #20114 : אפשרויות libVLC שגויות!
+String #20166 : סיוע ל־VLC
+String #20168 : ניתן לתמוך במתנדבים שעושים את VLC
+לשפר את יישומון VLC ל־Android
+String #20376 : עלול להכיל מידע על המדיה שניגנת. הוא ישותף עם המפתחים של VLC
+String #20402 : מסד הנתונים מכיל את רשימת כל המדיה שלך. הוא ישותף עם המפתחים של VLC
+הוא יסייע לנו מאוד בשיפור VLC!
+String #21055 : מהדורה לילית של VLC ל־Android זמינה!
+String #21089 : ויוצרי VLC.
+String #21096 : ברוך בורך לתכנית הבטא של VLC.
+String #21099 : VLC בטא
+String #21105 : מה חדש ב־VLC ל־Android %s
+String #21283 : अमान्य libVLC विकल्पहरू!
+String #21312 : VLC मद्दत
+String #21314 : VLC निर्माण गर्न स्वयंसेवकहरूलाई सहायता गर्नुहोस्
+String #21318 : तपाईँको प्रायोजनले हामीलाई निम्नमा अनुमति दिन्छ: VideoLAN संघ Androidसहायताको लागि VLC एप सुधार गर्न
+It ले VLC सुधार गर्न हामीलाई धेरै मद्दत गर्नेछ!
+String #21859 : र VLC लेखकहरु
+String #22542 : ตัวเลือก libVLC ที่กำหนดเอง
+String #22543 : ตัวเลือก libVLC ไม่ถูกต้อง!
+String #22583 : ช่วย VLC
+String #22585 : ร่วมสนับสนุนอาสาสมัครที่สร้าง VLC
+ปรับปรุงแอป VLC สำหรับ Android
+การร่วมสนับสนุนของคุณจะช่วยเราปรับปรุง VLC ได้มากขึ้น!
+String #23104 : และผู้จัดทำ VLC
+String #23108 : ยินดีต้อนรับสู่โปรแกรมเบต้าของ VLC
+String #23110 : VLC เบต้า
+String #23146 : VLC Android™ on suositun avoimen lähdekoodin mediasoitin puhelimelle. Android™ versio osaa käyttää kaikkia tarvittavia tiedostoja ja suoratoistoa verkossa.
+String #23347 : Mukautetut libVLC asetukset
+String #23348 : Virheelliset libVLC asetukset!
+String #23403 : Auta VLC:tä
+String #23405 : Tue vapaaehtoisia, jotka rakentavat VLC:tä
+Parantaa VLC-sovellusta Androidille
+String #23618 : Saattaa sisältää tietoja toistetusta mediasta. Tiedot jaetaan VLC:n kehittäjien kanssa.
+String #23716 : Tietokanta sisältää luettelon kaikista mediatiedostoistasi. Se jaetaan VLC:n kehittäjien kanssa.
+Se auttaa meitä parantamaan VLC:tä!
+String #24390 : Uusi VLC Android:lle on saatavilla ennakkoversiona Näet tämän, koska käytät aikaisempaa ennakkoversiota.
+String #24424 : ja VLC-tekijät
+String #24431 : Tervetuloa VLC:n betaohjelmaan.
+String #24434 : VLC beetta
+String #24440 : Mitä uutta VLC Android %s
+String #25154 : और VLC रचयिता
+String #25357 : VLC dành cho Android™ là một phiên bản khác của trình phát đa phương tiện VLC, đây là trình phát đa phương tiện mã nguồn mở phổ biến. Phiên bản Android™ có thể đọc tất cả các tệp và luồng mạng.
+String #25541 : Các tuỳ chọn libVLC tuỳ chỉnh
+String #25542 : Tuỳ chọn libVLC không hợp lệ!
+String #25594 : Giúp VLC
+String #25596 : Hỗ trợ những người tình nguyện đang xây dựng VLC
+Cải thiện ứng dụng VLC cho Android
+Nó sẽ giúp chúng tôi rất nhiều trong việc cải thiện VLC!
+String #26437 : Một phiên bản mới hàng ngày của VLC cho Android đã sẵn sàng!
+String #26466 : và những tác giả của VLC
+String #26472 : Chào mừng đến chương trình beta của VLC.
+String #26476 : VLC cho Android %s có gì mới?
+String #26852 : VLC for Android™ je portom programu VLC media player, populárneho open-source prehrávača médií. Verzia pre systém Android™ dokáže prečítať všetky súbory a sieťové streamy.
+String #27064 : Používateľské nastavenia libVLC
+String #27065 : Neplatné nastavenia libVLC!
+String #27120 : Pomoc pre VLC
+String #27122 : Podporte dobrovoľných tvorcov VLC
+Vylepšovať aplikáciu VLC pre Android
+String #27342 : Môže obsahovať údaje o prehraných médiách. Bude sa zdieľať s vývojármi VLC
+String #27433 : Vaša databáza obsahuje zoznam všetkých vašich médií. Bude sa zdieľať s vývojármi VLC
+Veľmi nám pomáha pri vylepšovaní VLC!
+String #28103 : Je dostupná nová nightly verzia aplikácie VLC for Android!
+String #28136 : a autori VLC
+String #28143 : Vitajte v programe VLC beta.
+String #28151 : Čo je nové vo VLC for Android %s
+String #28202 : Особистий форк VLC для Android, відкритого плеєра від VideoLAN.
+String #28395 : Особливі параметри libVLC
+String #28396 : Недійсні параметри libVLC!
+String #28449 : Довідка VLC
+String #28451 : Підтримати добровільну збірку VLC
+Покращити програму VLC app для Android
+Вона допоможе нам покращувати VLC!
+String #29419 : Вийшов новий нічний випуск VLC для Android! 
+String #29452 : та автори VLC.
+String #29459 : Вітаємо у програмі VLC бета.
+String #29461 : VLC бета
+String #29464 : Що нового у VLC для Андроїд %s
+String #29516 : Το VLC για Android™ είναι ένα port του προγράμματος αναπαραγωγής πολυμέσων VLC, του δημοφιλούς προγράμματος αναπαραγωγής πολυμέσων ανοιχτού κώδικα. Η έκδοση Android™ μπορεί να διαβάσει όλα τα αρχεία και τις μεταδόσεις δικτύου.
+String #29723 : Εξατομικευμένες επιλογές libVLC
+String #29724 : Μη έγκυρες επιλογές libVLC!
+String #29778 : Βοηθήστε το VLC
+String #29780 : Υποστηρίξτε τους εθελοντές που αναπτύσσουν το VLC
+Βελτιώσουμε την εφαρμογή του VLC για το Android
+String #29999 : Ενδέχεται να περιέχει πληροφορίες σχετικά με τα πολυμέσα που έχετε αναπαράγει. Θα κοινοποιηθεί στους προγραμματιστές του VLC.
+String #30097 : Η βάση δεδομένων σας περιέχει τη λίστα με όλα τα πολυμέσα σας. Θα κοινοποιηθεί στους προγραμματιστές του VLC.
+Θα μας βοηθήσει πολύ στη βελτίωση του VLC!
+String #30816 : και δημιουργούς του VLC.
+String #30823 : Καλωσορίσατε στη beta έκδοση του VLC.
+String #30831 : Τι νέο υπάρχει σχετικά με το VLC για το Android %s
+String #31040 : Opcións de libVLC personalizadas
+String #31041 : As opcións de libVLC non son válidas.
+String #31086 : Axude ao VLC
+String #31088 : Apoie os voluntarios que desenvolven o VLC
+mellorar o VLC para Android e
+Axudaranos moito a mellorar o VLC.
+String #31673 : e os autores do VLC.
+String #31675 : Benvido ao programa VLC beta.
+String #31886 : കസ്റ്റമ് libVLC ഓപ്ഷനുകൾ
+String #31887 : അസാധുവായ libVLC ഓപ്ഷനുകൾ!
+String #31934 : VLC-യെ സഹായിക്കുക
+String #31936 : VLC നിർമ്മിക്കുന്ന സന്നദ്ധപ്രവർത്തകരെ പിന്തുണയ്ക്കുക
+String #31940 : നിങ്ങളുടെ സ്പോൺസർഷിപ്പ് ഞങ്ങളെ Android-നായുള്ള VLC അപ്ലിക്കേഷൻ മെച്ചപ്പെടുത്താൻ സഹായിക്കും
+ VLC മെച്ചപ്പെടുത്തുന്നതിന് ഇത് ഞങ്ങളെ ശരിക്കും സഹായിക്കും!
+String #32638 : VLC ബീറ്റ പ്രോഗ്രാമിലേക്ക് സ്വാഗതം.
+String #32640 : VLC ബീറ്റ
+String #32685 : VLC voor Android™ is een port van VLC media player, de populaire open source mediaspeler. De Android™-versie kan alle bestanden en netwerkstreams lezen.
+String #32879 : Aangepaste libVLC-opties
+String #32880 : Ongeldige libVLC-opties!
+String #32933 : VLC helpen
+String #32935 : Ondersteun de vrijwilligers die VLC maken
+de VLC-app voor Android te verbeteren
+Ze zal ons veel helpen bij het verbeteren van VLC!
+String #33841 : Er is een nieuwe nachtelijke release van VLC voor Android beschikbaar!
+String #33874 : en VLC-auteurs.
+String #33880 : Welkom bij het VLC bèta-programma.
+String #33883 : VLC bèta
+String #33889 : Nieuw in VLC voor Android %s
+String #34099 : Własne opcje libVLC
+String #34100 : Nieprawidłowe opcje libVLC!
+String #34146 : Pomóż VLC
+String #34148 : Wspieraj wolontariuszy tworzących VLC
+Ulepszyć aplikację VLC na Androida
+Pomoże nam to w ulepszaniu VLC!
+String #34762 : i autorzy VLC.
+String #34765 : Witamy w programie VLC beta.
+String #34767 : VLC beta
+String #34805 : VLC za Android™ je prilagojena različica VLC predvajalnika, priljubljenega odprto-kodnega predvajalnika vsebin. Različica za Android™ zna brati vse vrste datotek in omrežnih pretokov.
+String #35007 : Prilagojene možnosti za libVLC
+String #35008 : Neveljavne možnosti za libVLC!
+String #35063 : Pomgajte VLC
+String #35065 : Podprite prostovoljce, ki ustvarjajo VLC
+izboljšati aplikacijo VLC za Android
+Pomagalo nam bo izboljšati VLC!
+String #35993 : Pomagajte VLC
+String #36045 : Na voljo je nova nočna izdaja VLC za Android!
+String #36081 : in avtorji programa VLC.
+String #36088 : Dobrodošli v programu VLC beta.
+String #36096 : Kaj je novega v VLC za Android %s
+String #37340 : Jika anda mengalami kerusakan, silahkan gunakan ikon VLC Reporter di peluncur anda untuk mengirimkan ke kami.
+String #37855 : Kan innehalda informasjon om avspelte medium. Dette vil bli delt med utviklarane til VLC.
+String #37862 : Databasen din inneheld ei liste over alle mediefilene dine. Ho vil bli delt med utviklarane til VLC.
+String #38159 : Kva er nytt i VLC for Android %s
+String #38169 : VLC per Android™ hè una purtera di VLC media player, u lettore medià pupulare à fonte aperta. A versione Android™ pò leghje tutti i schedarii è i flussi di a reta.
+String #38353 : Ozzioni libVLC persunalizate
+String #38354 : Ozzioni inaccettevule per libVLC !
+String #38406 : Aiutà VLC
+String #38408 : Sustinite i vuluntarii chì custruiscenu VLC
+Amendà l’appiecazione VLC per Android
+String #38614 : Pò cuntene infurmazioni nant’à i vostri medià letti. Seranu sparte cù i sviluppatori di VLC.
+String #38638 : A vostra basa di dati cuntene a lista di tutti i vostri medià. Serà sparta cù i sviluppatori di VLC.
+Què ci aiuterà assai à amendà VLC !
+String #39273 : Una versione nova - creata di notte - di VLC per Android hè dispunibule !
+String #39306 : è l’autori di VLC.
+String #39313 : Benvenuta in u prugramma di sviluppu beta di VLC.
+String #39316 : Beta VLC
+String #39322 : Ciò chì hè novu in VLC per Android %s
+String #39497 : Android™용 VLC는 인기 있는 오픈 소스 미디어 재생기인 VLC 미디어 재생기의 이식된 버전입니다. Android™ 버전은 모든 파일과 네트워크 스트림을 읽을 수 있습니다.
+String #39703 : 사용자 지정 libVLC 옵션
+String #39704 : 잘못된 libVLC 옵션입니다!
+String #39757 : VLC에 도움 주기
+String #39759 : VLC 개발자들을 지원하기
+String #39763 : 후원금은 VLC Android 앱 개선과
+VLC를 개선하는 데에 많은 도움이 될 것입니다!
+String #40755 : 및 VLC 제작자들.
+String #40762 : VLC 베타 프로그램입니다.
+해당 버전의 VLC는 다수의 버그가 있을 수 있습니다.
+String #40763 : 버그를 발견하시면, VLC 포럼이나 버그 트래커를 이용해서 알려주세요.
+String #40765 : VLC 베타
+String #41120 : VLC pentru Android™ este o portare a media player-ului VLC, popularul media player de tip open source. Versiunea pentru Android™ poate citi majoritatea fișierelor și fluxurilor de rețea.
+String #41321 : Opțiuni personalizate libVLC
+String #41322 : Setări libVLC eronate!
+String #41376 : Ajutor VLC
+String #41378 : Sprijină voluntarii care construiesc VLC
+îmbunătățim aplicația VLC pentru Android
+String #41596 : Poate conține informații despre fișierele tale media redate. Acestea vor fi partajate cu dezvoltatorii VLC.
+String #41687 : Baza ta de date conține lista tuturor fișierelor tale media. Aceasta va fi partajată cu dezvoltatorii VLC.
+Ne va ajuta foarte mult să îmbunătățim VLC!
+String #42360 : Este disponibilă o nouă lansare nocturnă a VLC pentru Android!
+String #42391 : și autorii VLC.
+String #42397 : Bine ați venit la programul VLC beta.
+String #42405 : Ce e nou în VLC pentru Android %s
+String #42753 : dhe Autoret e VLC.
+String #42777 : إن VLC لأجهزة أندرويد هو نقل عن VLC للحاسوب، وهو المُشغِّل الوسائط الذائع الصيت ومفتوح المصدر. إن هذا الإصدار لأندرويد يستطيع قراءة كل ملفات الوسائط وكذلك التدفقات عبر الشبكات.
+String #42957 : خيارات مخصصة للـlibVLC
+String #42958 : خيارات libVLC غير صالحة!
+String #43006 : مساعدة VLC
+String #43008 : دعم المتطوعين لبناء VLC
+تحسين تطبيق VLC لنظام Android
+ سيساعدنا ذلك كثيرًا في تحسين VLC!
+String #43772 : و مؤلفو VLC.
+String #43777 : مرحبًا بك في برنامج VLC بيتا.
+String #43779 : VLC بيتا
+String #43782 : ما الجديد في برنامج VLC للأندرويد %s
+String #43795 : VLC evit Android™ zo ur porzh eus al lenner mediaoù VLC, al lenner mediaoù digor brudet. Ar stumm AndroidTM a c'hell lenn an holl restroù hag ar froudoù rouedad.
+String #43921 : Dibarzhioù libVLC personelaet
+String #43922 : Dibarzhioù libVLC direizh!
+String #43963 : Skoazellañ VLC
+String #43965 : Skoazellit an dud a-youl vat a sav VLC
+String #44414 : Sikour VLC
+String #44468 : hag aozerien VLC.
+String #44503 : VLC pour Android™ est un portage du lecteur multimédia VLC, le célèbre lecteur multimédia open source. La version Android™ peut lire tous les fichiers et les flux réseaux.
+String #44706 : Options personnalisées de libVLC
+String #44707 : Options invalides pour libVLC !
+String #44762 : Aider VLC
+String #44764 : Soutenez les bénévoles qui construisent VLC
+Améliorer l’application VLC pour Android
+String #44972 : Peut inclure des informations sur les médias que vous avez lus. Elles seront partagées avec les développeurs de VLC.
+String #45061 : Votre base de données contient la liste de tous vos médias. Elle sera partagée avec les développeurs de VLC.
+Cela nous aidera beaucoup à améliorer VLC !
+String #45719 : Une nouvelle version Nightly de VLC pour Android est disponible !
+String #45754 : et les auteurs de VLC
+String #45760 : Bienvenue dans le programme bêta de VLC.
+String #45768 : Nouveautés de VLC pour Android %s
+String #45927 : Korisničke postavke libVLC-a
+String #45928 : Pogrešne postavke libVLC-a!
+String #45966 : Pomogni VLC-u
+String #45967 : Podrži volontere koji grade VLC
+String #46443 : Autori VLC-a.
+String #47203 : и аутори VLC-а.
+String #47355 : Android™ için VLC, çok kullanılan açık kaynaklı VLC ortam oynatıcının bir parçasıdır. Android™ sürümü tüm dosya ve ağ akışlarını okuyabilir.
+String #47563 : Özel libVLC ayarları
+String #47564 : libVLC ayarları geçersiz!
+String #47619 : VLC projesine destek olun
+String #47621 : VLC geliştiricisi gönüllüleri destekleyin
+Android için VLC uygulaması geliştirilecek
+String #47840 : Oynattığınız ortam dosyaları ile ilgili bilgiler içerebilir. Bu bilgiler VLC geliştiricileriyle paylaşılacak.
+String #47934 : Veri tabanınızda, tüm ortam dosyalarınızın listesi bulunur. Bu liste VLC geliştiricileriyle paylaşılacak.
+VLC uygulamasının geliştirilmesine çok yardımınız olacak!
+String #48556 : VLC projesini destekleyin
+String #48608 : Yeni bir Android için VLC gecelik sürümü yayınlanmış!
+String #48645 : ve VLC geliştiricileri.
+String #48652 : VLC Beta programına hoş geldiniz.
+String #48660 : Android için VLC %s yenilikleri
+String #49169 : VLC pro Android™ je port přehrávače médií VLC, oblíbeného přehrávače médií s otevřeným zdrojovým kódem. Verze pro Android™ dokáže číst všechny soubory a síťové streamy.
+String #49363 : Vlastní volby libVLC
+String #49364 : Neplatné nastavení libVLC!
+String #49417 : Přispět VLC
+String #49418 : Přispět VLC znovu
+String #49419 : Podpořte dobrovolné tvůrce aplikace VLC
+Vylepšovat aplikaci VLC
+String #49625 : Protokoly mohou obsahovat informace o přehrávaných médiích. Budou sdíleny s vývojáři VLC.
+String #49713 : Vaše databáze obsahuje seznam všech vašich médií. Bude sdílena s vývojáři VLC
+Pomůžou nám vylepšit aplikaci VLC!
+String #50331 : Je k dispozici nová noční verze VLC pro Android!
+String #50363 : a autoři aplikace VLC.
+String #50370 : Vítejte v aplikaci VLC Beta.
+String #50378 : Co je nového ve VLC pro Android %s
+String #50548 : Opciones personalizas libVLC
+String #50549 : Opciones libVLC inválidas!
+String #50589 : Ayudar a VLC
+String #50591 : Apoyar a los voluntarios contruyendo VLC
+Mejorar la app de VLC para Android
+Nos ayudará mucho a mejorar VLC!
+String #51025 : y autores VLC.
+String #51028 : Bienvenido al programa beta de VLC.
+String #51056 : VLC fyrir Android™ er yfirfærð útgáfa af VLC margmiðlunarspilaranum, eins vinsælasta opna/frjálsa margmiðlunarspilarans. Android™ útgáfan getur lesið flestar skrár og netstreymi.
+String #51223 : Sérsniðnir libVLC valkostir
+String #51224 : Ógildir libVLC valkostir!
+String #51272 : Hjálpa VLC
+String #51274 : Styddu við sjálfboðaliðana sem þróa VLC
+Bæta VLC forritið fyrir Android
+Þetta mun hjálpa okkur við að bæta VLC!
+String #52009 : og höfundar VLC.
+String #52014 : Velkomin í VLC-beta prófunarútgáfuna.
+String #52016 : VLC-prófunarútgáfa
+String #52057 : VLC untuk Android™ merupakan sebuah port pemain media VLC, pemain media sumber terbuka yang terkenal. Versi Android™ dapat membaca semua fail dan strim rangkaian.
+String #52225 : Pilihan libVLC suai
+String #52226 : Pilihan libVLC tidak sah!
+String #52275 : Sokong para sukarelawan yang membina VLC
+tambah baik apl VLC untuk Android
+String #52449 : Mungkin mengandungi maklumat berkenaan media yang anda mainkan. Ia akan dikongsikan dengan para pembangun VLC
+String #52531 : Pangkalan data anda mengandungi senarai semua media anda. Ia akan dikongsikan dengan para pembangun VLC
+Ia dapat bantu kami menambah baik VLC!
+String #53111 : Satu keluaran semalaman baharu VLC untuk Android telah tersedia!
+String #53142 : dan Para Pengarang VLC.
+String #53147 : Selamat datang ke program VLC beta.
+String #53151 : Terbaharu di VLC untuk Android %s
+String #53204 : VLC Androidile™ on avatud lähtekoodiga populaarse VLC meediaesitaja üks arendusi. Androidi™ versioon suudab avada enamikke meediafaile ja voogedastusvorminguid.
+String #53410 : Kohandatud libVLC valikud
+String #53411 : Vigased libVLC valikud!
+String #53466 : Aita VLC'd
+String #53468 : Toeta vabatahtlikke, kes arendavad VLC rakendust
+Parandada VLC rakendust Androidile
+String #53689 : Võib sisaldada teavet esitatud multimeedia kohta. Seda jagatakse VLC arendajatega
+String #53780 : Sinu andmebaasis leidub sinu multimeedia terviklik loend. Seda jagatakse VLC arendajatega
+See aitab meil oluliselt määral parandada VLC rakendust!
+String #54445 : Saadaval on uus VLC Androidi igaöine arendusversioon
+String #54477 : ja VLC autorid.
+String #54484 : Tere tulemast kasutama VLC beetaversooni.
+String #54487 : VLC beeta
+String #54493 : Mida uut leidub VLC Androidi versioonis %s
+String #54550 : VLC per Android™ è un port del lettore multimediale VLC, il popolare lettore multimediale open source. La versione per Android™ può leggere la maggior parte dei file e dei flussi di rete.
+String #54739 : Opzioni personalizzate libVLC
+String #54740 : Opzioni libVLC non valide!
+String #54791 : Aiuta VLC
+String #54793 : Supporta i volontari nella costruzione di VLC
+migliorare l'applicazione VLC per Android
+String #54998 : Potrebbe contenere informazioni sui media riprodotti. Saranno condivise con gli sviluppatori di VLC.
+String #55086 : Il tuo database contiene l'elenco di tutti i tuoi media. Sarà condiviso con gli sviluppatori di VLC.
+Ci aiuterà molto a migliorare VLC!
+String #55710 : È disponibile una nuova versione nightly di VLC per Android!
+String #55742 : e gli autori di VLC.
+String #55748 : Benvenuto nel programma VLC beta.
+String #55756 : Cosa c'è di nuovo in VLC per Android %s
+String #55817 : VLC, skirta „Android“™ sistemai, yra VLC medijos leistuvės (populiarios atvirojo kodo medijos leistuvės) prievadas. „Android“™ versija gali skaityti visas rinkmenas ir tinklo srautus.
+String #56013 : Savitos libVLC parinktys
+String #56014 : Netinkamos libVLC parinktys!
+String #56067 : Padėti VLC
+String #56069 : Paremkite VLC kūrėjus
+Patobulinti VLC, skirtą „Android“ sistemai.
+Tai mums padės tobulinant VLC!
+String #56967 : Galimas naktinės VLC, skirtos „Android“ sistemai, atnaujinimas!
+String #57003 : ir VLC autoriai.
+String #57010 : Jus sveikina bandomoji VLC programa.
+String #57012 : Bandomoji VLC versija
+String #57015 : Kas naujo VLC, skirtoje „Android“ sistemai %s
+String #57066 : VLC para Android™ é uma versão do VLC media player, o reprodutor de multimédia popular de código aberto. A versão para Android™ pode ler a maioria dos ficheiros e transmissões de rede.
+String #57249 : Opções personalizadas libVLC
+String #57250 : Opções de libVLC inválidas!
+String #57298 : Ajudar o VLC
+String #57300 : Ajudar os voluntários a construir o VLC
+String #57304 : O seu patrocínio irá ajudar-nos a melhorar a aplicação VLC para Android
+String #57488 : Pode conter informações sobre os ficheiros multimédia reproduzidos. Essas informações serão partilhadas com os programadores do VLC
+String #57566 : A sua base de dados contém a lista de todos os seus ficheiros multimédia. Será partilhada com os programadores do VLC
+Está a ajudar-nos a melhorar o VLC!
+String #58145 : Está disponível uma nova versão Nightly do VLC para Android!
+String #58175 : e autores do VLC.
+String #58181 : Bem-vindo ao programa beta do VLC.
+String #58189 : O que há de novo no VLC para Android %s
+String #58531 : һәм VLC ясаучылары.
+String #58564 : VLC Android™ VLC kode irekiko multimedia erreproduzitzaile ezagunaren ataka da, . Android™ bertsioak fitxategi eta sareko korronte guztiak irakur ditzake.
+String #58754 : libVLC aukera pertsonalizatuak
+String #58755 : Baliogabeko libVLC aukerak!
+String #58805 : Lagundu VLC
+String #58807 : Lagundu boluntarioak VLC eraikitzen
+Hobetu Android-erako VLC aplikazioa
+Asko lagunduko digu VLC hobetzen!
+String #59622 : eta VLC egileak.
+String #59627 : Ongi etorri VLC beta programara.
+String #59631 : Zer berri dago Android %s-erako VLC-n
+String #59841 : A VLC for Android™ a népszerű nyílt forráskódú médialejátszó, a VLC Media Player portja. Az androidos verzió minden fájlt és hálózati adatfolyamot képes olvasni.
+String #60047 : Egyéni libVLC beállítások
+String #60048 : Érvénytelen libVLC beállítások.
+String #60100 : Segítse a VLC-t
+String #60102 : Támogassa a VLC-t készítő önkénteseket
+Az androidos VLC alkalmazás fejlesztését
+String #60321 : Információkat tartalmazhat a lejátszott médiafájljairól. Meg lesz osztva a VLC fejlesztőivel.
+String #60414 : Az adatbázisa tartalmazza az összes médiafájlja listáját. Meg lesz osztva a VLC fejlesztőivel.
+Sokat fog nekünk segíteni a VLC fejlesztésében!
+String #61084 : A VLC for Android új napi kiadása elérhető!
+String #61116 : és a VLC szerzői.
+String #61123 : Üdvözöljük a VLC béta programban.
+String #61126 : VLC béta
+String #61132 : A VLC for Android %s újdonságai
+String #61504 : û Pêşvebirên VLC'ê.
+String #61530 : VLC для Android™ - порт медиаплеера VLC (популярного плеера с открытым исходным кодом). Версия для Android™ может воспроизводить любые файлы и сетевые потоки.
+String #61697 : Спецпараметры libVLC
+String #61698 : Заданы некорректные параметры libVLC!
+String #61743 : Помощь проекту VLC
+String #61744 : Спонсировать VLC ещё
+String #61745 : Поддержите энтузиастов, создающих VLC
+Улучшать приложение VLC для Android
+Ваша помощь будет очень полезна для развития VLC!
+String #62401 : и авторы VLC.
+String #62404 : Добро пожаловать в программу тестирования VLC.
+String #63020 : un VLC autori.
+String #63051 : VLC for Android™ är en portering av VLC media player, den populära mediaspelaren med öppen källkod. Android™-versionen kan läsa alla filer och nätverksströmmar.
+String #63241 : Anpassade libVLC-alternativ
+String #63242 : Ogiltiga libVLC-alternativ!
+String #63295 : Hjälp VLC
+String #63297 : Stöd volontärerna som bygger VLC
+Förbättra VLC-appen för Android
+String #63494 : Kan innehålla information om mediafiler du har spelat upp, som kommer att delas med VLC:s utvecklare
+String #63580 : Din databas innehåller en lista över alla dina mediafiler som kommer att delas med VLC:s utvecklare
+String #64150 : Tack för din sponsring!/nDen kommer hjälpa oss att förbättra VLC!
+String #64204 : En ny nightly-utgåva av VLC for Android är tillgänglig!
+String #64235 : och VLC:s upphovsmän.
+String #64242 : Välkommen till VLC:s betaprogram.
+String #64245 : VLC-beta
+String #64251 : Vad är nytt i VLC for Android %s
+String #64447 : VLC ya Android™ ni nakala ya kichezaji midia cha VLC , kichezaji midia maarufu na programu huria. Nakala ya Android™ inaweza kusoma faili zote na mitiririko yote ya mtandao.
+String #64625 : Machaguo tanafsifu ya libVLC
+String #64626 : Machaguo batili ya libVLC!
+String #64673 : Saidia VLC
+String #64675 : Saidia wanaojitolea kuunda VLC
+Kuboresha programu ya VLC ya Android
+Utatusaidia kuboresha VLC!
+String #65390 : na Waandishi wa VLC.
+String #65395 : Karibu kwenye programu beta ya VLC.
+String #65539 : Dewisiadau libVLC dy hun
+String #65540 : Dewisiadau libVLC annilys!
+String #65579 : Helpu VLC
+String #65581 : Cefnogi'r gwirfoddolwyr sy'n adeiladu VLC
+Wella ap VLC ar gyfer Android
+Mi fydd yn ein helpu'n fawr i wella VLC!
+String #65994 : ac Awduron VLC.
+String #65997 : Croeso i raglen VLC beta.
+String #66409 : VLC ကို ကူညီရန်
+String #67215 : VLC for Android™ is a port of VLC media player, the popular open source media player. The Android™ version can read all files and network streams.
+String #67315 : May contain info about your played media. It will be shared with VLC's developers
+String #67752 : VLC for Android™ 是广受欢迎的开源媒体播放器 ｢VLC media player｣ 的移植版本。Android™ 版本可以读取几乎所有文件以及网络流。
+String #67949 : 自定义 libVLC 选项
+String #67950 : 无效的 libVLC 选项!
+String #68004 : 帮助 VLC
+String #68006 : 支持 VLC 背后的志愿者们
+改进 Android 版 VLC 应用
+String #68220 : 会包括关于您已播放媒体的信息。它将发送给 VLC 开发者用于排查问题
+String #68305 : 您的数据库包括您所有媒体的目录。它将发送给 VLC 开发者用于排查问题
+这将帮助我们大大改善VLC！
+String #68958 : VLC for Android 的每日构建版已发布新版本!
+String #68988 : 及 VLC 全体作者。
+String #68995 : 欢迎使用 VLC beta 版。
+String #69003 : VLC for Android %s 版本的新功能
+String #69042 : O VLC para Android™ é uma versão do reprodutor de mídias VLC, o reprodutor de mídias livre popular. A versão para Android™ pode ler todos os tipos de arquivos e transmissões de rede.
+String #69151 : Opções personalizadas do libVLC
+String #69152 : Opções inválidas do libVLC!
+String #69193 : Ajude o VLC
+String #69195 : Ajude os voluntários que fazem o VLC
+Melhorar o aplicativo VLC para Android
+Ele nos ajudará muito a melhorar o VLC!
+String #69638 : Bem vindo ao programa de testes do VLC.
+String #69821 : Android™ 版本的 VLC 是 VLC 媒體播放程式的移植版本，是相當受歡迎的開放原始碼媒體播放程式。Android™ 版本可以讀取所有檔案與網路串流。
+String #70002 : 自訂 libVLC 選項
+String #70003 : 無效的 libVLC 選項！
+String #70054 : 協助 VLC
+String #70056 : 支援建立 VLC 的志願者
+改善 Android 上的 VLC 應用程式
+String #70264 : 可能包含您播放媒體的相關資訊。這些資訊將與 VLC 的開發者分享。
+String #70321 : 您的資料庫包含所有媒體清單。該清單將與 VLC 開發者分享。
+這將協助我們大大地改善 VLC！
+String #70925 : VLC for Android 的每日更新版已釋出新版本！
+String #70956 : 和 VLC 作者。
+String #70962 : 歡迎使用 VLC beta 程式。
+String #70970 : Android 版 VLC %s 中有什麼新功能
+String #70996 : VLC para Android™ es un port de VLC reproductor multimedia, el popular reproductor de medios de código abierto. La versión de Android™ puede leer todos los archivos y trasmisiones de red.
+String #71065 : Personalizar opciones libVLC
+String #71066 : opción libVLC no valida!
+String #71091 : Ayuda de VLC
+String #71093 : Apoyar a los voluntarios que desarrollan VLC
+Mejorar VLC para Android
+¡Nos ayudará mucho a mejorar VLC!
+String #71365 : y Autores de VLC.
+String #71368 : Bienvenido al programa beta de VLC.

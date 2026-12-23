@@ -1,0 +1,596 @@
+12-23 10:26:18.215  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:19.149  8314  8314 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:19.150  8314  8314 I AndroidRuntime: Using default boot image
+12-23 10:26:19.150  8314  8314 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:19.202  8314  8314 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:20.229  8314  8314 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d533; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:20.230  8314  8314 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d552; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:20.230  8314  8314 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5ce; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:20.234  8314  8314 D AndroidRuntime: Shutting down VM
+12-23 10:26:20.863  8350  8350 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:20.864  8350  8350 I AndroidRuntime: Using default boot image
+12-23 10:26:20.864  8350  8350 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:20.917  8350  8350 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:21.940  8350  8350 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d536; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:21.940  8350  8350 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d555; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:21.940  8350  8350 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5d1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:21.943  8350  8350 D AndroidRuntime: Shutting down VM
+12-23 10:26:22.416  8370  8370 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:22.417  8370  8370 I AndroidRuntime: Using default boot image
+12-23 10:26:22.417  8370  8370 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:22.462  8370  8370 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:23.485  8370  8370 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d53a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:23.486  8370  8370 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d559; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:23.486  8370  8370 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5d5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:23.489  8370  8370 D AndroidRuntime: Shutting down VM
+12-23 10:26:23.971  8392  8392 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:23.972  8392  8392 I AndroidRuntime: Using default boot image
+12-23 10:26:23.972  8392  8392 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:24.021  8392  8392 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:24.217  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:25.046  8392  8392 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d53c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:25.046  8392  8392 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d55b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:25.047  8392  8392 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5d7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:25.050  8392  8392 D AndroidRuntime: Shutting down VM
+12-23 10:26:25.534  8414  8414 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:25.535  8414  8414 I AndroidRuntime: Using default boot image
+12-23 10:26:25.535  8414  8414 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:25.579  8414  8414 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:26.600  8414  8414 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d53f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:26.600  8414  8414 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d55e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:26.601  8414  8414 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5da; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:26.604  8414  8414 D AndroidRuntime: Shutting down VM
+12-23 10:26:27.077  8435  8435 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:27.078  8435  8435 I AndroidRuntime: Using default boot image
+12-23 10:26:27.078  8435  8435 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:27.129  8435  8435 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:28.152  8435  8435 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d542; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:28.153  8435  8435 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d561; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:28.153  8435  8435 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5dd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:28.156  8435  8435 D AndroidRuntime: Shutting down VM
+12-23 10:26:28.634  8458  8458 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:28.636  8458  8458 I AndroidRuntime: Using default boot image
+12-23 10:26:28.636  8458  8458 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:28.689  8458  8458 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:29.714  8458  8458 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d545; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:29.714  8458  8458 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d564; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:29.715  8458  8458 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5e0; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:29.727  8458  8458 D AndroidRuntime: Shutting down VM
+12-23 10:26:30.190  8477  8477 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:30.191  8477  8477 I AndroidRuntime: Using default boot image
+12-23 10:26:30.191  8477  8477 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:30.224  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:30.234  8477  8477 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:26:30.238  8477  8477 D AndroidRuntime: Shutting down VM
+12-23 10:26:32.216  8493  8493 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:32.217  8493  8493 I AndroidRuntime: Using default boot image
+12-23 10:26:32.217  8493  8493 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:32.276  8493  8493 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:33.303  8493  8493 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf3e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:33.303  8493  8493 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfd9; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:33.308  8493  8493 D AndroidRuntime: Shutting down VM
+12-23 10:26:33.781  8515  8515 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:33.782  8515  8515 I AndroidRuntime: Using default boot image
+12-23 10:26:33.782  8515  8515 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:33.832  8515  8515 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:34.854  8515  8515 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf41; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:34.854  8515  8515 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfdc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:34.857  8515  8515 D AndroidRuntime: Shutting down VM
+12-23 10:26:35.332  8537  8537 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:35.333  8537  8537 I AndroidRuntime: Using default boot image
+12-23 10:26:35.333  8537  8537 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:35.379  8537  8537 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:36.230  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:36.403  8537  8537 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf45; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:36.403  8537  8537 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfe0; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:36.407  8537  8537 D AndroidRuntime: Shutting down VM
+12-23 10:26:36.882  8558  8558 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:36.883  8558  8558 I AndroidRuntime: Using default boot image
+12-23 10:26:36.883  8558  8558 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:36.945  8558  8558 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:37.968  8558  8558 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf48; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:37.968  8558  8558 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfe3; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:37.972  8558  8558 D AndroidRuntime: Shutting down VM
+12-23 10:26:38.432  8577  8577 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:38.433  8577  8577 I AndroidRuntime: Using default boot image
+12-23 10:26:38.433  8577  8577 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:38.479  8577  8577 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:26:38.483  8577  8577 D AndroidRuntime: Shutting down VM
+12-23 10:26:40.463  8593  8593 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:40.464  8593  8593 I AndroidRuntime: Using default boot image
+12-23 10:26:40.464  8593  8593 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:40.523  8593  8593 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:41.547  8593  8593 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165ad; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:41.547  8593  8593 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165cc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:41.547  8593  8593 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16648; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:41.551  8593  8593 D AndroidRuntime: Shutting down VM
+12-23 10:26:42.032  8614  8614 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:42.034  8614  8614 I AndroidRuntime: Using default boot image
+12-23 10:26:42.034  8614  8614 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:42.078  8614  8614 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:42.236  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:43.103  8614  8614 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165b0; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:43.103  8614  8614 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165cf; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:43.103  8614  8614 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1664b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:43.106  8614  8614 D AndroidRuntime: Shutting down VM
+12-23 10:26:43.900  8638  8638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:43.902  8638  8638 I AndroidRuntime: Using default boot image
+12-23 10:26:43.902  8638  8638 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:43.991  8638  8638 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:45.040  8638  8638 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165b2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:45.041  8638  8638 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165d1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:45.041  8638  8638 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1664d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:45.045  8638  8638 D AndroidRuntime: Shutting down VM
+12-23 10:26:45.509  8657  8657 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:45.510  8657  8657 I AndroidRuntime: Using default boot image
+12-23 10:26:45.510  8657  8657 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:45.553  8657  8657 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:26:45.567  8657  8657 D AndroidRuntime: Shutting down VM
+12-23 10:26:47.531  8673  8673 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:47.532  8673  8673 I AndroidRuntime: Using default boot image
+12-23 10:26:47.532  8673  8673 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:47.577  8673  8673 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:48.242  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:48.600  8673  8673 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165b5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:48.601  8673  8673 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165d4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:48.601  8673  8673 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16650; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:48.604  8673  8673 D AndroidRuntime: Shutting down VM
+12-23 10:26:49.081  8694  8694 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:49.082  8694  8694 I AndroidRuntime: Using default boot image
+12-23 10:26:49.082  8694  8694 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:49.129  8694  8694 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:50.155  8694  8694 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165b8; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:50.155  8694  8694 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165d7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:50.156  8694  8694 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16653; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:50.159  8694  8694 D AndroidRuntime: Shutting down VM
+12-23 10:26:50.635  8715  8715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:50.637  8715  8715 I AndroidRuntime: Using default boot image
+12-23 10:26:50.637  8715  8715 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:50.680  8715  8715 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:51.715  8715  8715 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165bc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:51.716  8715  8715 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165db; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:51.716  8715  8715 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16657; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:51.720  8715  8715 D AndroidRuntime: Shutting down VM
+12-23 10:26:52.185  8733  8733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:52.186  8733  8733 I AndroidRuntime: Using default boot image
+12-23 10:26:52.186  8733  8733 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:52.239  8733  8733 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:26:52.243  8733  8733 D AndroidRuntime: Shutting down VM
+12-23 10:26:54.206  8749  8749 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:54.208  8749  8749 I AndroidRuntime: Using default boot image
+12-23 10:26:54.208  8749  8749 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:54.249  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:26:54.258  8749  8749 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:55.281  8749  8749 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165be; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:55.281  8749  8749 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165dd; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:55.281  8749  8749 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16659; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:55.294  8749  8749 D AndroidRuntime: Shutting down VM
+12-23 10:26:55.769  8770  8770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:55.771  8770  8770 I AndroidRuntime: Using default boot image
+12-23 10:26:55.771  8770  8770 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:55.814  8770  8770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:56.848  8770  8770 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165c2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:56.848  8770  8770 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165e1; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:56.849  8770  8770 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1665d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:56.853  8770  8770 D AndroidRuntime: Shutting down VM
+12-23 10:26:57.338  8791  8791 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:57.340  8791  8791 I AndroidRuntime: Using default boot image
+12-23 10:26:57.340  8791  8791 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:57.393  8791  8791 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:26:58.418  8791  8791 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165c4; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:58.419  8791  8791 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165e3; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:26:58.419  8791  8791 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1665f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:26:58.422  8791  8791 D AndroidRuntime: Shutting down VM
+12-23 10:26:58.883  8810  8810 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:26:58.884  8810  8810 I AndroidRuntime: Using default boot image
+12-23 10:26:58.884  8810  8810 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:26:58.930  8810  8810 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:26:58.934  8810  8810 D AndroidRuntime: Shutting down VM
+12-23 10:27:00.255  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:00.908  8826  8826 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:00.910  8826  8826 I AndroidRuntime: Using default boot image
+12-23 10:27:00.910  8826  8826 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:00.955  8826  8826 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:01.981  8826  8826 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165c7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:01.982  8826  8826 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165e6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:27:01.982  8826  8826 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16662; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:01.986  8826  8826 D AndroidRuntime: Shutting down VM
+12-23 10:27:02.485  8852  8852 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:02.487  8852  8852 I AndroidRuntime: Using default boot image
+12-23 10:27:02.487  8852  8852 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:02.540  8852  8852 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:03.563  8852  8852 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165ca; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:03.563  8852  8852 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165e9; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:27:03.564  8852  8852 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16665; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:03.566  8852  8852 D AndroidRuntime: Shutting down VM
+12-23 10:27:04.052  8937  8937 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:04.054  8937  8937 I AndroidRuntime: Using default boot image
+12-23 10:27:04.054  8937  8937 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:04.102  8937  8937 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:05.125  8937  8937 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165cc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:05.125  8937  8937 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@165eb; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:27:05.125  8937  8937 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16667; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:05.128  8937  8937 D AndroidRuntime: Shutting down VM
+12-23 10:27:05.596  8956  8956 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:05.597  8956  8956 I AndroidRuntime: Using default boot image
+12-23 10:27:05.597  8956  8956 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:05.647  8956  8956 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:05.672  8956  8956 D AndroidRuntime: Shutting down VM
+12-23 10:27:06.262  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:07.644  8972  8972 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:07.646  8972  8972 I AndroidRuntime: Using default boot image
+12-23 10:27:07.646  8972  8972 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:07.692  8972  8972 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:08.718  8972  8972 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf6c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:08.718  8972  8972 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c007; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:08.721  8972  8972 D AndroidRuntime: Shutting down VM
+12-23 10:27:09.205  8992  8992 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:09.206  8992  8992 I AndroidRuntime: Using default boot image
+12-23 10:27:09.206  8992  8992 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:09.267  8992  8992 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:10.293  8992  8992 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf6e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:10.293  8992  8992 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c009; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:10.297  8992  8992 D AndroidRuntime: Shutting down VM
+12-23 10:27:11.094  9018  9018 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:11.096  9018  9018 I AndroidRuntime: Using default boot image
+12-23 10:27:11.096  9018  9018 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:11.186  9018  9018 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:12.226  9018  9018 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf70; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:12.226  9018  9018 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c00b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:27:12.229  9018  9018 D AndroidRuntime: Shutting down VM
+12-23 10:27:12.267  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:12.703  9037  9037 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:12.705  9037  9037 I AndroidRuntime: Using default boot image
+12-23 10:27:12.705  9037  9037 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:12.757  9037  9037 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:12.857  9037  9037 D AndroidRuntime: Shutting down VM
+12-23 10:27:13.961  2911  3282 I AssistStructure: Flattened final assist data: 3924 bytes, containing 1 windows, 58 views
+12-23 10:27:13.963  8870  9062 I katniss_interactor_UiActionExecutor: Foreground app = io.github.andreyemets_lab.player
+12-23 10:27:14.229  9098  9098 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:14.231  9098  9098 I AndroidRuntime: Using default boot image
+12-23 10:27:14.231  9098  9098 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:14.285  9098  9098 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:15.310  9098  9098 D AndroidRuntime: Shutting down VM
+12-23 10:27:15.781  9192  9192 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:15.783  9192  9192 I AndroidRuntime: Using default boot image
+12-23 10:27:15.783  9192  9192 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:15.835  9192  9192 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:16.858  9192  9192 D AndroidRuntime: Shutting down VM
+12-23 10:27:17.329  9213  9213 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:17.330  9213  9213 I AndroidRuntime: Using default boot image
+12-23 10:27:17.330  9213  9213 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:17.374  9213  9213 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:18.274  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:18.395  9213  9213 D AndroidRuntime: Shutting down VM
+12-23 10:27:18.860  9231  9231 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:18.861  9231  9231 I AndroidRuntime: Using default boot image
+12-23 10:27:18.861  9231  9231 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:18.908  9231  9231 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:18.913  9231  9231 D AndroidRuntime: Shutting down VM
+12-23 10:27:20.875  9248  9248 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:20.876  9248  9248 I AndroidRuntime: Using default boot image
+12-23 10:27:20.876  9248  9248 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:20.920  9248  9248 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:21.942  9248  9248 D AndroidRuntime: Shutting down VM
+12-23 10:27:22.415  9270  9270 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:22.417  9270  9270 I AndroidRuntime: Using default boot image
+12-23 10:27:22.417  9270  9270 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:22.458  9270  9270 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:23.482  9270  9270 D AndroidRuntime: Shutting down VM
+12-23 10:27:24.265  9295  9295 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:24.266  9295  9295 I AndroidRuntime: Using default boot image
+12-23 10:27:24.266  9295  9295 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:24.278  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:24.352  9295  9295 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:25.388  9295  9295 D AndroidRuntime: Shutting down VM
+12-23 10:27:25.851  9314  9314 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:25.852  9314  9314 I AndroidRuntime: Using default boot image
+12-23 10:27:25.852  9314  9314 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:25.912  9314  9314 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:25.923  9314  9314 D AndroidRuntime: Shutting down VM
+12-23 10:27:27.891  9336  9336 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:27.892  9336  9336 I AndroidRuntime: Using default boot image
+12-23 10:27:27.892  9336  9336 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:27.938  9336  9336 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:28.959  9336  9336 D AndroidRuntime: Shutting down VM
+12-23 10:27:29.439  9356  9356 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:29.440  9356  9356 I AndroidRuntime: Using default boot image
+12-23 10:27:29.440  9356  9356 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:29.489  9356  9356 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:30.284  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:30.513  9356  9356 D AndroidRuntime: Shutting down VM
+12-23 10:27:31.280  9381  9381 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:31.281  9381  9381 I AndroidRuntime: Using default boot image
+12-23 10:27:31.281  9381  9381 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:31.369  9381  9381 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:32.404  9381  9381 D AndroidRuntime: Shutting down VM
+12-23 10:27:32.868  9401  9401 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:32.869  9401  9401 I AndroidRuntime: Using default boot image
+12-23 10:27:32.869  9401  9401 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:32.926  9401  9401 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:32.995  9401  9401 D AndroidRuntime: Shutting down VM
+12-23 10:27:33.078  2911  2922 I mets_lab.playe: Background young concurrent copying GC freed 299402(10MB) AllocSpace objects, 133(3484KB) LOS objects, 38% free, 20MB/34MB, paused 128us total 104.763ms
+12-23 10:27:34.377  9417  9417 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:34.378  9417  9417 I AndroidRuntime: Using default boot image
+12-23 10:27:34.378  9417  9417 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:34.427  9417  9417 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:35.451  9417  9417 D AndroidRuntime: Shutting down VM
+12-23 10:27:35.941  9438  9438 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:35.942  9438  9438 I AndroidRuntime: Using default boot image
+12-23 10:27:35.942  9438  9438 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:35.983  9438  9438 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:36.286  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:37.004  9438  9438 D AndroidRuntime: Shutting down VM
+12-23 10:27:37.476  9459  9459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:37.477  9459  9459 I AndroidRuntime: Using default boot image
+12-23 10:27:37.477  9459  9459 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:37.526  9459  9459 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:38.546  9459  9459 D AndroidRuntime: Shutting down VM
+12-23 10:27:39.014  9478  9478 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:39.015  9478  9478 I AndroidRuntime: Using default boot image
+12-23 10:27:39.015  9478  9478 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:39.073  9478  9478 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:39.076  9478  9478 D AndroidRuntime: Shutting down VM
+12-23 10:27:41.034  9494  9494 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:41.036  9494  9494 I AndroidRuntime: Using default boot image
+12-23 10:27:41.036  9494  9494 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:41.077  9494  9494 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:42.098  9494  9494 D AndroidRuntime: Shutting down VM
+12-23 10:27:42.292  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:42.582  9514  9514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:42.584  9514  9514 I AndroidRuntime: Using default boot image
+12-23 10:27:42.584  9514  9514 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:42.628  9514  9514 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:43.648  9514  9514 D AndroidRuntime: Shutting down VM
+12-23 10:27:44.420  9538  9538 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:44.421  9538  9538 I AndroidRuntime: Using default boot image
+12-23 10:27:44.421  9538  9538 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:44.508  9538  9538 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:45.556  9538  9538 D AndroidRuntime: Shutting down VM
+12-23 10:27:46.016  9558  9558 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:46.017  9558  9558 I AndroidRuntime: Using default boot image
+12-23 10:27:46.017  9558  9558 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:46.063  9558  9558 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:46.074  9558  9558 D AndroidRuntime: Shutting down VM
+12-23 10:27:48.034  9574  9574 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:48.035  9574  9574 I AndroidRuntime: Using default boot image
+12-23 10:27:48.035  9574  9574 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:48.077  9574  9574 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:48.299  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:49.099  9574  9574 D AndroidRuntime: Shutting down VM
+12-23 10:27:49.568  9595  9595 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:49.569  9595  9595 I AndroidRuntime: Using default boot image
+12-23 10:27:49.569  9595  9595 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:49.614  9595  9595 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:50.646  9595  9595 D AndroidRuntime: Shutting down VM
+12-23 10:27:51.418  9620  9620 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:51.420  9620  9620 I AndroidRuntime: Using default boot image
+12-23 10:27:51.420  9620  9620 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:51.509  9620  9620 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:52.554  9620  9620 D AndroidRuntime: Shutting down VM
+12-23 10:27:53.018  9638  9638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:53.019  9638  9638 I AndroidRuntime: Using default boot image
+12-23 10:27:53.019  9638  9638 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:53.064  9638  9638 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:53.075  9638  9638 D AndroidRuntime: Shutting down VM
+12-23 10:27:53.197   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:27:53.197  2911  6973 I MediaBrowser: starting dsm discover (Windows networks)
+12-23 10:27:53.198  2911  6973 I MediaBrowser: starting upnp discover (Universal Plug'n'Play)
+12-23 10:27:53.198  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:53.197   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:27:53.198  2911  6973 I VLC     : [457f3fc0/1b3d] libvlc services discovery: Initializating libupnp on 'wlan0' interface
+12-23 10:27:53.223  2911  9666 E VLC     : [6b01cf60/25c2] libvlc demux: Couldn't find device name.
+12-23 10:27:53.228  2911  9666 E VLC     : [6b01cf60/25c2] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:27:53.228  2911  9666 W VLC     : [6b01cf60/25c2] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:27:53.228  2911  9666 E VLC     : [6b01cf60/25c2] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:27:53.228  2911  9666 W VLC     : [6b01cf60/25c2] libvlc demux: cannot open DVD (/storage/emulated/0)
+12-23 10:27:53.229  2911  9666 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:27:53.200  2911  2911 W DefaultDispatch: type=1400 audit(0.0:1185): avc: denied { read } for name="if_inet6" dev="proc" ino=4026532147 scontext=u:r:untrusted_app:s0:c76,c256,c512,c768 tcontext=u:object_r:proc_net:s0 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-23 10:27:53.236  2911  9666 D VLC     : [5fc12100/25c2] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:27:53.237  2911  9666 D VLC     : [5fc12100/25c2] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:27:53.238  2911  9666 D VLC     : [5fc12100/25c2] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:27:53.251  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:27:53.251  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:27:53.257  2911  6973 I MediaBrowser: starting microdns discover (mDNS Network Discovery)
+12-23 10:27:53.260  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:27:53.260  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:27:53.260  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:27:53.260  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:27:53.260  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:27:53.260  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:27:53.261  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:27:53.261  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:27:53.261  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:27:53.261  2911  9669 D VLC     : [f1ebfca0/25c5] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:27:54.301  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:27:54.461  9674  9674 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:54.462  9674  9674 I AndroidRuntime: Using default boot image
+12-23 10:27:54.462  9674  9674 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:54.505  9674  9674 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:55.527  9674  9674 D AndroidRuntime: Shutting down VM
+12-23 10:27:55.999  9695  9695 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:56.000  9695  9695 I AndroidRuntime: Using default boot image
+12-23 10:27:56.000  9695  9695 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:56.049  9695  9695 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:57.071  9695  9695 D AndroidRuntime: Shutting down VM
+12-23 10:27:57.541  9715  9715 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:57.542  9715  9715 I AndroidRuntime: Using default boot image
+12-23 10:27:57.542  9715  9715 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:57.586  9715  9715 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:27:58.000  2911  9659 W VLC     : [457f3fc0/25bb] libvlc services discovery: search timeout
+12-23 10:27:58.000  2911  9664 W VLC     : [457f3fc0/25c0] libvlc services discovery: search timeout
+12-23 10:27:58.606  9715  9715 D AndroidRuntime: Shutting down VM
+12-23 10:27:59.066  9734  9734 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:27:59.067  9734  9734 I AndroidRuntime: Using default boot image
+12-23 10:27:59.067  9734  9734 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:27:59.109  9734  9734 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:27:59.113  9734  9734 D AndroidRuntime: Shutting down VM
+12-23 10:27:59.205  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:00.307  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:01.191  9750  9750 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:01.193  9750  9750 I AndroidRuntime: Using default boot image
+12-23 10:28:01.193  9750  9750 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:01.311  9750  9750 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:02.507  9750  9750 D AndroidRuntime: Shutting down VM
+12-23 10:28:03.086  9771  9771 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:03.098  9771  9771 I AndroidRuntime: Using default boot image
+12-23 10:28:03.098  9771  9771 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:03.237  9771  9771 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:04.354  9771  9771 D AndroidRuntime: Shutting down VM
+12-23 10:28:05.217  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:06.101  9797  9797 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:06.106  9797  9797 I AndroidRuntime: Using default boot image
+12-23 10:28:06.106  9797  9797 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:06.314  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:06.340  9797  9797 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:07.391  9797  9797 D AndroidRuntime: Shutting down VM
+12-23 10:28:08.007  9816  9816 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:08.032  9816  9816 I AndroidRuntime: Using default boot image
+12-23 10:28:08.032  9816  9816 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:08.111  9816  9816 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:08.189  9816  9816 D AndroidRuntime: Shutting down VM
+12-23 10:28:10.176  9832  9832 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:10.178  9832  9832 I AndroidRuntime: Using default boot image
+12-23 10:28:10.178  9832  9832 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:10.242  9832  9832 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:11.224  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:11.264  9832  9832 D AndroidRuntime: Shutting down VM
+12-23 10:28:11.734  9853  9853 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:11.735  9853  9853 I AndroidRuntime: Using default boot image
+12-23 10:28:11.735  9853  9853 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:11.784  9853  9853 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:12.317  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:12.803  9853  9853 D AndroidRuntime: Shutting down VM
+12-23 10:28:13.590  9877  9877 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:13.592  9877  9877 I AndroidRuntime: Using default boot image
+12-23 10:28:13.592  9877  9877 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:13.681  9877  9877 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:14.717  9877  9877 D AndroidRuntime: Shutting down VM
+12-23 10:28:15.185  9896  9896 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:15.187  9896  9896 I AndroidRuntime: Using default boot image
+12-23 10:28:15.187  9896  9896 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:15.235  9896  9896 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:15.248  9896  9896 D AndroidRuntime: Shutting down VM
+12-23 10:28:16.649  9912  9912 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:16.650  9912  9912 I AndroidRuntime: Using default boot image
+12-23 10:28:16.650  9912  9912 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:16.695  9912  9912 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:17.230  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:17.714  9912  9912 D AndroidRuntime: Shutting down VM
+12-23 10:28:18.185  9933  9933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:18.187  9933  9933 I AndroidRuntime: Using default boot image
+12-23 10:28:18.187  9933  9933 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:18.240  9933  9933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:18.322  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:19.259  9933  9933 D AndroidRuntime: Shutting down VM
+12-23 10:28:19.742  9954  9954 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:19.743  9954  9954 I AndroidRuntime: Using default boot image
+12-23 10:28:19.743  9954  9954 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:19.788  9954  9954 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:20.806  9954  9954 D AndroidRuntime: Shutting down VM
+12-23 10:28:21.270  9973  9973 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:21.271  9973  9973 I AndroidRuntime: Using default boot image
+12-23 10:28:21.271  9973  9973 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:21.315  9973  9973 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:21.330  9973  9973 D AndroidRuntime: Shutting down VM
+12-23 10:28:23.235  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:23.320  9989  9989 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:23.321  9989  9989 I AndroidRuntime: Using default boot image
+12-23 10:28:23.321  9989  9989 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:23.370  9989  9989 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:24.326  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:24.387  9989  9989 D AndroidRuntime: Shutting down VM
+12-23 10:28:24.862 10010 10010 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:24.863 10010 10010 I AndroidRuntime: Using default boot image
+12-23 10:28:24.863 10010 10010 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:24.913 10010 10010 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:25.929 10010 10010 D AndroidRuntime: Shutting down VM
+12-23 10:28:26.737 10035 10035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:26.739 10035 10035 I AndroidRuntime: Using default boot image
+12-23 10:28:26.739 10035 10035 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:26.843 10035 10035 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:27.888 10035 10035 D AndroidRuntime: Shutting down VM
+12-23 10:28:28.351 10054 10054 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:28.353 10054 10054 I AndroidRuntime: Using default boot image
+12-23 10:28:28.353 10054 10054 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:28.402 10054 10054 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:28.412 10054 10054 D AndroidRuntime: Shutting down VM
+12-23 10:28:29.241  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:30.332  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:30.386 10070 10070 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:30.387 10070 10070 I AndroidRuntime: Using default boot image
+12-23 10:28:30.387 10070 10070 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:30.435 10070 10070 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:31.455 10070 10070 D AndroidRuntime: Shutting down VM
+12-23 10:28:31.925 10091 10091 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:31.926 10091 10091 I AndroidRuntime: Using default boot image
+12-23 10:28:31.926 10091 10091 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:31.982 10091 10091 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:33.000 10091 10091 D AndroidRuntime: Shutting down VM
+12-23 10:28:33.778 10118 10118 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:33.779 10118 10118 I AndroidRuntime: Using default boot image
+12-23 10:28:33.779 10118 10118 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:33.872 10118 10118 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:34.917 10118 10118 D AndroidRuntime: Shutting down VM
+12-23 10:28:35.248  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:35.386 10136 10136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:35.387 10136 10136 I AndroidRuntime: Using default boot image
+12-23 10:28:35.387 10136 10136 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:35.429 10136 10136 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:35.440 10136 10136 D AndroidRuntime: Shutting down VM
+12-23 10:28:36.335  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:36.818 10152 10152 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:36.819 10152 10152 I AndroidRuntime: Using default boot image
+12-23 10:28:36.819 10152 10152 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:36.861 10152 10152 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:37.881 10152 10152 D AndroidRuntime: Shutting down VM
+12-23 10:28:38.355 10172 10172 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:38.356 10172 10172 I AndroidRuntime: Using default boot image
+12-23 10:28:38.356 10172 10172 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:38.406 10172 10172 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:39.427 10172 10172 D AndroidRuntime: Shutting down VM
+12-23 10:28:39.899 10193 10193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:39.901 10193 10193 I AndroidRuntime: Using default boot image
+12-23 10:28:39.901 10193 10193 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:39.955 10193 10193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:40.975 10193 10193 D AndroidRuntime: Shutting down VM
+12-23 10:28:41.251  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:41.437 10212 10212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:41.438 10212 10212 I AndroidRuntime: Using default boot image
+12-23 10:28:41.438 10212 10212 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:41.485 10212 10212 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:41.489 10212 10212 D AndroidRuntime: Shutting down VM
+12-23 10:28:42.336  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:43.454 10228 10228 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:43.455 10228 10228 I AndroidRuntime: Using default boot image
+12-23 10:28:43.455 10228 10228 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:43.499 10228 10228 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:44.521 10228 10228 D AndroidRuntime: Shutting down VM
+12-23 10:28:44.993 10249 10249 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:44.995 10249 10249 I AndroidRuntime: Using default boot image
+12-23 10:28:44.995 10249 10249 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:45.038 10249 10249 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:46.058 10249 10249 D AndroidRuntime: Shutting down VM
+12-23 10:28:46.828 10274 10274 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:46.829 10274 10274 I AndroidRuntime: Using default boot image
+12-23 10:28:46.829 10274 10274 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:46.921 10274 10274 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:47.257  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:47.979 10274 10274 D AndroidRuntime: Shutting down VM
+12-23 10:28:48.342  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:48.444 10293 10293 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:48.445 10293 10293 I AndroidRuntime: Using default boot image
+12-23 10:28:48.445 10293 10293 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:48.490 10293 10293 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:48.514 10293 10293 D AndroidRuntime: Shutting down VM
+12-23 10:28:50.475 10309 10309 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:50.476 10309 10309 I AndroidRuntime: Using default boot image
+12-23 10:28:50.476 10309 10309 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:50.530 10309 10309 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:51.560 10309 10309 D AndroidRuntime: Shutting down VM
+12-23 10:28:52.032 10330 10330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:52.034 10330 10330 I AndroidRuntime: Using default boot image
+12-23 10:28:52.034 10330 10330 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:52.093 10330 10330 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:53.113 10330 10330 D AndroidRuntime: Shutting down VM
+12-23 10:28:53.264  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255

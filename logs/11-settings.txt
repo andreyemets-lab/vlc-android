@@ -1,0 +1,300 @@
+12-23 10:29:08.480 10500 10500 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@59fb1; boundsInParent: Rect(0, 0 - 1200, 104); boundsInScreen: Rect(360, 1046 - 1560, 1026); packageName: io.github.andreyemets_lab.player; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: io.github.andreyemets_lab.player:id/about_authors_container; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-23 10:29:08.480 10500 10500 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5aeb5; boundsInParent: Rect(0, 0 - 1200, 148); boundsInScreen: Rect(360, 1166 - 1560, 1026); packageName: io.github.andreyemets_lab.player; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: io.github.andreyemets_lab.player:id/about_vlc_card; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-23 10:29:08.485 10500 10500 D AndroidRuntime: Shutting down VM
+12-23 10:29:08.982 10524 10524 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:08.983 10524 10524 I AndroidRuntime: Using default boot image
+12-23 10:29:08.983 10524 10524 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:09.026 10524 10524 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:09.045 10524 10524 D AndroidRuntime: Shutting down VM
+12-23 10:29:09.051  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:29:09.587  2911  2911 I TV/Journal: Hidden: AboutActivity
+12-23 10:29:11.273  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:11.635 10564 10564 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:11.636 10564 10564 I AndroidRuntime: Using default boot image
+12-23 10:29:11.636 10564 10564 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:11.694 10564 10564 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:12.364  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:12.717 10564 10564 D AndroidRuntime: Shutting down VM
+12-23 10:29:13.197 10585 10585 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:13.198 10585 10585 I AndroidRuntime: Using default boot image
+12-23 10:29:13.198 10585 10585 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:13.244 10585 10585 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:14.265 10585 10585 D AndroidRuntime: Shutting down VM
+12-23 10:29:14.743 10606 10606 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:14.744 10606 10606 I AndroidRuntime: Using default boot image
+12-23 10:29:14.744 10606 10606 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:14.793 10606 10606 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:15.817 10606 10606 D AndroidRuntime: Shutting down VM
+12-23 10:29:16.304 10626 10626 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:16.305 10626 10626 I AndroidRuntime: Using default boot image
+12-23 10:29:16.305 10626 10626 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:16.350 10626 10626 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:17.280  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:17.371 10626 10626 D AndroidRuntime: Shutting down VM
+12-23 10:29:17.832 10645 10645 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:17.833 10645 10645 I AndroidRuntime: Using default boot image
+12-23 10:29:17.833 10645 10645 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:17.883 10645 10645 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:17.891 10645 10645 D AndroidRuntime: Shutting down VM
+12-23 10:29:18.367  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:19.853 10661 10661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:19.854 10661 10661 I AndroidRuntime: Using default boot image
+12-23 10:29:19.854 10661 10661 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:19.897 10661 10661 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:20.933 10661 10661 D AndroidRuntime: Shutting down VM
+12-23 10:29:21.029  2911  2922 I mets_lab.playe: Background concurrent copying GC freed 469636(16MB) AllocSpace objects, 19(1020KB) LOS objects, 49% free, 16MB/32MB, paused 18us total 101.618ms
+12-23 10:29:21.046  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 E System  : Uncaught exception thrown by finalizer
+12-23 10:29:21.047  2911  2924 E System  : java.lang.AssertionError: VLCObject (org.videolan.libvlc.Media) finalized but not natively released (1 refs)
+12-23 10:29:21.047  2911  2924 E System  : 	at org.videolan.libvlc.VLCObject.finalize(VLCObject.java:101)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:291)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:278)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:139)
+12-23 10:29:21.047  2911  2924 E System  : 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:29:21.047  2911  2924 W System  : A resource failed to call release. 
+12-23 10:29:21.416 10682 10682 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:21.417 10682 10682 I AndroidRuntime: Using default boot image
+12-23 10:29:21.417 10682 10682 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:21.467 10682 10682 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:22.491 10682 10682 D AndroidRuntime: Shutting down VM
+12-23 10:29:22.962 10701 10701 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:22.964 10701 10701 I AndroidRuntime: Using default boot image
+12-23 10:29:22.964 10701 10701 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:23.015 10701 10701 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:23.026 10701 10701 D AndroidRuntime: Shutting down VM
+12-23 10:29:23.286  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:24.374  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:24.995 10717 10717 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:24.996 10717 10717 I AndroidRuntime: Using default boot image
+12-23 10:29:24.996 10717 10717 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:25.040 10717 10717 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:26.062 10717 10717 D AndroidRuntime: Shutting down VM
+12-23 10:29:26.527 10736 10736 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:26.528 10736 10736 I AndroidRuntime: Using default boot image
+12-23 10:29:26.528 10736 10736 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:26.574 10736 10736 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:26.578   492   849 I ActivityTaskManager: START u0 {cmp=io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity} from uid 10076
+12-23 10:29:26.580 10736 10736 D AndroidRuntime: Shutting down VM
+12-23 10:29:26.621  2911  2911 W VLC/LiveEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:29:26.853  2911  2911 I TV/Journal: Shown: PreferencesActivity
+12-23 10:29:27.006   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity: +424ms
+12-23 10:29:27.458  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:29:29.292  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:30.380  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:31.423 10761 10761 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:31.425 10761 10761 I AndroidRuntime: Using default boot image
+12-23 10:29:31.425 10761 10761 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:31.511 10761 10761 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:32.557 10761 10761 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb2d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1054 - 1009, 1102); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Тло/Режим PiP; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:32.557 10761 10761 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb4c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1102 - 896, 1118); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Зупинити; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:32.581 10761 10761 D AndroidRuntime: Shutting down VM
+12-23 10:29:33.067 10782 10782 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:33.068 10782 10782 I AndroidRuntime: Using default boot image
+12-23 10:29:33.068 10782 10782 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:33.115 10782 10782 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:34.135 10782 10782 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb30; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1054 - 1009, 1102); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Тло/Режим PiP; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:34.135 10782 10782 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb4f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1102 - 896, 1118); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Зупинити; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:34.139 10782 10782 D AndroidRuntime: Shutting down VM
+12-23 10:29:34.603 10801 10801 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:34.604 10801 10801 I AndroidRuntime: Using default boot image
+12-23 10:29:34.604 10801 10801 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:34.661 10801 10801 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:34.691 10801 10801 D AndroidRuntime: Shutting down VM
+12-23 10:29:35.298  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:35.560 10817 10817 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:35.561 10817 10817 I AndroidRuntime: Using default boot image
+12-23 10:29:35.573 10817 10817 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:35.620 10817 10817 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:36.386  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:36.635 10817 10817 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb33; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1054 - 1009, 1102); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Тло/Режим PiP; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:36.635 10817 10817 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb52; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1102 - 896, 1118); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Зупинити; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:36.638 10817 10817 D AndroidRuntime: Shutting down VM
+12-23 10:29:37.102 10835 10835 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:37.104 10835 10835 I AndroidRuntime: Using default boot image
+12-23 10:29:37.104 10835 10835 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:37.155 10835 10835 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:37.159 10835 10835 D AndroidRuntime: Shutting down VM
+12-23 10:29:38.025 10851 10851 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:38.038 10851 10851 I AndroidRuntime: Using default boot image
+12-23 10:29:38.038 10851 10851 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:38.083 10851 10851 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:39.100 10851 10851 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb36; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1054 - 1009, 1102); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Тло/Режим PiP; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:39.100 10851 10851 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6fb55; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(768, 1102 - 896, 1118); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Зупинити; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:29:39.104 10851 10851 D AndroidRuntime: Shutting down VM
+12-23 10:29:39.567 10870 10870 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:39.568 10870 10870 I AndroidRuntime: Using default boot image
+12-23 10:29:39.568 10870 10870 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:39.617 10870 10870 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:39.621 10870 10870 D AndroidRuntime: Shutting down VM
+12-23 10:29:40.495 10886 10886 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:40.505 10886 10886 I AndroidRuntime: Using default boot image
+12-23 10:29:40.505 10886 10886 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:40.551 10886 10886 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:41.299  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:41.571 10886 10886 D AndroidRuntime: Shutting down VM
+12-23 10:29:42.370 10910 10910 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:42.372 10910 10910 I AndroidRuntime: Using default boot image
+12-23 10:29:42.372 10910 10910 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:42.392  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:42.466 10910 10910 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:43.510 10910 10910 D AndroidRuntime: Shutting down VM
+12-23 10:29:43.980 10928 10928 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:43.981 10928 10928 I AndroidRuntime: Using default boot image
+12-23 10:29:43.981 10928 10928 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:44.026 10928 10928 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:44.098 10928 10928 D AndroidRuntime: Shutting down VM
+12-23 10:29:44.109  2911  2911 I TV/Journal: Auto-show: waiting for the TV to be turned on
+12-23 10:29:44.114   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|148|null|10076: granting content://settings/system/notification_sound
+12-23 10:29:44.114   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|148|null|10076: granting content://settings/system/notification_sound
+12-23 10:29:47.305  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:47.431 10948 10948 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:47.433 10948 10948 I AndroidRuntime: Using default boot image
+12-23 10:29:47.433 10948 10948 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:47.530 10948 10948 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:48.399  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:48.564 10948 10948 D AndroidRuntime: Shutting down VM
+12-23 10:29:49.042 10968 10968 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:49.044 10968 10968 I AndroidRuntime: Using default boot image
+12-23 10:29:49.044 10968 10968 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:49.100 10968 10968 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:50.118 10968 10968 D AndroidRuntime: Shutting down VM
+12-23 10:29:50.592 10987 10987 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:50.593 10987 10987 I AndroidRuntime: Using default boot image
+12-23 10:29:50.593 10987 10987 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:50.638 10987 10987 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:50.646 10987 10987 D AndroidRuntime: Shutting down VM
+12-23 10:29:50.655   492   849 I ActivityTaskManager: START u0 {act=android.settings.action.MANAGE_OVERLAY_PERMISSION dat=package:io.github.andreyemets_lab.player cmp=com.android.tv.settings/.device.apps.specialaccess.SystemAlertActivity} from uid 10076
+12-23 10:29:50.687  2911  2993 D OpenGLRenderer: endAllActiveAnimators on 0x7550b8f0 (RippleDrawable) with handle 0x756b3330
+12-23 10:29:53.311  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:54.405  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:55.525 11039 11039 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:55.526 11039 11039 I AndroidRuntime: Using default boot image
+12-23 10:29:55.527 11039 11039 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:55.620 11039 11039 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:56.657 11039 11039 D AndroidRuntime: Shutting down VM
+12-23 10:29:57.148 11060 11060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:57.149 11060 11060 I AndroidRuntime: Using default boot image
+12-23 10:29:57.149 11060 11060 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:57.209 11060 11060 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:58.237 11060 11060 D AndroidRuntime: Shutting down VM
+12-23 10:29:58.750 11087 11087 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:58.751 11087 11087 I AndroidRuntime: Using default boot image
+12-23 10:29:58.751 11087 11087 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:58.801 11087 11087 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:59.316  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:59.825 11087 11087 D AndroidRuntime: Shutting down VM
+12-23 10:30:00.290 11105 11105 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:00.291 11105 11105 I AndroidRuntime: Using default boot image
+12-23 10:30:00.291 11105 11105 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:00.336 11105 11105 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:30:00.342 11105 11105 D AndroidRuntime: Shutting down VM
+12-23 10:30:00.410  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:01.318 11123 11123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:01.319 11123 11123 I AndroidRuntime: Using default boot image
+12-23 10:30:01.319 11123 11123 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:01.373 11123 11123 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:02.395 11123 11123 D AndroidRuntime: Shutting down VM
+12-23 10:30:02.860 11142 11142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:02.862 11142 11142 I AndroidRuntime: Using default boot image
+12-23 10:30:02.862 11142 11142 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:02.908 11142 11142 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:30:02.912 11142 11142 D AndroidRuntime: Shutting down VM
+12-23 10:30:03.881 11158 11158 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:03.883 11158 11158 I AndroidRuntime: Using default boot image
+12-23 10:30:03.883 11158 11158 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:03.930 11158 11158 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:04.962 11158 11158 D AndroidRuntime: Shutting down VM
+12-23 10:30:05.322  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:05.439 11179 11179 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:05.441 11179 11179 I AndroidRuntime: Using default boot image
+12-23 10:30:05.441 11179 11179 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:05.488 11179 11179 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:06.416  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:06.510 11179 11179 D AndroidRuntime: Shutting down VM
+12-23 10:30:06.984 11198 11198 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:06.986 11198 11198 I AndroidRuntime: Using default boot image
+12-23 10:30:06.986 11198 11198 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:07.034 11198 11198 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:30:07.038 11198 11198 D AndroidRuntime: Shutting down VM
+12-23 10:30:09.895 11225 11225 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:09.897 11225 11225 I AndroidRuntime: Using default boot image
+12-23 10:30:09.897 11225 11225 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:09.987 11225 11225 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:30:10.003 11225 11225 D AndroidRuntime: Shutting down VM
+12-23 10:30:11.325  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255

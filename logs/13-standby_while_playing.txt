@@ -1,0 +1,693 @@
+12-23 10:30:38.620  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:30:38.762  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:30:39.964  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:30:40.086  2911 11490 D VLC/medialibrary: [T#1625801184] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?n=39
+12-23 10:30:40.089  2911 11490 D VLC/medialibrary: [T#1625801184] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?n=39
+12-23 10:30:40.169  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:30:40.509  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 46 ms)
+12-23 10:30:40.646  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:30:40.767  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:30:41.253  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:30:41.346  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:41.418  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 36 ms)
+12-23 10:30:41.572 11540 11540 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:41.577  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 34 ms)
+12-23 10:30:41.602 11540 11540 I AndroidRuntime: Using default boot image
+12-23 10:30:41.602 11540 11540 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:41.751 11540 11540 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 10:30:41.752 11540 11540 W Monkey  : args: [-p, io.github.andreyemets_lab.player, -c, android.intent.category.LEANBACK_LAUNCHER, 1]
+12-23 10:30:41.752 11540 11540 W Monkey  :  arg: "io.github.andreyemets_lab.player"
+12-23 10:30:41.753 11540 11540 W Monkey  : data="io.github.andreyemets_lab.player"
+12-23 10:30:41.764  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:30:41.794   492  1268 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} from uid 2000
+12-23 10:30:41.832  2911  2911 I TV/Journal: Player closed
+12-23 10:30:41.864  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?n=39
+12-23 10:30:41.864  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?n=39
+12-23 10:30:41.878   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=873326, actions=4210556, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=-1, error=null}
+12-23 10:30:41.881  1171  1171 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = null, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-23 10:30:41.883   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:30:41.890  2911  2911 I TV/Journal: Shown: PreferencesActivity
+12-23 10:30:41.894 11540 11540 I AndroidRuntime: VM exiting with result code 0.
+12-23 10:30:41.952  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 50 ms)
+12-23 10:30:41.994  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?n=39
+12-23 10:30:41.994  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?n=39
+12-23 10:30:42.017  2911 11488 W VLC     : [f1dd5550/2ce0] libvlc video output: picture is too late to be displayed (missing 34 ms)
+12-23 10:30:42.037  2911  2911 W SingleEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:30:42.056  2911  2911 I TV/Journal: Hidden: VideoPlayerActivity
+12-23 10:30:42.195  2911 11488 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-23 10:30:42.198   329   917 E BufferQueueProducer: [SurfaceView - io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity#0](id:1490000002e,api:0,p:-1,c:329) dequeueBuffer: BufferQueue has no connected producer
+12-23 10:30:42.198  2911 11488 E EGL_emulation: tid 11488: swapBuffers(681): error 0x300d (EGL_BAD_SURFACE)
+12-23 10:30:42.251  2911 11473 D AudioTrack: stop(41): called with 0 frames delivered
+12-23 10:30:42.451  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:46.977 11563 11563 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:46.979 11563 11563 I AndroidRuntime: Using default boot image
+12-23 10:30:46.979 11563 11563 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:47.032 11563 11563 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:47.351  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:48.055 11563 11563 D AndroidRuntime: Shutting down VM
+12-23 10:30:48.456  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:48.536 11584 11584 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:48.538 11584 11584 I AndroidRuntime: Using default boot image
+12-23 10:30:48.538 11584 11584 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:48.580 11584 11584 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:49.613 11584 11584 D AndroidRuntime: Shutting down VM
+12-23 10:30:50.083 11605 11605 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:50.084 11605 11605 I AndroidRuntime: Using default boot image
+12-23 10:30:50.084 11605 11605 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:50.125 11605 11605 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:51.142 11605 11605 D AndroidRuntime: Shutting down VM
+12-23 10:30:51.611 11625 11625 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:51.612 11625 11625 I AndroidRuntime: Using default boot image
+12-23 10:30:51.612 11625 11625 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:51.657 11625 11625 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:52.676 11625 11625 D AndroidRuntime: Shutting down VM
+12-23 10:30:53.135 11644 11644 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:53.136 11644 11644 I AndroidRuntime: Using default boot image
+12-23 10:30:53.136 11644 11644 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:53.187 11644 11644 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:30:53.194 11644 11644 D AndroidRuntime: Shutting down VM
+12-23 10:30:53.358  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:54.456  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:55.157 11660 11660 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:55.158 11660 11660 I AndroidRuntime: Using default boot image
+12-23 10:30:55.158 11660 11660 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:55.200 11660 11660 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:56.231 11660 11660 D AndroidRuntime: Shutting down VM
+12-23 10:30:56.698 11681 11681 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:56.699 11681 11681 I AndroidRuntime: Using default boot image
+12-23 10:30:56.699 11681 11681 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:56.747 11681 11681 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:57.766 11681 11681 D AndroidRuntime: Shutting down VM
+12-23 10:30:58.246 11702 11702 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:58.248 11702 11702 I AndroidRuntime: Using default boot image
+12-23 10:30:58.248 11702 11702 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:58.294 11702 11702 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:30:59.313 11702 11702 D AndroidRuntime: Shutting down VM
+12-23 10:30:59.365  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:30:59.782 11723 11723 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:30:59.784 11723 11723 I AndroidRuntime: Using default boot image
+12-23 10:30:59.784 11723 11723 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:30:59.824 11723 11723 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:00.462  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:00.843 11723 11723 D AndroidRuntime: Shutting down VM
+12-23 10:31:01.300 11742 11742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:01.301 11742 11742 I AndroidRuntime: Using default boot image
+12-23 10:31:01.301 11742 11742 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:01.348 11742 11742 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:01.362 11742 11742 D AndroidRuntime: Shutting down VM
+12-23 10:31:01.368  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:31:01.904  2911  2911 I TV/Journal: Hidden: PreferencesActivity
+12-23 10:31:03.345 11758 11758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:03.346 11758 11758 I AndroidRuntime: Using default boot image
+12-23 10:31:03.346 11758 11758 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:03.396 11758 11758 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:04.416 11758 11758 D AndroidRuntime: Shutting down VM
+12-23 10:31:04.902 11779 11779 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:04.903 11779 11779 I AndroidRuntime: Using default boot image
+12-23 10:31:04.903 11779 11779 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:04.947 11779 11779 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:05.367  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:05.967 11779 11779 D AndroidRuntime: Shutting down VM
+12-23 10:31:06.453 11800 11800 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:06.455 11800 11800 I AndroidRuntime: Using default boot image
+12-23 10:31:06.455 11800 11800 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:06.466  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:06.497 11800 11800 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:07.519 11800 11800 D AndroidRuntime: Shutting down VM
+12-23 10:31:08.002 11821 11821 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:08.003 11821 11821 I AndroidRuntime: Using default boot image
+12-23 10:31:08.003 11821 11821 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:08.058 11821 11821 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:09.079 11821 11821 D AndroidRuntime: Shutting down VM
+12-23 10:31:09.550 11843 11843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:09.551 11843 11843 I AndroidRuntime: Using default boot image
+12-23 10:31:09.551 11843 11843 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:09.596 11843 11843 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:10.614 11843 11843 D AndroidRuntime: Shutting down VM
+12-23 10:31:11.114 11870 11870 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:11.115 11870 11870 I AndroidRuntime: Using default boot image
+12-23 10:31:11.115 11870 11870 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:11.169 11870 11870 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:11.173 11870 11870 D AndroidRuntime: Shutting down VM
+12-23 10:31:11.373  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:12.470  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:13.136 11886 11886 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:13.137 11886 11886 I AndroidRuntime: Using default boot image
+12-23 10:31:13.137 11886 11886 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:13.185 11886 11886 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:14.206 11886 11886 D AndroidRuntime: Shutting down VM
+12-23 10:31:14.667 11906 11906 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:14.668 11906 11906 I AndroidRuntime: Using default boot image
+12-23 10:31:14.668 11906 11906 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:14.711 11906 11906 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:14.715 11906 11906 D AndroidRuntime: Shutting down VM
+12-23 10:31:16.101 11920 11920 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:16.103 11920 11920 I AndroidRuntime: Using default boot image
+12-23 10:31:16.103 11920 11920 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:16.147 11920 11920 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:16.151 11920 11920 D AndroidRuntime: Shutting down VM
+12-23 10:31:17.376  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:17.537 11934 11934 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:17.538 11934 11934 I AndroidRuntime: Using default boot image
+12-23 10:31:17.538 11934 11934 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:17.599 11934 11934 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:17.602 11934 11934 D AndroidRuntime: Shutting down VM
+12-23 10:31:18.473  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:18.994 11948 11948 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:18.995 11948 11948 I AndroidRuntime: Using default boot image
+12-23 10:31:18.995 11948 11948 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:19.037 11948 11948 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:19.040 11948 11948 D AndroidRuntime: Shutting down VM
+12-23 10:31:20.417 11962 11962 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:20.418 11962 11962 I AndroidRuntime: Using default boot image
+12-23 10:31:20.418 11962 11962 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:20.468 11962 11962 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:20.472 11962 11962 D AndroidRuntime: Shutting down VM
+12-23 10:31:21.852 11979 11979 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:21.853 11979 11979 I AndroidRuntime: Using default boot image
+12-23 10:31:21.853 11979 11979 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:21.898 11979 11979 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:22.925 11979 11979 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1c9d6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1028 - 632, 1068); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:22.925 11979 11979 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca71; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1024 - 948, 1072); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 16; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:22.928 11979 11979 D AndroidRuntime: Shutting down VM
+12-23 10:31:23.382  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:23.391 11998 11998 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:23.393 11998 11998 I AndroidRuntime: Using default boot image
+12-23 10:31:23.393 11998 11998 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:23.439 11998 11998 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:23.443 11998 11998 D AndroidRuntime: Shutting down VM
+12-23 10:31:24.475  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:25.132 12014 12014 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:25.134 12014 12014 I AndroidRuntime: Using default boot image
+12-23 10:31:25.134 12014 12014 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:25.184 12014 12014 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:26.211 12014 12014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb2f; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:26.211 12014 12014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb4e; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:26.212 12014 12014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbca; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:26.215 12014 12014 D AndroidRuntime: Shutting down VM
+12-23 10:31:26.688 12035 12035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:26.690 12035 12035 I AndroidRuntime: Using default boot image
+12-23 10:31:26.690 12035 12035 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:26.735 12035 12035 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:27.759 12035 12035 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb31; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:27.759 12035 12035 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb50; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:27.760 12035 12035 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbcc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:27.764 12035 12035 D AndroidRuntime: Shutting down VM
+12-23 10:31:28.225 12056 12056 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:28.226 12056 12056 I AndroidRuntime: Using default boot image
+12-23 10:31:28.226 12056 12056 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:28.269 12056 12056 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:28.274 12056 12056 D AndroidRuntime: Shutting down VM
+12-23 10:31:29.241 12072 12072 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:29.242 12072 12072 I AndroidRuntime: Using default boot image
+12-23 10:31:29.242 12072 12072 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:29.287 12072 12072 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:29.386  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:30.311 12072 12072 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb34; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:30.312 12072 12072 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb53; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:30.312 12072 12072 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbcf; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:30.316 12072 12072 D AndroidRuntime: Shutting down VM
+12-23 10:31:30.481  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:30.781 12097 12097 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:30.782 12097 12097 I AndroidRuntime: Using default boot image
+12-23 10:31:30.782 12097 12097 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:30.833 12097 12097 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:30.837 12097 12097 D AndroidRuntime: Shutting down VM
+12-23 10:31:30.979  2911  2922 I mets_lab.playe: Background young concurrent copying GC freed 340618(11MB) AllocSpace objects, 89(2536KB) LOS objects, 43% free, 18MB/32MB, paused 39us total 102.446ms
+12-23 10:31:30.985  2911  2924 W System  : A resource failed to call release. 
+12-23 10:31:31.804 12113 12113 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:31.805 12113 12113 I AndroidRuntime: Using default boot image
+12-23 10:31:31.805 12113 12113 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:31.859 12113 12113 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:32.883 12113 12113 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb37; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:32.884 12113 12113 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb56; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:32.884 12113 12113 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbd2; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:32.887 12113 12113 D AndroidRuntime: Shutting down VM
+12-23 10:31:33.349 12133 12133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:33.350 12133 12133 I AndroidRuntime: Using default boot image
+12-23 10:31:33.350 12133 12133 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:33.406 12133 12133 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:33.410 12133 12133 D AndroidRuntime: Shutting down VM
+12-23 10:31:34.379 12149 12149 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:34.381 12149 12149 I AndroidRuntime: Using default boot image
+12-23 10:31:34.381 12149 12149 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:34.439 12149 12149 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:35.392  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:35.462 12149 12149 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb3b; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:35.463 12149 12149 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb5a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:35.463 12149 12149 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbd6; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:35.466 12149 12149 D AndroidRuntime: Shutting down VM
+12-23 10:31:35.956 12171 12171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:35.957 12171 12171 I AndroidRuntime: Using default boot image
+12-23 10:31:35.957 12171 12171 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:36.003 12171 12171 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:36.486  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:37.027 12171 12171 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb3d; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:37.027 12171 12171 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb5c; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:37.028 12171 12171 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbd8; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:37.031 12171 12171 D AndroidRuntime: Shutting down VM
+12-23 10:31:37.492 12189 12189 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:37.493 12189 12189 I AndroidRuntime: Using default boot image
+12-23 10:31:37.493 12189 12189 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:37.536 12189 12189 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:37.539 12189 12189 D AndroidRuntime: Shutting down VM
+12-23 10:31:38.505 12205 12205 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:38.506 12205 12205 I AndroidRuntime: Using default boot image
+12-23 10:31:38.506 12205 12205 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:38.551 12205 12205 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:39.578 12205 12205 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb41; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1060 - 632, 1100); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 8; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:39.579 12205 12205 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb60; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(640, 1040 - 768, 1112); packageName: io.github.andreyemets_lab.player; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]
+12-23 10:31:39.579 12205 12205 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cbdc; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1056 - 948, 1104); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 18; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:31:39.582 12205 12205 D AndroidRuntime: Shutting down VM
+12-23 10:31:40.053 12224 12224 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:40.055 12224 12224 I AndroidRuntime: Using default boot image
+12-23 10:31:40.055 12224 12224 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:40.106 12224 12224 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:40.109 12224 12224 D AndroidRuntime: Shutting down VM
+12-23 10:31:41.398  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:41.778 12239 12239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:41.780 12239 12239 I AndroidRuntime: Using default boot image
+12-23 10:31:41.780 12239 12239 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:41.839 12239 12239 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:41.844 12239 12239 D AndroidRuntime: Shutting down VM
+12-23 10:31:42.492  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:43.310 12255 12255 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:43.312 12255 12255 I AndroidRuntime: Using default boot image
+12-23 10:31:43.312 12255 12255 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:43.361 12255 12255 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:44.392 12255 12255 D AndroidRuntime: Shutting down VM
+12-23 10:31:44.853 12274 12274 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:44.855 12274 12274 I AndroidRuntime: Using default boot image
+12-23 10:31:44.855 12274 12274 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:44.898 12274 12274 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:44.911 12274 12274 D AndroidRuntime: Shutting down VM
+12-23 10:31:45.874 12290 12290 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:45.875 12290 12290 I AndroidRuntime: Using default boot image
+12-23 10:31:45.875 12290 12290 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:45.919 12290 12290 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:46.946 12290 12290 D AndroidRuntime: Shutting down VM
+12-23 10:31:47.402  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:47.419 12310 12310 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:47.420 12310 12310 I AndroidRuntime: Using default boot image
+12-23 10:31:47.421 12310 12310 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:47.471 12310 12310 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:31:48.497 12310 12310 D AndroidRuntime: Shutting down VM
+12-23 10:31:48.498  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:48.960 12329 12329 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:31:48.961 12329 12329 I AndroidRuntime: Using default boot image
+12-23 10:31:48.961 12329 12329 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:31:49.010 12329 12329 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:31:49.013  2911  2911 I TV/Journal: Channel 2 of 2: Другий канал HD
+12-23 10:31:49.014  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.014  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.015   492  1267 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:31:49.019 12329 12329 D AndroidRuntime: Shutting down VM
+12-23 10:31:49.025   629   629 V AvrcpMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player
+12-23 10:31:49.025   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:31:49.049   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:31:49.051  2911  2911 W VLC/LiveEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:31:49.081  2911  2911 I TextInputLayout: EditText added is not a TextInputEditText. Please switch to using that class instead.
+12-23 10:31:49.092  2911  2911 I TV/Journal: Shown: VideoPlayerActivity
+12-23 10:31:49.247   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity: +223ms
+12-23 10:31:49.260  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.260  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.264  2911  4127 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts to http://10.0.2.2:8000/two.ts
+12-23 10:31:49.307   492  1267 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:31:49.436  2911  2993 D OpenGLRenderer: endAllActiveAnimators on 0xeba24070 (UnprojectedRipple) with handle 0x69142330
+12-23 10:31:49.458  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:31:49.458  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:31:49.460  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:31:49.460  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:31:49.460  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:31:49.461  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:31:49.461  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:31:49.461  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:31:49.462  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:31:49.462  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:31:49.462  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:31:49.463  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:31:49.463  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:31:49.463  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:31:49.464  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:31:49.464  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:31:49.464  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:31:49.464  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:31:49.464  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:31:49.465  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:31:49.465  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:31:49.465  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:31:49.465  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:31:49.466  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:31:49.466  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:31:49.467  2911 12345 D VLC     : [f1c2f320/3039] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:31:49.469  2911 12345 D VLC     : [678aaba0/3039] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:31:49.469  2911 12345 D VLC     : [678aaba0/3039] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:31:49.470  2911 12345 D VLC     : [678aaba0/3039] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:31:49.474  2911  2911 I TV/Journal: Playing after 0.4 s
+12-23 10:31:49.474  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.474  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.475  2911 12352 I VLC     : [f1c6ad60/3040] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:31:49.475   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=940946, actions=4472700, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:31:49.480   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:31:49.480  1171  1171 D NowPlayingListener: MediaController {packageName = io.github.andreyemets_lab.player, state = 3}
+12-23 10:31:49.481   492  2609 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/2911 clientId=android.media.AudioManager@19f423eorg.videolan.vlc.util.VLCAudioFocusHelper$createOnAudioFocusChangeListener$1@f2489f callingPack=io.github.andreyemets_lab.player req=1 flags=0x0 sdk=36
+12-23 10:31:49.481  1875  1875 D WargMsAppMgr: A new media session detected: io.github.andreyemets_lab.player
+12-23 10:31:49.481  1875  1875 D WargMsAppMgr: Creating media session app info for package name: io.github.andreyemets_lab.player
+12-23 10:31:49.481  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:31:49.482  2911 12352 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:31:49.482  2911 12352 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:31:49.486   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:31:49.490   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=940951, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:31:49.490   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:31:49.490   629   629 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: io.github.andreyemets_lab.player
+12-23 10:31:49.490  2911  3006 E VLC-std : [h264 @ 0xf1dcc280] 
+12-23 10:31:49.490  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:31:49.490   629   629 D AvrcpMediaPlayerList: Already have a controller for the player: io.github.andreyemets_lab.player, updating instead
+12-23 10:31:49.494  2911  9654 D VLC/medialibrary: [T#1750319584] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.494  2911  9654 D VLC/medialibrary: [T#1750319584] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.494  2911  9654 D VLC/medialibrary: [T#1750319584] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.494  2911  9654 D VLC/medialibrary: [T#1750319584] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.495  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:31:49.499   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=940964, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:31:49.499   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:31:49.507  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:31:49.516  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:31:49.530  2911 12361 E VLC     : [f1ed8df0/3049] libvlc window: request 1 not implemented
+12-23 10:31:49.532  2911 12361 D HostConnection: HostConnection::get() New Host Connection established 0x5fc10770, tid 12361
+12-23 10:31:49.533  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:31:49.536  2911 12361 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-23 10:31:49.540  2911 12361 D EGL_emulation: eglCreateContext: 0x5fc16350: maj 3 min 0 rcv 3
+12-23 10:31:49.541  2911 12361 D EGL_emulation: eglMakeCurrent: 0x5fc16350: ver 3 0 (tinfo 0x69204550) (first time)
+12-23 10:31:49.549  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:31:49.565  2911 12361 E VLC     : [f1ed8df0/3049] libvlc window: request 0 not implemented
+12-23 10:31:49.565  2911 12361 E VLC     : [f1ed8df0/3049] libvlc window: request 0 not implemented
+12-23 10:31:49.568  2911 12361 E VLC     : [f1ed8df0/3049] libvlc window: request 1 not implemented
+12-23 10:31:49.570  2911 12352 W VLC     : [ebac2750/3040] libvlc audio output: playback way too early (-685992): playing silence
+12-23 10:31:49.740  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.745  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:49.862  2911 12361 E VLC     : [f1ed8df0/3049] libvlc window: request 1 not implemented
+12-23 10:31:50.545  2911 12361 E VLC     : [f1ed8df0/3049] libvlc window: request 3 not implemented
+12-23 10:31:50.545  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:31:50.701  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:31:51.226  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:31:51.757  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 37 ms)
+12-23 10:31:51.902  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:31:52.075  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 35 ms)
+12-23 10:31:52.220  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:31:52.902  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:31:53.230  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:31:53.406  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:53.464  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:31:53.782  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:31:54.343  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:31:54.503  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:54.612  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 52 ms)
+12-23 10:31:54.780  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:54.780  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:54.785  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:31:55.181  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:31:55.784  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:31:55.985  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:31:56.827  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:31:57.199  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 39 ms)
+12-23 10:31:58.349  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:31:58.590  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:31:58.992  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:31:59.408  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:31:59.626  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:31:59.822  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:31:59.822  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:31:59.826  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:32:00.344  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:32:00.509  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:00.985  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:32:01.144  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:32:01.660  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:02.393  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:32:02.545  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:32:03.625  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:32:03.792  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:32:04.745  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:32:04.988  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:32:05.102  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:05.102  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:05.415  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:05.695  2911 12361 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 1 line
+12-23 10:32:05.947  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:32:06.278  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:32:06.518  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:06.747  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:32:07.461  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:07.620  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:08.145  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:32:08.755  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 35 ms)
+12-23 10:32:08.864  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:32:09.068  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:32:09.744  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:32:10.144  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:10.144  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:10.160  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 40 ms)
+12-23 10:32:10.319  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 39 ms)
+12-23 10:32:10.543  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:10.862  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:32:11.181  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:11.422  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:11.502  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:32:11.713  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:32:12.523  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:12.584  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:32:12.820  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:12.981  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:13.423  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:13.541  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:13.669 12365 12365 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:32:13.698 12365 12365 I AndroidRuntime: Using default boot image
+12-23 10:32:13.698 12365 12365 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:32:13.718  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:32:13.860 12365 12365 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:32:13.864 12365 12365 D AndroidRuntime: Shutting down VM
+12-23 10:32:13.951  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 31 ms)
+12-23 10:32:14.029  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:32:14.110  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:32:14.266  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 106 ms)
+12-23 10:32:14.266  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 66 ms)
+12-23 10:32:14.266  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:32:14.416  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 56 ms)
+12-23 10:32:14.581  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 141 ms)
+12-23 10:32:14.581  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 101 ms)
+12-23 10:32:14.581  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 61 ms)
+12-23 10:32:14.581  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:14.678  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:32:14.769  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 49 ms)
+12-23 10:32:14.894  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 94 ms)
+12-23 10:32:14.894  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 54 ms)
+12-23 10:32:14.980  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 60 ms)
+12-23 10:32:14.981  2911 12361 W VLC     : [f1dd5550/3049] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:15.079  2911 12361 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-23 10:32:15.080   329   354 E BufferQueueProducer: [SurfaceView - io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity#0](id:14900000033,api:0,p:-1,c:329) dequeueBuffer: BufferQueue has no connected producer
+12-23 10:32:15.080  2911 12361 E EGL_emulation: tid 12361: swapBuffers(681): error 0x300d (EGL_BAD_SURFACE)
+12-23 10:32:15.082  2911  2911 I TV/Journal: Hidden: VideoPlayerActivity
+12-23 10:32:15.089  2911 12361 E EGL_emulation: egl_window_surface_t::swapBuffers called with NULL buffer
+12-23 10:32:15.089  2911 12361 E EGL_emulation: tid 12361: swapBuffers(639): error 0x300d (EGL_BAD_SURFACE)
+12-23 10:32:15.092  2911  3006 E VLC-std : [h264 @ 0xf1de1df0] get_buffer() failed
+12-23 10:32:15.092  2911  3006 E VLC-std : [h264 @ 0xf1de1df0] thread_get_buffer() failed
+12-23 10:32:15.092  2911  3006 E VLC-std : [h264 @ 0xf1de1df0] no frame!
+12-23 10:32:15.102  2911  2911 I TV/Journal: Player closed
+12-23 10:32:15.104  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:15.104  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:15.113  1171  1171 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = null, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-23 10:32:15.115   329   354 E BufferQueueProducer: [SurfaceView - io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity#0](id:14900000033,api:0,p:-1,c:329) disconnect: not connected (req=1)
+12-23 10:32:15.115  2911 12361 W libEGL  : EGLNativeWindowType 0xec68b068 disconnect failed
+12-23 10:32:15.118  2911 12352 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 6 lines
+12-23 10:32:15.119   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=966584, actions=4210556, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=-1, error=null}
+12-23 10:32:15.120  2911 12345 D AudioTrack: stop(42): called with 0 frames delivered
+12-23 10:32:15.120   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:32:15.127  2911  2911 I TV/Journal: Screen off
+12-23 10:32:15.128  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:32:15.133  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:15.133  2911  6973 D VLC/medialibrary: [T#1730650592] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:15.136  2911  2911 W SingleEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:32:15.146  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:32:17.425  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:18.526  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:22.695 12391 12391 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:32:22.696 12391 12391 I AndroidRuntime: Using default boot image
+12-23 10:32:22.696 12391 12391 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:32:22.737 12391 12391 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:32:22.745 12391 12391 D AndroidRuntime: Shutting down VM
+12-23 10:32:22.753  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:32:22.807   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:32:22.807   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:32:22.811  2911  2911 I TV/Journal: Screen on
+12-23 10:32:23.431  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:24.312  2911  2911 I TV/Journal: Auto-show: opening
+12-23 10:32:24.313   492  8843 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.andreyemets_lab.player/tvfork.autoshow.AutoShowActivity} from uid 10076
+12-23 10:32:24.330  2911  2911 I TV/Journal: Shown: AutoShowActivity
+12-23 10:32:24.332  2911  2911 I TV/Journal: Channel 2 of 2: Другий канал HD
+12-23 10:32:24.333  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.333  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.333   492   849 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:32:24.335  2911  2911 I TV/Journal: Auto-show: the player has been asked to play
+12-23 10:32:24.375  2911  2911 W VLC/LiveEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:32:24.384  2911  2911 I TextInputLayout: EditText added is not a TextInputEditText. Please switch to using that class instead.
+12-23 10:32:24.385   629   629 V AvrcpMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player
+12-23 10:32:24.388   629   629 W AvrcpMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:32:24.401  2911  2911 I TV/Journal: Shown: VideoPlayerActivity
+12-23 10:32:24.450  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.450  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.451  2911  6973 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts to http://10.0.2.2:8000/two.ts
+12-23 10:32:24.458   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity: +141ms
+12-23 10:32:24.458   492   849 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:32:24.476  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:32:24.476  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:32:24.476  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:32:24.477  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:32:24.477  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:32:24.477  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:32:24.477  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:32:24.477  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:32:24.478  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:32:24.478  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:32:24.478  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:32:24.478  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:32:24.479  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:32:24.480  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:32:24.485  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:32:24.485  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:32:24.485  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:32:24.486  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:32:24.486  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:32:24.486  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:32:24.486  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:32:24.495  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:32:24.496  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:32:24.496  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:32:24.496  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:32:24.496  2911 12416 D VLC     : [f1c37e00/3080] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:32:24.497  2911 12416 D VLC     : [678b0780/3080] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:32:24.497  2911 12416 D VLC     : [678b0780/3080] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:32:24.497  2911 12416 D VLC     : [678b0780/3080] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:32:24.505  2911 12423 I VLC     : [f1c4d4e0/3087] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:32:24.506  2911  3006 E VLC-std : [h264 @ 0xf1dcd270] 
+12-23 10:32:24.506  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:32:24.510  2911 12429 E VLC     : [4a76bf60/308d] libvlc window: request 1 not implemented
+12-23 10:32:24.511  2911 12429 D HostConnection: HostConnection::get() New Host Connection established 0x5fc12f40, tid 12429
+12-23 10:32:24.513  2911 12423 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:32:24.513  2911 12423 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:32:24.514  2911  2911 I TV/Journal: Playing after 0.1 s
+12-23 10:32:24.516   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=975987, actions=4472700, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:32:24.516  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.516  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.526   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:32:24.529  2911 12429 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-23 10:32:24.530  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:24.534  2911  2911 I TV/Journal: Hidden: AutoShowActivity
+12-23 10:32:24.534  2911 12429 D EGL_emulation: eglCreateContext: 0x678afbf0: maj 3 min 0 rcv 3
+12-23 10:32:24.535  2911 12429 D EGL_emulation: eglMakeCurrent: 0x678afbf0: ver 3 0 (tinfo 0x7569da50) (first time)
+12-23 10:32:24.559  1875  1875 D WargMsAppMgr: A new media session detected: io.github.andreyemets_lab.player
+12-23 10:32:24.559   629   629 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: io.github.andreyemets_lab.player
+12-23 10:32:24.559   629   629 D AvrcpMediaPlayerList: Already have a controller for the player: io.github.andreyemets_lab.player, updating instead
+12-23 10:32:24.559  1875  1875 D WargMsAppMgr: Creating media session app info for package name: io.github.andreyemets_lab.player
+12-23 10:32:24.561   492  1268 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/2911 clientId=android.media.AudioManager@19f423eorg.videolan.vlc.util.VLCAudioFocusHelper$createOnAudioFocusChangeListener$1@f2489f callingPack=io.github.andreyemets_lab.player req=1 flags=0x0 sdk=36
+12-23 10:32:24.561  1171  1171 D NowPlayingListener: MediaController {packageName = io.github.andreyemets_lab.player, state = 3}
+12-23 10:32:24.561  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:32:24.564  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:32:24.566  2911 12429 E VLC     : [4a76bf60/308d] libvlc window: request 0 not implemented
+12-23 10:32:24.566  2911 12429 E VLC     : [4a76bf60/308d] libvlc window: request 0 not implemented
+12-23 10:32:24.568  2911 12429 E VLC     : [4a76bf60/308d] libvlc window: request 1 not implemented
+12-23 10:32:24.575   492  1268 I ActivityTaskManager: Activity reported stop, but no longer stopping: ActivityRecord{249d54a u0 io.github.andreyemets_lab.player/tvfork.autoshow.AutoShowActivity t4 f}}
+12-23 10:32:24.578  2911 12423 W VLC     : [ebace140/3087] libvlc audio output: playback way too early (-686614): playing silence
+12-23 10:32:24.581  2911 11489 D VLC/medialibrary: [T#1669292512] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.581  2911 11489 D VLC/medialibrary: [T#1669292512] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.581  2911 11489 D VLC/medialibrary: [T#1669292512] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.581  2911 11489 D VLC/medialibrary: [T#1669292512] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.603  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:32:24.624  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:32:24.630  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:32:24.828  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:24.828  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:25.511  2911 12429 E VLC     : [4a76bf60/308d] libvlc window: request 3 not implemented
+12-23 10:32:25.511  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 143 ms)
+12-23 10:32:25.511  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 103 ms)
+12-23 10:32:25.511  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 63 ms)
+12-23 10:32:25.511  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:25.567  2911 12429 E VLC     : [4a76bf60/308d] libvlc window: request 1 not implemented
+12-23 10:32:26.189  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:26.511  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:27.348  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:27.550  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:32:28.675  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:32:28.885  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 37 ms)
+12-23 10:32:29.151  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:29.436  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:29.870  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:29.870  2911 12360 D VLC/medialibrary: [T#1624715744] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:30.074  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:32:30.191  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:30.534  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:30.868  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:31.396  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:32:31.556  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:32:32.190  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:32:32.491  2911  2922 I mets_lab.playe: NativeAlloc concurrent copying GC freed 270791(10MB) AllocSpace objects, 37(1984KB) LOS objects, 49% free, 16MB/33MB, paused 23us total 122.124ms
+12-23 10:32:32.528  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 40 ms)
+12-23 10:32:32.548  2911  2924 W System  : A resource failed to call release. 
+12-23 10:32:32.708  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:32.918  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:32:33.348  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:33.869  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:32:33.988  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:34.197  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:32:34.761  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:32:35.149  2911 11471 D VLC/medialibrary: [T#1701556704] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:35.150  2911 11471 D VLC/medialibrary: [T#1701556704] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:35.314  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:32:35.391  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:35.440  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:35.532  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 44 ms)
+12-23 10:32:35.590  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:32:35.796  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:32:35.953  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:32:36.108  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:32:36.215 12462 12462 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:32:36.230 12462 12462 I AndroidRuntime: Using default boot image
+12-23 10:32:36.230 12462 12462 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:32:36.299  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 51 ms)
+12-23 10:32:36.375 12462 12462 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:32:36.397  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:32:36.398 12462 12462 D AndroidRuntime: Shutting down VM
+12-23 10:32:36.517  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:32:36.544  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:32:36.692  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 84 ms)
+12-23 10:32:36.692  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 44 ms)
+12-23 10:32:36.847  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 39 ms)
+12-23 10:32:36.937  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 49 ms)
+12-23 10:32:37.018  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 50 ms)
+12-23 10:32:37.071  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:32:37.177  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 49 ms)
+12-23 10:32:37.307  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 99 ms)
+12-23 10:32:37.307  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 59 ms)
+12-23 10:32:37.389  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 61 ms)
+12-23 10:32:37.389  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:32:37.495  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 47 ms)
+12-23 10:32:37.570  2911 12429 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-23 10:32:37.571   329   917 E BufferQueueProducer: [SurfaceView - io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity#0](id:14900000039,api:0,p:-1,c:329) dequeueBuffer: BufferQueue has no connected producer
+12-23 10:32:37.572  2911  2911 I TV/Journal: Hidden: VideoPlayerActivity
+12-23 10:32:37.574  2911 12429 E EGL_emulation: tid 12429: swapBuffers(681): error 0x300d (EGL_BAD_SURFACE)
+12-23 10:32:37.601  2911  2911 I TV/Journal: Player closed
+12-23 10:32:37.611  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:37.611  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:37.620  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 92 ms)
+12-23 10:32:37.620  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 52 ms)
+12-23 10:32:37.656  1171  1171 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = null, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-23 10:32:37.660   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=989101, actions=4210556, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=-1, error=null}
+12-23 10:32:37.662   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:32:37.692  2911 12429 E EGL_emulation: egl_window_surface_t::swapBuffers called with NULL buffer
+12-23 10:32:37.692  2911 12429 E EGL_emulation: tid 12429: swapBuffers(639): error 0x300d (EGL_BAD_SURFACE)
+12-23 10:32:37.695  2911 12429 W VLC     : [f1dcb920/308d] libvlc video output: picture is too late to be displayed (missing 47 ms)
+12-23 10:32:37.765  2911 12429 E EGL_emulation: egl_window_surface_t::swapBuffers called with NULL buffer
+12-23 10:32:37.765  2911 12429 E EGL_emulation: tid 12429: swapBuffers(639): error 0x300d (EGL_BAD_SURFACE)
+12-23 10:32:37.804  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:32:37.804  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:32:37.807  2911  2911 W SingleEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:32:37.870  2911 12416 D AudioTrack: stop(43): called with 0 frames delivered

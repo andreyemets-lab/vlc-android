@@ -1,0 +1,66 @@
+12-23 10:28:51.560 10309 10309 D AndroidRuntime: Shutting down VM
+12-23 10:28:52.032 10330 10330 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:52.034 10330 10330 I AndroidRuntime: Using default boot image
+12-23 10:28:52.034 10330 10330 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:52.093 10330 10330 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:53.113 10330 10330 D AndroidRuntime: Shutting down VM
+12-23 10:28:53.264  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:53.970 10368 10368 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:53.971 10368 10368 I AndroidRuntime: Using default boot image
+12-23 10:28:53.971 10368 10368 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:54.058 10368 10368 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:54.348  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:28:55.102 10368 10368 D AndroidRuntime: Shutting down VM
+12-23 10:28:55.580 10389 10389 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:55.581 10389 10389 I AndroidRuntime: Using default boot image
+12-23 10:28:55.581 10389 10389 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:55.624 10389 10389 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:56.645 10389 10389 D AndroidRuntime: Shutting down VM
+12-23 10:28:57.104 10408 10408 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:57.105 10408 10408 I AndroidRuntime: Using default boot image
+12-23 10:28:57.105 10408 10408 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:57.147 10408 10408 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:28:57.157 10408 10408 D AndroidRuntime: Shutting down VM
+12-23 10:28:59.120 10424 10424 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:28:59.121 10424 10424 I AndroidRuntime: Using default boot image
+12-23 10:28:59.121 10424 10424 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:28:59.164 10424 10424 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:28:59.266  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:00.193 10424 10424 D AndroidRuntime: Shutting down VM
+12-23 10:29:00.355  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:00.651 10443 10443 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:00.652 10443 10443 I AndroidRuntime: Using default boot image
+12-23 10:29:00.652 10443 10443 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:00.692 10443 10443 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:00.696 10443 10443 D AndroidRuntime: Shutting down VM
+12-23 10:29:01.957 10459 10459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:01.958 10459 10459 I AndroidRuntime: Using default boot image
+12-23 10:29:01.958 10459 10459 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:02.002 10459 10459 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:03.022 10459 10459 D AndroidRuntime: Shutting down VM
+12-23 10:29:03.483 10478 10478 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:03.484 10478 10478 I AndroidRuntime: Using default boot image
+12-23 10:29:03.484 10478 10478 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:03.527 10478 10478 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:03.532   492   849 I ActivityTaskManager: START u0 {cmp=io.github.andreyemets_lab.player/org.videolan.television.ui.AboutActivity} from uid 10076
+12-23 10:29:03.535 10478 10478 D AndroidRuntime: Shutting down VM
+12-23 10:29:03.619  2911  2911 I TV/Journal: Shown: AboutActivity
+12-23 10:29:03.825   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.television.ui.AboutActivity: +292ms
+12-23 10:29:04.269  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:29:05.267  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:06.358  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:29:07.346 10500 10500 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:07.348 10500 10500 I AndroidRuntime: Using default boot image
+12-23 10:29:07.348 10500 10500 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:07.444 10500 10500 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:29:08.480 10500 10500 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@59fb1; boundsInParent: Rect(0, 0 - 1200, 104); boundsInScreen: Rect(360, 1046 - 1560, 1026); packageName: io.github.andreyemets_lab.player; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: io.github.andreyemets_lab.player:id/about_authors_container; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-23 10:29:08.480 10500 10500 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5aeb5; boundsInParent: Rect(0, 0 - 1200, 148); boundsInScreen: Rect(360, 1166 - 1560, 1026); packageName: io.github.andreyemets_lab.player; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: io.github.andreyemets_lab.player:id/about_vlc_card; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-23 10:29:08.485 10500 10500 D AndroidRuntime: Shutting down VM
+12-23 10:29:08.982 10524 10524 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:29:08.983 10524 10524 I AndroidRuntime: Using default boot image
+12-23 10:29:08.983 10524 10524 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:29:09.026 10524 10524 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:29:09.045 10524 10524 D AndroidRuntime: Shutting down VM
+12-23 10:29:09.051  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:29:09.587  2911  2911 I TV/Journal: Hidden: AboutActivity
+12-23 10:29:11.273  2911  9657 D libdsm  : Sending netbios packet to 255.255.255.255

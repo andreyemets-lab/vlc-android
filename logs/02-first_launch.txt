@@ -1,0 +1,132 @@
+12-23 10:16:54.161  1085  1128 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.github.andreyemets_lab.player. Reason: op android:read_external_storage
+12-23 10:16:54.184   492   533 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.andreyemets_lab.player token=1 restoreSet=0
+12-23 10:16:54.161  1085  1128 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.github.andreyemets_lab.player. Reason: op android:read_external_storage
+12-23 10:16:54.281  1085  1085 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.github.andreyemets_lab.player. Reason: package android.intent.action.PACKAGE_ADDED
+12-23 10:16:54.282   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-23 10:16:54.282   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemonitor.impl.PackageMonitorReceiverImpl$RegisteredReceiver
+12-23 10:16:54.282   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemonitor.backgroundimpl.BackgroundPackageMonitorReceiverImpl$RegisteredReceiver
+12-23 10:16:54.283   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-23 10:16:54.283   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-23 10:16:54.283   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 10:16:54.283   492   517 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 (has extras) } to com.google.android.tv/com.android.tv.receiver.PackageIntentsReceiver
+12-23 10:16:54.303   629   629 D AvrcpMediaPlayerList: Name of package changed: io.github.andreyemets_lab.player
+12-23 10:16:54.482   994  2690 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 10:16:54.484   994  2690 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.andreyemets_lab.player flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-23 10:16:54.492  1754  1754 I Finsky  : [2] gzb.a(1): AIM: AppInfoCacheUpdater -> invalidating apps: [io.github.andreyemets_lab.player]
+12-23 10:16:54.501  1754  1868 I Finsky  : [184] hay.a(5): AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [io.github.andreyemets_lab.player]
+12-23 10:16:54.566  1754  1865 I Finsky  : [182] har.a(11): AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=1, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [io.github.andreyemets_lab.player]
+12-23 10:16:54.571  1754  2640 I Finsky  : [231] ar.a(17): Asset module storage cleared for package io.github.andreyemets_lab.player.
+12-23 10:16:54.685  1754  1854 I Finsky  : [178] har.a(11): AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=1, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [io.github.andreyemets_lab.player]
+12-23 10:16:55.155  1754  1865 I Finsky  : [182] luy.c(20): ItemStore: Not cached: io.github.andreyemets_lab.player
+12-23 10:16:55.156  1754  1854 I Finsky  : [178] luy.c(20): ItemStore: Not cached: io.github.andreyemets_lab.player
+12-23 10:16:56.714  2797  2797 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:16:56.721  2797  2797 I AndroidRuntime: Using default boot image
+12-23 10:16:56.722  2797  2797 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:16:56.960  2797  2797 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:16:56.965  2797  2797 D AndroidRuntime: Shutting down VM
+12-23 10:16:56.967  2797  2845 I AndroidRuntime: NOTE: attach of thread 'Binder:2797_2' failed
+12-23 10:17:02.086  2893  2893 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:02.114  2893  2893 I AndroidRuntime: Using default boot image
+12-23 10:17:02.121  2893  2893 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:02.543  2893  2893 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 10:17:02.543  2893  2893 W Monkey  : args: [-p, io.github.andreyemets_lab.player, -c, android.intent.category.LEANBACK_LAUNCHER, 1]
+12-23 10:17:02.544  2893  2893 W Monkey  :  arg: "io.github.andreyemets_lab.player"
+12-23 10:17:02.545  2893  2893 W Monkey  : data="io.github.andreyemets_lab.player"
+12-23 10:17:02.595   492  1269 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} from uid 2000
+12-23 10:17:02.628  2893  2893 I AndroidRuntime: VM exiting with result code 0.
+12-23 10:17:02.688   492   518 I ActivityManager: Start proc 2911:io.github.andreyemets_lab.player/u0a76 for pre-top-activity {io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity}
+12-23 10:17:02.697  2911  2911 W mets_lab.playe: Unexpected CPU variant for X86 using defaults: x86
+12-23 10:17:02.706  2911  2911 E mets_lab.playe: Not starting debugger since process cannot load the jdwp agent.
+12-23 10:17:02.750  2911  2911 I mets_lab.playe: The ClassLoaderContext is a special shared library.
+12-23 10:17:02.776  2911  2911 D nativeloader: classloader namespace configured for unbundled vendor apk. library_path=/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/lib/x86:/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk!/lib/x86:/vendor/lib
+12-23 10:17:03.931  2911  2911 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-23 10:17:03.934  2911  2911 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-23 10:17:03.944  2911  2911 I MultiDex: VM with version 2.1.0 has multidex support
+12-23 10:17:03.944  2911  2911 I MultiDex: Installing application
+12-23 10:17:03.944  2911  2911 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-23 10:17:03.963  2911  2911 I TV/Journal: Application test (VLC 3.80.0 Alpha 7) started 55 s after Android
+12-23 10:17:03.992  2911  2911 I VersionMigration: Starting migrateSettings
+12-23 10:17:03.992  2911  2911 I VersionMigration: Migrating preferences to Version 1
+12-23 10:17:03.993  2911  2911 I VersionMigration: Migrating version to Version 2: flush all the video thumbnails
+12-23 10:17:04.001  2911  2995 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-23 10:17:04.002  2911  2995 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-23 10:17:04.004  2911  2995 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-23 10:17:04.010  2911  2911 W mets_lab.playe: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-23 10:17:04.011  2911  2911 W mets_lab.playe: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-23 10:17:04.011  2911  2911 W mets_lab.playe: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-23 10:17:04.059   492   849 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cmp=io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity (has extras)} from uid 10076
+12-23 10:17:04.072  2911  2911 I VersionMigration: Migrating to Version 3: remove all WatchNext programs
+12-23 10:17:04.091  2911  2911 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-23 10:17:04.127  2911  2991 E VLC/LibVLC/Util: WARNING: Can't find shared library
+12-23 10:17:04.127  2911  2991 W VLC/LibVLC/Util: WARNING: Unable to read libvlcjni.so; cannot check device ABI!
+12-23 10:17:04.128  2911  2991 D VLC/LibVLC/Util: machineSpecs: hasArmV6: false, hasArmV7: false, hasX86: true, is64bits: false
+12-23 10:17:04.161  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrating to Version 4: migrate from video_hud_timeout to video_hud_timeout_in_s
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrating to Version 5: force the TV ui setting if device is TV
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrating to Version 6: Migrate the Video hud timeout to the new range
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrating to Version 7: migrate PlaylistManager PLAYLIST_REPEASE_MODE_KEY to PLAYLIST_VIDEO_REPEAT_MODE_KEY and PLAYLIST_AUDIO_REPEAT_MODE_KEY
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 8: split force_play_all and add force_play_all_audio to separately handle video and audio
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 9: migrate the screenshot setting to a multiple entry value
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 10: Migrate the subtitle color setting
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 11: Migrate the  playlists' display in grid setting
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 12: Migrate the show all files pref to show only multimedia files
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 13: refactor to move all FORCE_PLAY_ALL_VIDEO/AUDIO to PLAYLIST_MODE_VIDEO/AUDIO
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migration to Version 14: refactor to move all playback_speed/playback_speed_video to KEY_PLAYBACK_SPEED_AUDIO_GLOBAL/KEY_PLAYBACK_SPEED_VIDEO_GLOBAL
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrate after implementation of the default playback actions
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrate to version 16: Migrate the fast play speed setting
+12-23 10:17:04.173  2911  2911 I VersionMigration: Migrate to version 17: Migrate the wrongly typed remote_access_medialibrary_content setting
+12-23 10:17:04.181  2911  2998 D VLC/VLCConfig: Used bogoMIPS due to lack of frequency info
+12-23 10:17:04.189  2911  2911 I TetheringManager: registerTetheringEventCallback:io.github.andreyemets_lab.player
+12-23 10:17:04.191   492  1191 D ConnectivityService: requestNetwork for uid/pid:10076/2911 NetworkRequest [ REQUEST id=26, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: io.github.andreyemets_lab.player] ]
+12-23 10:17:04.196   492   616 D Ethernet: got request NetworkRequest [ REQUEST id=26, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: io.github.andreyemets_lab.player] ] with score 60 and providerId 2
+12-23 10:17:04.198   492   579 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=26, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: io.github.andreyemets_lab.player] ] with score 60 and providerId 2
+12-23 10:17:04.198   492   579 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=26, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 10076 AdministratorUids: [] RequestorUid: 10076 RequestorPackageName: io.github.andreyemets_lab.player] ] with score 60 and providerId 2
+12-23 10:17:04.370  2911  2911 W mets_lab.playe: Accessing hidden method Landroid/view/ScrollCaptureTarget;-><init>(Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Point;Landroid/view/ScrollCaptureCallback;)V (blacklist, linking, denied)
+12-23 10:17:04.370  2911  2911 W mets_lab.playe: Accessing hidden method Landroid/view/ScrollCaptureSession;->getSurface()Landroid/view/Surface; (blacklist, linking, denied)
+12-23 10:17:04.371  2911  2911 W mets_lab.playe: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-23 10:17:04.371  2911  2911 W mets_lab.playe: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-23 10:17:04.371  2911  2911 W mets_lab.playe: Accessing hidden method Landroid/view/ScrollCaptureTarget;->setScrollBounds(Landroid/graphics/Rect;)V (blacklist, linking, denied)
+12-23 10:17:04.411  2911  2998 D VLC/JNI/VLCObject: JNI interface loaded.
+12-23 10:17:04.440  2911  2998 I VersionMigration: Libvlc migration to Version 1: Migrate the equalizer entries to Room DB
+12-23 10:17:04.547  2911  2993 D HostConnection: HostConnection::get() New Host Connection established 0xf1c94130, tid 2993
+12-23 10:17:04.550  2911  2993 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-23 10:17:04.568  2911  2993 D EGL_emulation: eglCreateContext: 0xf1c95470: maj 3 min 0 rcv 3
+12-23 10:17:04.576  2911  2993 D EGL_emulation: eglMakeCurrent: 0xf1c95470: ver 3 0 (tinfo 0xf1ffda30) (first time)
+12-23 10:17:04.591  2911  2993 I Gralloc4: mapper 4.x is not supported
+12-23 10:17:04.593  2911  2993 D HostConnection: createUnique: call
+12-23 10:17:04.593  2911  2993 D HostConnection: HostConnection::get() New Host Connection established 0xf1c95550, tid 2993
+12-23 10:17:04.593  2911  2993 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-23 10:17:04.593  2911  2993 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3fbffe000 size 0x2000
+12-23 10:17:04.605  2911  2993 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-23 10:17:04.828  2911  2922 I mets_lab.playe: Background young concurrent copying GC freed 33766(3277KB) AllocSpace objects, 10(456KB) LOS objects, 85% free, 4102KB/28MB, paused 94us total 128.033ms
+12-23 10:17:04.922  2911  2993 I OpenGLRenderer: Davey! duration=749ms; Flags=1, IntendedVsync=55641994900, Vsync=55675328232, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=55677953570, AnimationStart=55677954181, PerformTraversalsStart=55677954432, DrawStart=56081254359, SyncQueued=56127107557, SyncStart=56131978529, IssueDrawCommandsStart=56132182703, SwapBuffers=56244034227, FrameCompleted=56396389827, DequeueBufferDuration=364412, QueueBufferDuration=786121, GpuCompleted=89791874801205565, 
+12-23 10:17:04.941   492   516 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.andreyemets_lab.player/13800070/org.videolan.television.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-23 10:17:04.943   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity: +2s340ms
+12-23 10:17:04.977   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:17:04.978   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:17:05.119  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/filesystem/FsHolder.cpp:93 registerDeviceLister Registering device lister for scheme file://
+12-23 10:17:05.157  2911  2911 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+12-23 10:17:05.257  2911  2998 I VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:663 initialize Initializing medialibrary...
+12-23 10:17:05.257  2911  2998 I VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:665 initialize Current version is 0.13.3. Database model is 38
+12-23 10:17:05.277  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/database/SqliteConnection.cpp:106 handle Fetched absolute database path from sqlite: /data/data/io.github.andreyemets_lab.player/app_db/vlc_media.db
+12-23 10:17:05.610  2911  2998 I VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:761 initialize Successfully initialized
+12-23 10:17:05.610  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/filesystem/libvlc/FileSystemFactory.cpp:116 start Starting FS Factory with scheme file://
+12-23 10:17:05.611  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/parser/Parser.cpp:153 restore No task to resume.
+12-23 10:17:05.612  2911  2998 I VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:2598 setExternalLibvlcInstance Setting external libvlc instance: 0xf1f53930
+12-23 10:17:05.612  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/filesystem/libvlc/FileSystemFactory.cpp:116 start Starting FS Factory with scheme smb://
+12-23 10:17:05.612  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/filesystem/libvlc/DeviceLister.cpp:75 start Starting Service Discovery dsm
+12-23 10:17:05.612  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/filesystem/libvlc/DeviceLister.cpp:75 start Starting Service Discovery microdns
+12-23 10:17:05.620  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:06.702  2911  2993 I OpenGLRenderer: Davey! duration=767ms; Flags=0, IntendedVsync=57408552685, Vsync=57475219349, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=57491292789, AnimationStart=57491294311, PerformTraversalsStart=57493762916, DrawStart=57493803236, SyncQueued=57496326173, SyncStart=57496539911, IssueDrawCommandsStart=57496716143, SwapBuffers=58150906396, FrameCompleted=58176538995, DequeueBufferDuration=114540, QueueBufferDuration=233377, GpuCompleted=227716726545384230, 
+12-23 10:17:06.705  2911  2911 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+12-23 10:17:06.845  2911  2993 I OpenGLRenderer: Davey! duration=788ms; Flags=0, IntendedVsync=57508570975, Vsync=58175237615, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=58179693781, AnimationStart=58179694652, PerformTraversalsStart=58200160873, DrawStart=58200200342, SyncQueued=58205751547, SyncStart=58228063647, IssueDrawCommandsStart=58228154072, SwapBuffers=58242835921, FrameCompleted=58319395711, DequeueBufferDuration=73770, QueueBufferDuration=4605276, GpuCompleted=266560861750952879, 
+12-23 10:17:09.786  2911  3056 D ProfileInstaller: Installing profile for io.github.andreyemets_lab.player
+12-23 10:17:11.656  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:14.421  3166  3166 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:14.423  3166  3166 I AndroidRuntime: Using default boot image
+12-23 10:17:14.424  3166  3166 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:14.431  2911  2999 I VLC/FontCache: Font cache built in 9899ms, valid on disk: true
+12-23 10:17:14.424  2911  2911 W DefaultDispatch: type=1400 audit(0.0:34): avc: denied { link } for name="CACHEDIR.TAG.TMP-4IBv6a" dev="vdc" ino=131355 scontext=u:r:untrusted_app:s0:c76,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c76,c256,c512,c768 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-23 10:17:14.424  2911  2911 W DefaultDispatch: type=1400 audit(0.0:35): avc: denied { link } for name="3336a65c52528c9c368e942d3dd307f8-i386.cache-7.TMP-4GzHJY" dev="vdc" ino=131356 scontext=u:r:untrusted_app:s0:c76,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c76,c256,c512,c768 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-23 10:17:14.567  3166  3166 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:15.683  3166  3166 D AndroidRuntime: Shutting down VM

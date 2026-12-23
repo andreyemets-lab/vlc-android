@@ -1,0 +1,276 @@
+Мій плеєр test (VLC 3.80.0 Alpha 7), libVLC 3.7.8
+2026-12-23 10:34:09 +0000, uk_UA, Android is running for 0 h 1 min
+
+== TV
+Google AOSP TV on x86 (google, generic_x86, sdk_google_atv_x86, ranchu)
+Android 11, API 30, RTU1.221129.002 dev-keys, patch 2022-12-01
+Processor: x86, 3 cores, used in 32 bits
+Memory: 2985 MB, 2112 MB free, storage: 5320 MB free
+Screen: 1920x1080, 60.000004 Hz, 1 modes, HDR: no
+Network: Wi-Fi
+H.264: OMX.google.h264.decoder
+HEVC: OMX.google.hevc.decoder
+MPEG-2: none
+VP9: OMX.google.vp9.decoder
+AV1: none
+AAC: OMX.google.aac.decoder
+MP2: none
+AC-3: none
+E-AC-3: none
+
+== Settings
+Play when the TV is turned on: true, waiting: true, last played: a channel
+Display over other apps: true
+Files: false, notifications: true, free from the battery saver: false
+Hardware acceleration: default, audio output: default
+User agent: default
+
+== Channels
+Lists: 2, not read: 0, loaded: true, loading: false
+Channels: 45 in 6 groups, favorites: 0
+Channels with a guide: 2, logos: 2
+
+== Playback
+Channel 44 of 45: Канал з паролем
+Playing: true, seekable: false, length: 0
+Video: H264 - MPEG-4 AVC (part 10), 640x360, 25/1 fps
+Audio: MPEG AAC Audio, 1 channels, 44100 Hz
+Images: 180 shown, 22 lost, 456 decoded. Sound: 430 played, 0 lost
+Stream: 16620 KB read, 0 corrupted, 0 discontinuities
+
+== Events
+2026-12-23 10:17:03 Application test (VLC 3.80.0 Alpha 7) started 55 s after Android
+2026-12-23 10:17:04 Shown: MainActivity
+2026-12-23 10:17:20 Shown: PhonePairActivity
+2026-12-23 10:17:21 Hidden: MainActivity
+2026-12-23 10:17:22 The phone is expected on the port 8877
+2026-12-23 10:17:27 A phone has been connected
+2026-12-23 10:17:30 Shown: MainActivity
+2026-12-23 10:17:30 Hidden: PhonePairActivity
+2026-12-23 10:17:33 43 channels in 1 lists, not read: 0
+2026-12-23 10:17:33 The guide has the programmes of 2 channels
+2026-12-23 10:18:26 Channel 1 of 2: Перший канал
+2026-12-23 10:18:26 Shown: VideoPlayerActivity
+2026-12-23 10:18:27 Hidden: MainActivity
+2026-12-23 10:18:27 Playing after 0.7 s
+2026-12-23 10:18:34 Channel 2 of 2: Другий канал HD
+2026-12-23 10:18:35 Playing after 0.6 s
+2026-12-23 10:18:43 Channel 1 of 2: Перший канал
+2026-12-23 10:18:43 Playing after 0.7 s
+2026-12-23 10:18:45 Channel 2 of 2: Другий канал HD
+2026-12-23 10:18:46 Playing after 0.6 s
+2026-12-23 10:18:48 Channel 1 of 2: Перший канал
+2026-12-23 10:18:49 Playing after 0.6 s
+2026-12-23 10:18:54 Channel 2 of 2: Другий канал HD
+2026-12-23 10:18:54 Playing after 0.1 s
+2026-12-23 10:18:59 Channel 1 of 2: Перший канал
+2026-12-23 10:19:00 Playing after 0.2 s
+2026-12-23 10:19:02 Player closed
+2026-12-23 10:19:02 Shown: MainActivity
+2026-12-23 10:19:03 Hidden: VideoPlayerActivity
+2026-12-23 10:19:34 Channel 1 of 43: Перший канал
+2026-12-23 10:19:35 Shown: VideoPlayerActivity
+2026-12-23 10:19:35 Hidden: MainActivity
+2026-12-23 10:19:35 Playing after 0.3 s
+2026-12-23 10:19:46 Channel 2 of 43: Другий канал HD
+2026-12-23 10:19:47 Playing after 0.2 s
+2026-12-23 10:19:50 Channel 5 of 43: Канал 5
+2026-12-23 10:19:51 Playing after 0.3 s
+2026-12-23 10:19:51 Channel 39 of 43: Канал 39
+2026-12-23 10:19:52 Playing after 0.5 s
+2026-12-23 10:20:00 Channel 1 of 43: Перший канал
+2026-12-23 10:20:01 Playing after 0.3 s
+2026-12-23 10:20:08 Channel 7 of 43: Канал 7
+2026-12-23 10:20:08 Playing after 0.2 s
+2026-12-23 10:20:09 Channel 8 of 43: Канал 8
+2026-12-23 10:20:09 Playing after 0.6 s
+2026-12-23 10:20:25 Channel 9 of 43: Канал 9
+2026-12-23 10:20:26 Playing after 0.5 s
+2026-12-23 10:20:28 Player closed
+2026-12-23 10:20:28 Shown: MainActivity
+2026-12-23 10:20:29 Hidden: VideoPlayerActivity
+2026-12-23 10:22:36 Channel 2 of 18: Канал 6
+2026-12-23 10:22:36 Shown: VideoPlayerActivity
+2026-12-23 10:22:36 Playing after 0.5 s
+2026-12-23 10:22:36 Hidden: MainActivity
+2026-12-23 10:22:45 Channel 3 of 18: Канал 8
+2026-12-23 10:22:45 Playing after 0.6 s
+2026-12-23 10:23:15 Channel 5 of 18: Канал 12
+2026-12-23 10:23:15 Playing after 0.4 s
+2026-12-23 10:23:27 Channel 6 of 18: Канал 14
+2026-12-23 10:23:27 Playing after 0.5 s
+2026-12-23 10:23:55 Channel 5 of 18: Канал 12
+2026-12-23 10:23:56 Playing after 0.6 s
+2026-12-23 10:24:25 Channel 2 of 18: Канал 7
+2026-12-23 10:24:25 Playing after 0.3 s
+2026-12-23 10:24:31 Channel 3 of 18: Канал 9
+2026-12-23 10:24:32 Playing after 0.6 s
+2026-12-23 10:24:40 Channel 5 of 18: Канал 13
+2026-12-23 10:24:40 Playing after 0.3 s
+2026-12-23 10:24:50 Channel 6 of 18: Канал 15
+2026-12-23 10:24:51 Playing after 0.6 s
+2026-12-23 10:24:58 Channel 41 of 43: Мертвий канал
+2026-12-23 10:24:58 The channel has stopped, attempt 1 in 0.5 s
+2026-12-23 10:24:59 The channel has stopped, attempt 2 in 2.0 s
+2026-12-23 10:25:01 The channel has stopped, attempt 3 in 5.0 s
+2026-12-23 10:25:06 The channel has stopped, attempt 4 in 10.0 s
+2026-12-23 10:25:17 The channel has stopped, attempt 5 in 15.0 s
+2026-12-23 10:25:20 Channel 39 of 43: Канал 39
+2026-12-23 10:25:20 Playing after 0.1 s
+2026-12-23 10:26:10 Hidden: VideoPlayerActivity
+2026-12-23 10:26:10 Player closed
+2026-12-23 10:26:13 Shown: MainActivity
+2026-12-23 10:29:03 Shown: AboutActivity
+2026-12-23 10:29:04 Hidden: MainActivity
+2026-12-23 10:29:09 Shown: MainActivity
+2026-12-23 10:29:09 Hidden: AboutActivity
+2026-12-23 10:29:26 Shown: PreferencesActivity
+2026-12-23 10:29:27 Hidden: MainActivity
+2026-12-23 10:29:44 Auto-show: waiting for the TV to be turned on
+2026-12-23 10:30:13 Hidden: PreferencesActivity
+2026-12-23 10:30:21 Screen off
+2026-12-23 10:30:27 Screen on
+2026-12-23 10:30:28 Auto-show: opening
+2026-12-23 10:30:28 Shown: AutoShowActivity
+2026-12-23 10:30:28 Channel 39 of 43: Канал 39
+2026-12-23 10:30:28 Auto-show: the player has been asked to play
+2026-12-23 10:30:29 Shown: VideoPlayerActivity
+2026-12-23 10:30:29 Playing after 0.5 s
+2026-12-23 10:30:29 Hidden: AutoShowActivity
+2026-12-23 10:30:41 Player closed
+2026-12-23 10:30:41 Shown: PreferencesActivity
+2026-12-23 10:30:42 Hidden: VideoPlayerActivity
+2026-12-23 10:31:01 Shown: MainActivity
+2026-12-23 10:31:01 Hidden: PreferencesActivity
+2026-12-23 10:31:49 Channel 2 of 2: Другий канал HD
+2026-12-23 10:31:49 Shown: VideoPlayerActivity
+2026-12-23 10:31:49 Playing after 0.4 s
+2026-12-23 10:31:49 Hidden: MainActivity
+2026-12-23 10:32:15 Hidden: VideoPlayerActivity
+2026-12-23 10:32:15 Player closed
+2026-12-23 10:32:15 Screen off
+2026-12-23 10:32:15 Shown: MainActivity
+2026-12-23 10:32:15 Hidden: MainActivity
+2026-12-23 10:32:22 Shown: MainActivity
+2026-12-23 10:32:22 Screen on
+2026-12-23 10:32:24 Auto-show: opening
+2026-12-23 10:32:24 Shown: AutoShowActivity
+2026-12-23 10:32:24 Channel 2 of 2: Другий канал HD
+2026-12-23 10:32:24 Auto-show: the player has been asked to play
+2026-12-23 10:32:24 Shown: VideoPlayerActivity
+2026-12-23 10:32:24 Playing after 0.1 s
+2026-12-23 10:32:24 Hidden: AutoShowActivity
+2026-12-23 10:32:24 Hidden: MainActivity
+2026-12-23 10:32:37 Hidden: VideoPlayerActivity
+2026-12-23 10:32:37 Player closed
+2026-12-23 10:33:06 Application test (VLC 3.80.0 Alpha 7) started 17 s after Android
+2026-12-23 10:33:06 Auto-show: waiting for the TV to be turned on
+2026-12-23 10:33:07 The phone is expected on the port 8877
+2026-12-23 10:33:13 Received android.intent.action.BOOT_COMPLETED
+2026-12-23 10:33:19 Auto-show: opening
+2026-12-23 10:33:20 Shown: AutoShowActivity
+2026-12-23 10:33:35 Auto-show: the network was ready after 15 s
+2026-12-23 10:33:35 43 channels in 1 lists, not read: 0
+2026-12-23 10:33:35 Channel 2 of 2: Другий канал HD
+2026-12-23 10:33:35 Auto-show: the player has been asked to play
+2026-12-23 10:33:35 The guide has the programmes of 2 channels
+2026-12-23 10:33:35 Shown: VideoPlayerActivity
+2026-12-23 10:33:36 Hidden: AutoShowActivity
+2026-12-23 10:33:36 Playing after 0.4 s
+2026-12-23 10:33:46 45 channels in 2 lists, not read: 0
+2026-12-23 10:33:46 The guide has the programmes of 2 channels
+2026-12-23 10:33:51 Channel 45 of 45: Мертвий канал з паролем
+2026-12-23 10:33:51 The channel has stopped, attempt 1 in 0.5 s
+2026-12-23 10:33:51 The channel has stopped, attempt 2 in 2.0 s
+2026-12-23 10:33:54 The channel has stopped, attempt 3 in 5.0 s
+2026-12-23 10:33:59 The channel has stopped, attempt 4 in 10.0 s
+2026-12-23 10:34:00 Channel 44 of 45: Канал з паролем
+2026-12-23 10:34:00 Playing after 0.1 s
+
+== Ends of the application
+
+== Last crash
+None
+
+== Crash log
+
+== Log
+12-23 10:33:43.540  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:33:43.799  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 44 ms)
+12-23 10:33:43.908  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:33:44.065  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:33:44.234  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:33:44.339  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:33:44.635  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 200 ms)
+12-23 10:33:44.636  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 160 ms)
+12-23 10:33:44.636  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 121 ms)
+12-23 10:33:44.636  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 81 ms)
+12-23 10:33:44.636  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 41 ms)
+12-23 10:33:44.707  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:33:44.816  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:33:44.940  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:33:45.089  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 54 ms)
+12-23 10:33:45.144  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:33:45.259  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:33:45.420  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:33:45.619  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:33:45.880  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 45 ms)
+12-23 10:33:45.951  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 36 ms)
+12-23 10:33:46.225  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:33:46.394  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 39 ms)
+12-23 10:33:46.524  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 48 ms)
+12-23 10:33:46.639  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 44 ms)
+12-23 10:33:46.702  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:33:46.975  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 20 ms)
+  (again 1 times)
+12-23 10:33:47.826  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 31 ms)
+12-23 10:33:47.957  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 42 ms)
+12-23 10:33:48.179  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:33:49.147  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:33:49.256  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 21 ms)
+  (again 1 times)
+12-23 10:33:50.099  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+  (again 1 times)
+12-23 10:33:50.544  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:33:50.866  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 31 ms)
+12-23 10:33:51.040  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 45 ms)
+12-23 10:33:51.099  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+  (again 1 times)
+12-23 10:33:51.461  1248  2887 E VLC     : [e9be7760/b47] libvlc stream: HTTP 404 error
+12-23 10:33:51.465  1248  2887 E VLC     : [e9be7760/b47] libvlc stream: error: HTTP/1.0 404 File not found
+12-23 10:33:51.990  1248  2889 E VLC     : [e9be7760/b49] libvlc stream: HTTP 404 error
+12-23 10:33:51.993  1248  2889 E VLC     : [e9be7760/b49] libvlc stream: error: HTTP/1.0 404 File not found
+12-23 10:33:54.206  1248  2891 E VLC     : [e9befe20/b4b] libvlc stream: HTTP 404 error
+12-23 10:33:54.211  1248  2891 E VLC     : [e9befe20/b4b] libvlc stream: error: HTTP/1.0 404 File not found
+12-23 10:33:59.341  1248  2892 E VLC     : [e9be7760/b4c] libvlc stream: HTTP 404 error
+12-23 10:33:59.353  1248  2892 E VLC     : [e9be7760/b4c] libvlc stream: error: HTTP/1.0 404 File not found
+12-23 10:34:00.359  1248  2902 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:34:00.359  1248  2902 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:34:00.400  1248  1559 E VLC-std : [h264 @ 0xe9d92220] 
+12-23 10:34:00.401  1248  1559 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:34:00.471  1248  2777 E VLC     : [e9ea76d0/ad9] libvlc window: request 0 not implemented
+  (again 1 times)
+12-23 10:34:00.491  1248  2902 W VLC     : [e3947700/b56] libvlc audio output: playback way too early (-669732): playing silence
+12-23 10:34:00.553  1248  2777 E VLC     : [e9ea76d0/ad9] libvlc window: request 1 not implemented
+  (again 2 times)
+12-23 10:34:01.528  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+  (again 1 times)
+12-23 10:34:01.755  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 51 ms)
+12-23 10:34:01.819  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 35 ms)
+12-23 10:34:01.932  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:34:02.013  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:34:02.087  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 23 ms)
+  (again 1 times)
+12-23 10:34:02.406  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 22 ms)
+  (again 1 times)
+12-23 10:34:03.493  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:34:03.737  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:34:04.046  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:34:04.845  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:34:05.010  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:34:06.211  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:34:06.374  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:34:07.569  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:34:08.166  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:34:08.773  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:34:08.937  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 33 ms)

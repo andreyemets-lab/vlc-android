@@ -1,0 +1,827 @@
+12-23 10:17:53.695  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:55.060  3683  3683 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:55.062  3683  3683 I AndroidRuntime: Using default boot image
+12-23 10:17:55.062  3683  3683 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:55.111  3683  3683 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:56.142  3683  3683 D AndroidRuntime: Shutting down VM
+12-23 10:17:57.016  3731  3731 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:57.017  3731  3731 I AndroidRuntime: Using default boot image
+12-23 10:17:57.017  3731  3731 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:57.120  3731  3731 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:58.167  3731  3731 D AndroidRuntime: Shutting down VM
+12-23 10:17:58.653  3752  3752 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:58.654  3752  3752 I AndroidRuntime: Using default boot image
+12-23 10:17:58.654  3752  3752 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:58.709  3752  3752 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:59.701  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:59.737  3752  3752 D AndroidRuntime: Shutting down VM
+12-23 10:18:00.215  3774  3774 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:00.217  3774  3774 I AndroidRuntime: Using default boot image
+12-23 10:18:00.217  3774  3774 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:00.267  3774  3774 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:01.299  3774  3774 D AndroidRuntime: Shutting down VM
+12-23 10:18:01.790  3795  3795 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:01.791  3795  3795 I AndroidRuntime: Using default boot image
+12-23 10:18:01.791  3795  3795 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:01.836  3795  3795 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:02.866  3795  3795 D AndroidRuntime: Shutting down VM
+12-23 10:18:03.340  3814  3814 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:03.342  3814  3814 I AndroidRuntime: Using default boot image
+12-23 10:18:03.342  3814  3814 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:03.388  3814  3814 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:03.395  3814  3814 D AndroidRuntime: Shutting down VM
+12-23 10:18:05.376  3830  3830 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:05.377  3830  3830 I AndroidRuntime: Using default boot image
+12-23 10:18:05.378  3830  3830 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:05.427  3830  3830 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:05.708  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:06.460  3830  3830 D AndroidRuntime: Shutting down VM
+12-23 10:18:06.936  3851  3851 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:06.937  3851  3851 I AndroidRuntime: Using default boot image
+12-23 10:18:06.937  3851  3851 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:06.981  3851  3851 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:08.012  3851  3851 D AndroidRuntime: Shutting down VM
+12-23 10:18:08.474  3870  3870 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:08.476  3870  3870 I AndroidRuntime: Using default boot image
+12-23 10:18:08.476  3870  3870 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:08.519  3870  3870 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:08.525  3870  3870 D AndroidRuntime: Shutting down VM
+12-23 10:18:10.212  3886  3886 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:10.213  3886  3886 I AndroidRuntime: Using default boot image
+12-23 10:18:10.213  3886  3886 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:10.267  3886  3886 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:11.301  3886  3886 D AndroidRuntime: Shutting down VM
+12-23 10:18:11.714  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:11.781  3907  3907 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:11.783  3907  3907 I AndroidRuntime: Using default boot image
+12-23 10:18:11.783  3907  3907 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:11.825  3907  3907 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:12.853  3907  3907 D AndroidRuntime: Shutting down VM
+12-23 10:18:13.313  3926  3926 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:13.315  3926  3926 I AndroidRuntime: Using default boot image
+12-23 10:18:13.315  3926  3926 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:13.358  3926  3926 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:13.363  3926  3926 D AndroidRuntime: Shutting down VM
+12-23 10:18:14.328  3942  3942 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:14.329  3942  3942 I AndroidRuntime: Using default boot image
+12-23 10:18:14.329  3942  3942 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:14.381  3942  3942 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:15.409  3942  3942 D AndroidRuntime: Shutting down VM
+12-23 10:18:15.882  3963  3963 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:15.883  3963  3963 I AndroidRuntime: Using default boot image
+12-23 10:18:15.883  3963  3963 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:15.928  3963  3963 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:16.955  3963  3963 D AndroidRuntime: Shutting down VM
+12-23 10:18:17.417  3982  3982 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:17.418  3982  3982 I AndroidRuntime: Using default boot image
+12-23 10:18:17.418  3982  3982 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:17.461  3982  3982 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:17.466  3982  3982 D AndroidRuntime: Shutting down VM
+12-23 10:18:17.717  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:18.442  3998  3998 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:18.443  3998  3998 I AndroidRuntime: Using default boot image
+12-23 10:18:18.443  3998  3998 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:18.492  3998  3998 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:19.521  3998  3998 D AndroidRuntime: Shutting down VM
+12-23 10:18:19.983  4017  4017 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:19.984  4017  4017 I AndroidRuntime: Using default boot image
+12-23 10:18:19.984  4017  4017 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:20.031  4017  4017 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:20.034  4017  4017 D AndroidRuntime: Shutting down VM
+12-23 10:18:21.702  4031  4031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:21.703  4031  4031 I AndroidRuntime: Using default boot image
+12-23 10:18:21.703  4031  4031 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:21.746  4031  4031 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:21.762  4031  4031 D AndroidRuntime: Shutting down VM
+12-23 10:18:23.232  4047  4047 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:23.233  4047  4047 I AndroidRuntime: Using default boot image
+12-23 10:18:23.233  4047  4047 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:23.278  4047  4047 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:23.722  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:24.305  4047  4047 D AndroidRuntime: Shutting down VM
+12-23 10:18:24.776  4068  4068 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:24.777  4068  4068 I AndroidRuntime: Using default boot image
+12-23 10:18:24.777  4068  4068 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:24.818  4068  4068 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:18:25.848  4068  4068 D AndroidRuntime: Shutting down VM
+12-23 10:18:26.309  4087  4087 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:26.310  4087  4087 I AndroidRuntime: Using default boot image
+12-23 10:18:26.310  4087  4087 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:26.354  4087  4087 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:26.361  2911  2911 I TV/Journal: Channel 1 of 2: Перший канал
+12-23 10:18:26.367  4087  4087 D AndroidRuntime: Shutting down VM
+12-23 10:18:26.417  1875  1875 D WargMsAppMgr: A new media session detected: io.github.andreyemets_lab.player
+12-23 10:18:26.418  1171  1171 D NowPlayingListener: MediaController {packageName = io.github.andreyemets_lab.player, state = 0}
+12-23 10:18:26.422  1875  1875 D WargMsAppMgr: Creating media session app info for package name: io.github.andreyemets_lab.player
+12-23 10:18:26.422   629   629 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: io.github.andreyemets_lab.player
+12-23 10:18:26.431   629   629 I AvrcpMediaPlayerList: Adding wrapped media player: io.github.andreyemets_lab.player at key: 1
+12-23 10:18:26.455  2911  2911 E VLC     : [ebac4370/b5f] libvlc audio output: GetStaticFieldID(AudioFormat.ENCODING_PCM_32BIT) failed
+12-23 10:18:26.462  2911  4102 E ActivityThread: Failed to find provider info for androidx.car.app.connection
+12-23 10:18:26.479  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:26.485  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/one.ts
+12-23 10:18:26.505   492   507 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:26.539  2911  2911 D MediaBrowserCompat: Connecting to a MediaBrowserService.
+12-23 10:18:26.545  1875  1875 W BasicMediaStatusFactory: io.github.andreyemets_lab.player's media session has no metadata
+12-23 10:18:26.580   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|3|null|10076: granting content://settings/system/notification_sound
+12-23 10:18:26.580   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|3|null|10076: granting content://settings/system/notification_sound
+12-23 10:18:26.596  2911  2911 W CarApp.Conn: Null response from content provider when checking connection to the car, treating as disconnected
+12-23 10:18:26.655  2911  2911 W VLC/LiveEvent: Multiple observers registered but only one will be notified of changes.
+12-23 10:18:26.840  2911  2911 I TextInputLayout: EditText added is not a TextInputEditText. Please switch to using that class instead.
+12-23 10:18:26.869  2911  2911 I TV/Journal: Shown: VideoPlayerActivity
+12-23 10:18:26.908   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity: +397ms
+12-23 10:18:26.934  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:26.934  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/one.ts
+12-23 10:18:26.935  2911  2998 I FileUtils: Expanding uri: http://10.0.2.2:8000/one.ts to http://10.0.2.2:8000/one.ts
+12-23 10:18:26.966  2911  2911 I VLC/AccessControl: Known access from self (io.github.andreyemets_lab.player) to VLC
+12-23 10:18:26.966  2911  2911 W VLC/PlaybackService: Returning null MediaBrowserService root. READ_EXTERNAL_STORAGE permission not granted.
+12-23 10:18:26.966  2911  2911 I MediaBrowserService: No root for client io.github.andreyemets_lab.player from service android.service.media.MediaBrowserService$ServiceBinder$1
+12-23 10:18:26.995   492  1269 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:27.045  2911  2911 E MediaBrowser: onConnectFailed for ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.PlaybackService}
+12-23 10:18:27.077  2911  2922 I mets_lab.playe: Background young concurrent copying GC freed 251436(9817KB) AllocSpace objects, 93(2356KB) LOS objects, 42% free, 16MB/28MB, paused 192us total 121.580ms
+12-23 10:18:27.099  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:18:27.099  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:18:27.102  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:18:27.103  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:18:27.105  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:18:27.105  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:18:27.105  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:18:27.106  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:18:27.106  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:18:27.106  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:18:27.106  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:18:27.107  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:18:27.107  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:18:27.107  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:18:27.108  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:18:27.109  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:18:27.109  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:18:27.110  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:18:27.110  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:18:27.110  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:18:27.110  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:18:27.111  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:18:27.111  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:18:27.111  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:18:27.112  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:18:27.112  2911  4108 D VLC     : [f1c247f0/100c] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:18:27.113  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:18:27.115  2911  4108 D VLC     : [f1cb9bd0/100c] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:18:27.115  2911  4108 D VLC     : [f1cb9bd0/100c] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:18:27.115  2911  4108 D VLC     : [f1cb9bd0/100c] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:18:27.134  2911  2911 I TV/Journal: Playing after 0.7 s
+12-23 10:18:27.134  2911  4116 I VLC     : [f1c5e0a0/1014] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:18:27.136  2911  2999 D VLC/medialibrary: [T#1975988704] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.139  2911  2999 D VLC/medialibrary: [T#1975988704] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/one.ts
+12-23 10:18:27.148  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.153  2911  4115 I TvDecoder: Opened by libVLC
+12-23 10:18:27.159  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/one.ts
+12-23 10:18:27.160  2911  4115 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-23 10:18:27.164  2911  3006 E VLC-std : [h264 @ 0xf1dd3540] 
+12-23 10:18:27.164  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:18:27.171  2911  4116 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:18:27.171  2911  4116 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:18:27.172   492   492 D MediaSessionService: Media button session is changed to io.github.andreyemets_lab.player/VLC (userId=0)
+12-23 10:18:27.173  1171  1171 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[android.media.session.MediaController@59cfe1f]], lastActiveMediaController = null, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-23 10:18:27.173   629   629 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: token=io.github.andreyemets_lab.player
+12-23 10:18:27.173  1875  1875 D WargMsAppMgr: A new media session detected: io.github.andreyemets_lab.player
+12-23 10:18:27.174  1171  1171 D NowPlayingListener: MediaController {packageName = io.github.andreyemets_lab.player, state = 0}
+12-23 10:18:27.176   629   629 D AvrcpMediaPlayerList: setActivePlayer(): setting player to io.github.andreyemets_lab.player
+12-23 10:18:27.178   629   629 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: io.github.andreyemets_lab.player
+12-23 10:18:27.178   629   629 D AvrcpMediaPlayerList: Already have a controller for the player: io.github.andreyemets_lab.player, updating instead
+12-23 10:18:27.188   492   544 I MediaFocusControl: requestAudioFocus() from uid/pid 10076/2911 clientId=android.media.AudioManager@19f423eorg.videolan.vlc.util.VLCAudioFocusHelper$createOnAudioFocusChangeListener$1@f2489f callingPack=io.github.andreyemets_lab.player req=1 flags=0x0 sdk=36
+12-23 10:18:27.189  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:27.191   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=138659, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:27.194  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:27.195  2911  4125 D HostConnection: HostConnection::get() New Host Connection established 0x6789e000, tid 4125
+12-23 10:18:27.196   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:27.199  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.199  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.200   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=138665, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:27.202  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.203  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.210   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:27.211   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:27.213   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:27.213  2911  4125 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-23 10:18:27.223  2911  4125 D EGL_emulation: eglCreateContext: 0x678aae10: maj 3 min 0 rcv 3
+12-23 10:18:27.223  2911  4125 D EGL_emulation: eglMakeCurrent: 0x678aae10: ver 3 0 (tinfo 0x756ab510) (first time)
+12-23 10:18:27.226  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:27.236  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:27.255  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:27.282  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:27.282  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:27.291  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:27.291  2911  4116 W VLC     : [ebac4370/1014] libvlc audio output: playback way too early (-686490): playing silence
+12-23 10:18:27.293  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:27.383  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:27.383  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:28.309  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 3 not implemented
+12-23 10:18:28.366  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 245 ms)
+12-23 10:18:28.367  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 206 ms)
+12-23 10:18:28.367  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 166 ms)
+12-23 10:18:28.367  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 126 ms)
+12-23 10:18:28.367  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 86 ms)
+12-23 10:18:28.367  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 46 ms)
+12-23 10:18:29.263  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:18:29.726  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:29.782  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:30.301  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:30.669  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:18:30.844  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 43 ms)
+12-23 10:18:31.106  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:18:31.465  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:31.992  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 31 ms)
+12-23 10:18:32.143  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:18:32.437  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:32.437  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:32.584  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:18:33.007  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 86 ms)
+12-23 10:18:33.007  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 46 ms)
+12-23 10:18:33.199  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 79 ms)
+12-23 10:18:33.201  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 40 ms)
+12-23 10:18:33.314  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:18:33.456  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 55 ms)
+12-23 10:18:33.514  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:18:33.665  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:33.910  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:18:34.145  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:34.299  4153  4153 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:34.302  4153  4153 I AndroidRuntime: Using default boot image
+12-23 10:18:34.302  4153  4153 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:34.385  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:34.504  4153  4153 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:34.587  2911  2911 I TV/Journal: Channel 2 of 2: Другий канал HD
+12-23 10:18:34.590  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:18:34.608  4153  4153 D AndroidRuntime: Shutting down VM
+12-23 10:18:34.733  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 52 ms)
+12-23 10:18:34.915  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 154 ms)
+12-23 10:18:34.915  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 114 ms)
+12-23 10:18:34.915  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 74 ms)
+12-23 10:18:34.915  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 34 ms)
+12-23 10:18:34.990  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:34.990  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts
+12-23 10:18:34.991  2911  2998 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts to http://10.0.2.2:8000/two.ts
+12-23 10:18:34.994   492  2725 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:35.063  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:18:35.242  2911  4116 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 1 line
+12-23 10:18:35.252  2911  4108 D AudioTrack: stop(15): called with 0 frames delivered
+12-23 10:18:35.264  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:18:35.265  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:18:35.266  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:18:35.266  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:18:35.267  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:18:35.268  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:18:35.268  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:18:35.269  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:18:35.269  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:18:35.269  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:18:35.270  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:18:35.271  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:18:35.271  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:18:35.271  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:18:35.272  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:18:35.272  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:18:35.272  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:18:35.273  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:18:35.273  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:18:35.273  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:18:35.274  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:18:35.274  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:18:35.275  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:18:35.275  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:18:35.275  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:18:35.276  2911  4168 D VLC     : [f1c215c0/1048] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:18:35.277  2911  4168 D VLC     : [67886c50/1048] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:18:35.277  2911  4168 D VLC     : [67886c50/1048] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:18:35.277  2911  4168 D VLC     : [67886c50/1048] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:18:35.281  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:35.281  2911  2911 I TV/Journal: Playing after 0.6 s
+12-23 10:18:35.281  2911  4175 I VLC     : [f1c5f300/104f] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:18:35.282  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:35.286   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=146751, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:35.293  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts
+12-23 10:18:35.295   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:35.295  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:35.295  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts
+12-23 10:18:35.297  2911  4175 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:18:35.297  2911  4175 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:18:35.302   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:35.303  2911  3006 E VLC-std : [h264 @ 0xf1dd6ea0] 
+12-23 10:18:35.303  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:18:35.306  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:35.306  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:35.306   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:35.316  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:35.316  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:35.317  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:35.317   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=146786, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:35.319  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:35.319   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:35.320   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=146787, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:35.320   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:35.321   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:35.329   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:35.333  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:35.355  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:35.358  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:35.377  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:35.385  2911  4175 W VLC     : [ebac4370/104f] libvlc audio output: playback way too early (-652024): playing silence
+12-23 10:18:35.396  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:35.405  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:35.418  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:35.733  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:36.338  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:36.478  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 40 ms)
+12-23 10:18:36.584  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:18:36.835  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 37 ms)
+12-23 10:18:36.950  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:18:37.075  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 37 ms)
+12-23 10:18:37.236  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:18:37.343  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:18:37.501  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:37.501  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:37.578  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:37.898  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:38.218  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:38.506  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:18:38.623  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:18:38.743  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:18:39.529  2911  4125 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 1 line
+12-23 10:18:39.665  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:39.938  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:40.098  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:40.579  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:41.268  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 31 ms)
+12-23 10:18:41.739  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:42.215  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 57 ms)
+12-23 10:18:42.301  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:18:42.505  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:42.548  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:42.555  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:42.632  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 34 ms)
+12-23 10:18:42.750  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:18:42.839  4196  4196 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:42.851  4196  4196 I AndroidRuntime: Using default boot image
+12-23 10:18:42.851  4196  4196 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:42.872  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 34 ms)
+12-23 10:18:42.990  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:18:43.025  4196  4196 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:43.062  2911  2911 I TV/Journal: Channel 1 of 2: Перший канал
+12-23 10:18:43.091  4196  4196 D AndroidRuntime: Shutting down VM
+12-23 10:18:43.105  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:43.338  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:43.463  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.463  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.465  2911  4117 I FileUtils: Expanding uri: http://10.0.2.2:8000/one.ts to http://10.0.2.2:8000/one.ts
+12-23 10:18:43.469   492  1266 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:43.661  2911  4175 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 1 line
+12-23 10:18:43.671  2911  4168 D AudioTrack: stop(16): called with 0 frames delivered
+12-23 10:18:43.699  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:18:43.699  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:18:43.700  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:18:43.700  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:18:43.700  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:18:43.701  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:18:43.701  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:18:43.703  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:18:43.703  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:18:43.704  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:18:43.705  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:18:43.708  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:18:43.709  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:18:43.709  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:18:43.709  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:18:43.709  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:18:43.710  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:18:43.710  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:18:43.710  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:18:43.710  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:18:43.710  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:18:43.711  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:18:43.711  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:18:43.712  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:18:43.712  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:18:43.712  2911  4210 D VLC     : [f1c2d010/1072] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:18:43.715  2911  4210 D VLC     : [f1cba180/1072] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:18:43.715  2911  4210 D VLC     : [f1cba180/1072] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:18:43.715  2911  4210 D VLC     : [f1cba180/1072] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:18:43.724  2911  4217 I VLC     : [f1c61a60/1079] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:18:43.752  2911  4217 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:18:43.752  2911  4217 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:18:43.770  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:43.771  2911  2911 I TV/Journal: Playing after 0.7 s
+12-23 10:18:43.771  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.771  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.774  2911  3006 E VLC-std : [h264 @ 0xf1dd3210] 
+12-23 10:18:43.774  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:18:43.780  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:43.780  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:43.785   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=155191, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:43.801   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:43.808   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:43.812   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:43.827   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=155290, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:43.827   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:43.837   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=155296, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:43.837   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:43.838  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.838  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.840  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:43.848  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.848  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:43.849  2911  4217 W VLC     : [ebac4370/1079] libvlc audio output: playback way too early (-670945): playing silence
+12-23 10:18:43.854   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:43.856   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:43.861  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:43.873  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:43.883  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:43.895  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:43.904  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:43.912  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:44.644  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:44.870  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:45.186  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:45.318  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:18:45.479  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:18:45.669  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:18:45.733  4231  4231 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:45.736  4231  4231 I AndroidRuntime: Using default boot image
+12-23 10:18:45.736  4231  4231 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:45.808  4231  4231 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:45.813  2911  2911 I TV/Journal: Channel 2 of 2: Другий канал HD
+12-23 10:18:45.823  4231  4231 D AndroidRuntime: Shutting down VM
+12-23 10:18:45.879  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:18:46.030  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:46.214  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.215  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.216  2911  4127 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts to http://10.0.2.2:8000/two.ts
+12-23 10:18:46.219   492   923 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:46.328  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 43 ms)
+12-23 10:18:46.389  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:46.437  2911  4210 D AudioTrack: stop(17): called with 0 frames delivered
+12-23 10:18:46.458  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:18:46.458  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:18:46.458  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:18:46.459  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:18:46.459  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:18:46.460  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:18:46.460  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:18:46.461  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:18:46.461  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:18:46.462  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:18:46.462  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:18:46.463  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:18:46.463  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:18:46.463  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:18:46.463  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:18:46.464  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:18:46.464  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:18:46.464  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:18:46.465  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:18:46.465  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:18:46.465  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:18:46.466  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:18:46.466  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:18:46.467  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:18:46.467  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:18:46.467  2911  4245 D VLC     : [f1c3ed60/1095] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:18:46.468  2911  4245 D VLC     : [67886ef0/1095] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:18:46.468  2911  4245 D VLC     : [67886ef0/1095] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:18:46.468  2911  4245 D VLC     : [67886ef0/1095] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:18:46.471   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=157942, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:46.471  2911  2911 I TV/Journal: Playing after 0.6 s
+12-23 10:18:46.472  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.472  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.473  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:46.473   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:46.474   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:46.477  2911  4252 I VLC     : [f1c5d620/109c] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:18:46.484  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.484  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.484  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.485  2911  3006 E VLC-std : [h264 @ 0xf1dd1ef0] Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:18:46.485  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:46.486  2911  4252 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:18:46.486  2911  4252 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:18:46.487  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:46.487  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:46.490   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:46.490   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=157950, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:46.490   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:46.491   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=157951, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:46.491   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:46.491   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:46.492   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:46.509  2911  4252 W VLC     : [ebac4370/109c] libvlc audio output: playback way too early (-675400): playing silence
+12-23 10:18:46.510  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:46.544  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:46.557  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:46.560  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:46.572  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:46.581  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:46.588  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:47.515  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:47.710  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:47.710  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:47.739  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:47.795  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:48.008  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 40 ms)
+12-23 10:18:48.236  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:18:48.474  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:18:48.490  4266  4266 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:48.492  4266  4266 I AndroidRuntime: Using default boot image
+12-23 10:18:48.492  4266  4266 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:48.564  4266  4266 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:48.573  2911  2911 I TV/Journal: Channel 1 of 2: Перший канал
+12-23 10:18:48.584  4266  4266 D AndroidRuntime: Shutting down VM
+12-23 10:18:48.588  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:48.721  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 33 ms)
+12-23 10:18:48.974  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:48.974  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:48.975  2911  2991 I FileUtils: Expanding uri: http://10.0.2.2:8000/one.ts to http://10.0.2.2:8000/one.ts
+12-23 10:18:48.976   492   544 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:48.989  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:49.155  2911  4245 D AudioTrack: stop(18): called with 0 frames delivered
+12-23 10:18:49.174  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:18:49.174  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:18:49.175  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:18:49.175  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:18:49.175  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:18:49.176  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:18:49.176  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:18:49.176  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:18:49.177  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:18:49.177  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:18:49.177  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:18:49.178  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:18:49.178  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:18:49.179  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:18:49.179  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:18:49.179  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:18:49.180  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:18:49.180  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:18:49.180  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:18:49.180  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:18:49.181  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:18:49.181  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:18:49.181  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:18:49.181  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:18:49.182  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:18:49.182  2911  4282 D VLC     : [f1c2cd50/10ba] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:18:49.182  2911  4282 D VLC     : [67889420/10ba] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:18:49.182  2911  4282 D VLC     : [67889420/10ba] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:18:49.183  2911  4282 D VLC     : [67889420/10ba] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:18:49.186  2911  4289 I VLC     : [f1c634a0/10c1] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:18:49.195  2911  2911 I TV/Journal: Playing after 0.6 s
+12-23 10:18:49.196  2911  2992 D VLC/medialibrary: [T#1982067168] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:49.196  2911  3006 E VLC-std : [h264 @ 0xf1dd6ea0] 
+12-23 10:18:49.196  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:18:49.201   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=160665, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:49.201   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:49.202  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:49.207  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:49.207  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:49.208  2911  2992 D VLC/medialibrary: [T#1982067168] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:49.215  2911  4289 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:18:49.215  2911  4289 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:18:49.244   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:49.281  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:49.286  2911  4289 W VLC     : [ebac4370/10c1] libvlc audio output: playback way too early (-652020): playing silence
+12-23 10:18:49.286  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:49.287   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:49.291   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=160749, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:49.294  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:49.297   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:49.298   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=160751, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:18:49.298  2911  2992 D VLC/medialibrary: [T#1982067168] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:49.298  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:49.298  2911  2992 D VLC/medialibrary: [T#1982067168] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:49.298   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:49.299  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:49.299   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:49.305   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:49.328  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:49.340  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:49.351  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:49.363  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:49.375  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:50.062  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:50.409  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:18:50.571  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 32 ms)
+12-23 10:18:50.695  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 36 ms)
+12-23 10:18:51.017  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 38 ms)
+12-23 10:18:51.203  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:18:51.527  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:18:51.800  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:51.970  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 31 ms)
+12-23 10:18:52.085  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:18:52.360  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:52.646  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:52.925  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:52.926  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:53.258  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 39 ms)
+12-23 10:18:53.479  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:18:53.746  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:54.195  4303  4303 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:54.197  4303  4303 I AndroidRuntime: Using default boot image
+12-23 10:18:54.197  4303  4303 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:54.254  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 35 ms)
+12-23 10:18:54.280  4303  4303 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:54.297   492   544 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PREVIOUS, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=165754, downTime=165754, deviceId=-1, source=0x0, displayId=-1 } to io.github.andreyemets_lab.player/VLC (userId=0)
+12-23 10:18:54.298  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.299  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.303   492  2725 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PREVIOUS, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=165754, downTime=165754, deviceId=-1, source=0x0, displayId=-1 } to io.github.andreyemets_lab.player/VLC (userId=0)
+12-23 10:18:54.303  4303  4303 D AndroidRuntime: Shutting down VM
+12-23 10:18:54.303  2911  4127 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts to http://10.0.2.2:8000/two.ts
+12-23 10:18:54.304  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:54.304  2911  4118 D VLC/medialibrary: [T#1746076128] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:54.304   492   544 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:54.305  2911  2911 I TV/Journal: Channel 2 of 2: Другий канал HD
+12-23 10:18:54.442  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:18:54.446  2911  4282 D AudioTrack: stop(19): called with 0 frames delivered
+12-23 10:18:54.482  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:18:54.482  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:18:54.483  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:18:54.483  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:18:54.483  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:18:54.484  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:18:54.484  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:18:54.484  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:18:54.484  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:18:54.485  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:18:54.485  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:18:54.486  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:18:54.486  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:18:54.487  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:18:54.487  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:18:54.488  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:18:54.491  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:18:54.494  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:18:54.494  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:18:54.495  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:18:54.495  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:18:54.495  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:18:54.495  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:18:54.496  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:18:54.496  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:18:54.497  2911  4318 D VLC     : [f1c215c0/10de] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:18:54.499  2911  4318 D VLC     : [678ae720/10de] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:18:54.501  2911  4318 D VLC     : [678ae720/10de] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:18:54.502  2911  4318 D VLC     : [678ae720/10de] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:18:54.504  2911  4325 I VLC     : [f1c64c40/10e5] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:18:54.504  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:18:54.504  2911  2911 I TV/Journal: Playing after 0.1 s
+12-23 10:18:54.520  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.520  2911  2998 D VLC/medialibrary: [T#1977074144] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.526  2911  3006 E VLC-std : [h264 @ 0xf1dd2550] 
+12-23 10:18:54.526  2911  3006 E VLC-std : Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:18:54.527   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=165972, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:54.539  2911  4325 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:18:54.539  2911  4325 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:18:54.540  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:54.540  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:18:54.542   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:54.544  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.544  2911  4127 D VLC/medialibrary: [T#1686516192] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.544  2911  2999 D VLC/medialibrary: [T#1975988704] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.544  2911  2999 D VLC/medialibrary: [T#1975988704] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:54.545  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:54.547   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:54.548   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=166012, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:54.548   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:54.549   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=166013, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=1, error=null}
+12-23 10:18:54.549   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:18:54.549   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:54.549   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:54.562   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:18:54.565  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:54.578  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:54.593  2911  4325 W VLC     : [ebac4370/10e5] libvlc audio output: playback way too early (-682712): playing silence
+12-23 10:18:54.596  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:18:54.596  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:54.613  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:54.625  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:54.634  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:18:55.688  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:18:55.926  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 27 ms)
+12-23 10:18:56.255  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 36 ms)
+12-23 10:18:57.121  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:18:57.284  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 25 ms)
+12-23 10:18:57.863  2911  4125 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 1 line
+12-23 10:18:58.200  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:58.200  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:58.369  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:18:58.566  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:18:59.725  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:18:59.754  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:18:59.905  4338  4338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:18:59.906  4338  4338 I AndroidRuntime: Using default boot image
+12-23 10:18:59.906  4338  4338 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:18:59.929  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:18:59.984  4338  4338 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:18:59.987   492  2725 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=171459, downTime=171459, deviceId=-1, source=0x0, displayId=-1 } to io.github.andreyemets_lab.player/VLC (userId=0)
+12-23 10:18:59.990  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:18:59.990  2911  2911 D VLC/medialibrary: [T#-229878664] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:18:59.991  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts
+12-23 10:18:59.991  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts
+12-23 10:18:59.991  2911  2992 I FileUtils: Expanding uri: http://10.0.2.2:8000/one.ts to http://10.0.2.2:8000/one.ts
+12-23 10:18:59.992   492  4224 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} from uid 10076
+12-23 10:18:59.993  2911  2911 I TV/Journal: Channel 1 of 2: Перший канал
+12-23 10:18:59.999   492  4224 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_NEXT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=171459, downTime=171459, deviceId=-1, source=0x0, displayId=-1 } to io.github.andreyemets_lab.player/VLC (userId=0)
+12-23 10:19:00.001  4338  4338 D AndroidRuntime: Shutting down VM
+12-23 10:19:00.035  2911  3006 E VLC-std : [h264 @ 0xf1dd1ef0] get_buffer() failed
+12-23 10:19:00.035  2911  3006 E VLC-std : [h264 @ 0xf1dd1ef0] thread_get_buffer() failed
+12-23 10:19:00.035  2911  3006 E VLC-std : [h264 @ 0xf1dd1ef0] no frame!
+12-23 10:19:00.067  2911  3006 E VLC-std : [h264 @ 0xf1dd2550] get_buffer() failed
+12-23 10:19:00.067  2911  3006 E VLC-std : [h264 @ 0xf1dd2550] thread_get_buffer() failed
+12-23 10:19:00.067  2911  3006 E VLC-std : [h264 @ 0xf1dd2550] no frame!
+12-23 10:19:00.155  2911  4318 D AudioTrack: stop(20): called with 0 frames delivered
+12-23 10:19:00.178  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-23 10:19:00.179  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-23 10:19:00.179  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-23 10:19:00.180  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-23 10:19:00.180  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-23 10:19:00.181  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-23 10:19:00.181  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-23 10:19:00.181  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-23 10:19:00.182  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-23 10:19:00.182  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-23 10:19:00.183  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-23 10:19:00.183  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-23 10:19:00.183  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-23 10:19:00.184  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-23 10:19:00.184  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-23 10:19:00.184  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-23 10:19:00.185  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-23 10:19:00.195  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-23 10:19:00.195  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-23 10:19:00.195  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-23 10:19:00.195  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-23 10:19:00.196  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-23 10:19:00.196  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-23 10:19:00.196  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-23 10:19:00.197  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-23 10:19:00.197  2911  4352 D VLC     : [f1c39770/1100] libvlc stream: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/playlist
+12-23 10:19:00.197  2911  4352 D VLC     : [678ad5a0/1100] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-23 10:19:00.197  2911  4352 D VLC     : [678ad5a0/1100] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-23 10:19:00.197  2911  4352 D VLC     : [678ad5a0/1100] libvlc demux meta: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/reader
+12-23 10:19:00.199  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Другий канал HD, null, null}
+12-23 10:19:00.199   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=171672, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:19:00.200  2911  2911 I TV/Journal: Playing after 0.2 s
+12-23 10:19:00.200  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:19:00.200  2911  2991 D VLC/medialibrary: [T#1983152608] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:19:00.201   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:19:00.203   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:19:00.208   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:19:00.208   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=171681, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:19:00.208   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:19:00.208   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:19:00.209  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:19:00.215  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:19:00.215  2911  2992 D VLC/medialibrary: [T#1982067168] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:19:00.215  2911  2992 D VLC/medialibrary: [T#1982067168] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:19:00.215  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:19:00.220  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:19:00.230   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=171698, actions=4472699, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=0, error=null}
+12-23 10:19:00.231  2911  4359 I VLC     : [f1c64700/1107] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-23 10:19:00.231   629   629 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-23 10:19:00.234   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:19:00.243  2911  4359 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-23 10:19:00.243  2911  4359 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-23 10:19:00.246  2911  3006 E VLC-std : [h264 @ 0xf1dd71d0] Reinit context to 640x368, pix_fmt: yuv420p
+12-23 10:19:00.248  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:19:00.248  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 0 not implemented
+12-23 10:19:00.251  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:19:00.252  2911  4359 W VLC     : [ebac4370/1107] libvlc audio output: playback way too early (-686554): playing silence
+12-23 10:19:00.283  2911  4125 E VLC     : [f1ef07f0/101d] libvlc window: request 1 not implemented
+12-23 10:19:00.288  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:19:00.316  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:19:00.341  1171  1171 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}
+12-23 10:19:01.183  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:19:02.186  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:19:02.383  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 20 ms)
+12-23 10:19:02.617  4372  4372 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:19:02.621  4372  4372 I AndroidRuntime: Using default boot image
+12-23 10:19:02.621  4372  4372 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:19:02.669  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 26 ms)
+12-23 10:19:02.752  4372  4372 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:19:02.783  4372  4372 D AndroidRuntime: Shutting down VM
+12-23 10:19:02.794  2911  2911 I TV/Journal: Player closed
+12-23 10:19:02.796  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:19:02.797  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:19:02.812  1171  1171 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Перший канал, null, null}, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-23 10:19:02.816   629   629 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=174284, actions=4210556, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=-1, error=null}
+12-23 10:19:02.821   629   629 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:19:02.833  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 30 ms)
+12-23 10:19:02.893  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/one.ts
+12-23 10:19:02.893  2911  4117 D VLC/medialibrary: [T#1747161568] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/one.ts
+12-23 10:19:02.896  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:19:02.905  2911  4125 W VLC     : [f1dde7f0/101d] libvlc video output: picture is too late to be displayed (missing 23 ms)
+12-23 10:19:03.079  2911  2911 I TV/Journal: Hidden: VideoPlayerActivity
+12-23 10:19:03.085  2911  4352 D AudioTrack: stop(21): called with 0 frames delivered
+12-23 10:19:05.759  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:19:06.177  4398  4398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:19:06.179  4398  4398 I AndroidRuntime: Using default boot image
+12-23 10:19:06.179  4398  4398 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:19:06.278  4398  4398 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:19:07.325  4398  4398 D AndroidRuntime: Shutting down VM

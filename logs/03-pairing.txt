@@ -1,0 +1,128 @@
+12-23 10:17:14.421  3166  3166 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:14.423  3166  3166 I AndroidRuntime: Using default boot image
+12-23 10:17:14.424  3166  3166 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:14.431  2911  2999 I VLC/FontCache: Font cache built in 9899ms, valid on disk: true
+12-23 10:17:14.424  2911  2911 W DefaultDispatch: type=1400 audit(0.0:34): avc: denied { link } for name="CACHEDIR.TAG.TMP-4IBv6a" dev="vdc" ino=131355 scontext=u:r:untrusted_app:s0:c76,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c76,c256,c512,c768 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-23 10:17:14.424  2911  2911 W DefaultDispatch: type=1400 audit(0.0:35): avc: denied { link } for name="3336a65c52528c9c368e942d3dd307f8-i386.cache-7.TMP-4GzHJY" dev="vdc" ino=131356 scontext=u:r:untrusted_app:s0:c76,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c76,c256,c512,c768 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-23 10:17:14.567  3166  3166 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:15.683  3166  3166 D AndroidRuntime: Shutting down VM
+12-23 10:17:16.269  3223  3223 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:16.270  3223  3223 I AndroidRuntime: Using default boot image
+12-23 10:17:16.270  3223  3223 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:16.316  3223  3223 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:17:16.334  3223  3223 D AndroidRuntime: Shutting down VM
+12-23 10:17:17.662  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:18.330  3239  3239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:18.332  3239  3239 I AndroidRuntime: Using default boot image
+12-23 10:17:18.332  3239  3239 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:18.378  3239  3239 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:19.404  3239  3239 D AndroidRuntime: Shutting down VM
+12-23 10:17:20.169  3265  3265 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:20.171  3265  3265 I AndroidRuntime: Using default boot image
+12-23 10:17:20.171  3265  3265 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:20.264  3265  3265 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:17:20.301   492  2724 I ActivityTaskManager: START u0 {cmp=io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity} from uid 10076
+12-23 10:17:20.314  3265  3265 D AndroidRuntime: Shutting down VM
+12-23 10:17:20.641  2911  2911 I TV/Journal: Shown: PhonePairActivity
+12-23 10:17:20.816   492   516 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity: +512ms
+12-23 10:17:20.832  2911  2999 I VLC/HttpSharingServer: Server stopped
+12-23 10:17:20.857   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|44|null|10076: granting content://settings/system/notification_sound
+12-23 10:17:20.857   492   492 D NotificationService: 0|io.github.andreyemets_lab.player|44|null|10076: granting content://settings/system/notification_sound
+12-23 10:17:20.872  2911  2999 I VLC/HttpSharingServer: Server connecting
+12-23 10:17:21.308  2911  2911 I TV/Journal: Hidden: MainActivity
+12-23 10:17:22.187  2911  2998 W System.err: SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+12-23 10:17:22.187  2911  2998 W System.err: SLF4J: Defaulting to no-operation (NOP) logger implementation
+12-23 10:17:22.187  2911  2998 W System.err: SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+12-23 10:17:22.189  2911  2998 I TV/Journal: The phone is expected on the port 8877
+12-23 10:17:22.314  2911  2998 I VLC/HttpSharingServer: Server started
+12-23 10:17:22.327  2911  2998 I PlatformDependent: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system instability.
+12-23 10:17:22.329  2911  2998 E mets_lab.playe: No implementation found for int io.netty.channel.kqueue.Native.sizeofKEvent() (tried Java_io_netty_channel_kqueue_Native_sizeofKEvent and Java_io_netty_channel_kqueue_Native_sizeofKEvent__)
+12-23 10:17:22.331  2911  2998 E mets_lab.playe: No implementation found for int io.netty.channel.epoll.Native.offsetofEpollData() (tried Java_io_netty_channel_epoll_Native_offsetofEpollData and Java_io_netty_channel_epoll_Native_offsetofEpollData__)
+12-23 10:17:22.363  2911  2998 W MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: 1a:2e:4c:b9:a4:e6:75:ac
+12-23 10:17:22.360  2911  2911 W DefaultDispatch: type=1400 audit(0.0:48): avc: denied { read } for name="somaxconn" dev="proc" ino=26930 scontext=u:r:untrusted_app:s0:c76,c256,c512,c768 tcontext=u:object_r:proc_net:s0 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-23 10:17:23.668  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:24.894  3298  3298 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:17:24.896  3298  3298 I AndroidRuntime: Using default boot image
+12-23 10:17:24.896  3298  3298 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:17:24.998   492  3300 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk pkg=io.github.andreyemets_lab.player isa=x86 dexoptFlags=boot_complete,public,enable_hidden_api_checks targetFilter=verify oatDir=null classLoaderContext=PCL[]{PCL[/vendor/framework/androidx.window.sidecar.jar]}
+12-23 10:17:25.000   396  1069 V installd: DexInv: --- BEGIN '/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk' ---
+12-23 10:17:25.010  3298  3298 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:17:25.013  3311  3311 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/dalvik-cache/x86/data@app@~~yTY2WJFQFAuUkqPyt61QgQ==@io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==@base.apk@classes.dex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --swap-fd=10 --classpath-dir=/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA== --class-loader-context=PCL[]{PCL[/vendor/framework/androidx.window.sidecar.jar]} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=boot
+12-23 10:17:25.013  3311  3311 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA== --class-loader-context=PCL[]{PCL[/vendor/framework/androidx.window.sidecar.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-23 10:17:26.042  3298  3298 D AndroidRuntime: Shutting down VM
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: [id: 0x56905a52, L:::/:::8877 ! R:/127.0.0.1:39619] Failed to select the application-level protocol:
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: io.netty.handler.codec.DecoderException: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:500)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1407)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.JdkAlpnSslEngine$AlpnSelector.checkUnsupported(JdkAlpnSslEngine.java:76)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.JdkAlpnSslEngine.verifyProtocolSelection(JdkAlpnSslEngine.java:140)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.JdkAlpnSslEngine.wrap(JdkAlpnSslEngine.java:153)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.wrap(SslHandler.java:1129)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.wrapNonAppData(SslHandler.java:973)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1509)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1336)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1385)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:530)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:469)
+12-23 10:17:26.757  2911  3325 W tocolNegotiationHandler: 	... 19 more
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: An exceptionCaught() event was fired, and it reached at the tail of the pipeline. It usually means the last handler in the pipeline did not handle the exception.
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: io.netty.handler.codec.DecoderException: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:500)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1407)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at java.lang.Thread.run(Thread.java:923)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.JdkAlpnSslEngine$AlpnSelector.checkUnsupported(JdkAlpnSslEngine.java:76)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.JdkAlpnSslEngine.verifyProtocolSelection(JdkAlpnSslEngine.java:140)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.JdkAlpnSslEngine.wrap(JdkAlpnSslEngine.java:153)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.wrap(SslHandler.java:1129)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.wrapNonAppData(SslHandler.java:973)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1509)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1336)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1385)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:530)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:469)
+12-23 10:17:26.757  2911  3325 W DefaultChannelPipeline: 	... 19 more
+12-23 10:17:27.464  2911  3334 I TV/Journal: A phone has been connected
+12-23 10:17:27.919   396  1069 V installd: DexInv: --- END '/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk' (success) ---
+12-23 10:17:27.957   492  3300 I BackgroundDexOptService: Pinning optimized code {io.github.andreyemets_lab.player}
+12-23 10:17:29.675  2911  3017 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:17:30.034  2911  2911 I TV/Journal: Shown: MainActivity
+12-23 10:17:30.597  2911  2911 I TV/Journal: Hidden: PhonePairActivity
+12-23 10:17:33.236  2911  2992 I TV/Journal: 43 channels in 1 lists, not read: 0
+12-23 10:17:33.253  2911  2992 I TV/Journal: The guide has the programmes of 2 channels

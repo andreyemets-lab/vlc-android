@@ -1,0 +1,826 @@
+12-23 10:34:09.760  1248  1258 I mets_lab.playe: NativeAlloc concurrent copying GC freed 27683(763KB) AllocSpace objects, 14(528KB) LOS objects, 49% free, 9602KB/18MB, paused 1.022ms total 186.531ms
+12-23 10:34:09.768  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 24 ms)
+12-23 10:34:09.953  1248  1627 I TV/Journal: 43 channels in 1 lists, not read: 0
+12-23 10:34:10.005  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 21 ms)
+12-23 10:34:10.020  1248  1627 I TV/Journal: The guide has the programmes of 2 channels
+12-23 10:34:10.219  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 35 ms)
+12-23 10:34:10.300  2932  2932 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:10.320  2932  2932 I AndroidRuntime: Using default boot image
+12-23 10:34:10.321  2932  2932 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:10.326  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:34:10.493  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 29 ms)
+12-23 10:34:10.631   483  2934 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk pkg=io.github.andreyemets_lab.player isa=x86 dexoptFlags=boot_complete,public,enable_hidden_api_checks targetFilter=verify oatDir=null classLoaderContext=PCL[]{PCL[/vendor/framework/androidx.window.sidecar.jar]}
+12-23 10:34:10.638   389   389 V installd: DexInv: --- BEGIN '/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk' ---
+12-23 10:34:10.644  2932  2932 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:34:10.677  2945  2945 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/dalvik-cache/x86/data@app@~~yTY2WJFQFAuUkqPyt61QgQ==@io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==@base.apk@classes.dex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --swap-fd=10 --classpath-dir=/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA== --class-loader-context=PCL[]{PCL[/vendor/framework/androidx.window.sidecar.jar]} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=boot
+12-23 10:34:10.677  2945  2945 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA== --class-loader-context=PCL[]{PCL[/vendor/framework/androidx.window.sidecar.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-23 10:34:10.686  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 22 ms)
+12-23 10:34:10.676  2945  2945 W dex2oat32: type=1400 audit(0.0:21): avc: denied { use } for path="/data/incremental/MT_data_app_vmdl244/backing_store/st_2_1/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk" dev="vdc" ino=155657 scontext=u:r:dex2oat:s0 tcontext=u:r:system_server:s0 tclass=fd permissive=0
+12-23 10:34:10.700  2945  2945 E dex2oat32: Failed to extract dex file from ZIP entry: I/O error File: base.apk Output: /data/dalvik-cache/x86/data@app@~~yTY2WJFQFAuUkqPyt61QgQ==@io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==@base.apk@classes.vdex
+12-23 10:34:10.785   389   389 V installd: DexInv: --- END '/data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk' --- status=0x 100, process failed
+12-23 10:34:10.785   389   389 E installd: Dex2oat invocation for /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk failed: unspecified dex2oat error (256)
+12-23 10:34:10.803   483  2934 W PackageDexOptimizer: com.android.server.pm.Installer$InstallerException: android.os.ServiceSpecificException: Dex2oat invocation for /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/base.apk failed: unspecified dex2oat error (code 256)
+12-23 10:34:10.813  1248  1486 D VLC/medialibrary: [T#-1240518176] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-23 10:34:10.813  1248  1486 D VLC/medialibrary: [T#-1240518176] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-23 10:34:10.816  2932  2932 D AndroidRuntime: Shutting down VM
+12-23 10:34:10.818  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 74 ms)
+12-23 10:34:10.818  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 34 ms)
+12-23 10:34:10.821  1248  1248 I TV/Journal: Player closed
+12-23 10:34:10.822  1248  1627 D VLC/medialibrary: [T#-1308388896] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-23 10:34:10.833  1163  1163 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-23 10:34:10.834   619   619 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=1, position=0, buffered position=0, speed=1.0, updated=82346, actions=4210556, custom actions=[Action:mName='Режим перемішування, mIcon=2131231007, mExtras=null, Action:mName='Режим повторювання, mIcon=2131231001, mExtras=null], active item id=-1, error=null}
+12-23 10:34:10.835   619   619 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-23 10:34:10.863  1248  1627 D VLC/medialibrary: [T#-1308388896] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-23 10:34:10.876  1248  1559 E VLC-std : [h264 @ 0xe9d8d270] get_buffer() failed
+12-23 10:34:10.878  1248  1559 E VLC-std : [h264 @ 0xe9d8d270] thread_get_buffer() failed
+12-23 10:34:10.879  1248  1559 E VLC-std : [h264 @ 0xe9d8d270] no frame!
+12-23 10:34:10.898  1248  1627 D VLC/medialibrary: [T#-1308388896] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-23 10:34:10.898  1248  1627 D VLC/medialibrary: [T#-1308388896] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-23 10:34:10.932  1248  2777 W VLC     : [e9d88c80/ad9] libvlc video output: picture is too late to be displayed (missing 28 ms)
+12-23 10:34:11.070  1248  2895 D AudioTrack: stop(16): called with 0 frames delivered
+12-23 10:34:11.126  1248  2777 E Surface : getSlotFromBufferLocked: unknown buffer: 0x0
+12-23 10:34:11.129   330   344 E BufferQueueProducer: [SurfaceView - io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity#0](id:14a00000008,api:0,p:-1,c:330) disconnect: not connected (req=1)
+12-23 10:34:11.129  1248  2777 W libEGL  : EGLNativeWindowType 0xe45864d8 disconnect failed
+12-23 10:34:11.294  1248  1248 I TV/Journal: Hidden: VideoPlayerActivity
+12-23 10:34:12.020  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:14.982  3004  3004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:14.991  3004  3004 I AndroidRuntime: Using default boot image
+12-23 10:34:14.991  3004  3004 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:15.131  3004  3004 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-23 10:34:15.132  3004  3004 W Monkey  : args: [-p, io.github.andreyemets_lab.player, -c, android.intent.category.LEANBACK_LAUNCHER, 1]
+12-23 10:34:15.132  3004  3004 W Monkey  :  arg: "io.github.andreyemets_lab.player"
+12-23 10:34:15.132  3004  3004 W Monkey  : data="io.github.andreyemets_lab.player"
+12-23 10:34:15.194   483  2155 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} from uid 2000
+12-23 10:34:15.239  3004  3004 I AndroidRuntime: VM exiting with result code 0.
+12-23 10:34:15.293   483   753 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW cmp=io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity (has extras)} from uid 10076
+12-23 10:34:15.413  1248  1248 I TV/Journal: Shown: MainActivity
+12-23 10:34:15.486  1248  1248 W mets_lab.playe: Accessing hidden method Landroid/view/ScrollCaptureTarget;-><init>(Landroid/view/View;Landroid/graphics/Rect;Landroid/graphics/Point;Landroid/view/ScrollCaptureCallback;)V (blacklist, linking, denied)
+12-23 10:34:15.487  1248  1248 W mets_lab.playe: Accessing hidden method Landroid/view/ScrollCaptureSession;->getSurface()Landroid/view/Surface; (blacklist, linking, denied)
+12-23 10:34:15.487  1248  1248 W mets_lab.playe: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/Rect;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-23 10:34:15.487  1248  1248 W mets_lab.playe: Accessing hidden method Landroid/graphics/Canvas;->drawPatch(Landroid/graphics/NinePatch;Landroid/graphics/RectF;Landroid/graphics/Paint;)V (greylist-max-o, linking, denied)
+12-23 10:34:15.487  1248  1248 W mets_lab.playe: Accessing hidden method Landroid/view/ScrollCaptureTarget;->setScrollBounds(Landroid/graphics/Rect;)V (blacklist, linking, denied)
+12-23 10:34:15.651   483   507 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.andreyemets_lab.player/13800070/org.videolan.television.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-23 10:34:15.652   483   507 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity: +456ms
+12-23 10:34:18.022  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:21.319  3025  3025 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:21.320  3025  3025 I AndroidRuntime: Using default boot image
+12-23 10:34:21.320  3025  3025 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:21.381  3025  3025 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:22.481  3025  3025 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@193da; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(560, 1052 - 632, 1092); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:34:22.481  3025  3025 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19475; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(808, 1048 - 929, 1096); packageName: io.github.andreyemets_lab.player; className: android.widget.TextView; text: Канал 7; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]
+12-23 10:34:22.494  3025  3025 D AndroidRuntime: Shutting down VM
+12-23 10:34:22.958  3044  3044 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:22.959  3044  3044 I AndroidRuntime: Using default boot image
+12-23 10:34:22.959  3044  3044 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:23.002  3044  3044 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:34:23.122  3044  3044 D AndroidRuntime: Shutting down VM
+12-23 10:34:24.025  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:24.530  3060  3060 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:24.531  3060  3060 I AndroidRuntime: Using default boot image
+12-23 10:34:24.531  3060  3060 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:24.573  3060  3060 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:25.607  3060  3060 D AndroidRuntime: Shutting down VM
+12-23 10:34:26.085  3079  3079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:26.086  3079  3079 I AndroidRuntime: Using default boot image
+12-23 10:34:26.086  3079  3079 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:26.129  3079  3079 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:34:26.136  3079  3079 D AndroidRuntime: Shutting down VM
+12-23 10:34:28.312  3095  3095 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:28.313  3095  3095 I AndroidRuntime: Using default boot image
+12-23 10:34:28.313  3095  3095 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:28.359  3095  3095 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:29.384  3095  3095 D AndroidRuntime: Shutting down VM
+12-23 10:34:29.847  3114  3114 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:29.848  3114  3114 I AndroidRuntime: Using default boot image
+12-23 10:34:29.848  3114  3114 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:29.892  3114  3114 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:34:29.898  3114  3114 D AndroidRuntime: Shutting down VM
+12-23 10:34:30.031  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:31.862  3130  3130 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:31.863  3130  3130 I AndroidRuntime: Using default boot image
+12-23 10:34:31.863  3130  3130 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:31.907  3130  3130 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:32.930  3130  3130 D AndroidRuntime: Shutting down VM
+12-23 10:34:33.784  3156  3156 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:33.786  3156  3156 I AndroidRuntime: Using default boot image
+12-23 10:34:33.786  3156  3156 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:33.881  3156  3156 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:34.927  3156  3156 D AndroidRuntime: Shutting down VM
+12-23 10:34:35.394  3175  3175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:35.395  3175  3175 I AndroidRuntime: Using default boot image
+12-23 10:34:35.395  3175  3175 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:35.448  3175  3175 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:34:35.470  3175  3175 D AndroidRuntime: Shutting down VM
+12-23 10:34:36.043  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:40.146  3195  3195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:40.148  3195  3195 I AndroidRuntime: Using default boot image
+12-23 10:34:40.148  3195  3195 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:40.238  3195  3195 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:41.261  3195  3195 D AndroidRuntime: Shutting down VM
+12-23 10:34:41.736  3216  3216 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:41.737  3216  3216 I AndroidRuntime: Using default boot image
+12-23 10:34:41.737  3216  3216 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:41.784  3216  3216 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:42.050  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:42.800  3216  3216 D AndroidRuntime: Shutting down VM
+12-23 10:34:43.685  3258  3258 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:43.687  3258  3258 I AndroidRuntime: Using default boot image
+12-23 10:34:43.687  3258  3258 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:43.787  3258  3258 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-23 10:34:43.802  2098  2098 V GrantPermissionsActivity: Logged buttons presented and clicked permissionGroupName=android.permission-group.STORAGE uid=10076 package=io.github.andreyemets_lab.player presentedButtons=9 clickedButton=1 sessionId=-2763057518539876122
+12-23 10:34:43.812  2098  2098 V GrantPermissionsActivity: Permission grant result requestId=-2763057518539876122 callingUid=10076 callingPackage=io.github.andreyemets_lab.player permission=android.permission.READ_EXTERNAL_STORAGE isImplicit=false result=4
+12-23 10:34:43.814  1082  1102 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.github.andreyemets_lab.player. Reason: op android:read_external_storage
+12-23 10:34:43.828  3258  3258 D AndroidRuntime: Shutting down VM
+12-23 10:34:43.903  1248  1248 I TV/Journal: Looking for the files of the TV
+12-23 10:34:43.909  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/Android/data/ of type Ban
+12-23 10:34:43.910  1248  3274 I VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:419 run Entering DiscovererWorker thread
+12-23 10:34:43.910  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2347 onDiscovererIdleChanged Discover thread was resumed
+12-23 10:34:43.910  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2334 onBackgroundTasksIdleChanged Setting background idle state to false
+12-23 10:34:43.917  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/Android/media/ of type Ban
+12-23 10:34:43.918  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/Alarms/ of type Ban
+12-23 10:34:43.918  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/Ringtones/ of type Ban
+12-23 10:34:43.918  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/Notifications/ of type Ban
+12-23 10:34:43.919  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/alarms/ of type Ban
+12-23 10:34:43.920  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/ringtones/ of type Ban
+12-23 10:34:43.921  1248  1767 I VLC/medialibrary: [T#-1309474336] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/notifications/ of type Ban
+12-23 10:34:43.936  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:481 run Running task of type Ban
+12-23 10:34:43.984  1248  3274 I chatty  : uid=10076(io.github.andreyemets_lab.player) AndroidMedialib identical 2 lines
+12-23 10:34:43.989  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:481 run Running task of type Ban
+12-23 10:34:43.992  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:481 run Running task of type Ban
+12-23 10:34:43.996  1248  3274 I chatty  : uid=10076(io.github.andreyemets_lab.player) AndroidMedialib identical 2 lines
+12-23 10:34:43.997  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:481 run Running task of type Ban
+12-23 10:34:44.002  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2347 onDiscovererIdleChanged Discoverer thread went idle
+12-23 10:34:44.021  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2334 onBackgroundTasksIdleChanged Setting background idle state to true
+12-23 10:34:44.068   483   483 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:34:44.068   483   483 D NotificationService: 0|io.github.andreyemets_lab.player|43|null|10076: granting content://settings/system/notification_sound
+12-23 10:34:44.107  1248  1482 I VLC/medialibrary: [T#-1238347296] ../src/discoverer/DiscovererWorker.cpp:110 discover Adding file:///storage/emulated/0/ to the folder discovery list
+12-23 10:34:44.107  1248  1482 I VLC/medialibrary: [T#-1238347296] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/ of type AddRoot
+12-23 10:34:44.107  1248  1482 I VLC/medialibrary: [T#-1238347296] ../src/discoverer/DiscovererWorker.cpp:394 enqueue Queuing root folder file:///storage/emulated/0/ of type Reload
+12-23 10:34:44.109  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2347 onDiscovererIdleChanged Discover thread was resumed
+12-23 10:34:44.109  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2334 onBackgroundTasksIdleChanged Setting background idle state to false
+12-23 10:34:44.109  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:481 run Running task of type AddRoot
+12-23 10:34:44.162  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/parser/Parser.cpp:153 restore No task to resume.
+12-23 10:34:44.162  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:481 run Running task of type Reload
+12-23 10:34:44.162  1248  3274 I VLC/medialibrary: [T#-1350319648] ../src/discoverer/DiscovererWorker.cpp:536 runReload Reloading folder file:///storage/emulated/0/
+12-23 10:34:44.191  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/
+12-23 10:34:44.267  1248  3281 E VLC     : [e9d3bd20/cd1] libvlc demux: Couldn't find device name.
+12-23 10:34:44.377  1248  3281 E VLC     : [e9d3bd20/cd1] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.377  1248  3281 W VLC     : [e9d3bd20/cd1] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.387  1248  3281 E VLC     : [e9d3bd20/cd1] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.387  1248  3281 W VLC     : [e9d3bd20/cd1] libvlc demux: cannot open DVD (/storage/emulated/0/)
+12-23 10:34:44.390  1248  3281 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.433  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.433  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.438  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.438  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.440  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.440  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.441  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.441  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.442  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.442  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.443  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.443  1248  3284 D VLC     : [b0ed3ae0/cd4] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.444  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/
+12-23 10:34:44.445  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/
+12-23 10:34:44.445  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/
+12-23 10:34:44.445  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Ringtones/
+12-23 10:34:44.446  1248  3285 E VLC     : [e9d3c360/cd5] libvlc demux: Couldn't find device name.
+12-23 10:34:44.449  1248  3285 E VLC     : [e9d3c360/cd5] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.449  1248  3285 W VLC     : [e9d3c360/cd5] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.449  1248  3285 E VLC     : [e9d3c360/cd5] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.449  1248  3285 W VLC     : [e9d3c360/cd5] libvlc demux: cannot open DVD (/storage/emulated/0/Ringtones/)
+12-23 10:34:44.449  1248  3285 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.454  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.454  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.455  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.456  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.456  1248  3287 D VLC     : [b0ed2b80/cd7] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.465  1248  3274 W VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:395 checkFolder Creation of a folder failed: Request [INSERT INTO Folder(path, name, parent_id, device_id, is_removable, is_public) VALUES(?, ?, ?, ?, ?, ?)] aborted due to constraint violation (UNIQUE constraint failed: Folder.path, Folder.device_id). Assuming it was banned
+12-23 10:34:44.465  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Podcasts/
+12-23 10:34:44.467  1248  3288 E VLC     : [af940ea0/cd8] libvlc demux: Couldn't find device name.
+12-23 10:34:44.477  1248  3288 E VLC     : [af940ea0/cd8] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.477  1248  3288 W VLC     : [af940ea0/cd8] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.477  1248  3288 E VLC     : [af940ea0/cd8] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.477  1248  3288 W VLC     : [af940ea0/cd8] libvlc demux: cannot open DVD (/storage/emulated/0/Podcasts/)
+12-23 10:34:44.479  1248  3288 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.486  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.486  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.496  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.496  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.497  1248  3290 D VLC     : [b0ed3ae0/cda] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.500  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Podcasts/
+12-23 10:34:44.508  1248  3291 E VLC     : [e9d3fe20/cdb] libvlc demux: Couldn't find device name.
+12-23 10:34:44.509  1248  3291 E VLC     : [e9d3fe20/cdb] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.509  1248  3291 W VLC     : [e9d3fe20/cdb] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.509  1248  3291 E VLC     : [e9d3fe20/cdb] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.509  1248  3291 W VLC     : [e9d3fe20/cdb] libvlc demux: cannot open DVD (/storage/emulated/0/Podcasts/)
+12-23 10:34:44.509  1248  3291 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.514  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.514  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.515  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.515  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.516  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.516  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.516  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.516  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.516  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.516  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.517  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.517  1248  3293 D VLC     : [b0ed40e0/cdd] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.517  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Podcasts/
+12-23 10:34:44.520  1248  3294 E VLC     : [af941120/cde] libvlc demux: Couldn't find device name.
+12-23 10:34:44.523  1248  3294 E VLC     : [af941120/cde] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.523  1248  3294 W VLC     : [af941120/cde] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.523  1248  3294 E VLC     : [af941120/cde] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.523  1248  3294 W VLC     : [af941120/cde] libvlc demux: cannot open DVD (/storage/emulated/0/Podcasts/)
+12-23 10:34:44.525  1248  3294 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.532  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.532  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.543  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.543  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.543  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.543  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.543  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.543  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.544  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.544  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.544  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.544  1248  3296 D VLC     : [b0ed3ae0/ce0] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.544  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Podcasts/
+12-23 10:34:44.544  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Podcasts/
+12-23 10:34:44.544  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Pictures/
+12-23 10:34:44.550  1248  3297 E VLC     : [e9d3fb00/ce1] libvlc demux: Couldn't find device name.
+12-23 10:34:44.551  1248  3297 E VLC     : [e9d3fb00/ce1] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.552  1248  3297 W VLC     : [e9d3fb00/ce1] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.552  1248  3297 E VLC     : [e9d3fb00/ce1] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.552  1248  3297 W VLC     : [e9d3fb00/ce1] libvlc demux: cannot open DVD (/storage/emulated/0/Pictures/)
+12-23 10:34:44.553  1248  3297 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.558  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.558  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.558  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.558  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.559  1248  3299 D VLC     : [b0ed40e0/ce3] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.565  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Pictures/
+12-23 10:34:44.567  1248  3300 E VLC     : [af941ee0/ce4] libvlc demux: Couldn't find device name.
+12-23 10:34:44.570  1248  3300 E VLC     : [af941ee0/ce4] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.571  1248  3300 W VLC     : [af941ee0/ce4] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.571  1248  3300 E VLC     : [af941ee0/ce4] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.571  1248  3300 W VLC     : [af941ee0/ce4] libvlc demux: cannot open DVD (/storage/emulated/0/Pictures/)
+12-23 10:34:44.573  1248  3300 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.582  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.582  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.584  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.584  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.585  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.585  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.585  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.585  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.586  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.586  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.586  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.586  1248  3302 D VLC     : [b0ed3ae0/ce6] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.586  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Pictures/
+12-23 10:34:44.588  1248  3303 E VLC     : [e9d3fa60/ce7] libvlc demux: Couldn't find device name.
+12-23 10:34:44.594  1248  3303 E VLC     : [e9d3fa60/ce7] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.594  1248  3303 W VLC     : [e9d3fa60/ce7] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.594  1248  3303 E VLC     : [e9d3fa60/ce7] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.594  1248  3303 W VLC     : [e9d3fa60/ce7] libvlc demux: cannot open DVD (/storage/emulated/0/Pictures/)
+12-23 10:34:44.595  1248  3303 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.604  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.604  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.605  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.606  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.606  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.606  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.606  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.606  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.607  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.607  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.607  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.607  1248  3305 D VLC     : [b0ed4b00/ce9] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.607  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Pictures/
+12-23 10:34:44.607  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Pictures/
+12-23 10:34:44.607  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Notifications/
+12-23 10:34:44.651  1248  3306 E VLC     : [af941940/cea] libvlc demux: Couldn't find device name.
+12-23 10:34:44.655  1248  3306 E VLC     : [af941940/cea] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.655  1248  3306 W VLC     : [af941940/cea] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.655  1248  3306 E VLC     : [af941940/cea] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.655  1248  3306 W VLC     : [af941940/cea] libvlc demux: cannot open DVD (/storage/emulated/0/Notifications/)
+12-23 10:34:44.656  1248  3306 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.660  1248  3308 D VLC     : [b0ed2b20/cec] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.660  1248  3308 D VLC     : [b0ed2b20/cec] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.661  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.661  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.662  1248  3308 D VLC     : [b0ed2b20/cec] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.663  1248  3274 W VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:395 checkFolder Creation of a folder failed: Request [INSERT INTO Folder(path, name, parent_id, device_id, is_removable, is_public) VALUES(?, ?, ?, ?, ?, ?)] aborted due to constraint violation (UNIQUE constraint failed: Folder.path, Folder.device_id). Assuming it was banned
+12-23 10:34:44.663  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Music/
+12-23 10:34:44.664  1248  3309 E VLC     : [e9d3fb00/ced] libvlc demux: Couldn't find device name.
+12-23 10:34:44.665  1248  3309 E VLC     : [e9d3fb00/ced] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.665  1248  3309 W VLC     : [e9d3fb00/ced] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.665  1248  3309 E VLC     : [e9d3fb00/ced] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.665  1248  3309 W VLC     : [e9d3fb00/ced] libvlc demux: cannot open DVD (/storage/emulated/0/Music/)
+12-23 10:34:44.666  1248  3309 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.700  1248  3311 D VLC     : [b0ed4b00/cef] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.700  1248  3311 D VLC     : [b0ed4b00/cef] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.700  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.701  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.702  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.702  1248  3311 D VLC     : [b0ed4b00/cef] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.724  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Music/
+12-23 10:34:44.740  1248  3312 E VLC     : [af941ee0/cf0] libvlc demux: Couldn't find device name.
+12-23 10:34:44.747  1248  3312 E VLC     : [af941ee0/cf0] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.747  1248  3312 W VLC     : [af941ee0/cf0] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.747  1248  3312 E VLC     : [af941ee0/cf0] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.747  1248  3312 W VLC     : [af941ee0/cf0] libvlc demux: cannot open DVD (/storage/emulated/0/Music/)
+12-23 10:34:44.747  1248  3312 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.754  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.754  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.755  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.755  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.756  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.756  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.756  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.756  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.756  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.756  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.757  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.757  1248  3314 D VLC     : [b0ed35a0/cf2] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.757  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Music/
+12-23 10:34:44.762  1248  3315 E VLC     : [af940c20/cf3] libvlc demux: Couldn't find device name.
+12-23 10:34:44.766  1248  3315 E VLC     : [af940c20/cf3] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.766  1248  3315 W VLC     : [af940c20/cf3] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.766  1248  3315 E VLC     : [af940c20/cf3] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.766  1248  3315 W VLC     : [af940c20/cf3] libvlc demux: cannot open DVD (/storage/emulated/0/Music/)
+12-23 10:34:44.767  1248  3315 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.783  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.783  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.784  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.784  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.784  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.784  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.784  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.784  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.785  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.785  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.785  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.785  1248  3317 D VLC     : [b0ed2b80/cf5] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.785  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Music/
+12-23 10:34:44.785  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Music/
+12-23 10:34:44.785  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Movies/
+12-23 10:34:44.787  1248  3318 E VLC     : [af9420c0/cf6] libvlc demux: Couldn't find device name.
+12-23 10:34:44.788  1248  3318 E VLC     : [af9420c0/cf6] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.788  1248  3318 W VLC     : [af9420c0/cf6] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.788  1248  3318 E VLC     : [af9420c0/cf6] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.788  1248  3318 W VLC     : [af9420c0/cf6] libvlc demux: cannot open DVD (/storage/emulated/0/Movies/)
+12-23 10:34:44.789  1248  3318 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.791  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.791  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.792  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.792  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.792  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.792  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.792  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.793  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.793  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.793  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.793  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.793  1248  3320 D VLC     : [b0ed35a0/cf8] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.796  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Movies/
+12-23 10:34:44.796  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Movies/
+12-23 10:34:44.832  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/parser/Parser.cpp:221 updateStats Updating progress: operations scheduled 1; operations done: 0
+12-23 10:34:44.832  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2359 onParserIdleChanged Parse services were resumed
+12-23 10:34:44.832  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2334 onBackgroundTasksIdleChanged Setting background idle state to false
+12-23 10:34:44.832  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Movies/
+12-23 10:34:44.832  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Movies/
+12-23 10:34:44.832  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Download/
+12-23 10:34:44.834  1248  3322 E VLC     : [af941120/cfa] libvlc demux: Couldn't find device name.
+12-23 10:34:44.836  1248  3322 E VLC     : [af941120/cfa] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.836  1248  3322 W VLC     : [af941120/cfa] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.836  1248  3322 E VLC     : [af941120/cfa] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.836  1248  3322 W VLC     : [af941120/cfa] libvlc demux: cannot open DVD (/storage/emulated/0/Download/)
+12-23 10:34:44.837  1248  3322 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.841  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.841  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.842  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.842  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.843  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.844  1248  3324 D VLC     : [b0ed2b80/cfc] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.846  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Download/
+12-23 10:34:44.848  1248  3325 E VLC     : [af940360/cfd] libvlc demux: Couldn't find device name.
+12-23 10:34:44.850  1248  3325 E VLC     : [af940360/cfd] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.850  1248  3325 W VLC     : [af940360/cfd] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.850  1248  3325 E VLC     : [af940360/cfd] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.850  1248  3325 W VLC     : [af940360/cfd] libvlc demux: cannot open DVD (/storage/emulated/0/Download/)
+12-23 10:34:44.850  1248  3325 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.854  1248  3327 D VLC     : [b0ed35a0/cff] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.854  1248  3327 D VLC     : [b0ed35a0/cff] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.855  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.855  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.856  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.856  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.856  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.856  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.856  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.856  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.857  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.857  1248  3327 D VLC     : [b0ed35a0/cff] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.857  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Download/
+12-23 10:34:44.860  1248  3328 E VLC     : [af940860/d00] libvlc demux: Couldn't find device name.
+12-23 10:34:44.861  1248  3328 E VLC     : [af940860/d00] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.861  1248  3328 W VLC     : [af940860/d00] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.861  1248  3328 E VLC     : [af940860/d00] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.861  1248  3328 W VLC     : [af940860/d00] libvlc demux: cannot open DVD (/storage/emulated/0/Download/)
+12-23 10:34:44.862  1248  3328 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.870  1248  3330 D VLC     : [b0ed26a0/d02] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.870  1248  3330 D VLC     : [b0ed26a0/d02] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.871  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.871  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.872  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.872  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.872  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.872  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.872  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.872  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.873  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.873  1248  3330 D VLC     : [b0ed26a0/d02] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.873  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Download/
+12-23 10:34:44.873  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Download/
+12-23 10:34:44.873  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Documents/
+12-23 10:34:44.875  1248  3331 E VLC     : [af941a80/d03] libvlc demux: Couldn't find device name.
+12-23 10:34:44.877  1248  3331 E VLC     : [af941a80/d03] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.877  1248  3331 W VLC     : [af941a80/d03] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.877  1248  3331 E VLC     : [af941a80/d03] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.877  1248  3331 W VLC     : [af941a80/d03] libvlc demux: cannot open DVD (/storage/emulated/0/Documents/)
+12-23 10:34:44.878  1248  3331 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.882  1248  3333 D VLC     : [b0ed35a0/d05] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.882  1248  3333 D VLC     : [b0ed35a0/d05] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.883  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.883  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.884  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.884  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.884  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.884  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.884  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.884  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.885  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.885  1248  3333 D VLC     : [b0ed35a0/d05] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.887  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Documents/
+12-23 10:34:44.889  1248  3334 E VLC     : [af940180/d06] libvlc demux: Couldn't find device name.
+12-23 10:34:44.891  1248  3334 E VLC     : [af940180/d06] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.891  1248  3334 W VLC     : [af940180/d06] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.891  1248  3334 E VLC     : [af940180/d06] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.891  1248  3334 W VLC     : [af940180/d06] libvlc demux: cannot open DVD (/storage/emulated/0/Documents/)
+12-23 10:34:44.892  1248  3334 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.895  1248  3336 D VLC     : [b0ed4860/d08] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.895  1248  3336 D VLC     : [b0ed4860/d08] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.896  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.896  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.896  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.896  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.897  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.897  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.897  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.897  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.898  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.898  1248  3336 D VLC     : [b0ed4860/d08] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.898  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Documents/
+12-23 10:34:44.900  1248  3337 E VLC     : [af941620/d09] libvlc demux: Couldn't find device name.
+12-23 10:34:44.901  1248  3337 E VLC     : [af941620/d09] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.901  1248  3337 W VLC     : [af941620/d09] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.901  1248  3337 E VLC     : [af941620/d09] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.901  1248  3337 W VLC     : [af941620/d09] libvlc demux: cannot open DVD (/storage/emulated/0/Documents/)
+12-23 10:34:44.902  1248  3337 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.906  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.906  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.907  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.907  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.908  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.908  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.908  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.908  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.909  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.909  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.909  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.909  1248  3339 D VLC     : [b0ed35a0/d0b] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.909  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Documents/
+12-23 10:34:44.909  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Documents/
+12-23 10:34:44.909  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/DCIM/
+12-23 10:34:44.911  1248  3340 E VLC     : [af940860/d0c] libvlc demux: Couldn't find device name.
+12-23 10:34:44.912  1248  3321 I VLC/medialibrary: [T#-1410289184] ../src/parser/ParserWorker.cpp:170 mainloop Entering ParserService [VLC] thread
+12-23 10:34:44.912  1248  3321 D VLC/medialibrary: [T#-1410289184] ../src/parser/ParserWorker.cpp:200 mainloop [VLC] has 1 tasks remaining
+12-23 10:34:44.915  1248  3340 E VLC     : [af940860/d0c] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.915  1248  3340 W VLC     : [af940860/d0c] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.915  1248  3340 E VLC     : [af940860/d0c] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.915  1248  3340 W VLC     : [af940860/d0c] libvlc demux: cannot open DVD (/storage/emulated/0/DCIM/)
+12-23 10:34:44.915  1248  3340 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.920  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.920  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.925  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.925  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.926  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.926  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.929  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.929  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.929  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.930  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.930  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.930  1248  3342 D VLC     : [b0ed38a0/d0e] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.936  1248  3321 D VLC/medialibrary: [T#-1410289184] ../src/parser/ParserWorker.cpp:221 mainloop Executing VLC task on file:///storage/emulated/0/Movies/loop.mp4
+12-23 10:34:44.941  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/DCIM/
+12-23 10:34:44.942  1248  3343 E VLC     : [af941120/d0f] libvlc demux: Couldn't find device name.
+12-23 10:34:44.944  1248  3343 E VLC     : [af941120/d0f] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:44.944  1248  3343 W VLC     : [af941120/d0f] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:44.944  1248  3343 E VLC     : [af941120/d0f] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:44.944  1248  3343 W VLC     : [af941120/d0f] libvlc demux: cannot open DVD (/storage/emulated/0/DCIM/)
+12-23 10:34:44.944  1248  3343 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:44.973  1248  3346 D VLC     : [b0eda920/d12] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:44.973  1248  3346 D VLC     : [b0eda920/d12] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:44.984  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:44.984  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.998  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:44.998  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.998  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:44.998  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.998  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:44.998  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.999  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:44.999  1248  3346 D VLC     : [b0eda920/d12] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:44.999  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/DCIM/
+12-23 10:34:45.014  1248  3345 W VLC     : [e9d3c360/d11] libvlc demux: elst box found
+12-23 10:34:45.014  1248  3345 W VLC     : [e9d3c360/d11] libvlc demux: STTS table of 1 entries
+12-23 10:34:45.014  1248  3345 W VLC     : [e9d3c360/d11] libvlc demux: elst box found
+12-23 10:34:45.014  1248  3345 W VLC     : [e9d3c360/d11] libvlc demux: STTS table of 2 entries
+12-23 10:34:45.053  1248  3347 E VLC     : [af9404a0/d13] libvlc demux: Couldn't find device name.
+12-23 10:34:45.056  1248  3347 E VLC     : [af9404a0/d13] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.056  1248  3347 W VLC     : [af9404a0/d13] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.056  1248  3347 E VLC     : [af9404a0/d13] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.056  1248  3347 W VLC     : [af9404a0/d13] libvlc demux: cannot open DVD (/storage/emulated/0/DCIM/)
+12-23 10:34:45.057  1248  3347 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.072  1248  3348 D VLC     : [b0edde00/d14] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.072  1248  3348 D VLC     : [b0edde00/d14] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.073  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.073  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.074  1248  3348 D VLC     : [b0edde00/d14] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.077  1248  3321 D VLC/medialibrary: [T#-1410289184] ../src/parser/ParserWorker.cpp:243 mainloop Done executing VLC task on file:///storage/emulated/0/Movies/loop.mp4 in 138ms. Result: 1
+12-23 10:34:45.095  1248  3350 D VLC     : [b0edde00/d16] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.095  1248  3350 D VLC     : [b0edde00/d16] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.096  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.096  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.097  1248  3350 D VLC     : [b0edde00/d16] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.097  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/DCIM/
+12-23 10:34:45.097  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/DCIM/
+12-23 10:34:45.098  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Audiobooks/
+12-23 10:34:45.102  1248  3351 E VLC     : [af946260/d17] libvlc demux: Couldn't find device name.
+12-23 10:34:45.104  1248  3351 E VLC     : [af946260/d17] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.104  1248  3351 W VLC     : [af946260/d17] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.104  1248  3351 E VLC     : [af946260/d17] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.104  1248  3351 W VLC     : [af946260/d17] libvlc demux: cannot open DVD (/storage/emulated/0/Audiobooks/)
+12-23 10:34:45.104  1248  3351 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.108  1248  3353 D VLC     : [b0edd5c0/d19] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.108  1248  3353 D VLC     : [b0edd5c0/d19] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.109  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.109  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.109  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.109  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.109  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.110  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.110  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.110  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.110  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.110  1248  3353 D VLC     : [b0edd5c0/d19] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.133  1248  3321 D VLC/medialibrary: [T#-1410289184] ../src/parser/ParserWorker.cpp:187 mainloop Halting ParserService [VLC] mainloop
+12-23 10:34:45.134  1248  3354 I VLC/medialibrary: [T#-1411341856] ../src/parser/ParserWorker.cpp:170 mainloop Entering ParserService [Metadata] thread
+12-23 10:34:45.144  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Audiobooks/
+12-23 10:34:45.151  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/parser/ParserWorker.cpp:200 mainloop [Metadata] has 1 tasks remaining
+12-23 10:34:45.151  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/parser/ParserWorker.cpp:221 mainloop Executing Metadata task on file:///storage/emulated/0/Movies/loop.mp4
+12-23 10:34:45.172  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/metadata_services/MetadataParser.cpp:747 createFileAndMedia Adding file:///storage/emulated/0/Movies/loop.mp4
+12-23 10:34:45.183  1248  3355 E VLC     : [e9d3cfe0/d1b] libvlc demux: Couldn't find device name.
+12-23 10:34:45.185  1248  3355 E VLC     : [e9d3cfe0/d1b] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.185  1248  3355 W VLC     : [e9d3cfe0/d1b] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.185  1248  3355 E VLC     : [e9d3cfe0/d1b] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.185  1248  3355 W VLC     : [e9d3cfe0/d1b] libvlc demux: cannot open DVD (/storage/emulated/0/Audiobooks/)
+12-23 10:34:45.190  1248  3355 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.233  1248  3357 D VLC     : [b0eddb60/d1d] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.233  1248  3357 D VLC     : [b0eddb60/d1d] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.234  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.234  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.235  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.235  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.235  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.235  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.237  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.237  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.237  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.237  1248  3357 D VLC     : [b0eddb60/d1d] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.237  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Audiobooks/
+12-23 10:34:45.238  1248  3358 E VLC     : [af94a9a0/d1e] libvlc demux: Couldn't find device name.
+12-23 10:34:45.239  1248  3358 E VLC     : [af94a9a0/d1e] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.239  1248  3358 W VLC     : [af94a9a0/d1e] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.239  1248  3358 E VLC     : [af94a9a0/d1e] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.239  1248  3358 W VLC     : [af94a9a0/d1e] libvlc demux: cannot open DVD (/storage/emulated/0/Audiobooks/)
+12-23 10:34:45.239  1248  3358 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.266  1248  3360 D VLC     : [b0ee2900/d20] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.266  1248  3360 D VLC     : [b0ee2900/d20] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.278  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.278  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.279  1248  3360 D VLC     : [b0ee2900/d20] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.280  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Audiobooks/
+12-23 10:34:45.280  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Audiobooks/
+12-23 10:34:45.280  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Android/
+12-23 10:34:45.281  1248  3361 E VLC     : [af945400/d21] libvlc demux: Couldn't find device name.
+12-23 10:34:45.283  1248  3361 E VLC     : [af945400/d21] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.283  1248  3361 W VLC     : [af945400/d21] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.283  1248  3361 E VLC     : [af945400/d21] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.283  1248  3361 W VLC     : [af945400/d21] libvlc demux: cannot open DVD (/storage/emulated/0/Android/)
+12-23 10:34:45.293  1248  3361 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.307  1248  3363 D VLC     : [b0ee3d40/d23] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.307  1248  3363 D VLC     : [b0ee3d40/d23] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.308  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.309  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.309  1248  3363 D VLC     : [b0ee3d40/d23] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.318  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/parser/ParserWorker.cpp:243 mainloop Done executing Metadata task on file:///storage/emulated/0/Movies/loop.mp4 in 167ms. Result: 1
+12-23 10:34:45.358  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:382 checkFolder New folder detected: file:///storage/emulated/0/Android/
+12-23 10:34:45.358  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:437 checkFiles Checking file in file:///storage/emulated/0/Android/
+12-23 10:34:45.385  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:562 checkFiles Done checking files in file:///storage/emulated/0/Android/
+12-23 10:34:45.385  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:430 checkFolder Done checking subfolders in file:///storage/emulated/0/Android/
+12-23 10:34:45.385  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Android/obb/
+12-23 10:34:45.385  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/parser/Parser.cpp:221 updateStats Updating progress: operations scheduled 1; operations done: 1
+12-23 10:34:45.385  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/parser/ParserWorker.cpp:187 mainloop Halting ParserService [Metadata] mainloop
+12-23 10:34:45.385  1248  3354 D VLC/medialibrary: [T#-1411341856] ../src/MediaLibrary.cpp:2359 onParserIdleChanged All parser services went idle
+12-23 10:34:45.385  1248  3364 E VLC     : [e9bee090/d24] libvlc stream: cannot open file /storage/emulated/0/Android/obb/ (Permission denied)
+12-23 10:34:45.385  1248  3364 E VLC     : [a5e1cd00/d24] libvlc input: Your input can't be opened
+12-23 10:34:45.385  1248  3364 E VLC     : [a5e1cd00/d24] libvlc input: VLC is unable to open the MRL 'file:///storage/emulated/0/Android/obb/'. Check the log for details.
+12-23 10:34:45.388  1248  3365 D VLC     : [b0ee49a0/d25] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.388  1248  3365 D VLC     : [b0ee49a0/d25] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.388  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.388  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.389  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.389  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.389  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.389  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.389  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.390  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.390  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.390  1248  3365 D VLC     : [b0ee49a0/d25] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.392  1248  3274 W VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:342 checkFolder Failed to browse file:///storage/emulated/0/Android/obb/: Failed to browse network directory: Unknown error: I/O error
+12-23 10:34:45.392  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Android/media/
+12-23 10:34:45.397  1248  3366 E VLC     : [af9498c0/d26] libvlc demux: Couldn't find device name.
+12-23 10:34:45.399  1248  3366 E VLC     : [af9498c0/d26] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.399  1248  3366 W VLC     : [af9498c0/d26] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.399  1248  3366 E VLC     : [af9498c0/d26] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.399  1248  3366 W VLC     : [af9498c0/d26] libvlc demux: cannot open DVD (/storage/emulated/0/Android/media/)
+12-23 10:34:45.401  1248  3366 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.408  1248  3368 D VLC     : [b0ee3e00/d28] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.408  1248  3368 D VLC     : [b0ee3e00/d28] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.439  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.439  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.439  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.439  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.440  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.440  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.440  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.440  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.440  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.440  1248  3368 D VLC     : [b0ee3e00/d28] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.440  1248  3274 W VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:395 checkFolder Creation of a folder failed: Request [INSERT INTO Folder(path, name, parent_id, device_id, is_removable, is_public) VALUES(?, ?, ?, ?, ?, ?)] aborted due to constraint violation (UNIQUE constraint failed: Folder.path, Folder.device_id). Assuming it was banned
+12-23 10:34:45.441  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Android/data/
+12-23 10:34:45.442  1248  3369 E VLC     : [e9beea30/d29] libvlc stream: cannot open file /storage/emulated/0/Android/data/ (Permission denied)
+12-23 10:34:45.442  1248  3369 E VLC     : [a5e1cd00/d29] libvlc input: Your input can't be opened
+12-23 10:34:45.442  1248  3369 E VLC     : [a5e1cd00/d29] libvlc input: VLC is unable to open the MRL 'file:///storage/emulated/0/Android/data/'. Check the log for details.
+12-23 10:34:45.443  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.443  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.444  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.444  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.444  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.444  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.444  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.444  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.445  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.445  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.445  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.445  1248  3370 D VLC     : [b0ee3e00/d2a] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.445  1248  3274 W VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:342 checkFolder Failed to browse file:///storage/emulated/0/Android/data/: Failed to browse network directory: Unknown error: I/O error
+12-23 10:34:45.445  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:334 checkFolder Checking for modifications in file:///storage/emulated/0/Alarms/
+12-23 10:34:45.471  1248  3371 E VLC     : [af949140/d2b] libvlc demux: Couldn't find device name.
+12-23 10:34:45.475  1248  3371 E VLC     : [af949140/d2b] libvlc demux: DVDOpenFilePath:findDVDFile /VIDEO_TS/VIDEO_TS.IFO failed
+12-23 10:34:45.475  1248  3371 W VLC     : [af949140/d2b] libvlc demux: Can't open file VIDEO_TS.IFO.
+12-23 10:34:45.475  1248  3371 E VLC     : [af949140/d2b] libvlc demux: vm: vm: failed to read VIDEO_TS.IFO
+12-23 10:34:45.475  1248  3371 W VLC     : [af949140/d2b] libvlc demux: cannot open DVD (/storage/emulated/0/Alarms/)
+12-23 10:34:45.475  1248  3371 I chatty  : uid=10076(io.github.andreyemets_lab.player) main identical 3 lines
+12-23 10:34:45.480  1248  3373 D VLC     : [b0ee2420/d2d] libvlc meta fetcher: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/fetcher
+12-23 10:34:45.480  1248  3373 D VLC     : [b0ee2420/d2d] libvlc meta fetcher: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/fetcher
+12-23 10:34:45.500  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art
+12-23 10:34:45.500  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/00_musicbrainz.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/01_googleimage.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/02_frenchtv.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: skipping script (unmatched scope) /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/art/03_lastfm.lua
+12-23 10:34:45.501  1248  3373 D VLC     : [b0ee2420/d2d] libvlc art finder: Trying Lua scripts in /data/app/~~yTY2WJFQFAuUkqPyt61QgQ==/io.github.andreyemets_lab.player-qfvBiUmscFQMUpahr4O6WA==/vlc/lua/meta/art
+12-23 10:34:45.502  1248  3274 W VLC/medialibrary: [T#-1350319648] ../src/discoverer/FsDiscoverer.cpp:395 checkFolder Creation of a folder failed: Request [INSERT INTO Folder(path, name, parent_id, device_id, is_removable, is_public) VALUES(?, ?, ?, ?, ?, ?)] aborted due to constraint violation (UNIQUE constraint failed: Folder.path, Folder.device_id). Assuming it was banned
+12-23 10:34:45.502  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2347 onDiscovererIdleChanged Discoverer thread went idle
+12-23 10:34:45.502  1248  3274 D VLC/medialibrary: [T#-1350319648] ../src/MediaLibrary.cpp:2334 onBackgroundTasksIdleChanged Setting background idle state to true
+12-23 10:34:46.406  1248  1767 E MediaMetadataRetrieverJNI: getEmbeddedPicture: Call to getEmbeddedPicture failed.
+12-23 10:34:47.358  3383  3383 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:47.360  3383  3383 I AndroidRuntime: Using default boot image
+12-23 10:34:47.360  3383  3383 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:47.414  3383  3383 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:48.055  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:48.442  3383  3383 D AndroidRuntime: Shutting down VM
+12-23 10:34:48.953  3419  3419 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:48.954  3419  3419 I AndroidRuntime: Using default boot image
+12-23 10:34:48.954  3419  3419 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:49.008  3419  3419 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:50.032  3419  3419 D AndroidRuntime: Shutting down VM
+12-23 10:34:50.656  3484  3484 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:50.657  3484  3484 I AndroidRuntime: Using default boot image
+12-23 10:34:50.657  3484  3484 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:50.723  3484  3484 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:51.746  3484  3484 D AndroidRuntime: Shutting down VM
+12-23 10:34:52.241  3507  3507 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:52.242  3507  3507 I AndroidRuntime: Using default boot image
+12-23 10:34:52.242  3507  3507 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:52.291  3507  3507 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:53.315  3507  3507 D AndroidRuntime: Shutting down VM
+12-23 10:34:53.796  3528  3528 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:53.797  3528  3528 I AndroidRuntime: Using default boot image
+12-23 10:34:53.797  3528  3528 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:53.849  3528  3528 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:54.056  1248  2755 D libdsm  : Sending netbios packet to 255.255.255.255
+12-23 10:34:54.869  3528  3528 D AndroidRuntime: Shutting down VM
+12-23 10:34:55.688  3553  3553 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-23 10:34:55.690  3553  3553 I AndroidRuntime: Using default boot image
+12-23 10:34:55.690  3553  3553 I AndroidRuntime: Leaving lock profiling enabled
+12-23 10:34:55.787  3553  3553 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 10:34:56.825  3553  3553 D AndroidRuntime: Shutting down VM
