@@ -297,6 +297,19 @@ def install_with_files():
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
 
 @step
+def install_old():
+    """Another version, given by [old: 123] in the message of the commit. Only on demand, instead of install and first_launch"""
+    prepare(); log(run("adb", "install", "-r", os.environ["OLD_APK"], timeout=300).strip()); installed(); key("HOME", wait=2)
+    sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10)
+    for _ in range(8):
+        t = texts(); log(top(), "|", focused(), "|", t)
+        if any("Каналів ще немає" in x for x in t): break
+        # The greeting of the old versions
+        if "Наступний" in t and "Наступний" not in (focused() or ""): key("DPAD_DOWN", wait=1.5)
+        key("DPAD_CENTER", wait=5)
+    check("the old version is ready", any("Каналів ще немає" in x for x in t), t)
+
+@step
 def first_launch():
     """The channels are there at once, without any greeting or question"""
     key("HOME", wait=2); shot("launcher")
@@ -520,7 +533,7 @@ def programs():
     check("its programmes are shown", all(any(p == x for x in t) for p in ("Ранкові новини", "Документальний фільм", "Передача 1")), t)
     key("DPAD_RIGHT", wait=1.2); f = focused() or ""; check("right goes to the current programme", "Ранкові новини" in f and "Перший канал" not in f, f); shot("programs-focus")
     key("DPAD_DOWN", "DPAD_DOWN", "DPAD_DOWN", wait=0.5); f = focused() or ""; check("a long title is entirely shown", "коли на ній фокус" in f, f); shot("program-title")
-    days = []
+    days = [x for x in t if x.lower() == "завтра"]
     for _ in range(6):
         for _ in range(5): key("DPAD_DOWN", wait=0.25)
         t = texts(); days += [x for x in t if x.lower() == "завтра"]
@@ -534,6 +547,11 @@ def programs():
     if f and not re.match(r"\d+ \|", f): key("DPAD_LEFT", wait=1)
     key("DPAD_LEFT", wait=1.2); f = focused() or ""; check("left goes to the groups", f.startswith("Усі канали"), f)
 
+def images_shown():
+    """A live channel has no position to look at"""
+    m = re.search(r"Images: (\d+) shown", connected["phone"].open(connected["base"] + "/iptv/diagnostics")[1])
+    return int(m.group(1)) if m else -1
+
 def list_open(): return "Усі канали" in texts() and "VideoPlayerActivity" in top()
 
 @step
@@ -543,7 +561,7 @@ def list_over_video():
     key("CHANNEL_UP", wait=1.2); shot("list-hint"); t = texts(); log(t); expect("the next channel plays", "Канал 8"); time.sleep(5)
     key("DPAD_UP", wait=2.5); shot("list-over-video"); f, t = focused() or "", texts(); log(window(), f, t)
     check("the list opens over the video", list_open(), (top(), t)); check("on the current channel, in its group", "Канал 8" in f and f.startswith("3 |"), f); check("it says that it's on the screen", "Зараз на екрані" in t or "Зараз на екрані" in f, (f, t))
-    p, d, a = playing(); time.sleep(3); q, e, b = playing(); check("the video goes on", p and q and d == e and a != b, (a, b))
+    a = images_shown(); time.sleep(3); b = images_shown(); log("images shown", a, b); check("the video goes on", b - a > 40 and playing()[0], (a, b))
     key("DPAD_DOWN", "DPAD_DOWN", wait=0.6); log("focus", focused()); key("DPAD_CENTER", wait=1.5); shot("chosen-in-the-list"); expect("another channel is chosen", "Канал 12"); check("the list is closed", not list_open(), texts()); time.sleep(5)
     key("CHANNEL_UP", wait=1); expect("with the neighbours of this group", "Канал 14"); time.sleep(5)
     key("DPAD_UP", wait=2); check("it opens again", list_open(), top()); key("DPAD_CENTER", wait=1.5); check("the current channel only closes it", not list_open() and playing()[0] and current() == "Канал 14", (texts(), session()))
@@ -903,6 +921,14 @@ def diagnostics():
     key("BACK", wait=2.5)
 
 @step
+def upgrade():
+    """The next version, with the channels and the phone of the previous one. Only on demand, after install_old"""
+    log(run("adb", "install", "-r", APK, timeout=300).strip()); key("HOME", wait=3); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(9); shot("upgraded"); t = texts(); log(top(), t)
+    check("the channels are still there", any("Перший канал" in x for x in t), t)
+    s, body = connected["phone"].open(connected["base"] + "/iptv/channels"); check("the phone is still connected", s == 200 and "Перший канал" in body, (s, body[:300]))
+    s, body = connected["phone"].open(connected["base"] + "/iptv/diagnostics"); check("the diagnostics are there", s == 200 and "== Events" in body, (s, body[:300]))
+
+@step
 def about():
     """The only screen which tells that the application comes from VLC"""
     check("the More tab opens", open_tab("Більше")); key("DPAD_DOWN", wait=1.5)
@@ -944,10 +970,11 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
-for f in [install_with_files] + steps + [stress]:
+if not chosen: steps.remove(upgrade)
+for f in [install_with_files, install_old] + steps + [stress]:
     if f.__name__ in chosen or not chosen and f in steps: f()
 check("no crash at all", not fatal)
 check("VLC is only named in the About screen", not named, named)

@@ -4,6 +4,7 @@
 # The message of the last commit can choose:
 # [steps: install, first_launch, pairing, channels, play] the steps of the test
 # [apk: 123] the APK made for the TVs, with the id of the artifact: the images of the emulator are able to run it
+# [old: 123] the version to update, for the steps install_old and upgrade
 # [image: android-36;android-tv;x86_64] the emulator. It runs the 64-bit ARM version, the usual one runs the 32-bit one
 name: TV test
 
@@ -105,7 +106,7 @@ jobs:
       - name: Choices
         run: |
           choice() { git log -1 --format=%B | sed -n "s/.*\[$1: \([^]]*\)\].*/\1/p"; }
-          { echo "STEPS=$(choice steps)"; echo "ARTIFACT=$(choice apk)"; echo "IMAGES=$(choice image)"; } | tee -a "$GITHUB_ENV"
+          { echo "STEPS=$(choice steps)"; echo "ARTIFACT=$(choice apk)"; echo "IMAGES=$(choice image)"; echo "OLD=$(choice old)"; } | tee -a "$GITHUB_ENV"
 
       - name: APK of the TVs
         if: env.ARTIFACT != ''
@@ -116,6 +117,15 @@ jobs:
           # It's a ZIP file with the APK, or the APK itself
           if ! unzip -l test-apk/test.apk AndroidManifest.xml > /dev/null; then mv test-apk/test.apk artifact.zip; unzip -p artifact.zip '*.apk' > test-apk/test.apk; fi
           sha256sum test-apk/test.apk | tee results/apk-file.txt
+
+      - name: Previous version
+        if: env.OLD != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p old-apk && gh api "repos/${{ github.repository }}/actions/artifacts/$OLD/zip" > old-apk/old.apk
+          if ! unzip -l old-apk/old.apk AndroidManifest.xml > /dev/null; then mv old-apk/old.apk old.zip; unzip -p old.zip '*.apk' > old-apk/old.apk; fi
+          echo "OLD_APK=$PWD/old-apk/old.apk" >> "$GITHUB_ENV"
 
       # Only built again when the application changes
       - name: APK cache
@@ -182,6 +192,8 @@ jobs:
       - name: Emulator
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
+          unzip -l test-apk/test.apk "assets/dist/*" > results/web-client.txt || true
+          mkdir -p results/web-client && unzip -q -o test-apk/test.apk "assets/dist/*.svg" "assets/dist/*.html" "assets/dist/*.ico" "assets/dist/*.png" -d results/web-client || true
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump strings test-apk/test.apk | grep VLC > results/names-in-texts.txt || true
           unzip -p test-apk/test.apk "lib/*/libvlc.so" | strings -a | grep -nE "VLC/[0-9]|Player/1|mediandk|tvcodec" > results/names-in-libvlc.txt || true
           unzip -l test-apk/test.apk | grep "\.so" >> results/names-in-libvlc.txt || true

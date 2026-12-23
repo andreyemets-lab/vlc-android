@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 package tvfork.iptv.ui
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -44,9 +46,12 @@ import tvfork.iptv.IptvChannel
 import tvfork.iptv.IptvGroup
 import tvfork.iptv.IptvState
 import tvfork.iptv.channelsOf
+import java.util.Date
 
 /** Channels shown above the chosen one, when it's not one of the first ones */
 private const val ROWS_ABOVE = 2
+
+private const val NOW_PERIOD = 30_000L
 
 /** The programmes of a channel are only shown once it keeps the focus: not while the list is being scrolled */
 private const val PROGRAMS_DELAY = 200L
@@ -79,7 +84,8 @@ internal fun ChannelsPanel(
     var isChoosing by remember { mutableStateOf(false) }
     val now by produceState(System.currentTimeMillis()) {
         while (true) {
-            delay(30_000L)
+            // At the beginning of each minute, and in the middle of it
+            delay(NOW_PERIOD - System.currentTimeMillis() % NOW_PERIOD)
             value = System.currentTimeMillis()
         }
     }
@@ -209,14 +215,23 @@ private fun ProgramsColumn(channel: IptvChannel?, guide: EpgGuide, now: Long, on
     }
     val programs = remember(shown, guide, now) { shown?.let { guide.programs(it) }.orEmpty().filter { it.stop > now } }
     Column(modifier = modifier.fillMaxHeight()) {
-        Text(
-            text = shown?.name.orEmpty(),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-        )
+        Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Text(
+                text = shown?.name.orEmpty(),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            // The current time, to know what is about to begin
+            Text(
+                text = DateFormat.getTimeFormat(LocalContext.current).format(Date(now)),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(start = 12.dp)
+            )
+        }
         if (programs.isEmpty()) Text(
             text = stringResource(R.string.tvfork_no_programs),
             style = MaterialTheme.typography.bodyMedium,
