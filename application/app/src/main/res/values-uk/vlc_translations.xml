@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The texts which VLC doesn't have in Ukrainian yet -->
+<resources>
+    <string name="general">Загальні</string>
+    <string name="files">Файли</string>
+    <string name="show_all">Показати всі</string>
+    <string name="hide_all">Приховати всі</string>
+    <string name="export_all">Експортувати всі</string>
+    <string name="import_all">Імпортувати всі</string>
+    <string name="scroll_to_top">Прокрутити вгору</string>
+    <string name="generic_copied_to_clipboard">Скопійовано</string>
+    <string name="show_in_settings">Показати в параметрах</string>
+    <string name="whats_new_dont_show_again">Більше не показувати</string>
+
+    <!-- Playback -->
+    <string name="font_cache_building">Готую шрифти для першого відтворення, це може тривати кілька секунд</string>
+    <string name="invalid_location">Не вдалося відтворити %1$s.</string>
+    <string name="missing_location">Цей файл лежить на носії, який зараз недоступний, тому відтворити його не можна.</string>
+    <string name="next_chapter">Наступний розділ</string>
+    <string name="previous_chapter">Попередній розділ</string>
+    <string name="show_chapter_buttons">Показати кнопки розділів</string>
+    <string name="show_chapter_buttons_summary">Показувати кнопки для переходу між розділами</string>
+    <string name="show_bookmark_buttons_summary">Показувати кнопки для переходу між закладками</string>
+    <string name="subtitles_size_nano">Нано</string>
+    <string name="subtitles_size_micro">Мікро</string>
+    <string name="subtitles_size_smallest">Найменший</string>
+    <string name="open_subs_download_link_error">OpenSubtitles не дав посилання на завантаження. Спробуйте пізніше.</string>
+    <string name="edit_play_queue">Змінити чергу відтворення</string>
+    <string name="confirm_replace_playlist">Замінити список відтворення «%1$s»?</string>
+    <string name="default_playback_action">Дія для відтворення</string>
+    <string name="video_settings_disclaimer">Деякі параметри тепер у керуванні відеоплеєра.</string>
+    <string name="audio_behavior_category">Поведінка</string>
+    <string name="audio_open_player_title">Відкривати аудіопрогравач на початку відтворення</string>
+    <string name="open_audio_player">Відкрити аудіопрогравач</string>
+    <string name="pin_audio_player">Закріпити аудіопрогравач</string>
+    <string name="unpin_audio_player">Відкріпити аудіопрогравач</string>
+
+    <!-- Incognito mode and history -->
+    <string name="persistent_incognito_mode">Постійний режим інкогніто</string>
+    <string name="persistent_incognito_mode_summary">Не вимикати режим інкогніто навіть після перезапуску</string>
+    <string name="playback_speed_explanation_all_incognito">Увімкнено режим інкогніто. Коли ви вийдете з нього, швидкість знову стане звичайною.</string>
+    <string name="playback_history_warning">Якщо вимкнути історію відтворення, зникнуть історія, поступ і позначки переглянутого. Плеєр і далі зберігатиме їх та покаже, коли ви ввімкнете історію знову.\nЩоб нічого не зберігати, увімкніть режим інкогніто.\nОчистити історію можна на екрані «Історія» або в додаткових параметрах.</string>
+
+    <!-- Files and network -->
+    <string name="network_disabled">Перегляд мережі вимкнено</string>
+    <string name="browse_network">Огляд мережі</string>
+    <string name="open_mrl_dialog_msg">Введіть мережеву адресу, наприклад http://, mms:// або rtsp://</string>
+    <string name="server_domain_hint">Адреса сервера (назва або IP-адреса)</string>
+    <string name="server_share_hint">Адреса сервера (назва або IP-адреса)</string>
+    <string name="server_servername_hint">Назва для показу (необов’язково)</string>
+    <string name="ban_folder">Виключити теку</string>
+    <string name="ban_folder_explanation">Файли з цієї теки зникнуть із розділів «Відео» та «Аудіо», але сама тека залишиться в огляді.\nЩоб повернути її, відкрийте «Параметри» &gt; %s і довго натисніть на теку.</string>
+    <string name="browser_quick_play">Швидке відтворення в меню файлів</string>
+    <string name="browser_quick_play_summary">Додає до меню файлів швидке відтворення. Файл відкриється скоріше, але частини відомостей про нього може не бути</string>
+    <string name="browser_quick_play_default">Швидке відтворення як типова дія</string>
+    <string name="browser_quick_play_default_summary">Натискання на файл одразу запускає швидке відтворення.</string>
+
+    <!-- Equalizer -->
+    <string name="equalizer_name">Назва еквалайзера</string>
+    <string name="equalizer_deleted">Еквалайзер видалено</string>
+    <string name="equalizer_exported">Еквалайзери експортовано до %s</string>
+    <string name="equalizer_copy_template">(копія%s)</string>
+    <string name="new_equalizer_copy_template">Новий еквалайзер%s</string>
+    <string name="equalizer_overwrite_warning">Такий еквалайзер уже є</string>
+    <string name="equalizer_leave_warning">Ви вийдете з відеоплеєра</string>
+    <string name="eq_cannot_overwrite">Стандартний еквалайзер не можна замінити</string>
+    <string name="invalid_equalizer_file">Це не файл еквалайзера</string>
+    <string name="confirm_delete_eq">Видалити цей набір параметрів?</string>
+    <string name="confirm_delete_vlc_eq">Приховати цей набір параметрів?\nПовернути його можна в параметрах еквалайзера.</string>
+    <string name="edit_eq_preset">Змінити набір параметрів еквалайзера</string>
+    <string name="edit_eq_name_not_allowed">Така назва не підходить</string>
+    <string name="import_equalizer">Імпортувати еквалайзер</string>
+    <string name="export_equalizer">Експортувати еквалайзер</string>
+    <string name="hide_equalizer">Приховати еквалайзер</string>
+    <string name="show_equalizer">Показати еквалайзер</string>
+
+    <!-- Settings file -->
+    <string name="invalid_settings_file">Це не файл налаштувань</string>
+    <string name="obsolete_restore_settings">Цей файл налаштувань застарів. Експортуйте їх ще раз</string>
+
+    <!-- Remote access -->
+    <string name="ra_output">Виведення звуку</string>
+    <string name="ra_play_on_browser">Відтворювати в браузері</string>
+    <string name="ra_play_on_device">Відтворювати на цьому пристрої</string>
+    <string name="ra_browser_audio_not_found">Файл не знайдено, або його не можна відтворити в браузері</string>
+    <string name="ra_browser_audio_unsupported_format">Ваш браузер не підтримує цей формат звуку</string>
+    <string name="ra_upload_subtitle">Завантажити субтитри</string>
+    <string name="ra_logs_forbidden">Обмін журналами вимкнено в параметрах</string>
+
+    <!-- Feedback and logs -->
+    <string name="send_feedback_request">Відгук або побажання</string>
+    <string name="read_doc">Читати документацію</string>
+    <string name="rate_us">Оцінити застосунок</string>
+    <string name="subject">Тема</string>
+    <string name="body">Повідомлення</string>
+    <string name="generating_logs">Готую журнали. Зачекайте.</string>
+    <string name="prepare_logs_failure">Не вдалося підготувати файли журналу.</string>
+    <string name="logs_warning">У журналах може бути видно, що ви відтворювали. Їх отримають розробники.</string>
+    <string name="ml_database_warning">У базі даних є перелік усіх ваших відео й музики. Її отримають розробники.</string>
+    <string name="ml_crash_send">Медіатека щойно аварійно завершила роботу. Надішліть журнали, щоб допомогти це виправити.</string>
+    <string name="remote_access_feedback_generate">Створити звіт</string>
+    <string name="remote_access_feedback_generated">Звіт створено</string>
+    <string name="remote_access_feedback_generated_explanation">Натисніть кнопку нижче, щоб надіслати його своєю поштовою програмою. Якщо не вийде, скопіюйте поля нижче й надішліть лист самостійно.</string>
+    <string name="remote_access_feedback_file_explanation">Потрібний файл щойно завантажено. Не забудьте додати його до листа.</string>
+    <string name="feedback_email_warning">Немає поштової програми</string>
+    <string name="feedback_email_warning_explanation">Найпростіше надіслати відгук через %1$s.\nУвімкніть віддалений доступ у параметрах, пройдіть підказки й виберіть у меню «%2$s».</string>
+    <string name="feedback_email_warning_remote_action">Відкрити параметри</string>
+    <string name="feedback_email_warning_try_anyway">Усе одно спробувати</string>
+</resources>

@@ -194,7 +194,7 @@ jobs:
         run: |
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging test-apk/test.apk > results/apk.txt || true
           unzip -l test-apk/test.apk "assets/dist/*" > results/web-client.txt || true
-          mkdir -p results/web-client && unzip -q -o test-apk/test.apk "assets/dist/*.svg" "assets/dist/*.html" "assets/dist/*.ico" "assets/dist/*.png" -d results/web-client || true
+          mkdir -p results/web-client && unzip -q -o test-apk/test.apk "assets/dist/*.svg" "assets/dist/*.html" "assets/dist/*.ico" "assets/dist/*.png" "assets/dist/*app.*" -d results/web-client || true
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump strings test-apk/test.apk | grep VLC > results/names-in-texts.txt || true
           unzip -p test-apk/test.apk "lib/*/libvlc.so" | strings -a | grep -nE "VLC/[0-9]|Player/1|mediandk|tvcodec" > results/names-in-libvlc.txt || true
           unzip -l test-apk/test.apk | grep "\.so" >> results/names-in-libvlc.txt || true
