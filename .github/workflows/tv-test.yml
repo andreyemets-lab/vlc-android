@@ -1,5 +1,5 @@
 # Runs the application on an Android TV emulator: git push -f origin tv:tv-test
-# The log and the screenshots are pushed to the tv-test-results branch. The other branches do the same at the same time.
+# The log and the screenshots are pushed to the tv-test-results branch. The other branches do the same.
 #
 # The message of the last commit can choose:
 # [steps: install, first_launch, pairing, channels, play] the steps of the test
@@ -17,9 +17,10 @@ permissions:
   contents: write
   actions: read
 
+# One test at a time, whatever the branch, to not overload GitHub: only the last one waits
 concurrency:
-  group: ${{ github.ref_name }}
-  cancel-in-progress: true
+  group: tv-test
+  cancel-in-progress: false
 
 jobs:
   # The errors are shown as annotations of the run
