@@ -82,3 +82,7 @@ lib/
 /buildsystem/automation/certificates/
 /buildsystem/.check-commits/
 __pycache__/
+
+# Builds on this computer, see TV-FORK.md
+/out/
+/gradle-*/

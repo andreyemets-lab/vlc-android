@@ -28,6 +28,18 @@ APK збирає GitHub Actions після кожного push у гілку `tv
 
 APK підписано ключем `buildsystem/tvfork/debug.keystore`. Він відкритий і потрібен лише для того, щоб нова версія ставилася поверх старої. Щоб роздавати застосунок іншим, потрібен секретний ключ.
 
+### Без GitHub
+
+APK можна зібрати й на своєму комп'ютері: `buildsystem/tvfork/build.sh` робить те саме, що й GitHub Actions. Йому потрібен Linux, тож у Windows вистачить Docker. Команда для PowerShell:
+
+```powershell
+docker run -it --rm -e DEBIAN_FRONTEND=noninteractive -v "$HOME\Downloads:/out" ubuntu:24.04 bash -c "apt-get update && apt-get install -y git curl unzip openjdk-21-jdk-headless && git clone --depth 1 -b tv https://github.com/andreyemets-lab/vlc-android /src && /src/buildsystem/tvfork/build.sh 14 /out"
+```
+
+Дорогою Google попросить прийняти ліцензії Android SDK. Готовий `my-player-14.apk` з'явиться в папці «Завантаження», `14` тут номер збірки. Завантажується кілька гігабайтів, а після збірки контейнер зникає.
+
+У WSL чи Ubuntu вистачить клонувати репозиторій і запустити `./buildsystem/tvfork/build.sh 14`. Там SDK лишається для наступних збірок.
+
 ## Пульт
 
 На каналі:
