@@ -296,17 +296,20 @@ def install_with_files():
     prepare(); log(run("adb", "install", "-g", "-r", APK, timeout=300).strip()); installed()
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
 
+old = False
+
 @step
 def install_old():
     """Another version, given by [old: 123] in the message of the commit. Only on demand, instead of install and first_launch"""
-    prepare(); log(run("adb", "install", "-r", os.environ["OLD_APK"], timeout=300).strip()); installed(); key("HOME", wait=2)
+    global old
+    old = True; prepare(); log(run("adb", "install", "-g", "-r", os.environ["OLD_APK"], timeout=300).strip()); installed()
+    sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow"); key("HOME", wait=2)
     sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10)
-    for _ in range(8):
+    for _ in range(4):
         t = texts(); log(top(), "|", focused(), "|", t)
         if any("Каналів ще немає" in x for x in t): break
-        # The greeting of the old versions
-        if "Наступний" in t and "Наступний" not in (focused() or ""): key("DPAD_DOWN", wait=1.5)
-        key("DPAD_CENTER", wait=5)
+        # The greeting of VLC, until the version 13
+        key("DPAD_CENTER", wait=6)
     check("the old version is ready", any("Каналів ще немає" in x for x in t), t)
 
 @step
@@ -343,7 +346,7 @@ def pairing():
     phone = Phone(); connected.update(phone=phone, base=base)
     for name, options in (("like a browser", ()), ("http/1.1", ("--http1.1",)), ("without negotiation", ("--no-alpn",)), ("tls 1.2", ("--tls-max", "1.2"))):
         s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
-    for path in ("/iptv/channels", "/iptv/now", "/iptv/lists", "/iptv/logo?id=1", "/iptv/diagnostics"): s, body = phone.open(base + path); check(f"{path} needs a connected phone", s == 401, (s, body[:200]))
+    for path in ("/iptv/channels", "/iptv/now", "/iptv/lists", "/iptv/logo?id=1") + (() if old else ("/iptv/diagnostics",)): s, body = phone.open(base + path); check(f"{path} needs a connected phone", s == 401, (s, body[:200]))
     s, body = phone.open(base + "/iptv/play", {"id": "1"}); check("choosing a channel too", s == 401, (s, body[:200]))
     s, body = phone.open(base + "/iptv"); check("the page of the channels opens to explain it", s == 200 and "Телефон не підключено" in body, (s, body[:200]))
     s, body = phone.open(base + "/pair?code=" + "0" * 32); check("a wrong code is refused", s == 403, (s, body[:200]))
@@ -923,7 +926,8 @@ def diagnostics():
 @step
 def upgrade():
     """The next version, with the channels and the phone of the previous one. Only on demand, after install_old"""
-    log(run("adb", "install", "-r", APK, timeout=300).strip()); key("HOME", wait=3); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(9); shot("upgraded"); t = texts(); log(top(), t)
+    global old
+    old = False; log(run("adb", "install", "-r", APK, timeout=300).strip()); named.clear(); key("HOME", wait=3); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(9); shot("upgraded"); t = texts(); log(top(), t)
     check("the channels are still there", any("Перший канал" in x for x in t), t)
     s, body = connected["phone"].open(connected["base"] + "/iptv/channels"); check("the phone is still connected", s == 200 and "Перший канал" in body, (s, body[:300]))
     s, body = connected["phone"].open(connected["base"] + "/iptv/diagnostics"); check("the diagnostics are there", s == 200 and "== Events" in body, (s, body[:300]))
