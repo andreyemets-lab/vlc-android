@@ -4,7 +4,8 @@ name: APK
 on:
   push:
     branches: [tv]
-    paths-ignore: ['**.md']
+    # Only what changes the APK, to not overload GitHub
+    paths-ignore: ['**.md', 'buildsystem/tvfork/emulator/**', 'buildsystem/tvfork/build.sh', '.github/workflows/tv-test.yml']
   workflow_dispatch:
 
 permissions:
