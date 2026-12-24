@@ -70,14 +70,12 @@ mkdir -p "$out"
 "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --print-certs "$apk"
 
 # See application/app/build.gradle.kts: libVLC has the name of this player, and uses application/decoder
-for abi in armeabi-v7a arm64-v8a; do
-  lib="$(mktemp)"
-  unzip -p "$apk" "lib/$abi/libvlc.so" > "$lib"
-  for name in "Player/1.0" "libtvcodec.so"; do
-    grep -aq "$name" "$lib" || { echo "libvlc.so of $abi doesn't have $name" >&2; rm -f "$lib"; exit 1; }
-  done
-  rm -f "$lib"
+lib="$(mktemp)"
+unzip -p "$apk" "lib/armeabi-v7a/libvlc.so" > "$lib"
+for name in "Player/1.0" "libtvcodec.so"; do
+  grep -aq "$name" "$lib" || { echo "libvlc.so doesn't have $name" >&2; rm -f "$lib"; exit 1; }
 done
+rm -f "$lib"
 
 rm -f "$apk.idsig"
 echo "== Ready: $apk"

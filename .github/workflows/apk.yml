@@ -85,13 +85,13 @@ jobs:
             application/app/build/outputs/apk/release/*.apk
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs out/*.apk
           # The name of libVLC must have been replaced: see application/app/build.gradle.kts
-          for abi in armeabi-v7a arm64-v8a; do
-            unzip -p out/*.apk "lib/$abi/libvlc.so" > libvlc.so
-            grep -aq "Player/1.0" libvlc.so && ! grep -aqE "LibVLC/[0-9]" libvlc.so || { echo "::error::libVLC still has its own name for $abi"; exit 1; }
-            grep -aq "libtvcodec.so" libvlc.so && unzip -l out/*.apk "lib/$abi/libtvcodec.so" || { echo "::error::libVLC doesn't use application/decoder for $abi"; exit 1; }
-          done
+          unzip -p out/*.apk "lib/armeabi-v7a/libvlc.so" > libvlc.so
+          grep -aq "Player/1.0" libvlc.so && ! grep -aqE "LibVLC/[0-9]" libvlc.so || { echo "::error::libVLC still has its own name"; exit 1; }
+          grep -aq "libtvcodec.so" libvlc.so && unzip -l out/*.apk "lib/armeabi-v7a/libtvcodec.so" || { echo "::error::libVLC doesn't use application/decoder"; exit 1; }
           rm libvlc.so
-          ls -lh out
+          # A TV has little storage: what takes the place is shown above the log
+          { ls -l out; unzip -lv out/*.apk | awk '$3 ~ /^[0-9]+$/ && NF == 8 {print $3, $1, $8}' | sort -rn | head -25; } \
+            | python3 -c "import sys; print('::notice::' + sys.stdin.read().replace('%', '%25').replace(chr(10), '%0A'))"
 
       - uses: actions/upload-artifact@v7
         with:

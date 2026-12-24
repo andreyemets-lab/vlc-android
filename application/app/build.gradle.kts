@@ -10,10 +10,16 @@ val appIdVal = rootProject.extra["appId"].toString()
 val versionCodeVal = rootProject.extra["versionCode"] as Int
 val versionNameVal = rootProject.extra["versionName"].toString()
 
-// A single APK for the TVs, which have ARM processors: ./gradlew assembleRelease -PtvApk
-// The processors can be given for the other devices, such as the emulators: -PtvApk=x86
-val tvApkAbis = providers.gradleProperty("tvApk").orNull?.let { it.ifBlank { "armeabi-v7a,arm64-v8a" }.split(',') }
+// A single APK for the TVs: ./gradlew assembleRelease -PtvApk
+// Their system is a 32-bit one, even on the 64-bit processors, and they have little storage: 8 GB for everything.
+// The processors can be given for the other devices, such as the emulators: -PtvApk=x86 or -PtvApk=arm64-v8a
+val tvApkAbis = providers.gradleProperty("tvApk").orNull?.let { it.ifBlank { "armeabi-v7a" }.split(',') }
 val tvApk = tvApkAbis != null
+
+if (tvApk) extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
+    // The other languages take more place than the code of the player
+    androidResources.localeFilters += listOf("uk", "en")
+}
 
 android {
     namespace = "org.videolan.mobile.app"
