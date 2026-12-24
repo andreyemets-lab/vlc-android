@@ -296,6 +296,29 @@ def install_with_files():
     prepare(); log(run("adb", "install", "-g", "-r", APK, timeout=300).strip()); installed()
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow")
 
+def install_from_file(apk):
+    """As a person does it: the window of the system, opened from a file"""
+    log(run("adb", "push", apk, "/sdcard/Download/player.apk", timeout=300).strip()[-200:]); sh("settings put secure install_non_market_apps 1; logcat -c")
+    log(sh("am start -a android.intent.action.VIEW -d file:///sdcard/Download/player.apk -t application/vnd.android.package-archive").strip()); time.sleep(8); shot("installer")
+    for _ in range(40):
+        t = texts(); f = focused() or ""; log(top(), "|", f, "|", t[:12])
+        if any(re.search("installed|встановлено", x, re.I) for x in t): break
+        if re.search("^(install|next|встановити|далі)$", f, re.I): key("DPAD_CENTER", wait=4)
+        elif any(re.search("installing|встановлення", x, re.I) for x in t): time.sleep(4)
+        else: key("DPAD_RIGHT" if _ % 2 else "DPAD_DOWN", wait=1)
+    shot("installer-end"); log(sh("logcat -d -v time " + INSTALLER)[-4000:])
+    check("the window of the system installs it", PKG in sh("pm list packages " + PKG), texts()); key("HOME", wait=2); run("adb", "uninstall", PKG); sh("rm -f /sdcard/Download/player.apk")
+
+INSTALLER = "PackageManager:D PackageInstaller:D PackageInstallerSession:D PackageParser:D InstallAppProgress:D NativeLibraryHelper:D ApkSignatureSchemeV2Verifier:D installd:D dex2oat:W art:W System.err:W *:S"
+
+@step
+def install_for_tv():
+    """The APK of the TVs, given by [old: 123], on an emulator which can't run it: the system checks it in the same way. Only on demand"""
+    prepare()
+    for options in ([], ["--abi", "armeabi-v7a"]):
+        sh("logcat -c"); out = run("adb", "install", *options, os.environ["OLD_APK"], timeout=900).strip(); log(options, out[-600:]); log(sh("logcat -d -v time " + INSTALLER)[-4000:])
+    check("the APK of the TVs can be installed", "Success" in out, out[-600:]); run("adb", "uninstall", PKG); install_from_file(APK)
+
 old = False
 
 @step
@@ -978,7 +1001,7 @@ steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
-for f in [install_with_files, install_old] + steps + [stress]:
+for f in [install_with_files, install_old, install_for_tv] + steps + [stress]:
     if f.__name__ in chosen or not chosen and f in steps: f()
 check("no crash at all", not fatal)
 check("VLC is only named in the About screen", not named, named)
