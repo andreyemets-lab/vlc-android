@@ -19,6 +19,9 @@ val tvApk = tvApkAbis != null
 if (tvApk) extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
     // The other languages take more place than the code of the player
     androidResources.localeFilters += listOf("uk", "en")
+    // The libraries are unpacked by the installation, as in the releases of VLC: it suits the old versions of Android,
+    // and the file to copy to the TV is smaller
+    packaging.jniLibs.useLegacyPackaging = true
 }
 
 android {
