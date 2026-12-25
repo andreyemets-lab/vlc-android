@@ -947,7 +947,7 @@ def diagnostics():
     check("the report opens", s == 200 and len(report) > 2000, (s, body[:300]))
     check("nothing is missing in it", "Unavailable" not in report, [l for l in report.splitlines() if "Unavailable" in l])
     for text in ("== TV\n", "Android " + sh("getprop ro.build.version.release").strip(), ": Канал з паролем", "The channel has stopped", "Playing after", "Playing: true", "Video: ", "waiting: true"): check(f"it tells: {text.strip()}", text in report)
-    for text in ("Screen on", "Screen off", "BOOT_COMPLETED", "Auto-show: opening", "Shown: VideoPlayerActivity"): check(f"it remembers: {text}", text in report)
+    for text in ("Screen on", "Screen off", "Auto-show: opening", "Shown: VideoPlayerActivity") + (("BOOT_COMPLETED",) if not chosen or "reboot" in chosen else ()): check(f"it remembers: {text}", text in report)
     leaks = [l for l in report.splitlines() if re.search(r"Secret|:8000|secret\.m3u|two\.ts|list\.m3u", l)]; check("it has no address and no password", not leaks, leaks[:10])
     for i in re.findall(r'value="([^"]+)"[^>]*>\s*<div><b>Таємний', phone.open(base + "/iptv/lists")[1]): phone.open(base + "/iptv/remove", {"id": i})
     key("BACK", wait=2.5)
