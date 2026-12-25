@@ -822,6 +822,11 @@ def phone_browser():
         page.goto(f"{base}{u.path}?{u.query}"); photo("connected")
         page.click("text=Канали"); page.wait_for_selector("#channels li"); page.click("text=Списки"); page.wait_for_load_state(); photo("lists")
         check("the phone sees the channel lists", "Тест" in page.inner_text("body"))
+        # A real browser: curl doesn't tell where a form comes from
+        page.fill("input[name=url]", "http://10.0.2.2:8000/list2.m3u"); page.fill("input[name=name]", "З браузера"); page.click("form[action='/iptv/add'] button"); page.wait_for_load_state(); photo("list-added")
+        check("a list is added with the form", page.url == base + "/iptv", (page.url, page.inner_text("body")[:300])); page.wait_for_selector("#channels .name:has-text('Додатковий')", timeout=15000)
+        page.goto(base + "/iptv/lists"); check("it's in the lists", "З браузера" in page.inner_text("body"), page.inner_text("body")[:500])
+        page.click("form.list:has(b:text-is('З браузера')) button"); page.wait_for_load_state(); photo("list-removed"); check("it's removed with its button", "/iptv/lists" in page.url and "З браузера" not in page.inner_text("body") and "Тест" in page.inner_text("body"), (page.url, page.inner_text("body")[:500]))
         page.goto(base + "/pair/done"); page.click("text=Керувати плеєром"); page.wait_for_timeout(8000); photo("remote")
         time.sleep(3); check("the TV leaves the code screen", "PhonePair" not in top(), top())
         select_channel("Загальні", 1); key("DPAD_CENTER", wait=2); wait_playing("Перший канал", 30); page.wait_for_timeout(5000); photo("playing")

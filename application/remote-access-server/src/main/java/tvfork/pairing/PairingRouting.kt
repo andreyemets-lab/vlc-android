@@ -80,7 +80,8 @@ private suspend fun ApplicationCall.respondConnected(texts: Context) {
 internal suspend fun ApplicationCall.respondPage(html: String, status: HttpStatusCode = HttpStatusCode.OK) {
     // The pages depend on the session and the address of the first one holds the code
     response.header(HttpHeaders.CacheControl, "no-store")
-    response.header("Referrer-Policy", "no-referrer")
+    // Not no-referrer: the browsers would also hide the origin of the forms, which the server then refuses
+    response.header("Referrer-Policy", "same-origin")
     response.header(
         "Content-Security-Policy",
         "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
