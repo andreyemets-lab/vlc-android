@@ -83,6 +83,8 @@ def top():
     m = re.findall(r"(?:mResumedActivity|topResumedActivity|ResumedActivity)[=:]\s*ActivityRecord\{\S+ \S+ (\S+)", sh("dumpsys activity activities"))
     return m[0] if m else "?"
 
+def at_home(): return re.search("tvlauncher|leanbacklauncher", top()) is not None
+
 def window():
     """What receives the keys"""
     return " ".join(re.findall(r"(mCurrentFocus=\S+ \S+ [^}\s]+|mFocusedApp=\S+ \S+ \S+)", sh("dumpsys window displays | grep -E 'mCurrentFocus|mFocusedApp'"))).replace(PKG, "")
@@ -279,6 +281,10 @@ def prepare():
     global version
     version = int(sh("getprop ro.build.version.sdk").strip() or 0)
     if "uk" not in sh("settings get system system_locales"): speak_ukrainian()
+    # The emulators of the old versions really stop during the standby, and don't answer anymore
+    if version < 26:
+        log(run("adb", "root").strip()); time.sleep(5); run("adb", "wait-for-device", timeout=60)
+        log("kept awake", sh("echo tv_test > /sys/power/wake_lock; cat /sys/power/wake_lock").strip())
 
 def installed():
     check("installed", PKG in sh("pm list packages " + PKG))
@@ -605,7 +611,7 @@ def list_over_video():
     s, body = connected["phone"].open(connected["base"] + "/iptv/channels"); dead = re.search(r'"id":"(\w+)","name":"Мертвий канал"', body).group(1); connected["phone"].open(connected["base"] + "/iptv/play", {"id": dead, "group": "all"}); time.sleep(4)
     key("DPAD_UP", wait=2.5); shot("list-over-dead-channel"); f = focused() or ""; check("it opens while a channel is loading", list_open() and "Мертвий канал" in f, (top(), f)); key("DPAD_UP", "DPAD_UP", wait=0.6); log("focus", focused()); key("DPAD_CENTER", wait=1.5); ok = wait_playing(None, 15) and "Мертвий" not in current(); check("and leads to another one", ok, session()); time.sleep(4)
     before = current(); key("DPAD_UP", wait=2); check("it's open", list_open(), top()); time.sleep(31); shot("list-later"); check("it goes away by itself", not list_open() and playing()[0] and current() == before, (texts(), session()))
-    key("DPAD_UP", wait=2); key("HOME", wait=3); check("the home screen opens over it", "tvlauncher" in top(), top())
+    key("DPAD_UP", wait=2); key("HOME", wait=3); check("the home screen opens over it", at_home(), top())
     sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5); log(top(), focused())
     for _ in range(3):
         if "television.ui.MainActivity" in top(): break
