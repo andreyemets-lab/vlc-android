@@ -1,0 +1,59 @@
+12-25 07:35:34.997  3312  3312 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:35.002  3312  3312 I AndroidRuntime: Using default boot image
+12-25 07:35:35.002  3312  3312 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:35.141  3312  3312 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:36.299  3312  3312 D AndroidRuntime: Shutting down VM
+12-25 07:35:37.067  2293  2451 I katniss_search_PackageCache: Apps for Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }: [AppInfo(applicationLabel=Налаштування, enabled=true, isSystemApp=true, longVersionCode=1, packageName=com.android.tv.settings, uid=1000, versionCode=1, versionName=1.0), AppInfo(applicationLabel=Live TV, enabled=true, isSystemApp=true, longVersionCode=417000452, packageName=com.android.tv, uid=10078, versionCode=417000452, versionName=1.24-asop), AppInfo(applicationLabel=Google Play Store, enabled=true, isSystemApp=true, longVersionCode=85481328, packageName=com.android.vending, uid=10085, versionCode=85481328, versionName=54.8.13-34 [8] [PR] 1040377673), AppInfo(applicationLabel=YouTube, enabled=true, isSystemApp=true, longVersionCode=218009360, packageName=com.google.android.youtube.tv, uid=10094, versionCode=218009360, versionName=2.18.009), AppInfo(applicationLabel=YouTube Music, enabled=true, isSystemApp=true, longVersionCode=110003320, packageName=com.google.android.youtube.tvmusic, uid=10092, versionCode=110003320, versionName=1.10.03), AppInfo(applicationLabel=Google Play Ігри, enabled=true, isSystemApp=true, longVersionCode=462434070, packageName=com.google.android.play.games, uid=10088, versionCode=462434070, versionName=2023.08.46243 (567560229.567560229-000700)), AppInfo(applicationLabel=Мій плеєр, enabled=true, isSystemApp=false, longVersionCode=13800070, packageName=io.github.andreyemets_lab.player, uid=10122, versionCode=13800070, versionName=17 (VLC 3.80.0 Alpha 7))]
+12-25 07:35:37.068  1146  1446 I katniss_interactor_PackageCache: Apps for Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }: [AppInfo(applicationLabel=Налаштування, enabled=true, isSystemApp=true, longVersionCode=1, packageName=com.android.tv.settings, uid=1000, versionCode=1, versionName=1.0), AppInfo(applicationLabel=Live TV, enabled=true, isSystemApp=true, longVersionCode=417000452, packageName=com.android.tv, uid=10078, versionCode=417000452, versionName=1.24-asop), AppInfo(applicationLabel=Google Play Store, enabled=true, isSystemApp=true, longVersionCode=85481328, packageName=com.android.vending, uid=10085, versionCode=85481328, versionName=54.8.13-34 [8] [PR] 1040377673), AppInfo(applicationLabel=YouTube, enabled=true, isSystemApp=true, longVersionCode=218009360, packageName=com.google.android.youtube.tv, uid=10094, versionCode=218009360, versionName=2.18.009), AppInfo(applicationLabel=YouTube Music, enabled=true, isSystemApp=true, longVersionCode=110003320, packageName=com.google.android.youtube.tvmusic, uid=10092, versionCode=110003320, versionName=1.10.03), AppInfo(applicationLabel=Google Play Ігри, enabled=true, isSystemApp=true, longVersionCode=462434070, packageName=com.google.android.play.games, uid=10088, versionCode=462434070, versionName=2023.08.46243 (567560229.567560229-000700)), AppInfo(applicationLabel=Мій плеєр, enabled=true, isSystemApp=false, longVersionCode=13800070, packageName=io.github.andreyemets_lab.player, uid=10122, versionCode=13800070, versionName=17 (VLC 3.80.0 Alpha 7))]
+12-25 07:35:37.618  3405  3405 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:37.621  3405  3405 I AndroidRuntime: Using default boot image
+12-25 07:35:37.621  3405  3405 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:37.703  3405  3405 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:37.762  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:35:38.776  3405  3405 D AndroidRuntime: Shutting down VM
+12-25 07:35:39.713  3426  3426 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:39.716  3426  3426 I AndroidRuntime: Using default boot image
+12-25 07:35:39.716  3426  3426 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:39.792  3426  3426 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:40.885  3426  3426 D AndroidRuntime: Shutting down VM
+12-25 07:35:41.850  3447  3447 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:41.853  3447  3447 I AndroidRuntime: Using default boot image
+12-25 07:35:41.853  3447  3447 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:41.929  3447  3447 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:43.031  3447  3447 D AndroidRuntime: Shutting down VM
+12-25 07:35:43.767  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:35:43.978  3471  3471 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:43.981  3471  3471 I AndroidRuntime: Using default boot image
+12-25 07:35:43.981  3471  3471 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:44.065  3471  3471 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:45.176  3471  3471 D AndroidRuntime: Shutting down VM
+12-25 07:35:46.089  3051  3077 D EGL_emulation: app_time_stats: avg=2482.03ms min=15.60ms max=11057.69ms count=6
+12-25 07:35:47.367  3499  3499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:47.370  3499  3499 I AndroidRuntime: Using default boot image
+12-25 07:35:47.370  3499  3499 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:47.444  3499  3499 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:48.544  3499  3499 D AndroidRuntime: Shutting down VM
+12-25 07:35:49.772  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:35:49.809  3051  3077 D EGL_emulation: app_time_stats: avg=927.18ms min=14.60ms max=3652.93ms count=4
+12-25 07:35:51.114  3532  3532 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:51.117  3532  3532 I AndroidRuntime: Using default boot image
+12-25 07:35:51.117  3532  3532 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:51.197  3532  3532 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:52.283  3532  3532 D AndroidRuntime: Shutting down VM
+12-25 07:35:53.191  3051  3077 D EGL_emulation: app_time_stats: avg=837.75ms min=16.69ms max=3295.22ms count=4
+12-25 07:35:55.120  3563  3563 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:55.123  3563  3563 I AndroidRuntime: Using default boot image
+12-25 07:35:55.123  3563  3563 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:55.204  3563  3563 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:55.775  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:35:56.295  3563  3563 D AndroidRuntime: Shutting down VM
+12-25 07:35:57.103  3051  3051 W DefaultDispatch: type=1400 audit(0.0:65): avc:  denied  { link } for  name="CACHEDIR.TAG.TMP-aUCFD7" dev="dm-38" ino=320631 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-25 07:35:57.107  3051  3051 W DefaultDispatch: type=1400 audit(0.0:66): avc:  denied  { link } for  name="3336a65c52528c9c368e942d3dd307f8-arm.cache-7.TMP-Eq7ab1" dev="dm-38" ino=320632 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c122,c256,c512,c768 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-25 07:35:57.124  3051  3076 I VLC/FontCache: Font cache built in 50876ms, valid on disk: true
+12-25 07:35:57.174  3051  3077 D EGL_emulation: app_time_stats: avg=105.67ms min=10.62ms max=3070.72ms count=36
+12-25 07:35:58.775  3588  3588 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 07:35:58.778  3588  3588 I AndroidRuntime: Using default boot image
+12-25 07:35:58.778  3588  3588 I AndroidRuntime: Leaving lock profiling enabled
+12-25 07:35:58.851  3588  3588 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 07:35:59.910  3588  3588 D AndroidRuntime: Shutting down VM
+12-25 07:36:00.028  3051  3077 D EGL_emulation: app_time_stats: avg=706.58ms min=7.11ms max=2786.96ms count=4

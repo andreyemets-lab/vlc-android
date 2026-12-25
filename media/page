@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#011422">
+<title>Списки каналів</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0 auto; max-width: 32rem; padding: 2rem 1.25rem; background: #011422; color: #fff; font: 1.0625rem/1.5 system-ui, sans-serif; }
+h1 { margin: 0 0 1.5rem; font-size: 1.5rem; line-height: 1.25; }
+p { margin: 0 0 1rem; color: #c3ccd3; }
+form { display: grid; gap: 1rem; margin: 0 0 1rem; }
+label { display: grid; gap: .375rem; color: #c3ccd3; }
+input { width: 100%; min-height: 3rem; padding: .5rem .875rem; border: 1px solid #5c6d7a; border-radius: .75rem; background: #152836; color: #fff; font: inherit; }
+textarea { display: block; width: 100%; height: 50vh; margin: 0 0 .75rem; padding: .75rem; border: 1px solid #5c6d7a; border-radius: .75rem; background: #152836; color: #fff; font: .75rem/1.5 ui-monospace, monospace; white-space: pre; }
+::placeholder { color: #a4b2bd; opacity: 1; }
+button, .button { display: block; width: 100%; min-height: 3rem; margin: 0 0 .75rem; padding: .6875rem 1rem; border: 0; border-radius: 1.5rem; background: #ff8800; color: #011422; font: inherit; font-weight: 600; text-align: center; text-decoration: none; touch-action: manipulation; }
+.quiet { background: #34434e; color: #fff; }
+.list { grid-template-columns: 1fr auto; align-items: center; padding: .75rem 1rem; border-radius: .75rem; background: #152836; }
+.list div { min-width: 0; }
+.list small { display: block; overflow: hidden; color: #c3ccd3; text-overflow: ellipsis; white-space: nowrap; }
+.list button { width: auto; margin: 0; }
+.error { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: .75rem; background: #5c1f1f; color: #fff; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
+
+</head>
+<body>
+<h1>Списки каналів</h1>
+<form class="list" method="post" action="/iptv/remove"><input type="hidden" name="id" value="1d4a8051-56d4-48e5-ab22-4a0501f6d089"><div><b>Тест</b><small>http://10.0.2.2:8000/…</small></div><button class="quiet">Видалити</button></form><form method="post" action="/iptv/add"><label>Адреса списку каналів (M3U)<input name="url" type="url" inputmode="url" placeholder="https://" autocapitalize="off" autocomplete="off" required></label><label>Адреса телепрограми (XMLTV, необов’язково)<input name="epg" type="url" inputmode="url" placeholder="https://" autocapitalize="off" autocomplete="off"></label><label>Назва (необов’язково)<input name="name" autocomplete="off"></label><button>Додати</button></form><a class="button quiet" href="/iptv">Канали</a><a class="button quiet" href="/iptv/diagnostics">Діагностика</a>
+</body>
+</html>

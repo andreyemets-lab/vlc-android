@@ -1,0 +1,380 @@
+12-25 07:43:22.365  3051  3082 D TrafficStats: tagSocket(254) with statsTag=0xffffffff, statsUid=-1
+12-25 07:43:22.369  3051  3082 I TV/Journal: 45 channels in 2 lists, not read: 0
+12-25 07:43:22.376  3051  3082 I TV/Journal: The guide has the programmes of 2 channels
+12-25 07:43:23.213  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:26.211  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:26.451  3051  6827 D BufferPoolAccessor2.0: bufferpool2 0xe787e088 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 0/4 (recycle/alloc) - 4/385 (fetch/transfer)
+12-25 07:43:26.558  3051  3051 I TV/Journal: Channel 45 of 45: Мертвий канал з паролем
+12-25 07:43:26.560  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.560  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.560  3051  4649 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.563   504  1360 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:26.564   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@4e044a7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8924d54} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{cd2b4fd org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:26.566   504   555 V WindowManager: Sent Transition #45 createdAt=12-25 07:43:26.562 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:26.573  3051  6827 I VideoRenderQualityTracker: Video playback jumped 440 ms forward in content time (16063 -> 16503) 
+12-25 07:43:26.587  3051  6827 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:26.587  3051  6827 D CCodecConfig: c2 config diff is   c2::u32 coded.vui.color.matrix = 3
+12-25 07:43:26.588  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] start: cannot allocate memory for all slots, only 2 buffers allocated
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:26.588  3051  6827 E MediaCodec: client does not own the buffer #0
+12-25 07:43:26.592  3051  6828 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] Discard frames from previous generation.
+12-25 07:43:26.593  3051  3077 D EGL_emulation: app_time_stats: avg=14558.71ms min=14558.71ms max=14558.71ms count=1
+12-25 07:43:26.593  3051  6828 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] flushed work; ignored.
+12-25 07:43:26.593  3051  6828 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] Discard frames from previous generation.
+12-25 07:43:26.594  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.598  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.599  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.599  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.599  3051  6827 D SurfaceUtils: disconnecting from surface 0xe78a2a38, reason disconnectFromSurface
+12-25 07:43:26.602  3051  6878 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 07:43:26.617  3051  6815 D MediaCodec: flushMediametrics
+12-25 07:43:26.626  3051  6815 D AudioTrack: stop(33): called with 0 frames delivered
+12-25 07:43:26.643  3051  6879 E VLC     : [e0e93d80/1adf] libvlc stream: HTTP 404 error
+12-25 07:43:26.643   810   810 V AudioMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player
+12-25 07:43:26.646  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Мертвий канал з паролем, null, null}
+12-25 07:43:26.646  3051  6879 E VLC     : [e0e93d80/1adf] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:26.648   810   810 V AudioMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player
+12-25 07:43:26.656  3051  3051 I TV/Journal: The channel has stopped, attempt 1 in 0.5 s
+12-25 07:43:27.157  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.157  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.158  3051  4018 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.160   504  1360 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:27.160   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@18a55f2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9428443} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{470eac0 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:27.161   504   555 V WindowManager: Sent Transition #46 createdAt=12-25 07:43:27.159 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:27.165  3051  6880 E VLC     : [e0e92b80/1ae0] libvlc stream: HTTP 404 error
+12-25 07:43:27.167  3051  6880 E VLC     : [e0e92b80/1ae0] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:27.174  3051  3051 I TV/Journal: The channel has stopped, attempt 2 in 2.0 s
+12-25 07:43:27.664  3051  3077 D EGL_emulation: app_time_stats: avg=1071.77ms min=1071.77ms max=1071.77ms count=1
+12-25 07:43:28.662   810   810 E AudioMediaPlayerWrapper: Timeout while waiting for metadata to sync for io.github.andreyemets_lab.player
+12-25 07:43:28.677   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper: Timeout while waiting for metadata to sync for io.github.andreyemets_lab.player
+12-25 07:43:28.680   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:28.691  3051  3077 D EGL_emulation: app_time_stats: avg=26.08ms min=15.69ms max=39.14ms count=34
+12-25 07:43:29.199  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.200  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.200  3051  4018 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.227  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:29.246   504  2736 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:29.255   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@18d2287 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@50705b4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4f275dd org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:29.257   504   555 V WindowManager: Sent Transition #47 createdAt=12-25 07:43:29.245 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:29.292  3051  6882 E VLC     : [e0e93d80/1ae2] libvlc stream: HTTP 404 error
+12-25 07:43:29.316  3051  6882 E VLC     : [e0e93d80/1ae2] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:29.336  3051  3051 I TV/Journal: The channel has stopped, attempt 3 in 5.0 s
+12-25 07:43:29.711  3051  3077 D EGL_emulation: app_time_stats: avg=28.69ms min=19.88ms max=46.47ms count=31
+12-25 07:43:29.872   504   599 W NotificationService: Toast already killed. pkg=io.github.andreyemets_lab.player token=android.os.BinderProxy@d718f0
+12-25 07:43:30.715  3051  3077 D EGL_emulation: app_time_stats: avg=31.69ms min=16.84ms max=49.01ms count=27
+12-25 07:43:31.632  3051  3965 D BufferPoolAccessor2.0: bufferpool2 0xe787e088 : 0(0 size) total buffers - 0(0 size) used buffers - 0/4 (recycle/alloc) - 4/388 (fetch/transfer)
+12-25 07:43:31.632  3051  3965 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-25 07:43:31.738  3051  3077 D EGL_emulation: app_time_stats: avg=21.41ms min=12.36ms max=36.45ms count=38
+12-25 07:43:32.218  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:32.436   504  2736 W NotificationService: Toast already killed. pkg=io.github.andreyemets_lab.player token=android.os.BinderProxy@ec11608
+12-25 07:43:32.766  3051  3077 D EGL_emulation: app_time_stats: avg=22.39ms min=11.24ms max=33.27ms count=37
+12-25 07:43:33.774  3051  3077 D EGL_emulation: app_time_stats: avg=21.94ms min=6.50ms max=39.05ms count=38
+12-25 07:43:34.348  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.348  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.349  3051  3082 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.385   504   599 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:34.386   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@43e7067 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b7f6e14} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4426bd org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:34.392   504   555 V WindowManager: Sent Transition #48 createdAt=12-25 07:43:34.382 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:34.466  3051  6884 E VLC     : [e0e90540/1ae4] libvlc stream: HTTP 404 error
+12-25 07:43:34.471  3051  6884 E VLC     : [e0e90540/1ae4] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:34.517  3051  3051 I TV/Journal: The channel has stopped, attempt 4 in 10.0 s
+12-25 07:43:34.781  3051  3077 D EGL_emulation: app_time_stats: avg=22.42ms min=10.47ms max=35.25ms count=36
+12-25 07:43:35.234  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:35.741  3051  3051 I TV/Journal: Channel 44 of 45: Канал з паролем
+12-25 07:43:35.741  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.742  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.742  3051  4649 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass to http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.788  3051  3077 D EGL_emulation: app_time_stats: avg=22.97ms min=10.23ms max=45.93ms count=35
+12-25 07:43:35.795   504  2736 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:35.798   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@89c966b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@242d5c8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4482661 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:35.821   504   555 V WindowManager: Sent Transition #49 createdAt=12-25 07:43:35.794 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:35.835  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-25 07:43:35.835  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-25 07:43:35.838  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-25 07:43:35.839  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-25 07:43:35.841  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-25 07:43:35.842  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-25 07:43:35.843  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-25 07:43:35.847  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-25 07:43:35.848  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-25 07:43:35.849  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-25 07:43:35.849  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-25 07:43:35.851  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-25 07:43:35.856  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-25 07:43:35.857  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-25 07:43:35.858  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-25 07:43:35.859  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-25 07:43:35.868  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-25 07:43:35.880  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-25 07:43:35.881  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-25 07:43:35.885  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-25 07:43:35.886  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-25 07:43:35.890  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-25 07:43:35.891  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-25 07:43:35.892  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-25 07:43:35.893  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-25 07:43:35.893  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua scripts in /data/app/~~J9fBMx8CJYYVIOmk2DiScg==/io.github.andreyemets_lab.player-BEW348412gZ3eV8AE_B3aw==/lib/arm/vlc/lua/playlist
+12-25 07:43:35.895  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-25 07:43:35.895  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-25 07:43:35.901  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua scripts in /data/app/~~J9fBMx8CJYYVIOmk2DiScg==/io.github.andreyemets_lab.player-BEW348412gZ3eV8AE_B3aw==/lib/arm/vlc/lua/meta/reader
+12-25 07:43:35.935  3051  6895 I VLC     : [e1022f60/1aef] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.955  3051  3051 I TV/Journal: Playing after 0.2 s
+12-25 07:43:35.956  3051  3082 D VLC/medialibrary: [T#-1351286304] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.956  3051  3082 D VLC/medialibrary: [T#-1351286304] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.992  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.044  3051  6895 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-25 07:43:36.044  3051  6895 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-25 07:43:36.161  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.162  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.162  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.164  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: Could not initialize NativeWindow Priv API.
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.178  3051  6900 D CCodec  : allocate(c2.goldfish.h264.decoder)
+12-25 07:43:36.185  3051  6900 I CCodec  : setting up 'default' as default (vendor) store
+12-25 07:43:36.191  3051  3051 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Телефон, description=null, status=null, category=RouteCategory{ name=Система types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-25 07:43:36.192  3051  6900 I CCodec  : Created component [c2.goldfish.h264.decoder]
+12-25 07:43:36.192  3051  6900 D CCodecConfig: read media type: video/avc
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-25 07:43:36.205  3051  6900 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-25 07:43:36.206  3051  6900 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-25 07:43:36.206  3051  6900 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-25 07:43:36.206  3051  6900 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-25 07:43:36.207  3051  6900 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:36.208  3051  6900 D CCodecConfig: c2 config diff is Dict {
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.range = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   string input.media-type.value = "video/avc"
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 output.delay.value = 8
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.size.width = 320
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2:
+12-25 07:43:36.208  3051  6900 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-25 07:43:36.226  3051  6899 D MediaCodec: flushMediametrics
+12-25 07:43:36.226  3051  6899 D SurfaceUtils: connecting to surface 0xe78a2a38, reason connectToSurface
+12-25 07:43:36.226  3051  6899 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 3124243
+12-25 07:43:36.227  3051  6899 D SurfaceUtils: disconnecting from surface 0xe78a2a38, reason connectToSurface(reconnect)
+12-25 07:43:36.227  3051  6899 D SurfaceUtils: connecting to surface 0xe78a2a38, reason connectToSurface(reconnect)
+12-25 07:43:36.227  3051  6900 I CCodecBufferChannel: Using latch times for frame rendered signals - present fences not supported
+12-25 07:43:36.227  3051  6900 D CCodec  : [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for encoder
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for color-standard
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for feature-adaptive-playback
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for native-window
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for flags
+12-25 07:43:36.227  3051  6900 D CCodecConfig: config failed => CORRUPTED
+12-25 07:43:36.227  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 default.color.range = 2
+12-25 07:43:36.227  3051  6900 D CCodecConfig:   c2::u32 raw.size.height = 368
+12-25 07:43:36.227  3051  6900 D CCodecConfig:   c2::u32 raw.size.width = 640
+12-25 07:43:36.232  3051  6900 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 07:43:36.232  3051  6900 D CCodec  : encoding statistics level = 0
+12-25 07:43:36.232  3051  6900 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t height = 368
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t level = 65536
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t max-input-size = 6291456
+12-25 07:43:36.232  3051  6900 D CCodec  :   string mime = "video/avc"
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t profile = 65536
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t width = 640
+12-25 07:43:36.232  3051  6900 D CCodec  :   Rect crop(0, 0, 639, 367)
+12-25 07:43:36.232  3051  6900 D CCodec  : }
+12-25 07:43:36.232  3051  6900 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t android._color-format = 2135033992
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t android._video-scaling = 1
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t rotation-degrees = 0
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-standard = 4
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-range = 2
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-transfer = 3
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t sar-height = 1
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t sar-width = 1
+12-25 07:43:36.232  3051  6900 D CCodec  :   Rect crop(0, 0, 639, 367)
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t width = 640
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t height = 368
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t max-height = 240
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t max-width = 320
+12-25 07:43:36.232  3051  6900 D CCodec  :   string mime = "video/raw"
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t android._dataspace = 259
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-format = 2130708361
+12-25 07:43:36.232  3051  6900 D CCodec  : }
+12-25 07:43:36.232  3051  6900 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:36.232  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 368
+12-25 07:43:36.232  3051  6900 D CCodecConfig:   c2::u32 raw.max-size.width = 640
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 2684356609.
+12-25 07:43:36.241  3051  6900 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Created input block pool with allocatorID 16 => poolID 35 - OK (0)
+12-25 07:43:36.241  3051  6900 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-25 07:43:36.241  3051  6900 I CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Created output block pool with allocatorID 18 => poolID 35 - OK
+12-25 07:43:36.241  3051  6900 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Configured output block pool ids 35 => OK
+12-25 07:43:36.241  3051  6900 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+12-25 07:43:36.241  3051  6900 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-25 07:43:36.241  3051  6900 D Codec2Client: setOutputSurface -- generation=3124243 consumer usage=0x900
+12-25 07:43:36.243  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.247  3051  6900 D Codec2Client: Surface configure completed
+12-25 07:43:36.248  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.248  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.248  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.265  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.267  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.280   810   810 D AudioMediaPlayerWrapper: io.github.andreyemets_lab.player Only Title and Artist info sync for metadata
+12-25 07:43:36.283   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:36.296   810   810 D AudioMediaPlayerWrapper: io.github.andreyemets_lab.player Only Title and Artist info sync for metadata
+12-25 07:43:36.297   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:36.306   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565239, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.306   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.307   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565239, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.307   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.308   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565246, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.308   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.309   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565246, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.309   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.309   810   810 W AudioMediaPlayerWrapper: onMetadataChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.309   810   810 W AudioMediaPlayerWrapper: onMetadataChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.312  3051  3966 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xe787e088 cached: 0/0M, 0/0% in use; allocs: 4, 0% recycled; transfers: 388, 99% unfetched
+12-25 07:43:36.350  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.388  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.461  3051  3966 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-25 07:43:36.461  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 raw.size.height = 360
+12-25 07:43:36.480  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.544  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 raw.color.matrix = 3
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.height = 360
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.width = 640
+12-25 07:43:36.545  3051  6900 D CCodecBuffers: [c2.goldfish.h264.decoder#35:2D-Output] popFromStashAndRegister: at 1423223us, output format changed to AMessage(what = 0x00000000) = {
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t android._color-format = 2135033992
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t android._video-scaling = 1
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t rotation-degrees = 0
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-standard = 4
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-range = 2
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-transfer = 3
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t sar-height = 1
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t sar-width = 1
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   Rect crop(0, 0, 639, 359)
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t width = 640
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t height = 360
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t max-height = 368
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t max-width = 640
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   string mime = "video/raw"
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t android._dataspace = 259
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-format = 2130708361
+12-25 07:43:36.545  3051  6900 D CCodecBuffers: }
+12-25 07:43:36.547  3051  6902 E VLC     : [e1022a20/1af6] libvlc decoder: output: 2130708361 unknown, 640x360 stride 0 0, crop 0 0 0 0
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.548  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: Could not initialize NativeWindow Priv API.
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.548  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: picture way too early to release at time
+12-25 07:43:36.549  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.619  3051  6897 W AudioTrack: restartIfDisabled(34): releaseBuffer() track 0xe1048c10 disabled due to previous underrun, restarting
+12-25 07:43:36.634  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.635  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.737  3051  6895 W VLC     : [e020f0e0/1aef] libvlc audio output: playback way too early (-570046): playing silence
+12-25 07:43:37.331   504   599 W NotificationService: Toast already killed. pkg=io.github.andreyemets_lab.player token=android.os.BinderProxy@2afac80
+12-25 07:43:37.387  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:37.461  3051  3077 D EGL_emulation: app_time_stats: avg=100.05ms min=28.34ms max=707.46ms count=16
+12-25 07:43:37.515  3051  6899 D CCodecBufferChannel: no latch time for frame 370
+12-25 07:43:37.515  3051  6899 D CCodecBufferChannel: no latch time for frame 371
+12-25 07:43:37.550  3051  6899 D CCodecBufferChannel: no latch time for frame 372
+12-25 07:43:37.556  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 3 not implemented
+12-25 07:43:37.800  3051  6895 W VLC     : [e020f0e0/1aef] libvlc audio output: playback too late (66180): up-sampling
+12-25 07:43:38.221  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:39.775  3051  3077 D EGL_emulation: app_time_stats: avg=2313.89ms min=2313.89ms max=2313.89ms count=1
+12-25 07:43:41.239  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:41.255  3051  3965 D BufferPoolAccessor2.0: bufferpool2 0xe7850478 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 0/4 (recycle/alloc) - 4/119 (fetch/transfer)
+12-25 07:43:41.255  3051  3965 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-25 07:43:41.897  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:41.897  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:42.256  3051  3965 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-25 07:43:44.225  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:44.980  3051  3061 I mets_lab.player: NativeAlloc concurrent copying GC freed 246160(9905KB) AllocSpace objects, 145(4660KB) LOS objects, 49% free, 17MB/34MB, paused 50us,26us total 111.177ms
+12-25 07:43:45.111  3051  5315 I TV/Journal: 43 channels in 1 lists, not read: 0
+12-25 07:43:45.114  3051  5315 I TV/Journal: The guide has the programmes of 2 channels
+12-25 07:43:45.247  3051  3051 I TV/Journal: Player closed
+12-25 07:43:45.250  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.250  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.264  1161  1161 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = null, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-25 07:43:45.265   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.267   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:45.268  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.268  3051  3051 I TV/Journal: Shown: PreferencesActivity
+12-25 07:43:45.268  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.268  3051  3051 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-25 07:43:45.268  3051  3051 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 07:43:45.269   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.271   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:45.273  3051  3051 W SingleEvent: Multiple observers registered but only one will be notified of changes.
+12-25 07:43:45.306  3051  6899 I VideoRenderQualityTracker: Video playback jumped 520 ms forward in content time (9383 -> 9903) 
+12-25 07:43:45.316  3051  6899 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:45.319  3051  6899 D CCodecConfig: c2 config diff is   c2::u32 coded.vui.color.matrix = 3
+12-25 07:43:45.322  3051  6899 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:45.322  3051  6899 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:45.322  3051  6899 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:45.324  3051  6899 E MediaCodec: client does not own the buffer #0
+12-25 07:43:45.331  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.335  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.338  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.338  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.338  3051  6899 D SurfaceUtils: disconnecting from surface 0xe78a2a38, reason disconnectFromSurface
+12-25 07:43:45.345   504   555 V WindowManager:     info={id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xc10243d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xed57db9 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.345   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@7938674: {id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xe7fc79d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xba80412 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.345   732   757 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xe7fc79d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xba80412 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.345   732   757 V WindowManagerShell: start default transition animation, info = {id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xe7fc79d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xba80412 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.350  3051  6900 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 07:43:45.352  3051  6888 D MediaCodec: flushMediametrics
+12-25 07:43:45.354  3051  3051 I TV/Journal: Hidden: VideoPlayerActivity
+12-25 07:43:45.355  3051  6826 E BufferQueueProducer: [SurfaceView[io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity]#26(BLAST Consumer)26](id:beb0000001a,api:0,p:-1,c:3051) connect: BufferQueue has been abandoned
+12-25 07:43:45.355  3051  6826 E libEGL  : eglCreateWindowSurface: native_window_api_connect (win=0xe78a2a38) failed (0xffffffed) (already connected to another API?)
+12-25 07:43:45.355  3051  6826 E libEGL  : eglCreateWindowSurfaceTmpl:689 error 3003 (EGL_BAD_ALLOC)
+12-25 07:43:45.355  3051  6826 E VLC     : [98d2be40/1aaa] libvlc gl: cannot create EGL window surface
+12-25 07:43:45.363  3051  3051 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b45f595
+12-25 07:43:45.364  3051  3051 D AutofillManager: view not autofillable - not passing ime action check
+12-25 07:43:45.365   504  1360 D CoreBackPreview: Window{213400b u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity}: Setting back callback null
+12-25 07:43:45.368   504  1943 W InputManager-JNI: Input channel object '213400b io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (client)' was disposed without first being removed with the input manager!
+12-25 07:43:45.375   504  1943 I ImeTracker: io.github.andreyemets_lab.player:c84ff263: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 07:43:45.375   504  1943 I ImeTracker: io.github.andreyemets_lab.player:c84ff263: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 07:43:45.383  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.andreyemets_lab.player fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 07:43:45.392  3051  6888 D AudioTrack: stop(34): called with 0 frames delivered
+12-25 07:43:47.240  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255

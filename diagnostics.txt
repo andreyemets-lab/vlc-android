@@ -1,0 +1,176 @@
+Мій плеєр 17 (VLC 3.80.0 Alpha 7), libVLC 3.7.8
+2026-12-25 07:43:44 +0000, uk_UA, Android is running for 0 h 9 min
+
+== TV
+Google AOSP TV on x86 (google, emulator_x86_arm, sdk_google_atv_x86, ranchu, AOSP ranchu)
+Android 14, API 34, UTT1.240131.001.F1 dev-keys, patch 2024-03-01
+Processor: x86, armeabi-v7a, armeabi, 3 cores, used in 32 bits
+Memory: 2978 MB, 1919 MB free, storage: 5110 MB free
+Screen: 1920x1080, 60.000004 Hz, 1 modes, HDR: no
+Network: Ethernet
+H.264: c2.goldfish.h264.decoder, c2.android.avc.decoder, OMX.google.h264.decoder
+HEVC: c2.goldfish.hevc.decoder, c2.android.hevc.decoder, OMX.google.hevc.decoder
+MPEG-2: c2.android.mpeg2.decoder, OMX.google.mpeg2.decoder
+VP9: c2.goldfish.vp9.decoder, c2.android.vp9.decoder, OMX.google.vp9.decoder
+AV1: c2.android.av1.decoder
+AAC: c2.android.aac.decoder, OMX.google.aac.decoder
+MP2: none
+AC-3: none
+E-AC-3: none
+
+== Settings
+Play when the TV is turned on: true, waiting: true, last played: a channel
+Display over other apps: true
+Files: false, notifications: true, free from the battery saver: false
+Hardware acceleration: default, audio output: default
+User agent: default
+
+== Channels
+Lists: 2, not read: 0, loaded: true, loading: false
+Channels: 45 in 6 groups, favorites: 0
+Channels with a guide: 2, logos: 2
+
+== Playback
+Channel 44 of 45: Канал з паролем
+Playing: true, seekable: false, length: 0
+Video: H264 - MPEG-4 AVC (part 10), 0x0, 0/0 fps
+Audio: MPEG AAC Audio, 0 channels, 0 Hz
+Images: 187 shown, 0 lost, 409 decoded. Sound: 409 played, 0 lost
+Stream: 16608 KB read, 0 corrupted, 0 discontinuities
+
+== Events
+2026-12-25 07:35:05 Application 17 (VLC 3.80.0 Alpha 7) started 54 s after Android
+2026-12-25 07:35:05 Shown: MainActivity
+2026-12-25 07:35:21 Shown: PhonePairActivity
+2026-12-25 07:35:22 Hidden: MainActivity
+2026-12-25 07:35:23 The phone is expected on the port 8877
+2026-12-25 07:35:28 A phone has been connected
+2026-12-25 07:35:31 Shown: MainActivity
+2026-12-25 07:35:31 Hidden: PhonePairActivity
+2026-12-25 07:35:34 43 channels in 1 lists, not read: 0
+2026-12-25 07:35:34 The guide has the programmes of 2 channels
+2026-12-25 07:36:34 Channel 1 of 2: Перший канал
+2026-12-25 07:36:34 Shown: VideoPlayerActivity
+2026-12-25 07:36:34 Hidden: MainActivity
+2026-12-25 07:36:35 Playing after 1.0 s
+2026-12-25 07:36:41 Channel 2 of 2: Другий канал HD
+2026-12-25 07:36:41 Playing after 0.5 s
+2026-12-25 07:36:48 Channel 1 of 2: Перший канал
+2026-12-25 07:36:49 Playing after 0.5 s
+2026-12-25 07:36:51 Channel 2 of 2: Другий канал HD
+2026-12-25 07:36:51 Playing after 0.5 s
+2026-12-25 07:36:53 Channel 1 of 2: Перший канал
+2026-12-25 07:36:53 Playing after 0.5 s
+2026-12-25 07:36:58 Channel 2 of 2: Другий канал HD
+2026-12-25 07:36:58 Playing after 0.1 s
+2026-12-25 07:37:03 Channel 1 of 2: Перший канал
+2026-12-25 07:37:03 Playing after 0.0 s
+2026-12-25 07:37:05 Player closed
+2026-12-25 07:37:05 Shown: MainActivity
+2026-12-25 07:37:05 Hidden: VideoPlayerActivity
+2026-12-25 07:37:50 Channel 2 of 18: Канал 6
+2026-12-25 07:37:50 Shown: VideoPlayerActivity
+2026-12-25 07:37:51 Hidden: MainActivity
+2026-12-25 07:37:51 Playing after 0.4 s
+2026-12-25 07:37:59 Channel 3 of 18: Канал 8
+2026-12-25 07:37:59 Playing after 0.5 s
+2026-12-25 07:38:25 Channel 5 of 18: Канал 12
+2026-12-25 07:38:25 Playing after 0.1 s
+2026-12-25 07:38:36 Channel 6 of 18: Канал 14
+2026-12-25 07:38:37 Playing after 0.6 s
+2026-12-25 07:39:01 Channel 5 of 18: Канал 12
+2026-12-25 07:39:02 Playing after 0.4 s
+2026-12-25 07:39:28 Channel 2 of 18: Канал 7
+2026-12-25 07:39:28 Playing after 0.1 s
+2026-12-25 07:39:34 Channel 3 of 18: Канал 9
+2026-12-25 07:39:34 Playing after 0.4 s
+2026-12-25 07:39:41 Channel 5 of 18: Канал 13
+2026-12-25 07:39:42 Playing after 0.1 s
+2026-12-25 07:39:52 Channel 6 of 18: Канал 15
+2026-12-25 07:39:52 Playing after 0.5 s
+2026-12-25 07:40:00 Channel 41 of 43: Мертвий канал
+2026-12-25 07:40:00 The channel has stopped, attempt 1 in 0.5 s
+2026-12-25 07:40:00 The channel has stopped, attempt 2 in 2.0 s
+2026-12-25 07:40:02 The channel has stopped, attempt 3 in 5.0 s
+2026-12-25 07:40:08 The channel has stopped, attempt 4 in 10.0 s
+2026-12-25 07:40:18 The channel has stopped, attempt 5 in 15.0 s
+2026-12-25 07:40:22 Channel 39 of 43: Канал 39
+2026-12-25 07:40:22 Playing after 0.2 s
+2026-12-25 07:41:11 Hidden: VideoPlayerActivity
+2026-12-25 07:41:11 Player closed
+2026-12-25 07:41:14 Shown: MainActivity
+2026-12-25 07:41:46 Shown: AboutActivity
+2026-12-25 07:41:46 Hidden: MainActivity
+2026-12-25 07:41:51 Shown: MainActivity
+2026-12-25 07:41:52 Hidden: AboutActivity
+2026-12-25 07:42:11 Shown: PreferencesActivity
+2026-12-25 07:42:12 Hidden: MainActivity
+2026-12-25 07:42:29 Auto-show: waiting for the TV to be turned on
+2026-12-25 07:42:56 Hidden: PreferencesActivity
+2026-12-25 07:43:03 Screen off
+2026-12-25 07:43:08 Screen on
+2026-12-25 07:43:10 Auto-show: opening
+2026-12-25 07:43:10 Shown: AutoShowActivity
+2026-12-25 07:43:10 Channel 39 of 43: Канал 39
+2026-12-25 07:43:10 Auto-show: the player has been asked to play
+2026-12-25 07:43:10 Shown: VideoPlayerActivity
+2026-12-25 07:43:10 Hidden: AutoShowActivity
+2026-12-25 07:43:10 Playing after 0.4 s
+2026-12-25 07:43:22 45 channels in 2 lists, not read: 0
+2026-12-25 07:43:22 The guide has the programmes of 2 channels
+2026-12-25 07:43:26 Channel 45 of 45: Мертвий канал з паролем
+2026-12-25 07:43:26 The channel has stopped, attempt 1 in 0.5 s
+2026-12-25 07:43:27 The channel has stopped, attempt 2 in 2.0 s
+2026-12-25 07:43:29 The channel has stopped, attempt 3 in 5.0 s
+2026-12-25 07:43:34 The channel has stopped, attempt 4 in 10.0 s
+2026-12-25 07:43:35 Channel 44 of 45: Канал з паролем
+2026-12-25 07:43:35 Playing after 0.2 s
+
+== Ends of the application
+
+== Last crash
+None
+
+== Crash log
+
+== Log
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:26.588  3051  6827 E MediaCodec: client does not own the buffer #0
+12-25 07:43:26.643  3051  6879 E VLC     : [e0e93d80/1adf] libvlc stream: HTTP 404 error
+12-25 07:43:26.646  3051  6879 E VLC     : [e0e93d80/1adf] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:27.165  3051  6880 E VLC     : [e0e92b80/1ae0] libvlc stream: HTTP 404 error
+12-25 07:43:27.167  3051  6880 E VLC     : [e0e92b80/1ae0] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:29.292  3051  6882 E VLC     : [e0e93d80/1ae2] libvlc stream: HTTP 404 error
+12-25 07:43:29.316  3051  6882 E VLC     : [e0e93d80/1ae2] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:34.466  3051  6884 E VLC     : [e0e90540/1ae4] libvlc stream: HTTP 404 error
+12-25 07:43:34.471  3051  6884 E VLC     : [e0e90540/1ae4] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+  (again 9 times)
+12-25 07:43:36.044  3051  6895 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-25 07:43:36.044  3051  6895 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-25 07:43:36.161  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.164  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: Could not initialize NativeWindow Priv API.
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+  (again 1 times)
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.208  3051  6900 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-25 07:43:36.232  3051  6900 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 2684356609.
+12-25 07:43:36.267  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.547  3051  6902 E VLC     : [e1022a20/1af6] libvlc decoder: output: 2130708361 unknown, 640x360 stride 0 0, crop 0 0 0 0
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.548  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: Could not initialize NativeWindow Priv API.
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+  (again 1 times)
+12-25 07:43:36.548  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: picture way too early to release at time
+12-25 07:43:36.549  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.619  3051  6897 W AudioTrack: restartIfDisabled(34): releaseBuffer() track 0xe1048c10 disabled due to previous underrun, restarting
+12-25 07:43:36.737  3051  6895 W VLC     : [e020f0e0/1aef] libvlc audio output: playback way too early (-570046): playing silence
+12-25 07:43:37.387  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:37.556  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 3 not implemented
+12-25 07:43:37.800  3051  6895 W VLC     : [e020f0e0/1aef] libvlc audio output: playback too late (66180): up-sampling

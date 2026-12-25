@@ -1,0 +1,1349 @@
+--------- beginning of main
+12-25 07:43:22.365  3051  3082 D TrafficStats: tagSocket(254) with statsTag=0xffffffff, statsUid=-1
+12-25 07:43:22.369  3051  3082 I TV/Journal: 45 channels in 2 lists, not read: 0
+12-25 07:43:22.376  3051  3082 I TV/Journal: The guide has the programmes of 2 channels
+12-25 07:43:23.213  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:23.614  1357  1357 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+--------- beginning of system
+12-25 07:43:23.615   504  1360 D OomAdjuster: Not killing cached processes
+12-25 07:43:23.633  1357  1357 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:23.633  1357  1357 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:23.633  1357  1357 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.languageprofile.service.START
+12-25 07:43:23.634  1357  1357 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:23.634  1357  1357 I ChimeraSrvcProxy: com.google.android.gms.chimera.GmsBoundBrokerService returning NullBinder for action com.google.android.gms.languageprofile.service.START
+12-25 07:43:23.637  1357  2658 I ChimeraSrvcProxy: NullBinder for com.google.android.gms.languageprofile.service.START triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 07:43:23.637  1357  2658 W gle.android.gms: Large reply transaction of 1056768 bytes, interface descriptor , code 46
+12-25 07:43:23.652  1103  1164 E IPCThreadState: Binder transaction failure: 367106/29201/-28
+12-25 07:43:23.653  1103  1164 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-25 07:43:23.653  1103  1164 W GmsClient: IGmsServiceBroker.getService failed
+12-25 07:43:23.653  1103  1164 W GmsClient: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at cwe.r(PG:14)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at bsq.run(PG:15)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.Looper.loop(Looper.java:294)
+12-25 07:43:23.653  1103  1164 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-25 07:43:25.020   504  1360 D ActivityManager: sync unfroze 1186 com.google.process.gservices for 7
+12-25 07:43:25.029   982  6797 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1114026]
+12-25 07:43:25.030   982  6797 E GmsTaskScheduler: sendWakeUpEvent called on SchedulerClientBroadcastStrategy
+12-25 07:43:25.030   982  6797 E GmsTaskScheduler: sendWakeUpEvent called on SchedulerClientBroadcastStrategy
+12-25 07:43:25.031   982  6797 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1114028]
+12-25 07:43:26.211  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:26.451  3051  6827 D BufferPoolAccessor2.0: bufferpool2 0xe787e088 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 0/4 (recycle/alloc) - 4/385 (fetch/transfer)
+12-25 07:43:26.558  3051  3051 I TV/Journal: Channel 45 of 45: Мертвий канал з паролем
+12-25 07:43:26.559  3051  6815 D VLC     : [a4ac4a80/1a9f] libvlc input: control type=1
+12-25 07:43:26.560  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.560  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.560  3051  4649 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.562   504  1360 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 07:43:26.563   504  1360 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:26.564   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@4e044a7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8924d54} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{cd2b4fd org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:26.566   504   555 V WindowManager: Sent Transition #45 createdAt=12-25 07:43:26.562 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:26.566   504   555 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 07:43:26.566   504   555 V WindowManager:     info={id=45 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:26.566   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@4e044a7: {id=45 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:26.566   732   757 V WindowManagerShell: No transition roots in (#45)android.os.BinderProxy@4e044a7@0 so abort
+12-25 07:43:26.568   732   757 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#45)android.os.BinderProxy@4e044a7@0
+12-25 07:43:26.570   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:26.570   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:26.570   504   555 V WindowManager: Finish Transition #45: created at 12-25 07:43:26.562 collect-started=0.024ms request-sent=0.833ms started=2.045ms ready=2.04ms sent=3.452ms finished=6.865ms
+12-25 07:43:26.573  3051  6827 I VideoRenderQualityTracker: Video playback jumped 440 ms forward in content time (16063 -> 16503) 
+12-25 07:43:26.587  3051  6827 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:26.587  3051  6827 D CCodecConfig: c2 config diff is   c2::u32 coded.vui.color.matrix = 3
+12-25 07:43:26.588  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] start: cannot allocate memory for all slots, only 2 buffers allocated
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:26.588  3051  6827 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:26.588  3051  6827 E MediaCodec: client does not own the buffer #0
+12-25 07:43:26.591   341  6830 D SimpleC2Component: work form old generation: was 1 now 0
+12-25 07:43:26.592  3051  6828 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] Discard frames from previous generation.
+12-25 07:43:26.593  3051  3077 D EGL_emulation: app_time_stats: avg=14558.71ms min=14558.71ms max=14558.71ms count=1
+12-25 07:43:26.593  3051  6828 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] flushed work; ignored.
+12-25 07:43:26.593  3051  6828 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] Discard frames from previous generation.
+12-25 07:43:26.594  3051  6815 D VLC     : [e100f460/1a9f] libvlc decoder: killing decoder fourcc `h264'
+12-25 07:43:26.594  3051  6815 D VLC     : [e100f460/1a9f] libvlc decoder: removing module "mediacodec"
+12-25 07:43:26.594  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.597   341  4005 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-25 07:43:26.598  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.599  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.599  3051  6827 D CCodecBufferChannel: [c2.goldfish.h264.decoder#958] MediaCodec discarded an unknown buffer
+12-25 07:43:26.599  3051  6827 D SurfaceUtils: disconnecting from surface 0xe78a2a38, reason disconnectFromSurface
+12-25 07:43:26.601   341  4022 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-25 07:43:26.602  3051  6878 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 07:43:26.603   341  4022 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 07:43:26.605   341  4022 I GoldfishComponentStore: in ~ComponentModule
+12-25 07:43:26.605   341  4022 I GoldfishComponentStore: unloading dll
+12-25 07:43:26.617  3051  6815 D MediaCodec: flushMediametrics
+12-25 07:43:26.620  3051  6815 D VLC     : [e100f460/1a9f] libvlc decoder: MediaCodec via NDK closed
+12-25 07:43:26.621  3051  6815 D VLC     : [9c243a00/1a9f] libvlc generic: saving a free vout
+12-25 07:43:26.621  3051  6815 D VLC     : [9c243a00/1a9f] libvlc generic: reusing provided vout
+12-25 07:43:26.621  3051  6815 D VLC     : [e1025420/1a9f] libvlc packetizer: removing module "h264"
+12-25 07:43:26.621  3051  6824 D VLC     : [e1022a20/1aa8] libvlc decoder: discarded audio buffer
+12-25 07:43:26.622  3051  6824 D VLC     : [e1022a20/1aa8] libvlc decoder: discarded audio buffer
+12-25 07:43:26.622  3051  6824 D VLC     : [e1022a20/1aa8] libvlc decoder: discarded audio buffer
+12-25 07:43:26.625  3051  6815 D VLC     : [e1022a20/1a9f] libvlc decoder: killing decoder fourcc `mp4a'
+12-25 07:43:26.625  3051  6815 D VLC     : [e1022a20/1a9f] libvlc decoder: removing module "avcodec"
+12-25 07:43:26.626  3051  6815 D VLC     : [e1021a60/1a9f] libvlc audio resampler: removing module "soxr"
+12-25 07:43:26.626  3051  6815 D VLC     : [e1026920/1a9f] libvlc audio filter: removing module "scaletempo"
+12-25 07:43:26.626  3051  6815 D VLC     : [e1022f60/1a9f] libvlc audio converter: removing module "trivial"
+12-25 07:43:26.626  3051  6815 D VLC     : [e1024700/1a9f] libvlc audio converter: removing module "audio_format"
+12-25 07:43:26.626  3051  6815 D AudioTrack: stop(33): called with 0 frames delivered
+12-25 07:43:26.628  3051  6815 D VLC     : [98d00550/1a9f] libvlc volume: removing module "integer_mixer"
+12-25 07:43:26.628  3051  6815 D VLC     : [9c243a00/1a9f] libvlc generic: keeping audio output
+12-25 07:43:26.628  3051  6815 D VLC     : [e1020d40/1a9f] libvlc packetizer: removing module "mpeg4audio"
+12-25 07:43:26.628  3051  6815 D VLC     : [a1da1ec0/1a9f] libvlc demux: removing module "ts"
+12-25 07:43:26.628  3051  6815 D VLC     : [a4ac4a80/1a9f] libvlc input: Program doesn't contain anymore ES
+12-25 07:43:26.628  3051  6815 D VLC     : [e0e909c0/1a9f] libvlc stream: removing module "record"
+12-25 07:43:26.628  3051  6815 D VLC     : [e0e93d80/1a9f] libvlc stream: removing module "prefetch"
+12-25 07:43:26.630  3051  6815 D VLC     : [e0e91a40/1a9f] libvlc stream: removing module "access"
+12-25 07:43:26.630  3051  6815 D VLC     : [e0e91a40/1a9f] http stream: connection failed
+12-25 07:43:26.631  3051  4649 D VLC     : [a4ac4a80/1229] libvlc input: Destroying the input for 'two.ts?n=39'
+12-25 07:43:26.635  3051  3051 D VLC     : [a4ac10c0/beb] libvlc input: Creating an input for '77.ts'
+12-25 07:43:26.636  3051  6879 D VLC     : [a4ac10c0/1adf] libvlc input: using timeshift granularity of 50 MiB
+12-25 07:43:26.636  3051  6879 D VLC     : [a4ac10c0/1adf] libvlc input: using default timeshift path
+12-25 07:43:26.636  3051  6879 D VLC     : [a4ac10c0/1adf] libvlc input: `http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' gives access `http' demux `any' path `10.0.2.2:8000/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:26.636  3051  6879 D VLC     : [a1da1ec0/1adf] libvlc input source: creating demux: access='http' demux='any' location='10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' file='(null)'
+12-25 07:43:26.636  3051  6879 D VLC     : [a1da20a0/1adf] libvlc demux: looking for access_demux module matching "http": 7 candidates
+12-25 07:43:26.636  3051  6879 D VLC     : [a1da20a0/1adf] libvlc demux: no access_demux modules matched
+12-25 07:43:26.636  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: creating access: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.637  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: looking for access module matching "http": 24 candidates
+12-25 07:43:26.639  3051  6879 D VLC     : [a0784c60/1adf] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:26.639  3051  6879 D VLC     : [a0784c60/1adf] libvlc keystore: using keystore module "file"
+12-25 07:43:26.639  3051  6879 D VLC     : [e0e93d80/1adf] http stream: resolving 10.0.2.2 ...
+12-25 07:43:26.639  3051  6879 D VLC     : [e0e93d80/1adf] http stream: outgoing request:
+12-25 07:43:26.639  3051  6879 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.1
+12-25 07:43:26.639  3051  6879 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:26.639  3051  6879 D VLC     : Accept: */*
+12-25 07:43:26.639  3051  6879 D VLC     : Accept-Language: en_US
+12-25 07:43:26.639  3051  6879 D VLC     : User-Agent: Player/1.0
+12-25 07:43:26.639  3051  6879 D VLC     : Range: bytes=0-
+12-25 07:43:26.639  3051  6879 D VLC     : 
+12-25 07:43:26.643  3051  6879 D VLC     : [e0e93d80/1adf] http stream: incoming response:
+12-25 07:43:26.643  3051  6879 D VLC     : HTTP/1.0 404 File not found
+12-25 07:43:26.643  3051  6879 D VLC     : Server: SimpleHTTP/0.6 Python/3.14.4
+12-25 07:43:26.643  3051  6879 D VLC     : Date: Fri, 25 Dec 2026 07:43:26 GMT
+12-25 07:43:26.643  3051  6879 D VLC     : Connection: close
+12-25 07:43:26.643  3051  6879 D VLC     : Content-Type: text/html;charset=utf-8
+12-25 07:43:26.643  3051  6879 D VLC     : Content-Length: 460
+12-25 07:43:26.643  3051  6879 D VLC     : 
+12-25 07:43:26.643  3051  6879 E VLC     : [e0e93d80/1adf] libvlc stream: HTTP 404 error
+12-25 07:43:26.643  3051  6879 D VLC     : [e0e93d80/1adf] http stream: connection failed
+12-25 07:43:26.643   810   810 V AudioMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player
+12-25 07:43:26.643  3051  6879 D VLC     : [a0784c60/1adf] libvlc keystore: removing module "file"
+12-25 07:43:26.643  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: querying proxy for http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:26.643  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: no proxy
+12-25 07:43:26.643  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: http: server='10.0.2.2' port=8000 file='/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:26.643  3051  6879 D VLC     : [a0784c60/1adf] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:26.643  3051  6879 D VLC     : [a0784c60/1adf] libvlc keystore: using keystore module "file"
+12-25 07:43:26.644  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: net: connecting to 10.0.2.2 port 8000
+12-25 07:43:26.645  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: connection succeeded (socket = 86)
+12-25 07:43:26.645  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: sending request:
+12-25 07:43:26.645  3051  6879 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.0
+12-25 07:43:26.645  3051  6879 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:26.645  3051  6879 D VLC     : User-Agent: Player/1.0
+12-25 07:43:26.645  3051  6879 D VLC     : Icy-MetaData: 1
+12-25 07:43:26.645  3051  6879 D VLC     : 
+12-25 07:43:26.646  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Мертвий канал з паролем, null, null}
+12-25 07:43:26.646  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Мертвий канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:26.646  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: HTTP answer code 404
+12-25 07:43:26.646  3051  6879 E VLC     : [e0e93d80/1adf] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:26.646  3051  6879 D VLC     : [a0784c60/1adf] libvlc keystore: removing module "file"
+12-25 07:43:26.646  3051  6879 D VLC     : [e0e93d80/1adf] libvlc stream: no access modules matched
+12-25 07:43:26.648   810   810 V AudioMediaPlayerWrapper: onQueueChanged(): io.github.andreyemets_lab.player
+12-25 07:43:26.651  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@af3319b, title=Мертвий канал з паролем, artist=Невідомо]
+12-25 07:43:26.654  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Мертвий канал з паролем, artist=Невідомо]
+12-25 07:43:26.654   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:26.654  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=539934, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:26.654  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [3], stateChangeTimeMs = [539934], currentPosMs = [0]
+12-25 07:43:26.654  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate: Skipped update, state: 3 was unchanged
+12-25 07:43:26.654  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Мертвий канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:26.656  3051  3051 I TV/Journal: The channel has stopped, attempt 1 in 0.5 s
+12-25 07:43:26.661  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@788ad11, title=Мертвий канал з паролем, artist=Невідомо]
+12-25 07:43:26.663  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Мертвий канал з паролем, artist=Невідомо]
+12-25 07:43:26.664   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:26.754   381   487 D audioserver: FGS Logger Transaction failed
+12-25 07:43:26.755   381   487 D audioserver: -129
+12-25 07:43:26.767   381   487 D audioserver: FGS Logger Transaction failed
+12-25 07:43:26.767   381   487 D audioserver: -129
+12-25 07:43:27.157  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.157  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.158  3051  4018 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.159   504  1360 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 07:43:27.160   504  1360 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:27.160   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@18a55f2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9428443} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{470eac0 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:27.161  3051  4018 D VLC     : [a4ac10c0/fb2] libvlc input: Destroying the input for '77.ts'
+12-25 07:43:27.161   504   555 V WindowManager: Sent Transition #46 createdAt=12-25 07:43:27.159 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:27.161   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@18a55f2: {id=46 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:27.162   732   757 V WindowManagerShell: No transition roots in (#46)android.os.BinderProxy@18a55f2@0 so abort
+12-25 07:43:27.162   504   555 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 07:43:27.162   504   555 V WindowManager:     info={id=46 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:27.162   732   757 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#46)android.os.BinderProxy@18a55f2@0
+12-25 07:43:27.162  3051  3051 D VLC     : [a4ac2140/beb] libvlc input: Creating an input for '77.ts'
+12-25 07:43:27.162   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:27.162   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:27.162   504   555 V WindowManager: Finish Transition #46: created at 12-25 07:43:27.159 collect-started=0.042ms request-sent=0.789ms started=1.424ms ready=1.419ms sent=2.067ms finished=2.928ms
+12-25 07:43:27.163  3051  6880 D VLC     : [a4ac2140/1ae0] libvlc input: using timeshift granularity of 50 MiB
+12-25 07:43:27.163  3051  6880 D VLC     : [a4ac2140/1ae0] libvlc input: using default timeshift path
+12-25 07:43:27.163  3051  6880 D VLC     : [a4ac2140/1ae0] libvlc input: `http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' gives access `http' demux `any' path `10.0.2.2:8000/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:27.163  3051  6880 D VLC     : [e763e520/1ae0] libvlc input source: creating demux: access='http' demux='any' location='10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' file='(null)'
+12-25 07:43:27.163  3051  6880 D VLC     : [a1da12e0/1ae0] libvlc demux: looking for access_demux module matching "http": 7 candidates
+12-25 07:43:27.163  3051  6880 D VLC     : [a1da12e0/1ae0] libvlc demux: no access_demux modules matched
+12-25 07:43:27.163  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: creating access: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.163  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: looking for access module matching "http": 24 candidates
+12-25 07:43:27.163  3051  6880 D VLC     : [a0786e10/1ae0] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:27.163  3051  6880 D VLC     : [a0786e10/1ae0] libvlc keystore: using keystore module "file"
+12-25 07:43:27.163  3051  6880 D VLC     : [e0e92b80/1ae0] http stream: resolving 10.0.2.2 ...
+12-25 07:43:27.163  3051  6880 D VLC     : [e0e92b80/1ae0] http stream: outgoing request:
+12-25 07:43:27.163  3051  6880 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.1
+12-25 07:43:27.163  3051  6880 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:27.163  3051  6880 D VLC     : Accept: */*
+12-25 07:43:27.163  3051  6880 D VLC     : Accept-Language: en_US
+12-25 07:43:27.163  3051  6880 D VLC     : User-Agent: Player/1.0
+12-25 07:43:27.163  3051  6880 D VLC     : Range: bytes=0-
+12-25 07:43:27.163  3051  6880 D VLC     : 
+12-25 07:43:27.164  3051  6880 D VLC     : [e0e92b80/1ae0] http stream: incoming response:
+12-25 07:43:27.164  3051  6880 D VLC     : HTTP/1.0 404 File not found
+12-25 07:43:27.164  3051  6880 D VLC     : Server: SimpleHTTP/0.6 Python/3.14.4
+12-25 07:43:27.164  3051  6880 D VLC     : Date: Fri, 25 Dec 2026 07:43:27 GMT
+12-25 07:43:27.164  3051  6880 D VLC     : Connection: close
+12-25 07:43:27.164  3051  6880 D VLC     : Content-Type: text/html;charset=utf-8
+12-25 07:43:27.164  3051  6880 D VLC     : Content-Length: 460
+12-25 07:43:27.164  3051  6880 D VLC     : 
+12-25 07:43:27.165  3051  6880 E VLC     : [e0e92b80/1ae0] libvlc stream: HTTP 404 error
+12-25 07:43:27.165  3051  6880 D VLC     : [e0e92b80/1ae0] http stream: connection failed
+12-25 07:43:27.165  3051  6880 D VLC     : [a0786e10/1ae0] libvlc keystore: removing module "file"
+12-25 07:43:27.165  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: querying proxy for http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:27.165  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: no proxy
+12-25 07:43:27.165  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: http: server='10.0.2.2' port=8000 file='/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:27.165  3051  6880 D VLC     : [a0786e10/1ae0] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:27.165  3051  6880 D VLC     : [a0786e10/1ae0] libvlc keystore: using keystore module "file"
+12-25 07:43:27.165  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: net: connecting to 10.0.2.2 port 8000
+12-25 07:43:27.166  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: connection succeeded (socket = 86)
+12-25 07:43:27.166  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: sending request:
+12-25 07:43:27.166  3051  6880 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.0
+12-25 07:43:27.166  3051  6880 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:27.166  3051  6880 D VLC     : User-Agent: Player/1.0
+12-25 07:43:27.166  3051  6880 D VLC     : Icy-MetaData: 1
+12-25 07:43:27.166  3051  6880 D VLC     : 
+12-25 07:43:27.166  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: HTTP answer code 404
+12-25 07:43:27.167  3051  6880 E VLC     : [e0e92b80/1ae0] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:27.167  3051  6880 D VLC     : [a0786e10/1ae0] libvlc keystore: removing module "file"
+12-25 07:43:27.167  3051  6880 D VLC     : [e0e92b80/1ae0] libvlc stream: no access modules matched
+12-25 07:43:27.174  3051  3051 I TV/Journal: The channel has stopped, attempt 2 in 2.0 s
+12-25 07:43:27.190   504  2736 D CoreBackPreview: Window{9263a9f u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a6bc7b5, mPriority=0, mIsAnimationCallback=false}
+12-25 07:43:27.664  3051  3077 D EGL_emulation: app_time_stats: avg=1071.77ms min=1071.77ms max=1071.77ms count=1
+12-25 07:43:28.659   504  1078 D OomAdjuster: Not killing cached processes
+12-25 07:43:28.659  1357  1357 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:28.662   810   810 E AudioMediaPlayerWrapper: Timeout while waiting for metadata to sync for io.github.andreyemets_lab.player
+12-25 07:43:28.662   810   810 E AudioMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Мертвий канал з паролем" artist="" album="" duration=-1 trackPosition=0/1 image=null }
+12-25 07:43:28.662   810   810 E AudioMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=PLAYING(3), position=17725, buffered position=0, speed=1.0, updated=557659, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Перший канал" artist="" album="" duration=0 trackPosition=1/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="Другий канал HD" artist="" album="" duration=0 trackPosition=2/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Новини без програми" artist="" album="" duration=0 trackPosition=3/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="Канал 4" artist="" album="" duration=0 trackPosition=4/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="Канал 5" artist="" album="" duration=0 trackPosition=5/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(5): { mediaId="NowPlayingId5" title="Канал 6" artist="" album="" duration=0 trackPosition=6/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(6): { mediaId="NowPlayingId6" title="Канал 7" artist="" album="" duration=0 trackPosition=7/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(7): { mediaId="NowPlayingId7" title="Канал 8" artist="" album="" duration=0 trackPosition=8/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(8): { mediaId="NowPlayingId8" title="Канал 9" artist="" album="" duration=0 trackPosition=9/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(9): { mediaId="NowPlayingId9" title="Канал 10" artist="" album="" duration=0 trackPosition=10/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(10): { mediaId="NowPlayingId10" title="Канал 11" artist="" album="" duration=0 trackPosition=11/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(11): { mediaId="NowPlayingId11" title="Канал 12" artist="" album="" duration=0 trackPosition=12/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(12): { mediaId="NowPlayingId12" title="Канал 13" artist="" album="" duration=0 trackPosition=13/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(13): { mediaId="NowPlayingId13" title="Канал 14" artist="" album="" duration=0 trackPosition=14/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(14): { mediaId="NowPlayingId14" title="Канал 15" artist="" album="" duration=0 trackPosition=15/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(15): { mediaId="NowPlayingId15" title="Канал 16" artist="" album="" duration=0 trackPosition=16/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(16): { mediaId="NowPlayingId16" title="Канал 17" artist="" album="" duration=0 trackPosition=17/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(17): { mediaId="NowPlayingId17" title="Канал 18" artist="" album="" duration=0 trackPosition=18/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(18): { mediaId="NowPlayingId18" title="Канал 19" artist="" album="" duration=0 trackPosition=19/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(19): { mediaId="NowPlayingId19" title="Канал 20" artist="" album="" duration=0 trackPosition=20/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(20): { mediaId="NowPlayingId20" title="Канал 21" artist="" album="" duration=0 trackPosition=21/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(21): { mediaId="NowPlayingId21" title="Канал 22" artist="" album="" duration=0 trackPosition=22/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(22): { mediaId="NowPlayingId22" title="Канал 23" artist="" album="" duration=0 trackPosition=23/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(23): { mediaId="NowPlayingId23" title="Канал 24" artist="" album="" duration=0 trackPosition=24/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(24): { mediaId="NowPlayingId24" title="Канал 25" artist="" album="" duration=0 trackPosition=25/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(25): { mediaId="NowPlayingId25" title="Канал 26" artist="" album="" duration=0 trackPosition=26/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(26): { mediaId="NowPlayingId26" title="Канал 27" artist="" album="" duration=0 trackPosition=27/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(27): { mediaId="NowPlayingId27" title="Канал 28" artist="" album="" duration=0 trackPosition=28/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(28): { mediaId="NowPlayingId28" title="Канал 29" artist="" album="" duration=0 trackPosition=29/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(29): { mediaId="NowPlayingId29" title="Канал 30" artist="" album="" duration=0 trackPosition=30/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(30): { mediaId="NowPlayingId30" title="Канал 31" artist="" album="" duration=0 trackPosition=31/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(31): { mediaId="NowPlayingId31" title="Канал 32" artist="" album="" duration=0 trackPosition=32/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(32): { mediaId="NowPlayingId32" title="Канал 33" artist="" album="" duration=0 trackPosition=33/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(33): { mediaId="NowPlayingId33" title="Канал 34" artist="" album="" duration=0 trackPosition=34/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(34): { mediaId="NowPlayingId34" title="Канал 35" artist="" album="" duration=0 trackPosition=35/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(35): { mediaId="NowPlayingId35" title="Канал 36" artist="" album="" duration=0 trackPosition=36/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(36): { mediaId="NowPlayingId36" title="Канал 37" artist="" album="" duration=0 trackPosition=37/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(37): { mediaId="NowPlayingId37" title="Канал 38" artist="" album="" duration=0 trackPosition=38/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(38): { mediaId="NowPlayingId38" title="Канал 39" artist="" album="" duration=0 trackPosition=39/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(39): { mediaId="NowPlayingId39" title="Короткий канал" artist="" album="" duration=0 trackPosition=40/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(40): { mediaId="NowPlayingId40" title="Мертвий канал" artist="" album="" duration=0 trackPosition=41/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(41): { mediaId="NowPlayingId41" title="Вкладений канал" artist="" album="" duration=0 trackPosition=42/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(42): { mediaId="NowPlayingId42" title="Канал RTSP" artist="" album="" duration=0 trackPosition=43/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(43): { mediaId="NowPlayingId43" title="Канал з паролем" artist="" album="" duration=0 trackPosition=44/45 image=null }
+12-25 07:43:28.666   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(44): { mediaId="NowPlayingId44" title="Мертвий канал з паролем" artist="" album="" duration=0 trackPosition=45/45 image=null }
+12-25 07:43:28.677   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:28.678   810   810 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=17740, buffered position=0, speed=1.0, updated=557674, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}
+12-25 07:43:28.678   810   810 D AvrcpTargetJni: sendMediaUpdateNative
+12-25 07:43:28.678   810   810 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=1
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper: Timeout while waiting for metadata to sync for io.github.andreyemets_lab.player
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ Current Metadata: { mediaId="currsong" title="Мертвий канал з паролем" artist="" album="" duration=-1 trackPosition=0/1 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ Current Playstate: PlaybackState {state=PLAYING(3), position=17740, buffered position=0, speed=1.0, updated=557674, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(0): { mediaId="NowPlayingId0" title="Перший канал" artist="" album="" duration=0 trackPosition=1/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(1): { mediaId="NowPlayingId1" title="Другий канал HD" artist="" album="" duration=0 trackPosition=2/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(2): { mediaId="NowPlayingId2" title="Новини без програми" artist="" album="" duration=0 trackPosition=3/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(3): { mediaId="NowPlayingId3" title="Канал 4" artist="" album="" duration=0 trackPosition=4/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(4): { mediaId="NowPlayingId4" title="Канал 5" artist="" album="" duration=0 trackPosition=5/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(5): { mediaId="NowPlayingId5" title="Канал 6" artist="" album="" duration=0 trackPosition=6/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(6): { mediaId="NowPlayingId6" title="Канал 7" artist="" album="" duration=0 trackPosition=7/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(7): { mediaId="NowPlayingId7" title="Канал 8" artist="" album="" duration=0 trackPosition=8/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(8): { mediaId="NowPlayingId8" title="Канал 9" artist="" album="" duration=0 trackPosition=9/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(9): { mediaId="NowPlayingId9" title="Канал 10" artist="" album="" duration=0 trackPosition=10/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(10): { mediaId="NowPlayingId10" title="Канал 11" artist="" album="" duration=0 trackPosition=11/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(11): { mediaId="NowPlayingId11" title="Канал 12" artist="" album="" duration=0 trackPosition=12/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(12): { mediaId="NowPlayingId12" title="Канал 13" artist="" album="" duration=0 trackPosition=13/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(13): { mediaId="NowPlayingId13" title="Канал 14" artist="" album="" duration=0 trackPosition=14/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(14): { mediaId="NowPlayingId14" title="Канал 15" artist="" album="" duration=0 trackPosition=15/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(15): { mediaId="NowPlayingId15" title="Канал 16" artist="" album="" duration=0 trackPosition=16/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(16): { mediaId="NowPlayingId16" title="Канал 17" artist="" album="" duration=0 trackPosition=17/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(17): { mediaId="NowPlayingId17" title="Канал 18" artist="" album="" duration=0 trackPosition=18/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(18): { mediaId="NowPlayingId18" title="Канал 19" artist="" album="" duration=0 trackPosition=19/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(19): { mediaId="NowPlayingId19" title="Канал 20" artist="" album="" duration=0 trackPosition=20/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(20): { mediaId="NowPlayingId20" title="Канал 21" artist="" album="" duration=0 trackPosition=21/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(21): { mediaId="NowPlayingId21" title="Канал 22" artist="" album="" duration=0 trackPosition=22/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(22): { mediaId="NowPlayingId22" title="Канал 23" artist="" album="" duration=0 trackPosition=23/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(23): { mediaId="NowPlayingId23" title="Канал 24" artist="" album="" duration=0 trackPosition=24/45 image=null }
+12-25 07:43:28.678   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(24): { mediaId="NowPlayingId24" title="Канал 25" artist="" album="" duration=0 trackPosition=25/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(25): { mediaId="NowPlayingId25" title="Канал 26" artist="" album="" duration=0 trackPosition=26/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(26): { mediaId="NowPlayingId26" title="Канал 27" artist="" album="" duration=0 trackPosition=27/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(27): { mediaId="NowPlayingId27" title="Канал 28" artist="" album="" duration=0 trackPosition=28/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(28): { mediaId="NowPlayingId28" title="Канал 29" artist="" album="" duration=0 trackPosition=29/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(29): { mediaId="NowPlayingId29" title="Канал 30" artist="" album="" duration=0 trackPosition=30/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(30): { mediaId="NowPlayingId30" title="Канал 31" artist="" album="" duration=0 trackPosition=31/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(31): { mediaId="NowPlayingId31" title="Канал 32" artist="" album="" duration=0 trackPosition=32/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(32): { mediaId="NowPlayingId32" title="Канал 33" artist="" album="" duration=0 trackPosition=33/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(33): { mediaId="NowPlayingId33" title="Канал 34" artist="" album="" duration=0 trackPosition=34/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(34): { mediaId="NowPlayingId34" title="Канал 35" artist="" album="" duration=0 trackPosition=35/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(35): { mediaId="NowPlayingId35" title="Канал 36" artist="" album="" duration=0 trackPosition=36/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(36): { mediaId="NowPlayingId36" title="Канал 37" artist="" album="" duration=0 trackPosition=37/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(37): { mediaId="NowPlayingId37" title="Канал 38" artist="" album="" duration=0 trackPosition=38/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(38): { mediaId="NowPlayingId38" title="Канал 39" artist="" album="" duration=0 trackPosition=39/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(39): { mediaId="NowPlayingId39" title="Короткий канал" artist="" album="" duration=0 trackPosition=40/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(40): { mediaId="NowPlayingId40" title="Мертвий канал" artist="" album="" duration=0 trackPosition=41/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(41): { mediaId="NowPlayingId41" title="Вкладений канал" artist="" album="" duration=0 trackPosition=42/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(42): { mediaId="NowPlayingId42" title="Канал RTSP" artist="" album="" duration=0 trackPosition=43/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(43): { mediaId="NowPlayingId43" title="Канал з паролем" artist="" album="" duration=0 trackPosition=44/45 image=null }
+12-25 07:43:28.679   810   810 E AudioMediaPlayerWrapper:   └ QueueItem(44): { mediaId="NowPlayingId44" title="Мертвий канал з паролем" artist="" album="" duration=0 trackPosition=45/45 image=null }
+12-25 07:43:28.680   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:28.680   810   810 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=17743, buffered position=0, speed=1.0, updated=557677, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}
+12-25 07:43:28.680   810   810 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_TITLE_NOTIFY support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:28.681   810   810 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-25 07:43:28.691  3051  3077 D EGL_emulation: app_time_stats: avg=26.08ms min=15.69ms max=39.14ms count=34
+12-25 07:43:28.699  1357  1357 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:28.699  1357  1357 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:28.699  1357  1357 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.languageprofile.service.START
+12-25 07:43:28.699  1357  1357 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:28.699  1357  1357 I ChimeraSrvcProxy: com.google.android.gms.chimera.GmsBoundBrokerService returning NullBinder for action com.google.android.gms.languageprofile.service.START
+12-25 07:43:28.710  1357  3465 I ChimeraSrvcProxy: NullBinder for com.google.android.gms.languageprofile.service.START triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 07:43:28.710  1357  3465 W gle.android.gms: Large reply transaction of 1056768 bytes, interface descriptor , code 46
+12-25 07:43:28.726  1103  1164 E IPCThreadState: Binder transaction failure: 370623/29201/-28
+12-25 07:43:28.726  1103  1164 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-25 07:43:28.726  1103  1164 W GmsClient: IGmsServiceBroker.getService failed
+12-25 07:43:28.726  1103  1164 W GmsClient: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at cwe.r(PG:14)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at bsq.run(PG:15)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.Looper.loop(Looper.java:294)
+12-25 07:43:28.726  1103  1164 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-25 07:43:29.199  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.200  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.200  3051  4018 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.227  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:29.245   504  2736 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 07:43:29.246   504  2736 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:29.251  3051  4018 D VLC     : [a4ac2140/fb2] libvlc input: Destroying the input for '77.ts'
+12-25 07:43:29.255   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@18d2287 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@50705b4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4f275dd org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:29.256   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@18d2287: {id=47 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:29.256   732   757 V WindowManagerShell: No transition roots in (#47)android.os.BinderProxy@18d2287@0 so abort
+12-25 07:43:29.256   732   757 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#47)android.os.BinderProxy@18d2287@0
+12-25 07:43:29.257   504   555 V WindowManager: Sent Transition #47 createdAt=12-25 07:43:29.245 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:29.257   504   555 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 07:43:29.257   504   555 V WindowManager:     info={id=47 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:29.257   504   555 V WindowManager: Finish Transition #47: created at 12-25 07:43:29.245 collect-started=0.022ms request-sent=0.698ms started=10.285ms ready=10.278ms sent=10.932ms finished=11.893ms
+12-25 07:43:29.257   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:29.257   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:29.277  3051  3051 D VLC     : [a4ac10c0/beb] libvlc input: Creating an input for '77.ts'
+12-25 07:43:29.279  3051  6882 D VLC     : [a4ac10c0/1ae2] libvlc input: using timeshift granularity of 50 MiB
+12-25 07:43:29.279  3051  6882 D VLC     : [a4ac10c0/1ae2] libvlc input: using default timeshift path
+12-25 07:43:29.279  3051  6882 D VLC     : [a4ac10c0/1ae2] libvlc input: `http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' gives access `http' demux `any' path `10.0.2.2:8000/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:29.279  3051  6882 D VLC     : [a1da3d60/1ae2] libvlc input source: creating demux: access='http' demux='any' location='10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' file='(null)'
+12-25 07:43:29.279  3051  6882 D VLC     : [a1da20a0/1ae2] libvlc demux: looking for access_demux module matching "http": 7 candidates
+12-25 07:43:29.279  3051  6882 D VLC     : [a1da20a0/1ae2] libvlc demux: no access_demux modules matched
+12-25 07:43:29.279  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: creating access: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.279  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: looking for access module matching "http": 24 candidates
+12-25 07:43:29.279  3051  6882 D VLC     : [a0784c60/1ae2] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:29.279  3051  6882 D VLC     : [a0784c60/1ae2] libvlc keystore: using keystore module "file"
+12-25 07:43:29.279  3051  6882 D VLC     : [e0e93d80/1ae2] http stream: resolving 10.0.2.2 ...
+12-25 07:43:29.279  3051  6882 D VLC     : [e0e93d80/1ae2] http stream: outgoing request:
+12-25 07:43:29.279  3051  6882 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.1
+12-25 07:43:29.279  3051  6882 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:29.279  3051  6882 D VLC     : Accept: */*
+12-25 07:43:29.279  3051  6882 D VLC     : Accept-Language: en_US
+12-25 07:43:29.279  3051  6882 D VLC     : User-Agent: Player/1.0
+12-25 07:43:29.279  3051  6882 D VLC     : Range: bytes=0-
+12-25 07:43:29.279  3051  6882 D VLC     : 
+12-25 07:43:29.292  3051  6882 D VLC     : [e0e93d80/1ae2] http stream: incoming response:
+12-25 07:43:29.292  3051  6882 D VLC     : HTTP/1.0 404 File not found
+12-25 07:43:29.292  3051  6882 D VLC     : Server: SimpleHTTP/0.6 Python/3.14.4
+12-25 07:43:29.292  3051  6882 D VLC     : Date: Fri, 25 Dec 2026 07:43:29 GMT
+12-25 07:43:29.292  3051  6882 D VLC     : Connection: close
+12-25 07:43:29.292  3051  6882 D VLC     : Content-Type: text/html;charset=utf-8
+12-25 07:43:29.292  3051  6882 D VLC     : Content-Length: 460
+12-25 07:43:29.292  3051  6882 D VLC     : 
+12-25 07:43:29.292  3051  6882 E VLC     : [e0e93d80/1ae2] libvlc stream: HTTP 404 error
+12-25 07:43:29.292  3051  6882 D VLC     : [e0e93d80/1ae2] http stream: connection failed
+12-25 07:43:29.294  3051  6882 D VLC     : [a0784c60/1ae2] libvlc keystore: removing module "file"
+12-25 07:43:29.294  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: querying proxy for http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:29.294  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: no proxy
+12-25 07:43:29.294  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: http: server='10.0.2.2' port=8000 file='/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:29.294  3051  6882 D VLC     : [a0784c60/1ae2] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:29.294  3051  6882 D VLC     : [a0784c60/1ae2] libvlc keystore: using keystore module "file"
+12-25 07:43:29.294  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: net: connecting to 10.0.2.2 port 8000
+12-25 07:43:29.298  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: connection succeeded (socket = 86)
+12-25 07:43:29.301  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: sending request:
+12-25 07:43:29.301  3051  6882 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.0
+12-25 07:43:29.301  3051  6882 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:29.301  3051  6882 D VLC     : User-Agent: Player/1.0
+12-25 07:43:29.301  3051  6882 D VLC     : Icy-MetaData: 1
+12-25 07:43:29.301  3051  6882 D VLC     : 
+12-25 07:43:29.316  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: HTTP answer code 404
+12-25 07:43:29.316  3051  6882 E VLC     : [e0e93d80/1ae2] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:29.316  3051  6882 D VLC     : [a0784c60/1ae2] libvlc keystore: removing module "file"
+12-25 07:43:29.316  3051  6882 D VLC     : [e0e93d80/1ae2] libvlc stream: no access modules matched
+12-25 07:43:29.336  3051  3051 I TV/Journal: The channel has stopped, attempt 3 in 5.0 s
+12-25 07:43:29.561   732   789 D EGL_emulation: app_time_stats: avg=144.05ms min=7.09ms max=2005.88ms count=16
+12-25 07:43:29.623   331  3958 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 11630720
+12-25 07:43:29.711  3051  3077 D EGL_emulation: app_time_stats: avg=28.69ms min=19.88ms max=46.47ms count=31
+12-25 07:43:29.804   732   732 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e0a00fa
+12-25 07:43:29.804   504   599 D CoreBackPreview: Window{9263a9f u0 Toast}: Setting back callback null
+12-25 07:43:29.850   504   599 W InputManager-JNI: Input channel object '9263a9f Toast (client)' was disposed without first being removed with the input manager!
+12-25 07:43:29.872   504   599 W NotificationService: Toast already killed. pkg=io.github.andreyemets_lab.player token=android.os.BinderProxy@d718f0
+12-25 07:43:29.881   504   599 D CoreBackPreview: Window{299098f u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@edf0825, mPriority=0, mIsAnimationCallback=false}
+12-25 07:43:30.715  3051  3077 D EGL_emulation: app_time_stats: avg=31.69ms min=16.84ms max=49.01ms count=27
+12-25 07:43:31.632  3051  3965 D BufferPoolAccessor2.0: bufferpool2 0xe787e088 : 0(0 size) total buffers - 0(0 size) used buffers - 0/4 (recycle/alloc) - 4/388 (fetch/transfer)
+12-25 07:43:31.632  3051  3965 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-25 07:43:31.738  3051  3077 D EGL_emulation: app_time_stats: avg=21.41ms min=12.36ms max=36.45ms count=38
+12-25 07:43:32.133   732   789 D EGL_emulation: app_time_stats: avg=211.76ms min=13.77ms max=1762.52ms count=10
+12-25 07:43:32.218  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:32.371   732   732 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@97aa26f
+12-25 07:43:32.372   504  2736 D CoreBackPreview: Window{299098f u0 Toast}: Setting back callback null
+12-25 07:43:32.430   504  2736 W InputManager-JNI: Input channel object '299098f Toast (client)' was disposed without first being removed with the input manager!
+12-25 07:43:32.436   504  2736 W NotificationService: Toast already killed. pkg=io.github.andreyemets_lab.player token=android.os.BinderProxy@ec11608
+12-25 07:43:32.766  3051  3077 D EGL_emulation: app_time_stats: avg=22.39ms min=11.24ms max=33.27ms count=37
+12-25 07:43:33.732   504  2736 D OomAdjuster: Not killing cached processes
+12-25 07:43:33.735  1357  1357 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:33.756  1357  1357 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:33.756  1357  1357 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:33.756  1357  1357 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.languageprofile.service.START
+12-25 07:43:33.756  1357  1357 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:33.756  1357  1357 I ChimeraSrvcProxy: com.google.android.gms.chimera.GmsBoundBrokerService returning NullBinder for action com.google.android.gms.languageprofile.service.START
+12-25 07:43:33.774  3051  3077 D EGL_emulation: app_time_stats: avg=21.94ms min=6.50ms max=39.05ms count=38
+12-25 07:43:33.788  1357  3465 I ChimeraSrvcProxy: NullBinder for com.google.android.gms.languageprofile.service.START triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 07:43:33.788  1357  3465 W gle.android.gms: Large reply transaction of 1056768 bytes, interface descriptor , code 46
+12-25 07:43:33.816  1103  1164 E IPCThreadState: Binder transaction failure: 372732/29201/-28
+12-25 07:43:33.816  1103  1164 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-25 07:43:33.816  1103  1164 W GmsClient: IGmsServiceBroker.getService failed
+12-25 07:43:33.816  1103  1164 W GmsClient: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at cwe.r(PG:14)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at bsq.run(PG:15)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.Looper.loop(Looper.java:294)
+12-25 07:43:33.816  1103  1164 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-25 07:43:34.348  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.348  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.349  3051  3082 I FileUtils: Expanding uri: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts to http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.382   504   599 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 07:43:34.385   504   599 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:34.386   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@43e7067 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b7f6e14} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4426bd org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:34.387   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@43e7067: {id=48 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:34.387   732   757 V WindowManagerShell: No transition roots in (#48)android.os.BinderProxy@43e7067@0 so abort
+12-25 07:43:34.388   732   757 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#48)android.os.BinderProxy@43e7067@0
+12-25 07:43:34.392   504   555 V WindowManager: Sent Transition #48 createdAt=12-25 07:43:34.382 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:34.392   504   555 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 07:43:34.392   504   555 V WindowManager:     info={id=48 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:34.392   504   555 V WindowManager: Finish Transition #48: created at 12-25 07:43:34.382 collect-started=0.027ms request-sent=0.731ms started=4.778ms ready=4.77ms sent=5.416ms finished=10.46ms
+12-25 07:43:34.393   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:34.393   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:34.399  3051  4018 D VLC     : [a4ac10c0/fb2] libvlc input: Destroying the input for '77.ts'
+12-25 07:43:34.442  3051  3051 D VLC     : [a4ac10c0/beb] libvlc input: Creating an input for '77.ts'
+12-25 07:43:34.449  3051  6884 D VLC     : [a4ac10c0/1ae4] libvlc input: using timeshift granularity of 50 MiB
+12-25 07:43:34.449  3051  6884 D VLC     : [a4ac10c0/1ae4] libvlc input: using default timeshift path
+12-25 07:43:34.449  3051  6884 D VLC     : [a4ac10c0/1ae4] libvlc input: `http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' gives access `http' demux `any' path `10.0.2.2:8000/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:34.449  3051  6884 D VLC     : [a1da35e0/1ae4] libvlc input source: creating demux: access='http' demux='any' location='10.0.2.2:8000/live/SecretUser/SecretPass/77.ts' file='(null)'
+12-25 07:43:34.449  3051  6884 D VLC     : [a1d96d40/1ae4] libvlc demux: looking for access_demux module matching "http": 7 candidates
+12-25 07:43:34.449  3051  6884 D VLC     : [a1d96d40/1ae4] libvlc demux: no access_demux modules matched
+12-25 07:43:34.449  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: creating access: http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.449  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: looking for access module matching "http": 24 candidates
+12-25 07:43:34.449  3051  6884 D VLC     : [a0781700/1ae4] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:34.449  3051  6884 D VLC     : [a0781700/1ae4] libvlc keystore: using keystore module "file"
+12-25 07:43:34.449  3051  6884 D VLC     : [e0e90540/1ae4] http stream: resolving 10.0.2.2 ...
+12-25 07:43:34.449  3051  6884 D VLC     : [e0e90540/1ae4] http stream: outgoing request:
+12-25 07:43:34.449  3051  6884 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.1
+12-25 07:43:34.449  3051  6884 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:34.449  3051  6884 D VLC     : Accept: */*
+12-25 07:43:34.449  3051  6884 D VLC     : Accept-Language: en_US
+12-25 07:43:34.449  3051  6884 D VLC     : User-Agent: Player/1.0
+12-25 07:43:34.449  3051  6884 D VLC     : Range: bytes=0-
+12-25 07:43:34.449  3051  6884 D VLC     : 
+12-25 07:43:34.466  3051  6884 D VLC     : [e0e90540/1ae4] http stream: incoming response:
+12-25 07:43:34.466  3051  6884 D VLC     : HTTP/1.0 404 File not found
+12-25 07:43:34.466  3051  6884 D VLC     : Server: SimpleHTTP/0.6 Python/3.14.4
+12-25 07:43:34.466  3051  6884 D VLC     : Date: Fri, 25 Dec 2026 07:43:34 GMT
+12-25 07:43:34.466  3051  6884 D VLC     : Connection: close
+12-25 07:43:34.466  3051  6884 D VLC     : Content-Type: text/html;charset=utf-8
+12-25 07:43:34.466  3051  6884 D VLC     : Content-Length: 460
+12-25 07:43:34.466  3051  6884 D VLC     : 
+12-25 07:43:34.466  3051  6884 E VLC     : [e0e90540/1ae4] libvlc stream: HTTP 404 error
+12-25 07:43:34.466  3051  6884 D VLC     : [e0e90540/1ae4] http stream: connection failed
+12-25 07:43:34.466  3051  6884 D VLC     : [a0781700/1ae4] libvlc keystore: removing module "file"
+12-25 07:43:34.467  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: querying proxy for http://10.0.2.2:8000/live/SecretUser/SecretPass/77.ts
+12-25 07:43:34.467  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: no proxy
+12-25 07:43:34.467  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: http: server='10.0.2.2' port=8000 file='/live/SecretUser/SecretPass/77.ts'
+12-25 07:43:34.467  3051  6884 D VLC     : [a0781700/1ae4] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:34.467  3051  6884 D VLC     : [a0781700/1ae4] libvlc keystore: using keystore module "file"
+12-25 07:43:34.467  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: net: connecting to 10.0.2.2 port 8000
+12-25 07:43:34.469  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: connection succeeded (socket = 129)
+12-25 07:43:34.469  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: sending request:
+12-25 07:43:34.469  3051  6884 D VLC     : GET /live/SecretUser/SecretPass/77.ts HTTP/1.0
+12-25 07:43:34.469  3051  6884 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:34.469  3051  6884 D VLC     : User-Agent: Player/1.0
+12-25 07:43:34.469  3051  6884 D VLC     : Icy-MetaData: 1
+12-25 07:43:34.469  3051  6884 D VLC     : 
+12-25 07:43:34.471  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: HTTP answer code 404
+12-25 07:43:34.471  3051  6884 E VLC     : [e0e90540/1ae4] libvlc stream: error: HTTP/1.0 404 File not found
+12-25 07:43:34.471  3051  6884 D VLC     : [a0781700/1ae4] libvlc keystore: removing module "file"
+12-25 07:43:34.471  3051  6884 D VLC     : [e0e90540/1ae4] libvlc stream: no access modules matched
+12-25 07:43:34.517  3051  3051 I TV/Journal: The channel has stopped, attempt 4 in 10.0 s
+12-25 07:43:34.568   504  1943 D CoreBackPreview: Window{a95747f u0 Toast}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@99b4495, mPriority=0, mIsAnimationCallback=false}
+12-25 07:43:34.781  3051  3077 D EGL_emulation: app_time_stats: avg=22.42ms min=10.47ms max=35.25ms count=36
+12-25 07:43:35.234  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:35.741  3051  3051 I TV/Journal: Channel 44 of 45: Канал з паролем
+12-25 07:43:35.741  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.742  3051  3051 D VLC/medialibrary: [T#-399473548] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.742  3051  4649 I FileUtils: Expanding uri: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass to http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.788  3051  3077 D EGL_emulation: app_time_stats: avg=22.97ms min=10.23ms max=45.93ms count=35
+12-25 07:43:35.794   504  2736 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-25 07:43:35.795   504  2736 I ActivityTaskManager: START u0 {act=io.github.andreyemets_lab.player.gui.video.PLAY_FROM_VIDEOGRID flg=0x10000000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-25 07:43:35.798   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@89c966b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@242d5c8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4482661 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:35.798  3051  4649 D VLC     : [a4ac10c0/1229] libvlc input: Destroying the input for '77.ts'
+12-25 07:43:35.799  3051  3051 D VLC     : [a4ac10c0/beb] libvlc input: Creating an input for 'two.ts?username=SecretUser&password=SecretPass'
+12-25 07:43:35.800  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: using timeshift granularity of 50 MiB
+12-25 07:43:35.801  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: using default timeshift path
+12-25 07:43:35.803  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: `http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass' gives access `http' demux `any' path `10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass'
+12-25 07:43:35.803  3051  6888 D VLC     : [a1d971a0/1ae8] libvlc input source: creating demux: access='http' demux='any' location='10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass' file='(null)'
+12-25 07:43:35.803  3051  6888 D VLC     : [a1da3d60/1ae8] libvlc demux: looking for access_demux module matching "http": 7 candidates
+12-25 07:43:35.803  3051  6888 D VLC     : [a1da3d60/1ae8] libvlc demux: no access_demux modules matched
+12-25 07:43:35.803  3051  6888 D VLC     : [e0e921c0/1ae8] libvlc stream: creating access: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.803  3051  6888 D VLC     : [e0e921c0/1ae8] libvlc stream: looking for access module matching "http": 24 candidates
+12-25 07:43:35.803  3051  6888 D VLC     : [a0793440/1ae8] libvlc keystore: looking for keystore module matching "file_crypt,none": 3 candidates
+12-25 07:43:35.803  3051  6888 D VLC     : [a0793440/1ae8] libvlc keystore: using keystore module "file"
+12-25 07:43:35.804  3051  6888 D VLC     : [e0e921c0/1ae8] http stream: resolving 10.0.2.2 ...
+12-25 07:43:35.804  3051  6888 D VLC     : [e0e921c0/1ae8] http stream: outgoing request:
+12-25 07:43:35.804  3051  6888 D VLC     : GET /two.ts?username=SecretUser&password=SecretPass HTTP/1.1
+12-25 07:43:35.804  3051  6888 D VLC     : Host: 10.0.2.2:8000
+12-25 07:43:35.804  3051  6888 D VLC     : Accept: */*
+12-25 07:43:35.804  3051  6888 D VLC     : Accept-Language: en_US
+12-25 07:43:35.804  3051  6888 D VLC     : User-Agent: Player/1.0
+12-25 07:43:35.804  3051  6888 D VLC     : Range: bytes=0-
+12-25 07:43:35.804  3051  6888 D VLC     : 
+12-25 07:43:35.821   504   555 V WindowManager: Sent Transition #49 createdAt=12-25 07:43:35.794 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=3 lastActiveTime=539431 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5cb461c Task{2d25bfb #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4e1a583 org.videolan.vlc.gui.video.VideoPlayerActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-25 07:43:35.821   504   555 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 07:43:35.821   504   555 V WindowManager:     info={id=49 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:35.821   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@89c966b: {id=49 t=OPEN f=0x0 trk=0 r=[] c=[]}
+12-25 07:43:35.821   732   757 V WindowManagerShell: No transition roots in (#49)android.os.BinderProxy@89c966b@0 so abort
+12-25 07:43:35.821   732   757 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#49)android.os.BinderProxy@89c966b@0
+12-25 07:43:35.825   385   385 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-25 07:43:35.827   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:35.827   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:35.830   504   555 V WindowManager: Finish Transition #49: created at 12-25 07:43:35.794 collect-started=0.02ms request-sent=0.71ms started=25.208ms ready=25.194ms sent=25.732ms finished=32.13ms
+12-25 07:43:35.832  3051  6888 D VLC     : [e0e921c0/1ae8] http stream: incoming response:
+12-25 07:43:35.832  3051  6888 D VLC     : HTTP/1.0 200 OK
+12-25 07:43:35.832  3051  6888 D VLC     : Server: SimpleHTTP/0.6 Python/3.14.4
+12-25 07:43:35.832  3051  6888 D VLC     : Date: Fri, 25 Dec 2026 07:43:36 GMT
+12-25 07:43:35.832  3051  6888 D VLC     : Content-type: text/vnd.trolltech.linguist
+12-25 07:43:35.832  3051  6888 D VLC     : Content-Length: 20883228
+12-25 07:43:35.832  3051  6888 D VLC     : Last-Modified: Fri, 25 Dec 2026 07:34:01 GMT
+12-25 07:43:35.832  3051  6888 D VLC     : 
+12-25 07:43:35.832  3051  6888 D VLC     : [a0793440/1ae8] libvlc keystore: removing module "file"
+12-25 07:43:35.832  3051  6888 D VLC     : [e0e921c0/1ae8] libvlc stream: using access module "access"
+12-25 07:43:35.832  3051  6888 D VLC     : [e0e909c0/1ae8] libvlc stream: looking for stream_filter module matching "prefetch,cache_block": 26 candidates
+12-25 07:43:35.832  3051  6888 D VLC     : [e0e909c0/1ae8] libvlc stream: using 16777216 bytes buffer, 16777216 bytes read
+12-25 07:43:35.832  3051  6888 D VLC     : [e0e909c0/1ae8] libvlc stream: using stream_filter module "prefetch"
+12-25 07:43:35.832  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: looking for stream_filter module matching "any": 26 candidates
+12-25 07:43:35.835  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist
+12-25 07:43:35.835  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_streams.lua
+12-25 07:43:35.838  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/anevia_xml.lua
+12-25 07:43:35.839  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/appletrailers.lua
+12-25 07:43:35.841  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/bbc_co_uk.lua
+12-25 07:43:35.842  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/break.lua
+12-25 07:43:35.843  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/cue.lua
+12-25 07:43:35.847  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/dailymotion.lua
+12-25 07:43:35.848  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/extreme.lua
+12-25 07:43:35.849  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/france2.lua
+12-25 07:43:35.849  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/jamendo.lua
+12-25 07:43:35.851  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/katsomo.lua
+12-25 07:43:35.856  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/koreus.lua
+12-25 07:43:35.857  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/lelombrik.lua
+12-25 07:43:35.858  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/liveleak.lua
+12-25 07:43:35.859  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/metacafe.lua
+12-25 07:43:35.868  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/mpora.lua
+12-25 07:43:35.880  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/newgrounds.lua
+12-25 07:43:35.881  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/pinkbike.lua
+12-25 07:43:35.885  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/rockbox_fm_presets.lua
+12-25 07:43:35.886  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/soundcloud.lua
+12-25 07:43:35.890  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/twitch.lua
+12-25 07:43:35.891  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vimeo.lua
+12-25 07:43:35.892  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/vocaroo.lua
+12-25 07:43:35.893  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/playlist/zapiks.lua
+12-25 07:43:35.893  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua scripts in /data/app/~~J9fBMx8CJYYVIOmk2DiScg==/io.github.andreyemets_lab.player-BEW348412gZ3eV8AE_B3aw==/lib/arm/vlc/lua/playlist
+12-25 07:43:35.893  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: Trying Lua scripts in /system/usr/share/lua/playlist
+12-25 07:43:35.894  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: no stream_filter modules matched
+12-25 07:43:35.894  3051  6888 D VLC     : [98d2bed0/1ae8] libvlc stream_directory: looking for stream_directory module matching "any": 1 candidates
+12-25 07:43:35.894  3051  6888 D VLC     : [98d2bed0/1ae8] libvlc stream_directory: no stream_directory modules matched
+12-25 07:43:35.894  3051  6888 D VLC     : [a1d971a0/1ae8] libvlc input source: attachment of directory-extractor failed for http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.894  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: looking for stream_filter module matching "record": 26 candidates
+12-25 07:43:35.894  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: using stream_filter module "record"
+12-25 07:43:35.894  3051  6888 D VLC     : [a1d971a0/1ae8] libvlc input source: creating demux: access='http' demux='any' location='10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass' file='(null)'
+12-25 07:43:35.894  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: looking for demux module matching "any": 51 candidates
+12-25 07:43:35.894  3051  6888 D VLC     : [9881dd40/1ae8] libvlc xml reader: looking for xml reader module matching "any": 1 candidates
+12-25 07:43:35.894  3051  6888 D VLC     : [9881dd40/1ae8] libvlc xml reader: using xml reader module "xml"
+12-25 07:43:35.894  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: subtitle demux discarded
+12-25 07:43:35.895  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: Standard set to Auto
+12-25 07:43:35.895  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: using demux module "ts"
+12-25 07:43:35.895  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: DEMUX_SET_GROUP 0 0x0
+12-25 07:43:35.895  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: looking for meta reader module matching "any": 2 candidates
+12-25 07:43:35.895  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua scripts in /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader
+12-25 07:43:35.895  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua playlist script /data/user/0/io.github.andreyemets_lab.player/app_vlc/.share/lua/meta/reader/filename.lua
+12-25 07:43:35.901  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua scripts in /data/app/~~J9fBMx8CJYYVIOmk2DiScg==/io.github.andreyemets_lab.player-BEW348412gZ3eV8AE_B3aw==/lib/arm/vlc/lua/meta/reader
+12-25 07:43:35.901  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: Trying Lua scripts in /system/usr/share/lua/meta/reader
+12-25 07:43:35.901  3051  6888 D VLC     : [a07874a0/1ae8] libvlc demux meta: no meta reader modules matched
+12-25 07:43:35.902  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: `http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass' successfully opened
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: pid[17] unknown
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: PATCallBack called
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: new PAT ts_id=1 version=0 current_next=1
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * number=1 pid=4096
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: temporary receiving program 1
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: PMTCallBack called for program 1
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: new PMT program number=1 version=0 pid_pcr=256
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * pid=256 type=0x1b AVC video stream as defined in ITU-T Rec. H.264
+12-25 07:43:35.902  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:    => pid 256 has now es fcc=h264
+12-25 07:43:35.902  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: selecting program id=1
+12-25 07:43:35.902  3051  6888 D VLC     : [e1020d40/1ae8] libvlc packetizer: looking for packetizer module matching "any": 25 candidates
+12-25 07:43:35.902  3051  6888 D VLC     : [e1020d40/1ae8] libvlc packetizer: using packetizer module "h264"
+12-25 07:43:35.902  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: looking for video decoder module matching "mediacodec_ndk,all": 14 candidates
+12-25 07:43:35.902  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: using ffmpeg Lavc62.28.102
+12-25 07:43:35.902  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: CPU flags: 0x0000003f
+12-25 07:43:35.903  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: allowing 4 thread(s) for decoding
+12-25 07:43:35.914  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: codec (h264) started
+12-25 07:43:35.914  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: using frame thread mode with 4 threads
+12-25 07:43:35.914  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: using video decoder module "avcodec"
+12-25 07:43:35.914  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: Default program is 1
+12-25 07:43:35.914  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * pid=257 type=0xf ISO/IEC 13818-7 Audio with ADTS transport
+12-25 07:43:35.914  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:      - SL/FMC descriptor not found/matched
+12-25 07:43:35.914  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:    => pid 257 has now es fcc=mp4a
+12-25 07:43:35.915  3051  6888 D VLC     : [e1022f60/1ae8] libvlc packetizer: looking for packetizer module matching "any": 25 candidates
+12-25 07:43:35.915  3051  6888 D VLC     : [e1022f60/1ae8] libvlc packetizer: running MPEG4 audio packetizer
+12-25 07:43:35.915  3051  6888 D VLC     : [e1022f60/1ae8] libvlc packetizer: ADTS Mode
+12-25 07:43:35.915  3051  6888 D VLC     : [e1022f60/1ae8] libvlc packetizer: using packetizer module "mpeg4audio"
+12-25 07:43:35.915  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: looking for audio decoder module matching "mediacodec_ndk,all": 16 candidates
+12-25 07:43:35.915  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: using ffmpeg Lavc62.28.102
+12-25 07:43:35.915  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: CPU flags: 0x0000003f
+12-25 07:43:35.916  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: codec (aac) started
+12-25 07:43:35.916  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: using audio decoder module "avcodec"
+12-25 07:43:35.920  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * pid=17 listening for SDT
+12-25 07:43:35.920  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: enabling pid 256 from program 1
+12-25 07:43:35.920  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: enabling pid 257 from program 1
+12-25 07:43:35.920  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: enabling pcr pid 256 from program 1
+12-25 07:43:35.920  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 0%
+12-25 07:43:35.920  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 5%
+12-25 07:43:35.921  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 10%
+12-25 07:43:35.921  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 16%
+12-25 07:43:35.921  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 21%
+12-25 07:43:35.921  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 26%
+12-25 07:43:35.921  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 32%
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: first packet for pid=17 cc=0x1
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: SDTCallBack called
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * pid=18 listening for EIT
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * pid=20 listening for TDT
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: new SDT ts_id=1 version=0 current_next=1 network_id=65281
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:   * service id=1 eit schedule=0 present=0 running=4 free_ca=0
+12-25 07:43:35.921  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux:     - type=1 provider=FFmpeg name=Service01
+12-25 07:43:35.921  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: EsOutProgramMeta: number=1
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 37%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 42%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 48%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 53%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 58%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 64%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 66%
+12-25 07:43:35.922  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 69%
+12-25 07:43:35.923  3051  6894 D VLC     : [e1020d40/1aee] libvlc packetizer: found NAL_SPS (sps_id=0)
+12-25 07:43:35.923  3051  6894 D VLC     : [e1020d40/1aee] libvlc packetizer: found NAL_PPS (pps_id=0 sps_id=0)
+12-25 07:43:35.923  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: restarting module due to input format change
+12-25 07:43:35.929  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 74%
+12-25 07:43:35.929  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 80%
+12-25 07:43:35.929  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 85%
+12-25 07:43:35.930  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 90%
+12-25 07:43:35.930  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Buffering 96%
+12-25 07:43:35.930  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Stream buffering done (1520 ms in 9 ms)
+12-25 07:43:35.930  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: removing module "avcodec"
+12-25 07:43:35.935  3051  6895 I VLC     : [e1022f60/1aef] libvlc packetizer: AAC channels: 1 samplerate: 44100
+12-25 07:43:35.939  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: looking for video decoder module matching "mediacodec_ndk,all": 14 candidates
+12-25 07:43:35.939  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: restarting module due to input format change
+12-25 07:43:35.939  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: removing module "avcodec"
+12-25 07:43:35.940  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: looking for audio decoder module matching "mediacodec_ndk,all": 16 candidates
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.940  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: using ffmpeg Lavc62.28.102
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.940  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: CPU flags: 0x0000003f
+12-25 07:43:35.940  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 W VLC     : [e1022a20/1aee] libvlc decoder: Exception occurred in MediaCodecInfo.getCapabilitiesForType
+12-25 07:43:35.947  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: Number of profile levels: 5
+12-25 07:43:35.947  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: using c2.goldfish.h264.decoder
+12-25 07:43:35.947  3051  6894 D VLC     : [9c243a00/1aee] libvlc generic: trying to reuse free vout
+12-25 07:43:35.947  3051  6894 D VLC     : [e101bbe0/1aee] libvlc spu text: removing module "freetype"
+12-25 07:43:35.948  3051  6894 D VLC     : [e101bbe0/1aee] libvlc spu text: looking for text renderer module matching "any": 1 candidates
+12-25 07:43:35.949  3051  6894 D VLC     : [e101bbe0/1aee] libvlc spu text: Building font databases.
+12-25 07:43:35.955  3051  3051 I TV/Journal: Playing after 0.2 s
+12-25 07:43:35.956  3051  3082 D VLC/medialibrary: [T#-1351286304] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.956  3051  3082 D VLC/medialibrary: [T#-1351286304] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:35.958  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: codec (aac) started
+12-25 07:43:35.958  3051  6894 D VLC     : [e101bbe0/1aee] libvlc spu text: Took 9072 microseconds
+12-25 07:43:35.959  3051  6895 D VLC     : [e1024700/1aef] libvlc decoder: using audio decoder module "avcodec"
+12-25 07:43:35.959  3051  6895 D VLC     : [9c243a00/1aef] libvlc generic: reusing audio output
+12-25 07:43:35.959  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: VLC is looking for: 'f32l' 44100 Hz Mono frame=1 samples/4 bytes
+12-25 07:43:35.972   381   601 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-25 07:43:35.976  3051  6894 D VLC     : [e101bbe0/1aee] libvlc spu text: using text renderer module "freetype"
+12-25 07:43:35.976  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: removing module "android_display"
+12-25 07:43:35.976  3051  6826 D VLC     : [98d2d040/1aaa] libvlc gl: looking for opengl es2 module matching "any": 1 candidates
+12-25 07:43:35.976  3051  6826 D VLC     : [98d2d040/1aaa] libvlc gl: EGL version 1.4 Android META-EGL by Android
+12-25 07:43:35.976  3051  6826 D VLC     : [98d2d040/1aaa] libvlc gl:  extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps EGL_ANDROID_image_native_buffer EGL_ANDROID_native_fence_sync EGL_ANDROID_recordable EGL_KHR_create_context EGL_KHR_fence_sync EGL_KHR_gl_texture_2D_image EGL_KHR_image EGL_KHR_image_base 
+12-25 07:43:35.981   381   601 D AudioFlinger: Client defaulted notificationFrames to 4360 for frameCount 8720
+12-25 07:43:35.984   381   601 D AF::TrackHandle: OpPlayAudio: track:74 usage:1 not muted
+12-25 07:43:35.992  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:35.992  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.005  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@9c94c77, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.010  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.010  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=539934, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:36.010  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [3], stateChangeTimeMs = [539934], currentPosMs = [0]
+12-25 07:43:36.010  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate: Skipped update, state: 3 was unchanged
+12-25 07:43:36.010  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.011   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.026  3051  6826 D VLC     : [98d2d040/1aaa] libvlc gl: using opengl es2 module "egl_android"
+12-25 07:43:36.039  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@ba094d, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.044  3051  6895 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-25 07:43:36.044  3051  6895 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-25 07:43:36.045  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.048   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.061  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: using WRITE_BYTEARRAYV23
+12-25 07:43:36.072   381  4175 D audioserver: FGS Logger Transaction failed
+12-25 07:43:36.072   381  4175 D audioserver: -129
+12-25 07:43:36.072  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: VLC will output: 's16l' 48000 Hz Mono frame=1 samples/2 bytes
+12-25 07:43:36.072  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: output 's16l' 48000 Hz Mono frame=1 samples/2 bytes
+12-25 07:43:36.072  3051  6895 D VLC     : [98d183d0/1aef] libvlc volume: looking for audio volume module matching "any": 3 candidates
+12-25 07:43:36.072  3051  6895 D VLC     : [98d183d0/1aef] libvlc volume: using audio volume module "integer_mixer"
+12-25 07:43:36.072  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: input 'f32l' 44100 Hz Mono frame=1 samples/4 bytes
+12-25 07:43:36.072  3051  6895 D VLC     : [e10239e0/1aef] libvlc audio filter: looking for audio filter module matching "scaletempo": 15 candidates
+12-25 07:43:36.072  3051  6895 D VLC     : [e10239e0/1aef] libvlc audio filter: format: 44100 rate, 1 nch, 4 bps, fl32
+12-25 07:43:36.072  3051  6895 D VLC     : [e10239e0/1aef] libvlc audio filter: params: 30 stride, 0.200 overlap, 14 search
+12-25 07:43:36.073  3051  6895 D VLC     : [e10239e0/1aef] libvlc audio filter: 1.000 scale, 1323.000 stride_in, 1323 stride_out, 1059 standing, 264 overlap, 617 search, 2204 queue, fl32 mode
+12-25 07:43:36.073  3051  6895 D VLC     : [e10239e0/1aef] libvlc audio filter: using audio filter module "scaletempo"
+12-25 07:43:36.073  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: conversion: 'f32l'->'f32l' 44100 Hz->44100 Hz Mono->Mono
+12-25 07:43:36.073  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: conversion pipeline complete
+12-25 07:43:36.073  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: conversion: 'f32l'->'s16l' 44100 Hz->44100 Hz Mono->Mono
+12-25 07:43:36.073  3051  6895 D VLC     : [e10130c0/1aef] libvlc audio converter: looking for audio converter module matching "any": 7 candidates
+12-25 07:43:36.073  3051  6895 D VLC     : [e10130c0/1aef] libvlc audio converter: using audio converter module "trivial"
+12-25 07:43:36.073  3051  6895 D VLC     : [e1016a80/1aef] libvlc audio converter: looking for audio converter module matching "any": 7 candidates
+12-25 07:43:36.073  3051  6895 D VLC     : [e1016a80/1aef] libvlc audio converter: f32l->s16l, bits per sample: 32->16
+12-25 07:43:36.073  3051  6895 D VLC     : [e1016a80/1aef] libvlc audio converter: using audio converter module "audio_format"
+12-25 07:43:36.073  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: conversion pipeline complete
+12-25 07:43:36.073  3051  6895 D VLC     : [e1021520/1aef] libvlc audio resampler: looking for audio resampler module matching "soxr": 2 candidates
+12-25 07:43:36.081  3051  6895 D VLC     : [e1021520/1aef] libvlc audio resampler: Using SoX Resampler with 'cr32s' engine and 'Medium 16-bit with medium roll-off' quality to convert s16l/44100Hz to s16l/48000Hz.
+12-25 07:43:36.081  3051  6895 D VLC     : [e1021520/1aef] libvlc audio resampler: using audio resampler module "soxr"
+12-25 07:43:36.161  3051  6826 D VLC     : [98d2d040/1aaa] libvlc gl: removing module "egl_android"
+12-25 07:43:36.161  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: deinterlace -1, mode auto, is_needed 0
+12-25 07:43:36.161  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: Opening vout display wrapper
+12-25 07:43:36.161  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: looking for vout display module matching "any": 5 candidates
+12-25 07:43:36.161  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.162  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: VoutDisplayEvent 'resize' 1920x1080
+12-25 07:43:36.162  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.162  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/File.cpp:605 fromMrl Failed to find folder containing http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.164  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: Could not initialize NativeWindow Priv API.
+12-25 07:43:36.164  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: using opaque
+12-25 07:43:36.164  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: using vout display module "android_display"
+12-25 07:43:36.164  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: PoolAlloc: request 26 frames
+12-25 07:43:36.164  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: PoolAlloc: got 31 frames
+12-25 07:43:36.165  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: original format sz 640x368, of (0,0), vsz 640x368, 4cc ANOP, sar 1:1, msk r0x0 g0x0 b0x0
+12-25 07:43:36.165  3051  6894 D VLC     : [9c243a00/1aee] libvlc generic: reusing provided vout
+12-25 07:43:36.165  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: new SPS parsed: 0
+12-25 07:43:36.165  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: new PPS parsed: 0
+12-25 07:43:36.165  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: mediacodec configured for adaptative playback
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.166  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: change display size: 1920x1080
+12-25 07:43:36.166  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: change source crop/aspect
+12-25 07:43:36.166  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.178  3051  6900 D CCodec  : allocate(c2.goldfish.h264.decoder)
+12-25 07:43:36.185  3051  6900 I CCodec  : setting up 'default' as default (vendor) store
+12-25 07:43:36.185   341  4022 I GoldfishComponentStore: in init
+12-25 07:43:36.185   341  4022 I GoldfishComponentStore: loading dll of path libcodec2_goldfish_avcdec.so
+12-25 07:43:36.185   341  4022 I GoldfishComponentStore: Create()
+12-25 07:43:36.186   341  4022 I GoldfishComponentStore: created interface
+12-25 07:43:36.186   341  4022 I GoldfishComponentStore: created component
+12-25 07:43:36.191  3051  3051 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Телефон, description=null, status=null, category=RouteCategory{ name=Система types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-25 07:43:36.191  3051  3051 V MediaRouter: Selecting route: RouteInfo{ name=Телефон, description=null, status=null, category=RouteCategory{ name=Система types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-25 07:43:36.192  3051  6900 I CCodec  : Created component [c2.goldfish.h264.decoder]
+12-25 07:43:36.192  3051  6900 D CCodecConfig: read media type: video/avc
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-25 07:43:36.203  3051  6900 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-25 07:43:36.205  3051  6900 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-25 07:43:36.206  3051  6900 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-25 07:43:36.206  3051  6900 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-25 07:43:36.206  3051  6900 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-25 07:43:36.207  3051  6900 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:36.208  3051  6900 D CCodecConfig: c2 config diff is Dict {
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.range = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   string input.media-type.value = "video/avc"
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 output.delay.value = 8
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2::u32 raw.size.width = 320
+12-25 07:43:36.208  3051  6900 D CCodecConfig:   c2:
+12-25 07:43:36.208  3051  6900 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-25 07:43:36.226  3051  6899 D MediaCodec: flushMediametrics
+12-25 07:43:36.226  3051  6899 D SurfaceUtils: connecting to surface 0xe78a2a38, reason connectToSurface
+12-25 07:43:36.226  3051  6899 I MediaCodec: [c2.goldfish.h264.decoder] setting surface generation to 3124243
+12-25 07:43:36.227  3051  6899 D SurfaceUtils: disconnecting from surface 0xe78a2a38, reason connectToSurface(reconnect)
+12-25 07:43:36.227  3051  6899 D SurfaceUtils: connecting to surface 0xe78a2a38, reason connectToSurface(reconnect)
+12-25 07:43:36.227  3051  6900 I CCodecBufferChannel: Using latch times for frame rendered signals - present fences not supported
+12-25 07:43:36.227  3051  6900 D CCodec  : [c2.goldfish.h264.decoder] buffers are bound to CCodec for this session
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for encoder
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for color-standard
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for feature-adaptive-playback
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for native-window
+12-25 07:43:36.227  3051  6900 D CCodecConfig: no c2 equivalents for flags
+12-25 07:43:36.227  3051  6900 D CCodecConfig: config failed => CORRUPTED
+12-25 07:43:36.227  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 default.color.range = 2
+12-25 07:43:36.227  3051  6900 D CCodecConfig:   c2::u32 raw.size.height = 368
+12-25 07:43:36.227  3051  6900 D CCodecConfig:   c2::u32 raw.size.width = 640
+12-25 07:43:36.232  3051  6900 W Codec2Client: query -- param skipped: index = 1107298332.
+12-25 07:43:36.232  3051  6900 D CCodec  : encoding statistics level = 0
+12-25 07:43:36.232  3051  6900 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t height = 368
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t level = 65536
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t max-input-size = 6291456
+12-25 07:43:36.232  3051  6900 D CCodec  :   string mime = "video/avc"
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t profile = 65536
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t width = 640
+12-25 07:43:36.232  3051  6900 D CCodec  :   Rect crop(0, 0, 639, 367)
+12-25 07:43:36.232  3051  6900 D CCodec  : }
+12-25 07:43:36.232  3051  6900 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t android._color-format = 2135033992
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t android._video-scaling = 1
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t rotation-degrees = 0
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-standard = 4
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-range = 2
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-transfer = 3
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t sar-height = 1
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t sar-width = 1
+12-25 07:43:36.232  3051  6900 D CCodec  :   Rect crop(0, 0, 639, 367)
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t width = 640
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t height = 368
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t max-height = 240
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t max-width = 320
+12-25 07:43:36.232  3051  6900 D CCodec  :   string mime = "video/raw"
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t android._dataspace = 259
+12-25 07:43:36.232  3051  6900 D CCodec  :   int32_t color-format = 2130708361
+12-25 07:43:36.232  3051  6900 D CCodec  : }
+12-25 07:43:36.232  3051  6900 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:36.232  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 368
+12-25 07:43:36.232  3051  6900 D CCodecConfig:   c2::u32 raw.max-size.width = 640
+12-25 07:43:36.237   341  6901 D C2GoldfishAvcDec: calling onInit
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:36.240  3051  6900 W Codec2Client: query -- param skipped: index = 2684356609.
+12-25 07:43:36.241  3051  6900 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Created input block pool with allocatorID 16 => poolID 35 - OK (0)
+12-25 07:43:36.241  3051  6900 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-25 07:43:36.241  3051  6900 I CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Created output block pool with allocatorID 18 => poolID 35 - OK
+12-25 07:43:36.241  3051  6900 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Configured output block pool ids 35 => OK
+12-25 07:43:36.241  3051  6900 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+12-25 07:43:36.241  3051  6900 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-25 07:43:36.241  3051  6900 D Codec2Client: setOutputSurface -- generation=3124243 consumer usage=0x900
+12-25 07:43:36.243  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.243  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.247   341   372 D C2BqBuffer: local generation change 3124243 , bqId: 13103945220122 migrated buffers # 0
+12-25 07:43:36.247  3051  6900 D Codec2Client: Surface configure completed
+12-25 07:43:36.248  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.248  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.248  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.261  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@67c3913, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.265  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.267  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: change source crop/aspect
+12-25 07:43:36.267  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.268  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.268  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=539934, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=38, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:36.269  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [3], stateChangeTimeMs = [539934], currentPosMs = [0]
+12-25 07:43:36.271  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate: Skipped update, state: 3 was unchanged
+12-25 07:43:36.271  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.277   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.280   810   810 D AudioMediaPlayerWrapper: io.github.andreyemets_lab.player Only Title and Artist info sync for metadata
+12-25 07:43:36.282   442  2198 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-25 07:43:36.283   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:36.283   810   810 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=31, buffered position=0, speed=1.0, updated=565277, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.283   810   810 D AvrcpTargetJni: sendMediaUpdateNative
+12-25 07:43:36.283   810   810 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=0
+12-25 07:43:36.289  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: MediaCodec via NDK opened
+12-25 07:43:36.292  3051  6894 D VLC     : [e1022a20/1aee] libvlc decoder: using video decoder module "mediacodec"
+12-25 07:43:36.296   810   810 D AudioMediaPlayerWrapper: io.github.andreyemets_lab.player Only Title and Artist info sync for metadata
+12-25 07:43:36.297   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:36.297   810   810 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=47, buffered position=0, speed=1.0, updated=565293, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.297   810   810 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+12-25 07:43:36.297   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+12-25 07:43:36.298   810   810 W MediaControlGattService: Feature TRACK_TITLE_NOTIFY support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:36.305   810   810 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+12-25 07:43:36.306   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565239, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.306   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.307   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565239, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.307   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.308   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565246, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.308   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.309   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565246, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}
+12-25 07:43:36.309   810   810 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.309   810   810 W AudioMediaPlayerWrapper: onMetadataChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.309   810   810 W AudioMediaPlayerWrapper: onMetadataChanged(): io.github.andreyemets_lab.player tried to update with no new data
+12-25 07:43:36.312   341  6901 D SimpleC2Component: Using output block pool with poolID 35 => got 35 - 0
+12-25 07:43:36.312  3051  3966 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xe787e088 cached: 0/0M, 0/0% in use; allocs: 4, 0% recycled; transfers: 388, 99% unfetched
+12-25 07:43:36.319  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@b2aed49, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.350  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.350  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.350  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.359  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@567536f, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.366  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.366  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565239, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:36.366  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [3], stateChangeTimeMs = [565239], currentPosMs = [0]
+12-25 07:43:36.366  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate: Skipped update, state: 3 was unchanged
+12-25 07:43:36.366  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.373   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.374   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.378  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@dac1505, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.388  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.388  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.388  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.400  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@b3fb78b, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.408   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.425   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.425  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.426  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565246, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:36.426  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [3], stateChangeTimeMs = [565246], currentPosMs = [0]
+12-25 07:43:36.426  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate: Skipped update, state: 3 was unchanged
+12-25 07:43:36.428  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.453  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@15dfc81, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.461  3051  3966 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-25 07:43:36.461  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 raw.size.height = 360
+12-25 07:43:36.473   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.476  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.480  1161  1161 D NowPlayingListener: updateNowPlayingNotification with controller: NowPlayingMediaController {packageName = io.github.andreyemets_lab.player, state = 3, metadata = Канал з паролем, null, null}
+12-25 07:43:36.480  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.490  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@8f04167, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.494  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.494  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=565246, actions=4210555, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=43, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:36.494  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [3], stateChangeTimeMs = [565246], currentPosMs = [0]
+12-25 07:43:36.494  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate: Skipped update, state: 3 was unchanged
+12-25 07:43:36.494  1161  1161 D NowPlayingListener: updateMetadata() called with: metadata description = [Канал з паролем, null, null] and now playing listener: dyz@d389bbf
+12-25 07:43:36.495   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.499  1161  1161 D NowPlayingManager: onMediaDataUpdated() called with: NowPlayingData [dyx@7da7f47, title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.502  1161  1161 D NowPlayingManager: onMediaDataUpdated: A notification for Now Playing Card has been posted with NowPlayingData [title=Канал з паролем, artist=Невідомо]
+12-25 07:43:36.503   732   732 D TvNotificationHandler: Notification added
+12-25 07:43:36.544  3051  6900 D CCodecConfig: c2 config diff is   c2::u32 raw.color.matrix = 3
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.height = 360
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-25 07:43:36.544  3051  6900 D CCodecConfig:   c2::u32 raw.crop.width = 640
+12-25 07:43:36.545  3051  6900 D CCodecBuffers: [c2.goldfish.h264.decoder#35:2D-Output] popFromStashAndRegister: at 1423223us, output format changed to AMessage(what = 0x00000000) = {
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t android._color-format = 2135033992
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t android._video-scaling = 1
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t rotation-degrees = 0
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-standard = 4
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-range = 2
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-transfer = 3
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t sar-height = 1
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t sar-width = 1
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   Rect crop(0, 0, 639, 359)
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t width = 640
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t height = 360
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t max-height = 368
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t max-width = 640
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   string mime = "video/raw"
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t android._dataspace = 259
+12-25 07:43:36.545  3051  6900 D CCodecBuffers:   int32_t color-format = 2130708361
+12-25 07:43:36.545  3051  6900 D CCodecBuffers: }
+12-25 07:43:36.547  3051  6902 E VLC     : [e1022a20/1af6] libvlc decoder: output: 2130708361 unknown, 640x360 stride 0 0, crop 0 0 0 0
+12-25 07:43:36.547  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: removing module "android_display"
+12-25 07:43:36.547  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: deinterlace -1, mode auto, is_needed 0
+12-25 07:43:36.547  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: Opening vout display wrapper
+12-25 07:43:36.548  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: looking for vout display module matching "any": 5 candidates
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.548  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: VoutDisplayEvent 'resize' 1920x1080
+12-25 07:43:36.548  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: Could not initialize NativeWindow Priv API.
+12-25 07:43:36.548  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: using opaque
+12-25 07:43:36.548  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: using vout display module "android_display"
+12-25 07:43:36.548  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: PoolAlloc: request 26 frames
+12-25 07:43:36.548  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: PoolAlloc: got 31 frames
+12-25 07:43:36.548  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: original format sz 640x360, of (0,0), vsz 640x360, 4cc ANOP, sar 1:1, msk r0x0 g0x0 b0x0
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.548  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 0 not implemented
+12-25 07:43:36.548  3051  6902 D VLC     : [9c243a00/1af6] libvlc generic: reusing provided vout
+12-25 07:43:36.548  3051  6902 D VLC     : [e1022a20/1af6] libvlc decoder: Received first picture
+12-25 07:43:36.548  3051  6826 W VLC     : [e77a22d0/1aaa] libvlc vout display: picture way too early to release at time
+12-25 07:43:36.549  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: change display size: 1920x1080
+12-25 07:43:36.549  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: change source crop/aspect
+12-25 07:43:36.549  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:36.603   381   487 I AudioFlinger: BUFFER TIMEOUT: remove(74) from active list on thread 0xe8eece20
+12-25 07:43:36.603   381   487 D audioserver: FGS Logger Transaction failed
+12-25 07:43:36.603   381   487 D audioserver: -129
+12-25 07:43:36.605  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Decoder wait done in 675 ms
+12-25 07:43:36.619  3051  6897 W AudioTrack: restartIfDisabled(34): releaseBuffer() track 0xe1048c10 disabled due to previous underrun, restarting
+12-25 07:43:36.621  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: control type=24
+12-25 07:43:36.621  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: control type=25
+12-25 07:43:36.621  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: control type=1
+12-25 07:43:36.621  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: control type=22
+12-25 07:43:36.621  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: control type=22
+12-25 07:43:36.634  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.635  3051  4649 D VLC/medialibrary: [T#-1624935968] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:36.711   381  4175 D audioserver: FGS Logger Transaction failed
+12-25 07:43:36.711   381  4175 D audioserver: -129
+12-25 07:43:36.737  3051  6895 W VLC     : [e020f0e0/1aef] libvlc audio output: playback way too early (-570046): playing silence
+12-25 07:43:36.738  3051  6895 D VLC     : [e020f0e0/1aef] libvlc audio output: inserting 27362 zeroes
+12-25 07:43:36.801   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(6)
+12-25 07:43:36.874   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(38)
+12-25 07:43:37.017   732   789 D EGL_emulation: app_time_stats: avg=230.39ms min=11.17ms max=2069.76ms count=10
+12-25 07:43:37.018   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(8)
+12-25 07:43:37.069   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(16)
+12-25 07:43:37.194   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(18)
+12-25 07:43:37.254   732   732 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e46deae
+12-25 07:43:37.254   504   599 D CoreBackPreview: Window{a95747f u0 Toast}: Setting back callback null
+12-25 07:43:37.330   504   599 W InputManager-JNI: Input channel object 'a95747f Toast (client)' was disposed without first being removed with the input manager!
+12-25 07:43:37.331   504   599 W NotificationService: Toast already killed. pkg=io.github.andreyemets_lab.player token=android.os.BinderProxy@2afac80
+12-25 07:43:37.387  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: change source crop/aspect
+12-25 07:43:37.387  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 1 not implemented
+12-25 07:43:37.447  3051  6826 D VLC     : [e79df180/1aaa] libvlc video output: picture might be displayed late (missing 11 ms)
+12-25 07:43:37.461  3051  3077 D EGL_emulation: app_time_stats: avg=100.05ms min=28.34ms max=707.46ms count=16
+12-25 07:43:37.515  3051  6899 D CCodecBufferChannel: no latch time for frame 370
+12-25 07:43:37.515  3051  6899 D CCodecBufferChannel: no latch time for frame 371
+12-25 07:43:37.516   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(52)
+12-25 07:43:37.550  3051  6899 D CCodecBufferChannel: no latch time for frame 372
+12-25 07:43:37.556  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: auto hiding mouse cursor
+12-25 07:43:37.556  3051  6826 E VLC     : [98d2cbc0/1aaa] libvlc window: request 3 not implemented
+12-25 07:43:37.610   381   487 D AudioFlinger: mixer(0xe8eece20) throttle end: throttle time(39)
+12-25 07:43:37.800  3051  6895 W VLC     : [e020f0e0/1aef] libvlc audio output: playback too late (66180): up-sampling
+12-25 07:43:37.827  3051  6895 D VLC     : [e1021520/1aef] libvlc audio resampler: Using 'vr32' engine
+12-25 07:43:38.221  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:38.822   504  1918 D OomAdjuster: Not killing cached processes
+12-25 07:43:38.823  1357  1357 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:38.844  1357  1357 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:38.844  1357  1357 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:38.844  1357  1357 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.languageprofile.service.START
+12-25 07:43:38.844  1357  1357 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:38.844  1357  1357 I ChimeraSrvcProxy: com.google.android.gms.chimera.GmsBoundBrokerService returning NullBinder for action com.google.android.gms.languageprofile.service.START
+12-25 07:43:38.852  1357  3465 I ChimeraSrvcProxy: NullBinder for com.google.android.gms.languageprofile.service.START triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 07:43:38.852  1357  3465 W gle.android.gms: Large reply transaction of 1056768 bytes, interface descriptor , code 46
+12-25 07:43:38.863  1103  1164 E IPCThreadState: Binder transaction failure: 376829/29201/-28
+12-25 07:43:38.863  1103  1164 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-25 07:43:38.863  1103  1164 W GmsClient: IGmsServiceBroker.getService failed
+12-25 07:43:38.863  1103  1164 W GmsClient: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at cwe.r(PG:14)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at bsq.run(PG:15)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.Looper.loop(Looper.java:294)
+12-25 07:43:38.863  1103  1164 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-25 07:43:39.775  3051  3077 D EGL_emulation: app_time_stats: avg=2313.89ms min=2313.89ms max=2313.89ms count=1
+12-25 07:43:41.239  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:41.255  3051  3965 D BufferPoolAccessor2.0: bufferpool2 0xe7850478 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 0/4 (recycle/alloc) - 4/119 (fetch/transfer)
+12-25 07:43:41.255  3051  3965 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-25 07:43:41.897  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:41.897  3051  4018 D VLC/medialibrary: [T#-1594109472] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:42.256  3051  3965 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-25 07:43:43.869   504  1943 D OomAdjuster: Not killing cached processes
+12-25 07:43:43.869  1357  1357 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:43.876  1357  1357 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:43.876  1357  1357 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:43.876  1357  1357 I BndSvcConfigHelper: No bound-service is registered for action: com.google.android.gms.languageprofile.service.START
+12-25 07:43:43.876  1357  1357 I BoundBrokerSvc: Bound service not available for: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-25 07:43:43.876  1357  1357 I ChimeraSrvcProxy: com.google.android.gms.chimera.GmsBoundBrokerService returning NullBinder for action com.google.android.gms.languageprofile.service.START
+12-25 07:43:43.885  1357  3465 I ChimeraSrvcProxy: NullBinder for com.google.android.gms.languageprofile.service.START triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-25 07:43:43.885  1357  3465 W gle.android.gms: Large reply transaction of 1056768 bytes, interface descriptor , code 46
+12-25 07:43:43.892  1103  1164 E IPCThreadState: Binder transaction failure: 379973/29201/-28
+12-25 07:43:43.892  1103  1164 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 576)
+12-25 07:43:43.892  1103  1164 W GmsClient: IGmsServiceBroker.getService failed
+12-25 07:43:43.892  1103  1164 W GmsClient: android.os.DeadObjectException: Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at cwe.r(PG:14)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at bsq.run(PG:15)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.Looper.loop(Looper.java:294)
+12-25 07:43:43.892  1103  1164 W GmsClient: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-25 07:43:44.225  3051  3110 D libdsm  : Sending netbios packet to 255.255.255.255
+12-25 07:43:44.980  3051  3061 I mets_lab.player: NativeAlloc concurrent copying GC freed 246160(9905KB) AllocSpace objects, 145(4660KB) LOS objects, 49% free, 17MB/34MB, paused 50us,26us total 111.177ms
+12-25 07:43:45.009   381  4175 W AudioFlinger::EffectHandle: disconnect Effect handle 0xe6c09020 disconnected after thread destruction
+12-25 07:43:45.111  3051  5315 I TV/Journal: 43 channels in 1 lists, not read: 0
+12-25 07:43:45.114  3051  5315 I TV/Journal: The guide has the programmes of 2 channels
+12-25 07:43:45.236  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2481 Received KEYCODE_BACK. isAllViewsInvisible=false
+12-25 07:43:45.238   732   757 V WindowManagerShell: Transition requested: android.os.BinderProxy@7938674 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-25 07:43:45.247  3051  3051 I TV/Journal: Player closed
+12-25 07:43:45.250  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.250  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.252  3051  3051 D VLC     : [9c240510/beb] libvlc generic: creating audio output
+12-25 07:43:45.255  3051  3051 D VLC     : [e020d010/beb] libvlc audio output: looking for audio output module matching "android_audiotrack": 4 candidates
+12-25 07:43:45.256  3051  3051 D VLC     : [e020d010/beb] libvlc audio output: using audio output module "android_audiotrack"
+12-25 07:43:45.256  3051  3051 D VLC     : [9c240510/beb] libvlc generic: keeping audio output
+12-25 07:43:45.258   504  1918 I MediaFocusControl: abandonAudioFocus() from uid/pid 10122/3051 clientId=android.media.AudioManager@a05aaaaorg.videolan.vlc.util.VLCAudioFocusHelper$createOnAudioFocusChangeListener$1@7e5a69b
+12-25 07:43:45.260  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: control type=19
+12-25 07:43:45.262  1161  1161 D NowPlayingListener: updatePlayback() called with: state = [PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}] and now playing listener: dyz@d389bbf
+12-25 07:43:45.262  1161  1161 D NowPlayingManager: onClientPlaybackStateUpdate() called with: state = [1], stateChangeTimeMs = [574257], currentPosMs = [0]
+12-25 07:43:45.263  1146  1511 I katniss_interactor_MediaSessionStateTrackerImpl: We do not track the playback state: PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.263  1161  1161 D NowPlayingManager: A notification for Now Playing Card has been canceled
+12-25 07:43:45.263  1161  1161 D NowPlayingManager: onClientChanged() called
+12-25 07:43:45.264  1161  1161 D NowPlayingManager: A notification for Now Playing Card has been canceled
+12-25 07:43:45.264  1161  1161 D NowPlayingListener: onActiveSessionsChanged() called with: controllers = [[]], lastActiveMediaController = null, lastUpdatedAppPackageName = io.github.andreyemets_lab.player
+12-25 07:43:45.264   504   504 W AS.AudioService: couldn't find receiver package for effect intent
+12-25 07:43:45.264   732   732 D TvNotificationHandler: Notification removed
+12-25 07:43:45.265   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.265  1161  1161 D NowPlayingManager: onClientChanged() called
+12-25 07:43:45.265  1161  1161 D NowPlayingManager: A notification for Now Playing Card has been canceled
+12-25 07:43:45.267   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:45.267   810   810 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.267   810   810 D AvrcpTargetJni: sendMediaUpdateNative
+12-25 07:43:45.267   810   810 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-25 07:43:45.268  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:794 media Fetching media from mrl: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.268  3051  3051 I TV/Journal: Shown: PreferencesActivity
+12-25 07:43:45.268  3051  5315 D VLC/medialibrary: [T#-1602764320] ../src/MediaLibrary.cpp:798 media Found external media: http://10.0.2.2:8000/two.ts?username=SecretUser&password=SecretPass
+12-25 07:43:45.268  3051  3051 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-25 07:43:45.268  3051  3051 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-25 07:43:45.269   810   810 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): io.github.andreyemets_lab.player : PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.271   810   810 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for io.github.andreyemets_lab.player
+12-25 07:43:45.272   810   810 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=0, buffered position=0, speed=1.0, updated=574257, actions=4210556, custom actions=[Action:mName='Перемотати, mIcon=2131231005, mExtras=Bundle[mParcelledData.dataSize=144], Action:mName='Перемотування вперед, mIcon=2131230988, mExtras=Bundle[mParcelledData.dataSize=144]], active item id=-1, error=null}
+12-25 07:43:45.272   810   810 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:45.272   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:45.273  3051  3051 W SingleEvent: Multiple observers registered but only one will be notified of changes.
+12-25 07:43:45.276   810   810 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-25 07:43:45.276   810   810 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+12-25 07:43:45.276   810   810 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-25 07:43:45.276   810   810 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+12-25 07:43:45.277   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:45.277   810   810 D MediaControlGattService: updateMediaStateChar
+12-25 07:43:45.277   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:45.277   810   810 D MediaControlGattService: updateMediaStateChar setting to state= 2
+12-25 07:43:45.277   810   810 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+12-25 07:43:45.277   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:45.277   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:45.277   810   810 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+12-25 07:43:45.277   810   810 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-25 07:43:45.277   810   810 D AvrcpTargetJni: sendPlayerSettingsNative
+12-25 07:43:45.277   810   810 I bt_stack: [INFO:avrcp_service.cc(551)] virtual void bluetooth::avrcp::AvrcpService::SendPlayerSettingsChanged(std::vector<PlayerAttribute>, std::vector<uint8_t>)
+12-25 07:43:45.277   810   810 I bt_stack: [INFO:avrcp_service.cc(565)] attribute=PlayerAttribute::REPEAT : value=PlayerRepeatValue::OFF
+12-25 07:43:45.277   810   810 I bt_stack: attribute=PlayerAttribute::SHUFFLE : value=PlayerShuffleValue::OFF
+12-25 07:43:45.277   810   810 I bt_stack: 
+12-25 07:43:45.277   810   810 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-25 07:43:45.292   385   385 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-25 07:43:45.306  3051  6899 I VideoRenderQualityTracker: Video playback jumped 520 ms forward in content time (9383 -> 9903) 
+12-25 07:43:45.316  3051  6899 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-25 07:43:45.319  3051  6899 D CCodecConfig: c2 config diff is   c2::u32 coded.vui.color.matrix = 3
+12-25 07:43:45.322  3051  6899 W Codec2Client: query -- param skipped: index = 1342179345.
+12-25 07:43:45.322  3051  6899 W Codec2Client: query -- param skipped: index = 2415921170.
+12-25 07:43:45.322  3051  6899 W Codec2Client: query -- param skipped: index = 1610614798.
+12-25 07:43:45.324  3051  6899 E MediaCodec: client does not own the buffer #0
+12-25 07:43:45.326  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: killing decoder fourcc `h264'
+12-25 07:43:45.326  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: removing module "mediacodec"
+12-25 07:43:45.331  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.332   341   372 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-25 07:43:45.335  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.338  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.338  3051  6899 D CCodecBufferChannel: [c2.goldfish.h264.decoder#35] MediaCodec discarded an unknown buffer
+12-25 07:43:45.338  3051  6899 D SurfaceUtils: disconnecting from surface 0xe78a2a38, reason disconnectFromSurface
+12-25 07:43:45.344   341  4022 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-25 07:43:45.345   504   555 V WindowManager: Sent Transition #50 createdAt=12-25 07:43:45.238 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-25 07:43:45.345   504   555 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-25 07:43:45.345   504   555 V WindowManager:     info={id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xc10243d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xed57db9 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.345   732   757 V WindowManagerShell: onTransitionReady android.os.BinderProxy@7938674: {id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xe7fc79d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xba80412 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.345   732   757 V WindowManagerShell: Playing animation for (#50)android.os.BinderProxy@7938674@0
+12-25 07:43:45.345   732   757 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@2327d72
+12-25 07:43:45.345   732   757 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@9e455c3
+12-25 07:43:45.345   732   757 V WindowManagerShell:  try handler com.android.wm.shell.pip.tv.TvPipTransition@2c1e40
+12-25 07:43:45.345   732   757 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@9809179
+12-25 07:43:45.345   732   757 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xe7fc79d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xba80412 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.345   732   757 V WindowManagerShell:  Delegate animation for #50 to null
+12-25 07:43:45.345   732   757 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@4a6febe
+12-25 07:43:45.345   732   757 V WindowManagerShell: start default transition animation, info = {id=50 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{2b93193 u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity)/@0xe7fc79d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{9412826 u0 io.github.andreyemets_lab.player/org.videolan.television.ui.preferences.PreferencesActivity)/@0xba80412 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-25 07:43:45.346   732   757 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#50)android.os.BinderProxy@7938674@0
+12-25 07:43:45.346   504   555 V WindowManager: Finish Transition #50: created at 12-25 07:43:45.238 collect-started=0.035ms request-sent=0.117ms started=9.157ms ready=28.661ms sent=106.245ms finished=108.476ms
+12-25 07:43:45.349   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:45.349   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:45.349   732   757 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@4a6febe
+12-25 07:43:45.349   732   757 V WindowManagerShell: Track 0 became idle
+12-25 07:43:45.349   732   757 V WindowManagerShell: All active transition animations finished
+12-25 07:43:45.349   341   372 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 07:43:45.350  3051  6900 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-25 07:43:45.350   341   372 I GoldfishComponentStore: in ~ComponentModule
+12-25 07:43:45.350   341   372 I GoldfishComponentStore: unloading dll
+12-25 07:43:45.352  3051  6888 D MediaCodec: flushMediametrics
+12-25 07:43:45.353  3051  6888 D VLC     : [e1022a20/1ae8] libvlc decoder: MediaCodec via NDK closed
+12-25 07:43:45.353  3051  6888 D VLC     : [9c243a00/1ae8] libvlc generic: saving a free vout
+12-25 07:43:45.353  3051  6888 D VLC     : [9c243a00/1ae8] libvlc generic: reusing provided vout
+12-25 07:43:45.353  3051  6888 D VLC     : [e1020d40/1ae8] libvlc packetizer: removing module "h264"
+12-25 07:43:45.353  3051  6888 D VLC     : [e79df180/1ae8] libvlc video output: destroying useless vout
+12-25 07:43:45.353  3051  6826 D VLC     : [e77a22d0/1aaa] libvlc vout display: removing module "android_display"
+12-25 07:43:45.353  3051  6826 D VLC     : [98d2be40/1aaa] libvlc gl: looking for opengl es2 module matching "any": 1 candidates
+12-25 07:43:45.353  3051  6826 D VLC     : [98d2be40/1aaa] libvlc gl: EGL version 1.4 Android META-EGL by Android
+12-25 07:43:45.353  3051  6826 D VLC     : [98d2be40/1aaa] libvlc gl:  extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps EGL_ANDROID_image_native_buffer EGL_ANDROID_native_fence_sync EGL_ANDROID_recordable EGL_KHR_create_context EGL_KHR_fence_sync EGL_KHR_gl_texture_2D_image EGL_KHR_image EGL_KHR_image_base 
+12-25 07:43:45.354  3051  3051 I TV/Journal: Hidden: VideoPlayerActivity
+12-25 07:43:45.355  3051  6826 E BufferQueueProducer: [SurfaceView[io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity]#26(BLAST Consumer)26](id:beb0000001a,api:0,p:-1,c:3051) connect: BufferQueue has been abandoned
+12-25 07:43:45.355  3051  6826 E libEGL  : eglCreateWindowSurface: native_window_api_connect (win=0xe78a2a38) failed (0xffffffed) (already connected to another API?)
+12-25 07:43:45.355  3051  6826 E libEGL  : eglCreateWindowSurfaceTmpl:689 error 3003 (EGL_BAD_ALLOC)
+12-25 07:43:45.355  3051  6826 E VLC     : [98d2be40/1aaa] libvlc gl: cannot create EGL window surface
+12-25 07:43:45.355  3051  6826 D VLC     : [98d2be40/1aaa] libvlc gl: no opengl es2 modules matched
+12-25 07:43:45.361  3051  6888 D VLC     : [e101bbe0/1ae8] libvlc spu text: removing module "freetype"
+12-25 07:43:45.363  3051  3051 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b45f595
+12-25 07:43:45.364  3051  3051 D AutofillManager: view not autofillable - not passing ime action check
+12-25 07:43:45.365   504  1360 D CoreBackPreview: Window{213400b u0 io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity}: Setting back callback null
+12-25 07:43:45.368   504  1943 W InputManager-JNI: Input channel object '213400b io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity (client)' was disposed without first being removed with the input manager!
+12-25 07:43:45.368   732   757 D WindowManagerShell: TvPipController: onTaskStackChanged()
+12-25 07:43:45.369  3051  6888 D VLC     : [e100d780/1ae8] libvlc scale: removing module "yuvp"
+12-25 07:43:45.369  3051  6888 D VLC     : [e1018a00/1ae8] libvlc scale: removing module "swscale"
+12-25 07:43:45.369  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: DEMUX_SET_ES -1
+12-25 07:43:45.370  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: enabling pid 256 from program 1
+12-25 07:43:45.370  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: enabling pid 257 from program 1
+12-25 07:43:45.370  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: enabling pcr pid 256 from program 1
+12-25 07:43:45.375   504  1943 I ImeTracker: io.github.andreyemets_lab.player:c84ff263: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 07:43:45.375   504  1943 I ImeTracker: io.github.andreyemets_lab.player:c84ff263: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 07:43:45.382  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3264 
+12-25 07:43:45.383  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2111 repeatCheckTimes = 0, locked = false
+12-25 07:43:45.383  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.andreyemets_lab.player fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-25 07:43:45.383  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4091 ShouldHideHeaderOnInitialState = false
+12-25 07:43:45.383  1103  1103 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2111 repeatCheckTimes = 1, locked = false
+12-25 07:43:45.387  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: killing decoder fourcc `mp4a'
+12-25 07:43:45.387  3051  6888 D VLC     : [e1024700/1ae8] libvlc decoder: removing module "avcodec"
+12-25 07:43:45.391  3051  6888 D VLC     : [e1021520/1ae8] libvlc audio resampler: removing module "soxr"
+12-25 07:43:45.392  3051  6888 D VLC     : [e10239e0/1ae8] libvlc audio filter: removing module "scaletempo"
+12-25 07:43:45.392  3051  6888 D VLC     : [e10130c0/1ae8] libvlc audio converter: removing module "trivial"
+12-25 07:43:45.392  3051  6888 D VLC     : [e1016a80/1ae8] libvlc audio converter: removing module "audio_format"
+12-25 07:43:45.392  3051  6888 D AudioTrack: stop(34): called with 0 frames delivered
+12-25 07:43:45.401  3051  6888 D VLC     : [98d183d0/1ae8] libvlc volume: removing module "integer_mixer"
+12-25 07:43:45.401  3051  6888 D VLC     : [9c243a00/1ae8] libvlc generic: keeping audio output
+12-25 07:43:45.401  3051  6888 D VLC     : [e1022f60/1ae8] libvlc packetizer: removing module "mpeg4audio"
+12-25 07:43:45.401  3051  6888 D VLC     : [a1da12e0/1ae8] libvlc demux: removing module "ts"
+12-25 07:43:45.402  3051  6888 D VLC     : [a4ac10c0/1ae8] libvlc input: Program doesn't contain anymore ES
+12-25 07:43:45.402  3051  6888 D VLC     : [e0e93d80/1ae8] libvlc stream: removing module "record"
+12-25 07:43:45.402  3051  6888 D VLC     : [e0e909c0/1ae8] libvlc stream: removing module "prefetch"
+12-25 07:43:45.404  3051  6888 D VLC     : [e0e921c0/1ae8] libvlc stream: removing module "access"
+12-25 07:43:45.406  3051  6888 D VLC     : [e0e921c0/1ae8] http stream: connection failed
+12-25 07:43:45.412  3051  5996 D VLC     : [a4ac10c0/176c] libvlc input: Destroying the input for 'two.ts?username=SecretUser&password=SecretPass'
+12-25 07:43:45.412  3051  5996 D VLC     : [e020f0e0/176c] libvlc audio output: removing module "android_audiotrack"
+12-25 07:43:45.518   381   487 D audioserver: FGS Logger Transaction failed
+12-25 07:43:45.518   381   487 D audioserver: -129
+12-25 07:43:45.530   381   487 D audioserver: FGS Logger Transaction failed
+12-25 07:43:45.530   381   487 D audioserver: -129
+12-25 07:43:47.240  3051  6003 D libdsm  : Sending netbios packet to 255.255.255.255
