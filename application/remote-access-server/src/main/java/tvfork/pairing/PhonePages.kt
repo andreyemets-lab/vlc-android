@@ -43,14 +43,38 @@ internal object PhonePages {
         val failed: String,
         val nothingFound: String,
         val searchEverywhere: String,
-        val notAnswering: String,
-        val notConnected: String
+        val notAnswering: String
+    )
+
+    class ConnectTexts(
+        val title: String,
+        val waiting: String,
+        val device: String,
+        val again: String,
+        val notAnswering: String
     )
 
     fun message(language: String, title: String, links: List<Pair<String, String>> = emptyList()) = page(
         language, title,
         links.joinToString("") { (label, address) -> """<a class="button" href="${escape(address)}">${escape(label)}</a>""" }
     )
+
+    /**
+     * Page of an unknown device while the TV asks if it can be connected
+     *
+     * @param next page opened once the device is accepted
+     * @param script address of the script asking the TV
+     */
+    fun connect(language: String, texts: ConnectTexts, next: String, script: String) = page(
+        language, texts.title,
+        """<p id="status" role="status" data-next="${escape(next)}" data-waiting="${escape(texts.waiting)}" data-not-answering="${escape(texts.notAnswering)}">${escape(texts.waiting)}</p>
+<button id="again" type="button" hidden>${escape(texts.again)}</button>
+<p>${escape(texts.device)}</p>""",
+        script
+    )
+
+    /** The page of VLC with a script leaving its screen asking for a code, which a TV doesn't show */
+    fun withoutCode(html: String, script: String) = html.replaceFirst("</head>", """<script src="${escape(script)}" defer></script></head>""")
 
     /** Management of the channel lists */
     fun lists(language: String, texts: ListTexts, lists: List<ChannelList>, error: String?) = page(
@@ -103,7 +127,7 @@ $CHANNELS_STYLE
 </style>
 <script src="${escape(script)}" defer></script>
 </head>
-<body class="channels" data-now="${escape(texts.now)}" data-loading="${escape(texts.loading)}" data-failed="${escape(texts.failed)}" data-all="${escape(texts.all)}" data-favorites="${escape(texts.favorites)}" data-others="${escape(texts.others)}" data-nothing-found="${escape(texts.nothingFound)}" data-not-answering="${escape(texts.notAnswering)}" data-not-connected="${escape(texts.notConnected)}">
+<body class="channels" data-now="${escape(texts.now)}" data-loading="${escape(texts.loading)}" data-failed="${escape(texts.failed)}" data-all="${escape(texts.all)}" data-favorites="${escape(texts.favorites)}" data-others="${escape(texts.others)}" data-nothing-found="${escape(texts.nothingFound)}" data-not-answering="${escape(texts.notAnswering)}">
 <header>
 <div><h1>${escape(texts.title)}</h1><p id="now" aria-live="polite"></p></div>
 <nav><a href="/iptv/lists">${escape(texts.lists)}</a><a href="/index.html">${escape(texts.remote)}</a></nav>

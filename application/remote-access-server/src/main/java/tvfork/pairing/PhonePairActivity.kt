@@ -40,6 +40,7 @@ class PhonePairActivity : BaseActivity() {
 
     private lateinit var codeView: ImageView
     private lateinit var statusView: TextView
+    private lateinit var addressView: TextView
 
     /** The default one changes the night mode, which restarts the main screen and loses its focus */
     override fun forcedTheme() = R.style.Theme_VLC_Black
@@ -52,6 +53,7 @@ class PhonePairActivity : BaseActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         codeView = findViewById(R.id.tvfork_pair_code)
         statusView = findViewById(R.id.tvfork_pair_status)
+        addressView = findViewById(R.id.tvfork_pair_address)
 
         settings.putSingle(KEY_ENABLE_REMOTE_ACCESS, true)
         settings.putSingle(KEY_REMOTE_ACCESS_LAST_STATE_STOPPED, false)
@@ -95,9 +97,12 @@ class PhonePairActivity : BaseActivity() {
                     val address = withContext(Dispatchers.IO) { PhonePairing.chooseAddress(localAddresses()) }
                     if (address == null) showStatus(R.string.tvfork_pair_no_network)
                     else {
-                        val url = "https://${address.hostAddress}:$port/pair?code=${PhonePairing.open()}"
-                        codeView.setImageBitmap(withContext(Dispatchers.Default) { UrlUtils.generateQRCode(url, CODE_SIZE) })
+                        val url = "https://${address.hostAddress}:$port"
+                        val code = "$url/pair?code=${PhonePairing.open()}"
+                        codeView.setImageBitmap(withContext(Dispatchers.Default) { UrlUtils.generateQRCode(code, CODE_SIZE) })
                         codeView.visibility = View.VISIBLE
+                        addressView.text = getString(R.string.tvfork_pair_address, url)
+                        addressView.visibility = View.VISIBLE
                         statusView.setText(R.string.tvfork_pair_waiting)
                         delay(CODE_RENEWAL_DELAY)
                     }
@@ -109,6 +114,7 @@ class PhonePairActivity : BaseActivity() {
 
     private fun showStatus(@StringRes text: Int) {
         codeView.visibility = View.INVISIBLE
+        addressView.visibility = View.INVISIBLE
         statusView.setText(text)
     }
 

@@ -30,8 +30,10 @@ import android.content.res.Resources
 import android.util.Log
 import androidx.core.content.ContextCompat
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.call
+import io.ktor.server.response.header
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondBytes
 import io.ktor.server.response.respondRedirect
@@ -59,6 +61,10 @@ import org.videolan.vlc.remoteaccessserver.TranslationMapping
 import org.videolan.vlc.remoteaccessserver.websockets.RemoteAccessWebSockets
 import org.videolan.vlc.remoteaccessserver.websockets.WSIncomingMessage
 import org.videolan.vlc.util.FileUtils
+import tvfork.pairing.PhonePages
+import tvfork.pairing.askConnection
+import tvfork.pairing.isAccepted
+import tvfork.pairing.isEncrypted
 import java.io.File
 
 fun Route.publicCommonRouting(appContext: Context) {
@@ -66,15 +72,21 @@ fun Route.publicCommonRouting(appContext: Context) {
     get("/") {
         val isHttps = RemoteAccessServer.getInstance(appContext).isHttpsPort(call.request.local.serverPort)
         if (isHttps || RemoteAccessServer.byPassAuth) {
-            call.respondRedirect("index.html", permanent = true)
+            call.respondRedirect("/iptv", permanent = false)
         } else {
             call.respondRedirect("/index.html#/ssl", permanent = false)
         }
     }
     get("/index.html") {
+        if (call.isEncrypted(appContext) && !call.isAccepted(Settings.getInstance(appContext))) {
+            call.askConnection()
+            return@get
+        }
         try {
             val html = FileUtils.getStringFromFile("${getServerFiles(appContext)}index.html")
-            call.respondText(html, ContentType.Text.Html)
+            // The browser would show it to a device which isn't accepted anymore
+            call.response.header(HttpHeaders.CacheControl, "no-cache")
+            call.respondText(PhonePages.withoutCode(html, "/connect/vlc.js"), ContentType.Text.Html)
         } catch (e: Exception) {
             call.respondText("Failed to load index.html")
         }

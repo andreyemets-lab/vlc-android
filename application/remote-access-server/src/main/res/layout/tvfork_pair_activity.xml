@@ -51,10 +51,20 @@
             android:textSize="18sp" />
 
         <TextView
+            android:id="@+id/tvfork_pair_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minLines="2"
+            android:textColor="#C3CCD3"
+            android:textSize="16sp"
+            android:visibility="invisible" />
+
+        <TextView
             android:id="@+id/tvfork_pair_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="20dp"
             android:accessibilityLiveRegion="polite"
             android:text="@string/tvfork_pair_starting"
             android:textColor="#FF8800"

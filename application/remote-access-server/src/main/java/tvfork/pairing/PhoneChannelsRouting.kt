@@ -2,6 +2,7 @@
 package tvfork.pairing
 
 import android.content.Context
+import android.content.SharedPreferences
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -39,13 +40,16 @@ private suspend fun phoneChannelsOf(channels: List<IptvChannel>): PhoneChannels 
     phoneChannels.takeIf { it.channels === channels } ?: withContext(Dispatchers.Default) { PhoneChannels(channels) }.also { phoneChannels = it }
 
 /**
- * The page where the channels are chosen. It tells nothing by itself: this way, a phone which isn't
- * accepted anymore gets an explanation instead of an empty page.
+ * The page where the channels are chosen. It tells nothing by itself: an unknown device is sent to the page asking the TV.
  */
-internal fun Route.channelsPageRouting(appContext: Context) {
+internal fun Route.channelsPageRouting(appContext: Context, settings: SharedPreferences) {
     val script by lazy { appContext.assets.open(SCRIPT).use { it.readBytes() } }
     get("/iptv") {
         if (call.refuseWithoutEncryption(appContext)) return@get
+        if (!call.isAccepted(settings)) {
+            call.askConnection()
+            return@get
+        }
         val texts = appContext.localized()
         val labels = PhonePages.ChannelTexts(
             title = texts.getString(R.string.tvfork_channels),
@@ -60,8 +64,7 @@ internal fun Route.channelsPageRouting(appContext: Context) {
             failed = texts.getString(R.string.tvfork_lists_failed, "%s"),
             nothingFound = texts.getString(R.string.tvfork_nothing_found),
             searchEverywhere = texts.getString(R.string.tvfork_search_everywhere),
-            notAnswering = texts.getString(R.string.tvfork_tv_not_answering),
-            notConnected = texts.getString(R.string.tvfork_phone_not_connected)
+            notAnswering = texts.getString(R.string.tvfork_tv_not_answering)
         )
         // The browser keeps the script for a day: its address changes when it's updated
         call.respondPage(PhonePages.channels(texts.language(), labels, "/iptv/channels.js?${script.contentHashCode()}"))

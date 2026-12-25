@@ -45,6 +45,7 @@
     <string name="tvfork_pair_step_network">1. Connect the phone to the same network as the TV.</string>
     <string name="tvfork_pair_step_scan">2. Point the phone\'s camera at the code and open the link.</string>
     <string name="tvfork_pair_step_certificate">3. The browser will warn about the certificate, as the TV makes it itself. Choose “Advanced”, then “Proceed”. It only asks once.</string>
+    <string name="tvfork_pair_address">Without a camera, open %1$s in a browser and confirm on the TV.</string>
     <string name="tvfork_pair_starting">Starting…</string>
     <string name="tvfork_pair_waiting">Waiting for the phone</string>
     <string name="tvfork_pair_no_network">The TV isn\'t connected to a local network</string>
@@ -54,6 +55,26 @@
     <string name="tvfork_page_expired">This code isn\'t valid anymore. Open “Connect a phone” on the TV and scan the new one.</string>
     <string name="tvfork_page_back">Back</string>
 
+    <!-- Question shown on the TV for a device which hasn't scanned the code -->
+    <string name="tvfork_request_title">Connect this device?</string>
+    <!-- Name of the device, then its address: Chrome, Windows · 192.168.1.2 -->
+    <string name="tvfork_request_device" translatable="false">%1$s · %2$s</string>
+    <string name="tvfork_request_message">It will be able to open channels, control the player and change the lists. You only have to confirm it once.</string>
+    <string name="tvfork_request_allow">Allow</string>
+    <string name="tvfork_request_refuse">Deny</string>
+
+    <!-- What this device shows meanwhile -->
+    <string name="tvfork_connect_title">Confirm on the TV</string>
+    <string name="tvfork_connect_waiting">The TV is asking if this device can be connected. Choose “Allow” with its remote. It only asks once.</string>
+    <string name="tvfork_connect_device">This device: %1$s</string>
+    <string name="tvfork_connect_refused">This device has been denied on the TV.</string>
+    <string name="tvfork_connect_expired">Nobody has answered on the TV.</string>
+    <string name="tvfork_connect_busy">The TV can’t accept this device now. Try again in a few minutes.</string>
+    <string name="tvfork_connect_closed">Turn the TV on, open “%1$s” on it and try again.</string>
+    <string name="tvfork_connect_again">Try again</string>
+    <string name="tvfork_connect_on_tv">Confirm on the TV instead</string>
+    <string name="tvfork_unknown_device">Unknown device</string>
+
     <!-- Channels on the phone -->
     <string name="tvfork_search_channels">Find a channel</string>
     <string name="tvfork_nothing_found">Nothing found</string>
@@ -61,8 +82,7 @@
     <string name="tvfork_now_on_tv">Now: %1$s</string>
     <string name="tvfork_lists">Lists</string>
     <string name="tvfork_remote">Remote</string>
-    <string name="tvfork_tv_not_answering">The TV doesn’t answer. Check that it’s turned on and that the phone is on the same network.</string>
-    <string name="tvfork_phone_not_connected">This phone isn’t connected. Open “Connect a phone” on the TV and scan the code.</string>
+    <string name="tvfork_tv_not_answering">The TV doesn’t answer. Check that it’s turned on and that this device is on the same network.</string>
     <string name="tvfork_open_player_first">Open “%1$s” on the TV and tap the channel again.</string>
     <string name="tvfork_channel_removed">This channel isn’t in the list anymore.</string>
 

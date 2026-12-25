@@ -51,7 +51,6 @@ fun Route.setupRouting(appContext: Context, scope: CoroutineScope) {
     staticFiles("", File(getServerFiles(appContext)))
     publicCommonRouting(appContext)
 
-    publicAuthRouting(appContext, scope, settings)
     publicPairingRouting(appContext, settings)
 
     authenticate("user_session", optional = RemoteAccessServer.byPassAuth) {

@@ -39,7 +39,8 @@ fun Route.publicPairingRouting(appContext: Context, settings: SharedPreferences)
                 Log.w(TAG, "Too many requests from $address")
                 HttpStatusCode.TooManyRequests
             } else HttpStatusCode.Forbidden
-            call.respondPage(PhonePages.message(texts.language(), texts.getString(R.string.tvfork_page_expired)), status)
+            val links = listOf(texts.getString(R.string.tvfork_connect_on_tv) to "/connect")
+            call.respondPage(PhonePages.message(texts.language(), texts.getString(R.string.tvfork_page_expired), links), status)
             return@get
         }
         RemoteAccessSession.injectCookie(call, settings)
@@ -47,7 +48,8 @@ fun Route.publicPairingRouting(appContext: Context, settings: SharedPreferences)
         PhonePairing.onPaired?.invoke()
         call.respondConnected(texts)
     }
-    channelsPageRouting(appContext)
+    deviceRequestRouting(appContext, settings)
+    channelsPageRouting(appContext, settings)
 }
 
 /**
@@ -63,10 +65,12 @@ fun Route.authenticatedPairingRouting(appContext: Context) {
 
 /** The session must never be sent without encryption. serverPort comes from the Host header, localPort doesn't */
 internal suspend fun ApplicationCall.refuseWithoutEncryption(appContext: Context): Boolean {
-    if (RemoteAccessServer.byPassAuth || RemoteAccessServer.getInstance(appContext).isHttpsPort(request.local.localPort)) return false
+    if (RemoteAccessServer.byPassAuth || isEncrypted(appContext)) return false
     respond(HttpStatusCode.Forbidden)
     return true
 }
+
+internal fun ApplicationCall.isEncrypted(appContext: Context) = RemoteAccessServer.getInstance(appContext).isHttpsPort(request.local.localPort)
 
 private suspend fun ApplicationCall.respondConnected(texts: Context) {
     val links = listOf(texts.getString(R.string.tvfork_channels) to "/iptv", texts.getString(R.string.tvfork_page_remote) to "/index.html")

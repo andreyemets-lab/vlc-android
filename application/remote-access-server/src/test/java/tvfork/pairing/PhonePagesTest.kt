@@ -53,9 +53,28 @@ class PhonePagesTest {
     @Test
     fun theTextsOfTheChannelPageAreEscaped() {
         val text = "\"><script>'&"
-        val html = PhonePages.channels("uk", PhonePages.ChannelTexts(text, text, text, text, text, text, text, text, text, text, text, text, text, text), "/script.js?1")
+        val html = PhonePages.channels("uk", PhonePages.ChannelTexts(text, text, text, text, text, text, text, text, text, text, text, text, text), "/script.js?1")
         assertEquals("only the script of the application", 1, Regex("<script").findAll(html).count())
         assertFalse(html.contains(text))
         assertTrue(html.contains("<script src=\"/script.js?1\" defer></script>"))
+    }
+
+    @Test
+    fun theTextsOfTheQuestionAreEscaped() {
+        val text = "\"><script>'&"
+        val html = PhonePages.connect("uk", PhonePages.ConnectTexts(text, text, text, text, text), "/iptv", "/connect/ask.js?1")
+        assertEquals("only the script of the application", 1, Regex("<script").findAll(html).count())
+        assertFalse(html.contains(text))
+        assertTrue(html.contains("data-next=\"/iptv\""))
+        assertTrue(html.contains("<script src=\"/connect/ask.js?1\" defer></script>"))
+    }
+
+    @Test
+    fun thePageOfVlcGetsTheScriptLeavingItsCode() {
+        val html = "<!doctype html><html lang=\"en\"><head><title>VLC</title></head><body><div id=\"app\"></div></body></html>"
+        assertEquals(
+            "<!doctype html><html lang=\"en\"><head><title>VLC</title><script src=\"/connect/vlc.js\" defer></script></head><body><div id=\"app\"></div></body></html>",
+            PhonePages.withoutCode(html, "/connect/vlc.js")
+        )
     }
 }

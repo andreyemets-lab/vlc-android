@@ -59,7 +59,11 @@
         } finally {
             clearTimeout(timer);
         }
-        if (response.status === 401) throw new Error(texts.notConnected);
+        if (response.status === 401) {
+            // This device isn't accepted anymore: the TV is asked again
+            location.replace('/connect?to=/iptv');
+            await new Promise(() => {});
+        }
         // The TV explains what is wrong with a text
         if (!response.ok) throw new Error(/^text\/plain/.test(response.headers.get('Content-Type')) && answer || texts.notAnswering);
         return answer && JSON.parse(answer);

@@ -102,7 +102,7 @@ object AutoShow {
     }
 
     /** Since Android 10, only the applications allowed to display over the other ones can open a screen by themselves */
-    internal fun canOpenByItself(context: Context) =
+    fun canOpenByItself(context: Context) =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || AndroidSettings.canDrawOverlays(context)
 
     private fun askPermission(context: Context) {

@@ -134,6 +134,7 @@ import org.videolan.vlc.viewmodels.browser.IPathOperationDelegate
 import org.videolan.vlc.viewmodels.browser.PathOperationDelegate
 import tvfork.diagnostics.Journal
 import tvfork.pairing.PhonePort
+import tvfork.pairing.respondNotAccepted
 import java.io.File
 import java.io.IOException
 import java.math.BigInteger
@@ -583,7 +584,7 @@ class RemoteAccessServer(private val context: Context) : PlaybackService.Callbac
                             RemoteAccessSession.validateSession(this, session, settings)
                         }
                         challenge {
-                            call.respond(HttpStatusCode.Unauthorized)
+                            call.respondNotAccepted(context)
                         }
                     }
                 }

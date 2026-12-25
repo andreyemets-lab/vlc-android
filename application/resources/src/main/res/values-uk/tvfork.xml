@@ -43,6 +43,7 @@
     <string name="tvfork_pair_step_network">1. Підключіть телефон до тієї самої мережі, що й телевізор.</string>
     <string name="tvfork_pair_step_scan">2. Наведіть камеру телефона на код і відкрийте посилання.</string>
     <string name="tvfork_pair_step_certificate">3. Браузер попередить про сертифікат, бо телевізор створює його сам. Натисніть «Додатково», потім «Перейти». Це потрібно лише раз.</string>
+    <string name="tvfork_pair_address">Без камери: відкрийте %1$s у браузері та підтвердьте на телевізорі.</string>
     <string name="tvfork_pair_starting">Запускаю…</string>
     <string name="tvfork_pair_waiting">Чекаю на телефон</string>
     <string name="tvfork_pair_no_network">Телевізор не підключено до локальної мережі</string>
@@ -52,6 +53,24 @@
     <string name="tvfork_page_expired">Цей код уже не діє. Відкрийте «Підключити телефон» на телевізорі та відскануйте новий.</string>
     <string name="tvfork_page_back">Назад</string>
 
+    <!-- Question shown on the TV for a device which hasn't scanned the code -->
+    <string name="tvfork_request_title">Підключити цей пристрій?</string>
+    <string name="tvfork_request_message">Він зможе вмикати канали, керувати плеєром і змінювати списки. Підтвердити потрібно лише раз.</string>
+    <string name="tvfork_request_allow">Дозволити</string>
+    <string name="tvfork_request_refuse">Відхилити</string>
+
+    <!-- What this device shows meanwhile -->
+    <string name="tvfork_connect_title">Підтвердьте на телевізорі</string>
+    <string name="tvfork_connect_waiting">Телевізор питає, чи підключити цей пристрій. Натисніть на пульті «Дозволити». Це потрібно лише раз.</string>
+    <string name="tvfork_connect_device">Цей пристрій: %1$s</string>
+    <string name="tvfork_connect_refused">На телевізорі цей пристрій відхилено.</string>
+    <string name="tvfork_connect_expired">На телевізорі ніхто не відповів.</string>
+    <string name="tvfork_connect_busy">Телевізор зараз не може підключити цей пристрій. Спробуйте за кілька хвилин.</string>
+    <string name="tvfork_connect_closed">Увімкніть телевізор, відкрийте на ньому «%1$s» і спробуйте ще раз.</string>
+    <string name="tvfork_connect_again">Спробувати ще раз</string>
+    <string name="tvfork_connect_on_tv">Підтвердити на телевізорі</string>
+    <string name="tvfork_unknown_device">Невідомий пристрій</string>
+
     <!-- Channels on the phone -->
     <string name="tvfork_search_channels">Пошук каналу</string>
     <string name="tvfork_nothing_found">Нічого не знайдено</string>
@@ -59,8 +78,7 @@
     <string name="tvfork_now_on_tv">Зараз: %1$s</string>
     <string name="tvfork_lists">Списки</string>
     <string name="tvfork_remote">Пульт</string>
-    <string name="tvfork_tv_not_answering">Телевізор не відповідає. Перевірте, чи він увімкнений і чи телефон у тій самій мережі.</string>
-    <string name="tvfork_phone_not_connected">Телефон не підключено. Відкрийте «Підключити телефон» на телевізорі та відскануйте код.</string>
+    <string name="tvfork_tv_not_answering">Телевізор не відповідає. Перевірте, чи він увімкнений і чи цей пристрій у тій самій мережі.</string>
     <string name="tvfork_open_player_first">Відкрийте «%1$s» на телевізорі й натисніть канал ще раз.</string>
     <string name="tvfork_channel_removed">Цього каналу вже немає у списку.</string>
 

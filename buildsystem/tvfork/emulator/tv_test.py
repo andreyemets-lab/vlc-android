@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
-import functools, html, http.server, os, re, socketserver, subprocess, sys, threading, time, urllib.parse
+import functools, hashlib, html, http.server, os, re, socketserver, subprocess, sys, threading, time, urllib.parse
 import datetime
 import xml.etree.ElementTree as ET
 
@@ -39,6 +39,10 @@ def screenshot():
     raw = os.path.join(MEDIA, "last.png")
     open(raw, "wb").write(run("adb", "exec-out", "screencap", "-p", binary=True))
     return raw
+
+def frame():
+    """To know if something moves on the screen"""
+    return hashlib.md5(open(screenshot(), "rb").read()).hexdigest()
 
 def shot(name):
     global count
@@ -377,7 +381,13 @@ def pairing():
         s, body = phone.open(base + "/iptv", None, *options); log("client", name, s, "HTTP", phone.version, body[:120] if not s else "")
     for path in ("/iptv/channels", "/iptv/now", "/iptv/lists", "/iptv/logo?id=1") + (() if old else ("/iptv/diagnostics",)): s, body = phone.open(base + path); check(f"{path} needs a connected phone", s == 401, (s, body[:200]))
     s, body = phone.open(base + "/iptv/play", {"id": "1"}); check("choosing a channel too", s == 401, (s, body[:200]))
-    s, body = phone.open(base + "/iptv"); check("the page of the channels opens to explain it", s == 200 and "Телефон не підключено" in body, (s, body[:200]))
+    question = "Телефон не підключено" if old else "Підтвердьте на телевізорі"
+    s, body = phone.open(base + "/iptv"); check("the page of the channels leads to the question", s == 200 and question in body, (s, body[:200]))
+    if not old:
+        for path in ("/", "/index.html", "/iptv/lists", "/pair/done"):
+            s, body = phone.open(base + path, None, "-H", "Accept: text/html"); check(f"{path} too", s == 200 and question in body and 'data-next="' + ("/iptv" if path == "/" else path) + '"' in body, (s, body[-700:]))
+        for path in ("/code", "/verify-code"): s, body = phone.open(base + path, {"code": "1", "challenge": ""}); check(f"{path} of VLC is gone", s in (401, 404, 405), (s, body[:200]))
+        check("the question isn't shown by a page alone", "PhonePair" in top(), top())
     s, body = phone.open(base + "/pair?code=" + "0" * 32); check("a wrong code is refused", s == 403, (s, body[:200]))
     s, body = phone.open(base + u.path + "?" + u.query)
     check("the phone is accepted", s == 200 and "Телефон підключено" in body, (s, body[:300]))
@@ -659,10 +669,12 @@ def phone_channels():
         browser = p.chromium.launch(channel="chrome", args=["--no-sandbox"])
         context = browser.new_context(**p.devices["Pixel 7"], ignore_https_errors=True, locale="uk-UA"); page = context.new_page()
         messages = []; page.on("console", lambda m: messages.append(m.text)); page.on("pageerror", lambda e: messages.append(repr(e)))
-        page.goto(base + "/iptv"); page.wait_for_timeout(1500); photo("not-connected"); check("an unknown phone gets an explanation", "не підключено" in page.inner_text("#problem"), page.inner_text("body"))
-        # The session of the phone connected at the beginning
-        line = [l.split("\t") for l in open(phone.jar) if "user_session" in l][-1]; context.add_cookies([{"name": line[5], "value": line[6].strip(), "url": base, "secure": True, "httpOnly": True}])
-        page.wait_for_selector("#channels li", timeout=15000); page.wait_for_timeout(1500); photo("channels")
+        # An unknown phone opens the address of the TV, without any code
+        page.goto(base + "/"); page.wait_for_timeout(2500); photo("asking"); t = texts(); f = focused(); shot("device-request"); log(top(), f, t)
+        check("an unknown phone is told to look at the TV", "Підтвердьте на телевізорі" in page.inner_text("body") and "Chrome, Android" in page.inner_text("body"), page.inner_text("body"))
+        check("the TV asks the question", "DeviceRequestActivity" in top() and any("Chrome, Android" in x for x in t), (top(), t)); check("the first answer is to allow it", "Дозволити" in (f or ""), f)
+        key("DPAD_CENTER", wait=0.5); page.wait_for_selector("#channels li", timeout=15000); check("the phone opens the channels by itself", page.url == base + "/iptv", page.url); time.sleep(1); check("the TV is back where it was", "television.ui.MainActivity" in top() and focused_tab() == "Відео", (top(), focused()))
+        page.wait_for_timeout(1500); photo("channels")
         names = page.eval_on_selector_all("#channels .name", "e => e.map(x => x.textContent)"); check("all the channels are there", len(names) == 43 and names[:2] == ["Перший канал", "Другий канал HD"], names)
         check("with the current programme", "Ранкові новини" in page.inner_text("#channels li:first-child"), page.inner_text("#channels li:first-child"))
         check("and the logo", page.evaluate("document.querySelector('#channels li:first-child img')?.naturalWidth") == 200, page.inner_html("#channels li:first-child")); check("or a letter without it", page.inner_text("#channels li:nth-child(2) .logo") == "Д", page.inner_html("#channels li:nth-child(2)"))
@@ -701,6 +713,32 @@ def phone_channels():
         browser.close()
     sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW default")
     if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(5)
+
+@step
+def device_requests():
+    """Devices connected or refused with the remote, over what is on the screen"""
+    base = connected["base"]; computer = ("-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36")
+    def ask(phone, *options): s, body = phone.open(base + "/connect/ask", {}, *options); time.sleep(2.5); return s, body
+    def answer(phone, id): return phone.open(base + "/connect/answer", {"id": id})
+    open_tab("Канали"); select_channel("Загальні", 1); key("DPAD_CENTER", wait=2); check("a channel plays", wait_playing("Перший канал", 30), session()); time.sleep(4)
+    first, second = Phone(), Phone()
+    s, id = ask(first, *computer); shot("request-over-video"); t = texts(); log(s, top(), focused(), t); check("the question is shown over the video", s == 200 and "DeviceRequestActivity" in top() and any("Chrome, Windows" in x for x in t), (s, top(), t))
+    a = frame(); time.sleep(2); b = frame(); check("the video goes on behind it", playing()[0] and a != b, session())
+    s, body = answer(first, id); check("the computer waits", s == 202, (s, body[:200])); s, body = ask(second); check("another device can't ask at the same time", s == 429 and "Спробуйте" in body, (s, body[:200]))
+    s, body = answer(second, "0" * 32); check("it doesn't get the answer of the first one", s == 410, (s, body[:200]))
+    key("DPAD_RIGHT", wait=0.8); f = focused() or ""; shot("request-refused"); check("the second answer is to deny it", "Відхилити" in f, f); key("DPAD_CENTER", wait=1.5)
+    s, body = answer(first, id); check("the computer is refused", s == 403 and "відхилено" in body, (s, body[:200])); s, body = first.open(base + "/iptv/channels"); check("and sees nothing", s == 401, (s, body[:200]))
+    check("the channel is still there", "VideoPlayerActivity" in top() and wait_playing("Перший канал", 5), (top(), session()))
+    s, id = ask(first, *computer); key("BACK", wait=1.5); s, body = answer(first, id); check("the back key refuses too", s == 403 and "VideoPlayerActivity" in top(), (s, body[:200], top()))
+    s, id = ask(first, *computer); key("DPAD_CENTER", wait=1.5); s, body = answer(first, id); check("the computer is accepted", s == 204 and "user_session=" in first.headers, (s, body[:200])); s, body = answer(first, id); check("only once", s == 410, (s, body[:200]))
+    s, body = first.open(base + "/iptv/channels"); check("it sees the channels", s == 200 and "Перший канал" in body, (s, body[:200])); s, body = first.open(base + "/connect?to=/iptv/lists"); check("it isn't asked again", s == 200 and "Тест" in body, (s, body[-400:]))
+    s, id = ask(second); log(top()); time.sleep(62); s, body = answer(second, id); check("nobody answers", s == 410 and "ніхто не відповів" in body, (s, body[:200])); check("the question leaves the screen", "VideoPlayerActivity" in top(), top())
+    key("BACK", wait=2.5); sh(f"am force-stop {PKG}"); time.sleep(2); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(12)
+    for _ in range(10):
+        s, body = first.open(base + "/iptv/channels")
+        if s: break
+        time.sleep(2)
+    check("the computer is still connected once the player is started again", s == 200 and "Перший канал" in body, (s, body[:200])); check("without any question", "DeviceRequest" not in top(), top())
 
 @step
 def stress():
@@ -1003,7 +1041,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
