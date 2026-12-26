@@ -1,0 +1,164 @@
+12-26 18:18:59.983  3137  3137 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-26 18:18:59.983  3137  3137 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-26 18:18:59.996  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 0 name position
+12-26 18:18:59.996  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 1 name color
+12-26 18:19:00.052  3137  3162 D EGL_emulation: app_time_stats: avg=1131.13ms min=1131.13ms max=1131.13ms count=1
+12-26 18:19:01.562  3285  3285 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:19:01.565  3285  3285 I AndroidRuntime: Using default boot image
+12-26 18:19:01.565  3285  3285 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:19:01.607  3137  3195 D libdsm  : Sending netbios packet to 255.255.255.255
+12-26 18:19:01.647  3285  3285 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:19:02.672  3285  3285 D AndroidRuntime: Shutting down VM
+12-26 18:19:03.925   506   819 I ActivityTaskManager: START u0 {cmp=io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity} with LAUNCH_MULTIPLE from uid 10122 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:19:03.925   704   751 V WindowManagerShell: Transition requested: android.os.BinderProxy@fe82f4b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=2 lastActiveTime=73685 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3472d28} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a009a41 tvfork.pairing.PhonePairActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:19:03.959  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-26 18:19:03.959  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-26 18:19:03.959  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-26 18:19:04.138  3137  3162 D EGL_emulation: app_time_stats: avg=406.11ms min=15.62ms max=3776.51ms count=10
+12-26 18:19:04.236  3137  3137 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10122; state: ENABLED
+12-26 18:19:04.258  3137  3137 I TV/Journal: Shown: PhonePairActivity
+12-26 18:19:04.321   506  1054 D CoreBackPreview: Window{938acde u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@494898c, mPriority=0, mIsAnimationCallback=false}
+12-26 18:19:04.425   704   751 V WindowManagerShell: onTransitionReady android.os.BinderProxy@fe82f4b: {id=4 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0x87abe6 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1920, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0xa087527 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:04.427   506   523 I ActivityTaskManager: Displayed io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity for user 0: +500ms
+12-26 18:19:04.427   704   751 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=4 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0x87abe6 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1920, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0xa087527 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:04.427   704   751 V WindowManagerShell: start default transition animation, info = {id=4 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0x87abe6 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1920, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0xa087527 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:04.427   506   523 V WindowManager: Sent Transition #4 createdAt=12-26 18:19:03.923 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity } baseActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity} topActivity=ComponentInfo{io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity} origActivity=null realActivity=ComponentInfo{io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} numActivities=2 lastActiveTime=73685 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{310906a Task{449cca2 #5 type=standard A=10122:io.github.andreyemets_lab.player}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{cabd51 tvfork.pairing.PhonePairActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-26 18:19:04.427   506   523 V WindowManager:     info={id=4 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0x26837db sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1920, 1080) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0x21eb8ea sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:04.443   506  1054 I ActivityManager: Background started FGS: Allowed [callingPackage: io.github.andreyemets_lab.player; callingUid: 10122; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=medialibrary_init cmp=io.github.andreyemets_lab.player/org.videolan.vlc.remoteaccessserver.RemoteAccessService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-26 18:19:04.552   506  1054 I ImeTracker: io.github.andreyemets_lab.player:d301552a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 18:19:04.552   506  1054 I ImeTracker: io.github.andreyemets_lab.player:d301552a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 18:19:04.560  1084  1084 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.andreyemets_lab.player fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-26 18:19:04.616  3137  3160 I VLC/HttpSharingServer: Server stopped
+12-26 18:19:04.619  3137  3167 I VLC/HttpSharingServer: Server connecting
+12-26 18:19:04.826  3137  3147 I mets_lab.player: Background young concurrent copying GC freed 75063(3308KB) AllocSpace objects, 2(104KB) LOS objects, 22% free, 7732KB/9959KB, paused 7.300ms,16us total 143.745ms
+12-26 18:19:04.977  3137  3137 I TV/Journal: Hidden: MainActivity
+12-26 18:19:05.120  3137  3147 I mets_lab.player: Background concurrent copying GC freed 78306(3376KB) AllocSpace objects, 6(248KB) LOS objects, 49% free, 6479KB/12MB, paused 58us,11us total 162.899ms
+12-26 18:19:06.170  3137  3162 D EGL_emulation: app_time_stats: avg=437.50ms min=332.89ms max=532.03ms count=4
+12-26 18:19:06.281  3137  3166 W System.err: SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+12-26 18:19:06.281  3137  3166 W System.err: SLF4J: Defaulting to no-operation (NOP) logger implementation
+12-26 18:19:06.281  3137  3166 W System.err: SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+12-26 18:19:06.282  3137  3166 D TrafficStats: tagSocket(115) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:06.283  3137  3166 D TrafficStats: tagSocket(115) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:06.283  3137  3166 I TV/Journal: The phone is expected on the port 8877
+12-26 18:19:06.336  3137  3166 I VLC/HttpSharingServer: Server started
+12-26 18:19:06.340  3137  3166 I PlatformDependent: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system instability.
+12-26 18:19:06.341  3137  3166 E mets_lab.player: No implementation found for int io.netty.channel.kqueue.Native.sizeofKEvent() (tried Java_io_netty_channel_kqueue_Native_sizeofKEvent and Java_io_netty_channel_kqueue_Native_sizeofKEvent__) - is the library loaded, e.g. System.loadLibrary?
+12-26 18:19:06.341  3137  3166 E mets_lab.player: No implementation found for int io.netty.channel.epoll.Native.offsetofEpollData() (tried Java_io_netty_channel_epoll_Native_offsetofEpollData and Java_io_netty_channel_epoll_Native_offsetofEpollData__) - is the library loaded, e.g. System.loadLibrary?
+12-26 18:19:06.383  3137  3166 D TrafficStats: tagSocket(160) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:06.387  3137  3166 D CompatibilityChangeReporter: Compat change id reported: 170188668; UID 10122; state: ENABLED
+12-26 18:19:06.387  3137  3166 W MacAddressUtil: Failed to find a usable hardware address from the network interfaces; using random bytes: e0:52:fe:11:89:92:35:3a
+12-26 18:19:06.382  3137  3137 W DefaultDispatch: type=1400 audit(0.0:35): avc:  denied  { read } for  name="somaxconn" dev="proc" ino=36752 scontext=u:r:untrusted_app:s0:c122,c256,c512,c768 tcontext=u:object_r:proc_net:s0 tclass=file permissive=0 app=io.github.andreyemets_lab.player
+12-26 18:19:06.391  3137  3166 D TrafficStats: tagSocket(162) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:07.614  3137  3195 D libdsm  : Sending netbios packet to 255.255.255.255
+12-26 18:19:08.072  3336  3336 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:19:08.075  3336  3336 I AndroidRuntime: Using default boot image
+12-26 18:19:08.075  3336  3336 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:19:08.157  3336  3336 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:19:09.188  3336  3336 D AndroidRuntime: Shutting down VM
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: [id: 0xb2b2cd86, L:::/[::]:8877 ! R:/127.0.0.1:40833] Failed to select the application-level protocol:
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: io.netty.handler.codec.DecoderException: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:500)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1407)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.JdkAlpnSslEngine$AlpnSelector.checkUnsupported(JdkAlpnSslEngine.java:76)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.JdkAlpnSslEngine.verifyProtocolSelection(JdkAlpnSslEngine.java:140)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.JdkAlpnSslEngine.wrap(JdkAlpnSslEngine.java:153)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.wrap(SslHandler.java:1129)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.wrapNonAppData(SslHandler.java:973)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1509)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1336)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1385)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:530)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:469)
+12-26 18:19:10.292  3137  3354 W tocolNegotiationHandler: 	... 19 more
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: An exceptionCaught() event was fired, and it reached at the tail of the pipeline. It usually means the last handler in the pipeline did not handle the exception.
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: io.netty.handler.codec.DecoderException: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:500)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:290)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:444)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:412)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1407)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:440)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelRead(AbstractChannelHandlerContext.java:420)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:166)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:788)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:724)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:650)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.ktor.server.netty.EventLoopGroupProxy$Companion$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.lang.String.isEmpty()' on a null object reference
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.JdkAlpnSslEngine$AlpnSelector.checkUnsupported(JdkAlpnSslEngine.java:76)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.JdkAlpnSslEngine.verifyProtocolSelection(JdkAlpnSslEngine.java:140)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.JdkAlpnSslEngine.wrap(JdkAlpnSslEngine.java:153)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.wrap(SslHandler.java:1129)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.wrapNonAppData(SslHandler.java:973)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.unwrap(SslHandler.java:1509)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.decodeJdkCompatible(SslHandler.java:1336)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.ssl.SslHandler.decode(SslHandler.java:1385)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:530)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	at io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:469)
+12-26 18:19:10.292  3137  3354 W DefaultChannelPipeline: 	... 19 more
+12-26 18:19:11.710  3137  3358 I TV/Journal: A phone has been connected
+12-26 18:19:11.725  3137  3162 D EGL_emulation: app_time_stats: avg=2777.44ms min=762.89ms max=4791.98ms count=2
+12-26 18:19:13.621  3137  3195 D libdsm  : Sending netbios packet to 255.255.255.255
+12-26 18:19:14.224  3137  3137 I TV/Journal: Shown: MainActivity
+12-26 18:19:14.226  3137  3137 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-26 18:19:14.226  3137  3137 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-26 18:19:14.274   506   523 V WindowManager:     info={id=5 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0x26837db sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0x21eb8ea sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:14.290   704   751 V WindowManagerShell: onTransitionReady android.os.BinderProxy@2b1cbca: {id=5 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0xa07813b sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0xd343058 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:14.290   704   751 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=5 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0xa07813b sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0xd343058 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:14.290   704   751 V WindowManagerShell: start default transition animation, info = {id=5 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{52f8992 u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity)/@0xa07813b sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{be69e4e u0 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity)/@0xd343058 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-26 18:19:14.304   506   819 I ImeTracker: io.github.andreyemets_lab.player:f8b74798: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 18:19:14.304   506   819 I ImeTracker: io.github.andreyemets_lab.player:f8b74798: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 18:19:14.309  1084  1084 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.andreyemets_lab.player fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-26 18:19:14.724  3137  3137 I TV/Journal: Hidden: PhonePairActivity
+12-26 18:19:14.737  3137  3137 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@753c317
+12-26 18:19:14.742   506  1190 D CoreBackPreview: Window{938acde u0 io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity}: Setting back callback null
+12-26 18:19:14.743   506   819 W InputManager-JNI: Input channel object '938acde io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity (client)' was disposed without first being removed with the input manager!
+12-26 18:19:17.359  2282  2460 I katniss_search_PackageCache: Apps for Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }: [AppInfo(applicationLabel=Налаштування, enabled=true, isSystemApp=true, longVersionCode=1, packageName=com.android.tv.settings, uid=1000, versionCode=1, versionName=1.0), AppInfo(applicationLabel=Live TV, enabled=true, isSystemApp=true, longVersionCode=417000452, packageName=com.android.tv, uid=10079, versionCode=417000452, versionName=1.24-asop), AppInfo(applicationLabel=Google Play Store, enabled=true, isSystemApp=true, longVersionCode=85481328, packageName=com.android.vending, uid=10085, versionCode=85481328, versionName=54.8.13-34 [8] [PR] 1040377673), AppInfo(applicationLabel=YouTube, enabled=true, isSystemApp=true, longVersionCode=218009360, packageName=com.google.android.youtube.tv, uid=10094, versionCode=218009360, versionName=2.18.009), AppInfo(applicationLabel=YouTube Music, enabled=true, isSystemApp=true, longVersionCode=110003320, packageName=com.google.android.youtube.tvmusic, uid=10090, versionCode=110003320, versionName=1.10.03), AppInfo(applicationLabel=Google Play Ігри, enabled=true, isSystemApp=true, longVersionCode=462434070, packageName=com.google.android.play.games, uid=10089, versionCode=462434070, versionName=2023.08.46243 (567560229.567560229-000700)), AppInfo(applicationLabel=Мій плеєр, enabled=true, isSystemApp=false, longVersionCode=13800070, packageName=io.github.andreyemets_lab.player, uid=10122, versionCode=13800070, versionName=19 (VLC 3.80.0 Alpha 7))]
+12-26 18:19:17.368  1136  1468 I katniss_interactor_PackageCache: Apps for Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }: [AppInfo(applicationLabel=Налаштування, enabled=true, isSystemApp=true, longVersionCode=1, packageName=com.android.tv.settings, uid=1000, versionCode=1, versionName=1.0), AppInfo(applicationLabel=Live TV, enabled=true, isSystemApp=true, longVersionCode=417000452, packageName=com.android.tv, uid=10079, versionCode=417000452, versionName=1.24-asop), AppInfo(applicationLabel=Google Play Store, enabled=true, isSystemApp=true, longVersionCode=85481328, packageName=com.android.vending, uid=10085, versionCode=85481328, versionName=54.8.13-34 [8] [PR] 1040377673), AppInfo(applicationLabel=YouTube, enabled=true, isSystemApp=true, longVersionCode=218009360, packageName=com.google.android.youtube.tv, uid=10094, versionCode=218009360, versionName=2.18.009), AppInfo(applicationLabel=YouTube Music, enabled=true, isSystemApp=true, longVersionCode=110003320, packageName=com.google.android.youtube.tvmusic, uid=10090, versionCode=110003320, versionName=1.10.03), AppInfo(applicationLabel=Google Play Ігри, enabled=true, isSystemApp=true, longVersionCode=462434070, packageName=com.google.android.play.games, uid=10089, versionCode=462434070, versionName=2023.08.46243 (567560229.567560229-000700)), AppInfo(applicationLabel=Мій плеєр, enabled=true, isSystemApp=false, longVersionCode=13800070, packageName=io.github.andreyemets_lab.player, uid=10122, versionCode=13800070, versionName=19 (VLC 3.80.0 Alpha 7))]
+12-26 18:19:17.597  3137  3167 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:17.609  3137  3167 I TV/Journal: 43 channels in 1 lists, not read: 0
+12-26 18:19:17.610  3137  3167 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 0 name radii_selector
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 1 name corner_and_radius_outsets
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 2 name aa_bloat_and_coverage
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 3 name radii_x
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 4 name radii_y
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 5 name skew
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 6 name translate_and_localrotate
+12-26 18:19:17.610  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 7 name color
+12-26 18:19:17.771  3137  3167 I TV/Journal: The guide has the programmes of 2 channels
+12-26 18:19:17.804  3137  3167 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:17.804  3137  3166 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-26 18:19:17.834  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 0 name inPosition
+12-26 18:19:17.834  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 1 name inColor
+12-26 18:19:17.834  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 2 name inCircleEdge
+12-26 18:19:17.834  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 3 name inClipPlane
+12-26 18:19:17.834  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 4 name inIsectPlane
+12-26 18:19:17.834  3137  3171 E VLC-std : s_glBindAttribLocation: bind attrib 5 name inRoundCapCenters

@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:-1 group-title="Короткі серії",Серія 1
+http://10.0.2.2:8000/s1/short.m3u8
+#EXTINF:-1 group-title="Короткі серії",Серія 2
+http://10.0.2.2:8000/s2/short.m3u8
+#EXTINF:-1 group-title="Короткі серії",Серія 3
+http://10.0.2.2:8000/s3/short.m3u8

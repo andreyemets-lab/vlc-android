@@ -1,0 +1,15 @@
+HTTP/2 302 
+vary: Origin
+location: /iptv/lists
+content-length: 0
+
+HTTP/2 200 
+vary: Origin
+cache-control: no-store
+referrer-policy: same-origin
+content-security-policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+cache-control: max-age=86400, private
+content-encoding: gzip
+accept-ranges: bytes
+content-type: text/html; charset=UTF-8
+

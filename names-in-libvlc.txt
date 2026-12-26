@@ -1,0 +1,12 @@
+143755:%s Player/1.0
+144129:Player/1.0
+144130:Player/1.0
+149323:libtvcodec.so
+152569:Player/1.0
+     7252  1981-01-01 01:01   lib/armeabi-v7a/libandroidx.graphics.path.so
+   554808  1981-01-01 01:01   lib/armeabi-v7a/libc++_shared.so
+  5370520  1981-01-01 01:01   lib/armeabi-v7a/libmla.so
+    22296  1981-01-01 01:01   lib/armeabi-v7a/libtvcodec.so
+ 39822028  1981-01-01 01:01   lib/armeabi-v7a/libvlc.so
+    83496  1981-01-01 01:01   lib/armeabi-v7a/libvlcjni.so
+    92388  1981-01-01 01:01   assets/hrtfs/dodeca_and_7channel_3DSL_HRTF.sofa

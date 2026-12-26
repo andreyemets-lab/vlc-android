@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:-1 group-title="Серіал потоками",Серія 1
+http://10.0.2.2:8000/s1/index.m3u8
+#EXTINF:-1 group-title="Серіал потоками",Серія 2
+http://10.0.2.2:8000/s2/index.m3u8
+#EXTINF:-1 group-title="Серіал потоками",Серія 3
+http://10.0.2.2:8000/s3/index.m3u8

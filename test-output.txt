@@ -1,0 +1,143 @@
+18:17:40 adbd cannot run as root in production builds
+18:17:43 ===== install
+18:18:36 locale ['uk-rUA'] com.google.android.tvlauncher/.MainActivity
+18:18:41 Performing Streamed Install
+Success
+18:18:41 ok    installed 
+18:18:41 processor x86,armeabi-v7a,armeabi version ['armeabi-v7a'] Android 14
+18:18:41 ===== first_launch
+18:18:46 shot 01-launcher.jpg
+18:18:47 ['data="android.intent.category.LEANBACK_LAUNCHER"']
+18:18:49 shot 02-opening.jpg
+18:18:57 shot 03-main.jpg
+18:19:00 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity ['Пошук', 'Очистити', 'Канали', 'Очистити', 'Відео', 'Очистити', 'Аудіо', 'Очистити', 'Огляд', 'Очистити', 'Списки відтворення', 'Очистити', 'Більше', 'Підключити телефон', 'Каналів ще немає', 'Додайте список каналів M3U. Адресу простіше вставити з телефона.', 'Додати з телефона', 'Ввести адресу']
+18:19:00 ok    main screen 
+18:19:00 ok    channels tab is shown first 
+18:19:00 ===== pairing
+18:19:03 focus Додати з телефона
+18:19:04 shot 04-empty-focused.jpg
+18:19:07 shot 05-qr.jpg
+18:19:07 qr https://10.0.2.15:8877/pair?code=c7014cd8e44350478ca56cce94e4627a
+18:19:08 shot 06-qr-ready.jpg
+18:19:10 ['Підключити телефон', '1. Підключіть телефон до тієї самої мережі, що й телевізор.', '2. Наведіть камеру телефона на код і відкрийте посилання.', '3. Браузер попередить про сертифікат, бо телевізор створює його сам. Натисніть «Додатково», потім «Перейти». Це потрібно лише раз.', 'Без камери: відкрийте https://10.0.2.15:8877 у браузері та підтвердьте на телевізорі.', 'Чекаю на телефон', '2. Наведіть камеру телефона на код і відкрийте посилання.']
+18:19:10 ok    the QR code is readable 
+18:19:10 ok    the port is the one kept by the phone, Chromecast has 8443 
+18:19:10 client like a browser 200 HTTP 2 
+18:19:10 client http/1.1 200 HTTP 1.1 
+18:19:10 client without negotiation 0 HTTP None 000 0curl: (56) OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+
+18:19:10 client tls 1.2 200 HTTP 2 
+18:19:10 ok    /iptv/channels needs a connected phone 
+18:19:10 ok    /iptv/now needs a connected phone 
+18:19:10 ok    /iptv/lists needs a connected phone 
+18:19:10 ok    /iptv/logo?id=1 needs a connected phone 
+18:19:10 ok    /iptv/diagnostics needs a connected phone 
+18:19:11 ok    choosing a channel too 
+18:19:11 ok    the page of the channels leads to the question 
+18:19:11 ok    / too 
+18:19:11 ok    /index.html too 
+18:19:11 ok    /iptv/lists too 
+18:19:11 ok    /pair/done too 
+18:19:11 ok    /code of VLC is gone 
+18:19:11 ok    /verify-code of VLC is gone 
+18:19:11 ok    the question isn't shown by a page alone 
+18:19:11 ok    a wrong code is refused 
+18:19:12 ok    the phone is accepted 
+18:19:12 ok    the session has a secure cookie 
+18:19:13 shot 07-phone-connected.jpg
+18:19:17 ok    the TV leaves the code screen 
+18:19:17 ok    the used code doesn't work anymore 
+18:19:17 ok    the VLC remote opens 
+18:19:17 ok    a bad address is explained 
+18:19:17 request /list.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+18:19:17 request /guide.xml {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+18:19:17 ok    the list is added 
+18:19:18 ok    it's in the lists 
+18:19:18 request /missing.png {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+18:19:18 request /logo.png {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+18:19:18 ok    another phone is refused 
+18:19:18 ===== episodes
+18:19:32 playlist 200 ('lers: 4       state=PlaybackState {state=NONE(0), position=0', 'season, null, null') io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+18:19:32 request /season.m3u {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:19:32 shot 08-episodes.jpg
+18:19:33 queue ['season']
+18:19:33 request /ep1.mp4 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:19:34 ok    the API opens a file with several episodes 
+18:19:34 FAIL  all of them are in the queue ['season']
+18:20:06 FAIL  they are played one after the other ['Серія 1']
+18:20:12 after the last one ('s: 2       state=PlaybackState {state=STOPPED(1), position=0', 'Серія 1, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+18:20:42 200 200 ('s: 2       state=PlaybackState {state=STOPPED(1), position=0', 'Серія 1, null, null') 200 ('s: 2       state=PlaybackState {state=STOPPED(1), position=0', 'Серія 1, null, null')
+18:20:42 FAIL  next goes to the next episode ('s: 2       state=PlaybackState {state=STOPPED(1), position=0', 'Серія 1, null, null')
+18:20:42 ok    previous comes back 
+18:20:56 request /ep2.mp4 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:21:08 request /ep3.mp4 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:21:19 one by one 200 [200, 200] ['ep1', 'ep2', 'ep3'] {2: 0, 3: 0} {2: 2, 3: 2} ('s: 5       state=PlaybackState {state=STOPPED(1), position=0', 'ep3, null, null')
+18:21:19 ok    episodes can be added to the queue one by one 
+18:21:31 streams made in 9.7 s
+18:21:31 request /streams.m3u {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:21:32 request /s1/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:21:32 request /s1/video.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:32 request /s1/000.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:32 request /s1/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:33 request /s1/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:33 request /s1/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:34 request /s1/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:34 request /s1/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:36 request /s1/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:40 streams 200 ('s: 8       state=PlaybackState {state=PLAYING(3), position=0', 'Серія 1, null, null') com.google.android.tvlauncher/.dialog.ShowDialogsActivity
+18:21:42 shot 09-episodes-streams.jpg
+18:21:42 ok    episodes which are lists open too 
+18:21:42 request /s1/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:42 request /s1/108.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:42 request /s1/109.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:55 request /s2/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:21:55 request /s2/video.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:55 request /s2/000.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:55 request /s2/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:55 request /s2/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:56 request /s2/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:57 request /s2/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:57 request /s2/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:21:59 request /s2/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:05 request /s2/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:11 request /s2/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:12 ['Серія 1', 'Серія 2'] ('s: 8       state=PlaybackState {state=PLAYING(3), position=0', 'Серія 2, null, null')
+18:22:12 ok    the next stream follows 
+18:22:13 request /s3/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:22:13 request /s3/video.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:13 request /s3/000.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:13 request /s3/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:13 request /s3/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:14 request /s3/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:15 request /s3/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:15 request /s3/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:17 request /s3/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:19 ok    next works with streams 
+18:22:22 request /short.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+18:22:23 request /s3/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:22:29 request /s3/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:23:02 request /s2/009.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:23:08 request /s2/010.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+18:23:09 streams in the lists 204 ['Серія 1', 'Серія 2'] ('       state=PlaybackState {state=PLAYING(3), position=12721', 'Серія 2, null, null')
+18:23:09 ok    streams follow each other in the lists too 
+18:23:10 request /s1/short.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+18:23:55 streams of 24 s in the lists 204 ['Серія 2', 'Серія 1'] ('s: 8       state=PlaybackState {state=PLAYING(3), position=0', 'Серія 1, null, null')
+18:23:55 FAIL  short streams follow each other ['Серія 2', 'Серія 1']
+18:23:59 Starting: Intent { act=android.intent.action.VIEW dat=http://10.0.2.2:8000/... typ=audio/x-mpegurl pkg=io.github.andreyemets_lab.player }
+
+18:24:04 season.m3u ('s: 8       state=PlaybackState {state=PLAYING(3), position=0', 'Серія 1, null, null') com.android.tv.settings/.device.apps.specialaccess.AllFilesAccessActivity
+18:24:37 FAIL  another application opens season.m3u ['Серія 1']
+18:24:40 Starting: Intent { act=android.intent.action.VIEW dat=http://10.0.2.2:8000/... typ=application/x-mpegurl pkg=io.github.andreyemets_lab.player }
+Error: Activity not started, unable to resolve Intent { act=android.intent.action.VIEW dat=http://10.0.2.2:8000/... typ=application/x-mpegurl flg=0x10000000 pkg=io.github.andreyemets_lab.player }
+
+18:24:45 relative.m3u8 ('s: 8       state=PlaybackState {state=PLAYING(3), position=0', 'Серія 1, null, null') com.google.android.tvlauncher/.MainActivity
+18:25:17 FAIL  another application opens relative.m3u8 ['Серія 1']
+18:25:23 ok    in the lists it's a group 
+18:25:33 shot 10-episode-in-channels.jpg
+18:26:05 ok    a group is played one after the other too 
+18:26:21 after the last one of the group ['Серія 1', 'Серія 2'] ('s: 8       state=PlaybackState {state=PLAYING(3), position=0', 'Серія 2, null, null') io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity
+18:26:23 ok    the list of the series is there 
+18:26:24 ok    no crash at all 
+18:26:24 ok    VLC is only named in the About screen 
+18:26:24 decoder {'Opened by libVLC': 1}
+18:26:24 RESULT failed: all of them are in the queue; they are played one after the other; next goes to the next episode; short streams follow each other; another application opens season.m3u; another application opens relative.m3u8
