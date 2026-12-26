@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
-import functools, hashlib, html, http.server, os, re, socketserver, subprocess, sys, threading, time, urllib.parse
+import functools, hashlib, html, http.server, json, os, re, shutil, socketserver, subprocess, sys, threading, time, urllib.parse
 import datetime
 import xml.etree.ElementTree as ET
 
@@ -776,6 +776,26 @@ def episodes():
     s = open_path(root + "/ep1.mp4"); time.sleep(3); more = [open_path(f"{root}/ep{i}.mp4", "&append=true") for i in (2, 3)]; time.sleep(1); q = queue(); before = {i: hits.get(f"/ep{i}.mp4", 0) for i in (2, 3)}; time.sleep(30)
     after = {i: hits.get(f"/ep{i}.mp4", 0) for i in (2, 3)}; log("one by one", s, more, q, before, after, session()); check("episodes can be added to the queue one by one", more == [200, 200] and q is not None and len(q) == 3 and all(after[i] > before[i] for i in after), (more, q, before, after))
     key("BACK", wait=2.5)
+
+    # Episodes which are lists themselves: a stream made of small files, with its qualities in another list
+    first = os.path.join(MEDIA, "s1"); os.makedirs(first, exist_ok=True); started = time.time()
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=160x90:r=5", "-f", "lavfi", "-i", "sine=300", "-t", "660", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "10", "-c:a", "aac", "-b:a", "32k", "-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", "-hls_segment_filename", os.path.join(first, "%03d.ts"), os.path.join(first, "video.m3u8")], check=True)
+    open(os.path.join(first, "index.m3u8"), "w").write("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=300000,RESOLUTION=160x90\nvideo.m3u8\n")
+    lines = open(os.path.join(first, "video.m3u8")).read().split("\n"); open(os.path.join(first, "short.m3u8"), "w").write("\n".join(lines[:lines.index("003.ts") + 1] + ["#EXT-X-ENDLIST", ""]))
+    for i in (2, 3): shutil.copytree(first, os.path.join(MEDIA, f"s{i}"), dirs_exist_ok=True)
+    log("streams made in", round(time.time() - started, 1), "s")
+    def write_streams(name, file, group): open(os.path.join(MEDIA, name), "w", encoding="utf-8").write("#EXTM3U\n" + "".join(f'#EXTINF:-1 group-title="{group}",Серія {i}\n{root}/s{i}/{file}\n' for i in (1, 2, 3)))
+    write_streams("streams.m3u", "index.m3u8", "Серіал потоками"); write_streams("short.m3u", "short.m3u8", "Короткі серії")
+    def almost_ended(): command("set-progress&id=648000"); return seen(30)
+    s = open_path(root + "/streams.m3u"); time.sleep(8); log("streams", s, session(), top()); shot("episodes-streams"); q = queue(); check("episodes which are lists open too", s == 200 and q == names and wait_playing("Серія 1", 10), (s, q, session()))
+    f = almost_ended(); log(f, session()); check("the next stream follows", f == names[:2], f); a = command("next"); time.sleep(6); check("next works with streams", "Серія 3" in str(session()), session()); key("BACK", wait=2.5)
+    s, body = phone.open(base + "/iptv/add", {"url": root + "/streams.m3u", "epg": "", "name": "Потоки"}); s, body = phone.open(base + "/iptv/add", {"url": root + "/short.m3u", "epg": "", "name": "Короткі"}); time.sleep(3); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
+    s, body = phone.open(base + "/iptv/channels"); state = json.loads(body); index = [g["name"] for g in state["groups"]].index("Серіал потоками"); id = next(c["id"] for c in state["channels"] if c["group"] == index)
+    s, body = phone.open(base + "/iptv/play", {"id": id, "group": "group:Серіал потоками", "index": "0"}); time.sleep(8); f = almost_ended(); log("streams in the lists", s, f, session()); check("streams follow each other in the lists too", s == 204 and f == names[:2], (s, f))
+    index = [g["name"] for g in state["groups"]].index("Короткі серії"); id = next(c["id"] for c in state["channels"] if c["group"] == index); s, body = phone.open(base + "/iptv/play", {"id": id, "group": "group:Короткі серії", "index": "0"}); f = seen(45); log("streams of 24 s in the lists", s, f, session()); check("short streams follow each other", f[:2] == names[:2], f); key("BACK", wait=2.5)
+    s, body = phone.open(base + "/iptv/lists")
+    for name in ("Потоки", "Короткі"):
+        m = re.search(r'name="id" value="([^"]+)"><div><b>' + name + "</b>", body); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found", name)
 
     for file, kind in (("season.m3u", "audio/x-mpegurl"), ("relative.m3u8", "application/x-mpegurl")):
         log(sh(f"am start -a android.intent.action.VIEW -d {root}/{file} -t {kind} -p {PKG}")); time.sleep(5); log(file, session(), top()); f = seen(32); check(f"another application opens {file}", f == names or f == names[1:], f); key("BACK", wait=2.5)
