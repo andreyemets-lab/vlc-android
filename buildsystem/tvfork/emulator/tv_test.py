@@ -741,6 +741,51 @@ def device_requests():
     check("the computer is still connected once the player is started again", s == 200 and "Перший канал" in body, (s, body[:200])); check("without any question", "DeviceRequest" not in top(), top())
 
 @step
+def episodes():
+    """One file with the addresses of several episodes, given in the ways other applications can use"""
+    base = connected["base"]; phone = connected["phone"]; root = "http://10.0.2.2:8000"; names = ["Серія 1", "Серія 2", "Серія 3"]
+    for i in (1, 2, 3): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(MEDIA, "loop.mp4"), "-c", "copy", "-movflags", "+faststart", os.path.join(MEDIA, f"ep{i}.mp4")], check=True)
+    def write(name, address): open(os.path.join(MEDIA, name), "w", encoding="utf-8").write("#EXTM3U\n" + "".join(f'#EXTINF:12 tvg-logo="{root}/logo.png" group-title="Тестовий серіал",Серія {i}\n{address}ep{i}.mp4\n' for i in (1, 2, 3)))
+    write("season.m3u", root + "/"); write("relative.m3u8", "")
+    def seen(seconds):
+        """The titles played one after the other"""
+        found = []; end = time.time() + seconds
+        while time.time() < end:
+            p, d, _ = playing(); name = next((n for n in names if d and n in d), None)
+            if p and name and (not found or found[-1] != name): found.append(name)
+            time.sleep(1)
+        return found
+    def queue():
+        for _ in range(8):
+            s, body = phone.open(base + "/longpolling")
+            try: messages = json.loads(body)
+            except ValueError: continue
+            for m in messages:
+                if m.get("type") == "play-queue": return [x["title"] for x in m["medias"]]
+        return None
+    def command(message): return phone.open(base + "/playback-event?message=" + message)[0]
+    def open_path(address, more=""): return phone.open(base + "/play?id=0&path=" + urllib.parse.quote(address, safe="") + more)[0]
+    key("HOME", wait=2); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(6)
+
+    s = open_path(root + "/season.m3u"); time.sleep(5); log("playlist", s, session(), top()); shot("episodes"); q = queue(); log("queue", q)
+    check("the API opens a file with several episodes", s == 200 and wait_playing("Серія 1", 10), (s, session(), top())); check("all of them are in the queue", q == names, q)
+    f = seen(32); check("they are played one after the other", f == names, f); time.sleep(6); log("after the last one", session(), top())
+    s = open_path(root + "/season.m3u"); time.sleep(5); a = command("next"); time.sleep(3); b = session(); c = command("previous"); time.sleep(3); d = session(); log(s, a, b, c, d); check("next goes to the next episode", "Серія 2" in str(b), b); check("previous comes back", "Серія 1" in str(d), d)
+    key("BACK", wait=2.5)
+
+    s = open_path(root + "/ep1.mp4"); time.sleep(3); more = [open_path(f"{root}/ep{i}.mp4", "&append=true") for i in (2, 3)]; time.sleep(1); q = queue(); before = {i: hits.get(f"/ep{i}.mp4", 0) for i in (2, 3)}; time.sleep(30)
+    after = {i: hits.get(f"/ep{i}.mp4", 0) for i in (2, 3)}; log("one by one", s, more, q, before, after, session()); check("episodes can be added to the queue one by one", more == [200, 200] and q is not None and len(q) == 3 and all(after[i] > before[i] for i in after), (more, q, before, after))
+    key("BACK", wait=2.5)
+
+    for file, kind in (("season.m3u", "audio/x-mpegurl"), ("relative.m3u8", "application/x-mpegurl")):
+        log(sh(f"am start -a android.intent.action.VIEW -d {root}/{file} -t {kind} -p {PKG}")); time.sleep(5); log(file, session(), top()); f = seen(32); check(f"another application opens {file}", f == names or f == names[1:], f); key("BACK", wait=2.5)
+
+    s, body = phone.open(base + "/iptv/add", {"url": root + "/season.m3u", "epg": "", "name": "Серіали"}); time.sleep(3); s, body = phone.open(base + "/iptv/channels"); state = json.loads(body); group = [g["name"] for g in state["groups"]].index("Тестовий серіал"); found = [c for c in state["channels"] if c["group"] == group]
+    check("in the lists it's a group", [c["name"] for c in found] == names, found); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
+    s, body = phone.open(base + "/iptv/play", {"id": found[0]["id"], "group": "group:Тестовий серіал", "index": "0"}); time.sleep(4); shot("episode-in-channels"); f = seen(32); check("a group is played one after the other too", s == 204 and f[:3] == names, (s, f)); f = seen(14); log("after the last one of the group", f, session(), top())
+    key("BACK", wait=2.5); s, body = phone.open(base + "/iptv/lists"); m = re.search(r'name="id" value="([^"]+)"><div><b>Серіали</b>', body); check("the list of the series is there", m is not None, body[-600:]); phone.open(base + "/iptv/remove", {"id": m.group(1)})
+
+@step
 def stress():
     """Changes the channel at any moment of its opening. It's long: only run on demand, with [steps: ..., stress]"""
     import random
@@ -1046,7 +1091,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
