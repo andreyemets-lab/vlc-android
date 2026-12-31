@@ -31,6 +31,7 @@ import org.videolan.vlc.media.PlaybackServiceCallback
 import org.videolan.vlc.media.PlayerController
 import org.videolan.vlc.media.PlaylistOrchestrator
 import tvfork.diagnostics.Journal
+import tvfork.http.UserAgent
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
@@ -54,6 +55,9 @@ internal class ChannelChoice(val channels: List<IptvChannel>, val index: Int) {
  * play queue, so that the next / previous keys of the remote switch between them.
  */
 object IptvPlayer {
+
+    /** What VLC has to do when a media has ended */
+    enum class Next { PLAY_NEXT, STOP, NOTHING }
 
     /** The whole play queue is saved at each change: thousands of channels would make it slow */
     private const val MAX_QUEUE_SIZE = 300
@@ -248,10 +252,11 @@ object IptvPlayer {
 
     /**
      * libVLC names a stream after the end of its address, with its parameters: neither readable, nor
-     * always meant to be seen. The channels keep the name that they have in their list.
+     * always meant to be seen. The channels keep the name that they have in their list, the other media
+     * the one given by the device which has sent them.
      */
     fun restoreName(media: MediaWrapper) {
-        val name = queuedChannels[media.uri.toString()]?.name ?: return
+        val name = queuedChannels[media.uri.toString()]?.name ?: SentMedia.nameOf(media.uri) ?: return
         media.title = name
         media.setDisplayTitle(name)
     }
@@ -267,25 +272,39 @@ object IptvPlayer {
 
     /**
      * Opens again a live channel which has stopped: VLC goes to the next one as soon as the connection is lost.
+     * The films and the episodes of the lists are played one after the other, but not in a loop.
      *
      * @param media the media which was being played
-     * @return false if VLC must do what it usually does at the end of a media
      */
     @MainThread
-    fun reconnect(service: PlaybackServiceCallback, playlistManager: PlaylistOrchestrator, player: PlayerController, media: MediaWrapper?): Boolean {
-        if (media == null || !isChannel(media.uri) || canEnd(media.uri, player.getLength())) return false
+    fun onEnded(service: PlaybackServiceCallback, playlistManager: PlaylistOrchestrator, player: PlayerController, media: MediaWrapper?): Next {
+        val channel = media?.let { queuedChannels[it.uri.toString()] } ?: return Next.PLAY_NEXT
+        val length = player.getLength()
+        if (canEnd(media.uri, length)) return if (isLast(playlistManager)) Next.STOP else Next.PLAY_NEXT
         val current = playlistManager.getCurrentMedia()
         if (current !== media) {
             // The address was the one of a playlist, whose content has taken the place of the channel in the queue
-            val channel = queuedChannels[media.uri.toString()]
-            if (current != null && channel != null) {
+            if (current != null) {
                 current.title = media.title
                 current.artworkURL = media.artworkURL
                 current.type = media.type
                 queuedChannels[current.uri.toString()] = channel
             }
-            return false
+            return Next.PLAY_NEXT
         }
+        reconnection?.cancel()
+        reconnection = playlistManager.launch {
+            val isEpisode = length > 0L && withContext(Dispatchers.IO) { HlsPlaylist.isComplete(channel, UserAgent.current) }
+            // Another channel can have been chosen in the meantime
+            if (playlistManager.getCurrentMedia() !== media) return@launch
+            if (!isEpisode) reconnect(service, playlistManager, player, media)
+            else if (isLast(playlistManager)) playlistManager.stop()
+            else playlistManager.next()
+        }
+        return Next.NOTHING
+    }
+
+    private suspend fun reconnect(service: PlaybackServiceCallback, playlistManager: PlaylistOrchestrator, player: PlayerController, media: MediaWrapper) {
         val now = SystemClock.elapsedRealtime()
         if (now - lastAttempt > STABLE_PLAYBACK) attempts = 0
         val waiting = RECONNECTION_DELAYS[attempts.coerceAtMost(RECONNECTION_DELAYS.lastIndex)]
@@ -294,21 +313,23 @@ object IptvPlayer {
         lastAttempt = now + waiting
         waitingSince = lastAttempt
         Journal.add("The channel has stopped, attempt $attempts in ${waiting / 1_000.0} s")
-        reconnection?.cancel()
-        reconnection = playlistManager.launch {
-            delay(waiting)
-            openingLock.withLock {
-                // Another channel can have been chosen in the meantime
-                if (playlistManager.getCurrentMedia() !== media) return@withLock
-                // Without its screen, the video player would open by itself
-                if (media.type == MediaWrapper.TYPE_VIDEO && !player.isVideoPlaying() && !playlistManager.videoBackground) playlistManager.stop()
-                else playlistManager.playIndex(playlistManager.currentIndex)
-            }
+        delay(waiting)
+        openingLock.withLock {
+            // Another channel can have been chosen in the meantime
+            if (playlistManager.getCurrentMedia() !== media) return@withLock
+            // Without its screen, the video player would open by itself
+            if (media.type == MediaWrapper.TYPE_VIDEO && !player.isVideoPlaying() && !playlistManager.videoBackground) playlistManager.stop()
+            else playlistManager.playIndex(playlistManager.currentIndex)
         }
-        return true
     }
 
-    /** The lists can have films and clips too */
+    private fun isLast(playlistManager: PlaylistOrchestrator): Boolean {
+        val position = playlistManager.currentIndex
+        // Something else can have been added after the channels: the next one is only before when there is nothing after
+        return queueStart + position >= queuedList.lastIndex && playlistManager.nextIndex <= position
+    }
+
+    /** The lists can have films and clips too. The short streams need more than that, see [HlsPlaylist] */
     private fun canEnd(uri: Uri, length: Long) =
         length > MAX_LIVE_LENGTH || uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase(Locale.ROOT) in fileExtensions
 

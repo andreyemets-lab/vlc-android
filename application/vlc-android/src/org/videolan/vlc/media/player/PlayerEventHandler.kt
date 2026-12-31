@@ -88,7 +88,9 @@ class PlayerEventHandler(
     }
 
     override suspend fun onEvent(event: MediaPlayer.Event) {
-        if (event.type == MediaPlayer.Event.EncounteredError && IptvPlayer.reconnect(service, playlistManager, player, playlistManager.getCurrentMedia())) return
+        val afterError = if (event.type != MediaPlayer.Event.EncounteredError) null
+            else IptvPlayer.onEnded(service, playlistManager, player, playlistManager.getCurrentMedia())
+        if (afterError == IptvPlayer.Next.NOTHING) return
         when (event.type) {
             MediaPlayer.Event.Playing -> {
                 IptvPlayer.onPlaying()
@@ -140,7 +142,11 @@ class PlayerEventHandler(
                             updateNextProgramAfterThumbnailGeneration(service.lifecycleOwner, service.context, it)
                         }
                     }
-                    if (!IptvPlayer.reconnect(service, playlistManager, player, endedMedia)) playlistManager.next()
+                    when (IptvPlayer.onEnded(service, playlistManager, player, endedMedia)) {
+                        IptvPlayer.Next.PLAY_NEXT -> playlistManager.next()
+                        IptvPlayer.Next.STOP -> playlistManager.stop()
+                        IptvPlayer.Next.NOTHING -> {}
+                    }
                 }
             }
             MediaPlayer.Event.EncounteredError -> {
@@ -158,7 +164,7 @@ class PlayerEventHandler(
                     true
                 )
                 if (location != null) PlaybackService.lastError.postValue(location)
-                if (playlistManager.currentIndex != playlistManager.nextIndex) playlistManager.next() else playlistManager.stop()
+                if (afterError != IptvPlayer.Next.STOP && playlistManager.currentIndex != playlistManager.nextIndex) playlistManager.next() else playlistManager.stop()
             }
             MediaPlayer.Event.TimeChanged -> {
                 playlistManager.abRepeat.value?.let {

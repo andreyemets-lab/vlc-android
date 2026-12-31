@@ -15,6 +15,9 @@ import java.security.MessageDigest
 /** Tells what is wrong without giving the address, unlike the exceptions of Android */
 internal class DownloadException(message: String) : IOException(message)
 
+/** @property url where the content really is, once the redirections have been followed */
+internal class Answer(val url: URL, val input: InputStream)
+
 /**
  * Saves the playlists and guides to files, so that the channels are still there without network.
  *
@@ -30,7 +33,7 @@ internal object IptvDownloader {
     fun download(address: String, destination: File, maxBytes: Long, userAgent: String) {
         val temporary = File("${destination.path}.tmp")
         try {
-            open(address, userAgent).use { input ->
+            open(address, userAgent).input.use { input ->
                 temporary.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
                     var total = 0L
@@ -51,17 +54,19 @@ internal object IptvDownloader {
     }
 
     /** HttpURLConnection doesn't follow the redirections between http and https by itself */
-    private fun open(address: String, userAgent: String): InputStream {
+    @Throws(IOException::class)
+    fun open(address: String, userAgent: String, referrer: String? = null, timeout: Int? = null): Answer {
         var url = URL(address)
         repeat(MAX_REDIRECTS + 1) {
             if (url.protocol != "http" && url.protocol != "https") throw DownloadException("Unsupported address")
             val connection = url.openConnection() as HttpURLConnection
             connection.instanceFollowRedirects = false
-            connection.connectTimeout = CONNECT_TIMEOUT
-            connection.readTimeout = READ_TIMEOUT
+            connection.connectTimeout = timeout ?: CONNECT_TIMEOUT
+            connection.readTimeout = timeout ?: READ_TIMEOUT
             connection.setRequestProperty("User-Agent", userAgent)
+            referrer?.let { connection.setRequestProperty("Referer", it) }
             when (val code = connection.responseCode) {
-                in 200..299 -> return connection.inputStream
+                in 200..299 -> return Answer(url, connection.inputStream)
                 301, 302, 303, 307, 308 -> {
                     val location = connection.getHeaderField("Location")
                     connection.disconnect()

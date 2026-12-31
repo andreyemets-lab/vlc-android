@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+package tvfork.iptv
+
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.SocketException
+import java.util.Collections
+import kotlin.concurrent.thread
+
+class HlsPlaylistTest {
+
+    private lateinit var server: ServerSocket
+    private val root get() = "http://127.0.0.1:${server.localPort}"
+    private val requests = Collections.synchronizedList(ArrayList<String>())
+
+    private val episode = "#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6.0,\n000.ts\n#EXTINF:2.0,\n001.ts\n#EXT-X-ENDLIST\n"
+    private val live = "#EXTM3U\r\n#EXT-X-TARGETDURATION:6\r\n#EXT-X-MEDIA-SEQUENCE:250\r\n#EXTINF:6.0,\r\n250.ts\r\n"
+    private fun qualities(address: String) = "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=300000\n$address\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nhigh.m3u8\n"
+
+    private fun answer(path: String) = when (path) {
+        "/episode.m3u8" -> response(episode)
+        "/marked.m3u8" -> response("\u00EF\u00BB\u00BF$episode")
+        "/live.m3u8" -> response(live)
+        "/a/master.m3u8" -> response(qualities("low/episode.m3u8?q=1"))
+        "/a/low/episode.m3u8?q=1" -> response(episode)
+        "/live/master.m3u8" -> response(qualities("/live.m3u8"))
+        "/moved" -> "HTTP/1.1 302 Found\r\nLocation: /a/master.m3u8\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+        "/film" -> response("GTS".repeat(1_000_000))
+        else -> "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+    }
+
+    private fun response(body: String) = "HTTP/1.1 200 OK\r\nContent-Length: ${body.length}\r\nConnection: close\r\n\r\n$body"
+
+    @Before
+    fun setup() {
+        server = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
+        thread(isDaemon = true) {
+            while (true) try {
+                server.accept().use { socket ->
+                    val reader = socket.getInputStream().bufferedReader()
+                    val path = reader.readLine().split(' ')[1]
+                    requests.add(path)
+                    requests.addAll(generateSequence { reader.readLine().ifEmpty { null } })
+                    socket.getOutputStream().write(answer(path).toByteArray(Charsets.ISO_8859_1))
+                }
+            } catch (e: SocketException) {
+                // The end of the test, or an answer which isn't read until its end
+                if (server.isClosed) return@thread
+            }
+        }
+    }
+
+    @After
+    fun cleanup() = server.close()
+
+    private fun isComplete(path: String, vararg options: String) =
+        HlsPlaylist.isComplete(IptvChannel(name = path, url = root + path, options = options.toList()), "Test/1.0")
+
+    @Test
+    fun anEpisodeHasAnEnd() {
+        assertTrue(isComplete("/episode.m3u8"))
+        assertTrue(isComplete("/marked.m3u8"))
+        // The qualities are found next to the place where the server has sent the player
+        assertTrue(isComplete("/moved"))
+        assertTrue(HlsPlaylist.hasEnd("#EXTM3U\n#EXT-X-PLAYLIST-TYPE:VOD\n#EXTINF:6.0,\n000.ts"))
+    }
+
+    @Test
+    fun aLiveChannelHasNone() {
+        assertFalse(isComplete("/live.m3u8"))
+        assertFalse(isComplete("/live/master.m3u8"))
+        assertFalse(HlsPlaylist.hasEnd("#EXTM3U\n#EXT-X-PLAYLIST-TYPE:EVENT\n#EXTINF:6.0,\n000.ts"))
+    }
+
+    @Test
+    fun whatIsNotKnownIsTakenForAChannel() {
+        assertFalse(isComplete("/film"))
+        assertFalse(isComplete("/missing.m3u8"))
+        assertFalse(HlsPlaylist.isComplete(IptvChannel(name = "", url = "rtsp://127.0.0.1/1"), "Test/1.0"))
+        server.close()
+        assertFalse(isComplete("/episode.m3u8"))
+    }
+
+    @Test
+    fun theServerIsAskedAsByThePlayer() {
+        assertTrue(isComplete("/a/master.m3u8", ":http-user-agent=Box/2", ":http-referrer=http://site.example/", ":network-caching=1000"))
+        assertEquals(listOf("/a/master.m3u8", "/a/low/episode.m3u8?q=1"), requests.filter { it.startsWith("/") })
+        assertEquals(List(2) { "User-Agent: Box/2" }, requests.filter { it.startsWith("User-Agent:", ignoreCase = true) })
+        assertEquals(List(2) { "Referer: http://site.example/" }, requests.filter { it.startsWith("Referer:", ignoreCase = true) })
+        requests.clear()
+        isComplete("/episode.m3u8")
+        assertEquals(listOf("User-Agent: Test/1.0"), requests.filter { it.startsWith("User-Agent:", ignoreCase = true) })
+    }
+
+    @Test
+    fun readsTheAddressOfTheFirstQuality() {
+        assertEquals("low/index.m3u8", HlsPlaylist.firstQuality(qualities("low/index.m3u8")))
+        assertEquals("low.m3u8", HlsPlaylist.firstQuality("#EXTM3U\r\n#EXT-X-STREAM-INF:BANDWIDTH=1\r\n\r\n# a comment\r\nlow.m3u8\r\n"))
+        assertNull(HlsPlaylist.firstQuality(episode))
+    }
+}
