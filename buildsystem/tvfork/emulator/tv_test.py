@@ -808,13 +808,13 @@ def episodes():
 @step
 def quick_queue():
     """Another application sends the addresses of the episodes one right after the other, each of them being a stream"""
-    base = connected["base"]; phone = connected["phone"]; numbers = range(1, 7); names = [f"e{i}.m3u8" for i in numbers]
+    base = connected["base"]; phone = connected["phone"]; numbers = range(1, 7); names = [f"e{i}" for i in numbers]
     first = os.path.join(MEDIA, "q1"); os.makedirs(first, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:r=10", "-f", "lavfi", "-i", "sine=300", "-t", "24", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "20", "-c:a", "aac", "-b:a", "32k", "-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", "-hls_segment_filename", os.path.join(first, "%03d.ts"), os.path.join(first, "index.m3u8")], check=True)
     for i in numbers:
         folder = os.path.join(MEDIA, f"q{i}")
         if i > 1: shutil.copytree(first, folder, dirs_exist_ok=True)
-        shutil.copy(os.path.join(first, "index.m3u8"), os.path.join(folder, names[i - 1]))
+        shutil.copy(os.path.join(first, "index.m3u8"), os.path.join(folder, names[i - 1] + ".m3u8"))
     addresses = [base + "/play?id=0&path=" + urllib.parse.quote(f"http://10.0.2.2:8000/q{i}/e{i}.m3u8?token=a%2Fb&x={i}", safe="") + ("&append=true" if i > 1 else "") for i in numbers]
     def send(together):
         """With one connection for all of them nothing is faster, otherwise each one has its own as in most applications"""
@@ -826,7 +826,7 @@ def quick_queue():
         for _ in range(4):
             try: messages = json.loads(phone.open(base + "/longpolling")[1])
             except ValueError: continue
-            found = next(([re.sub(r"\?.*", "", x["title"]) for x in m["medias"]] for m in reversed(messages) if m.get("type") == "play-queue"), found)
+            found = next(([re.sub(r"[.?].*", "", x["title"]) for x in m["medias"]] for m in reversed(messages) if m.get("type") == "play-queue"), found)
         return found
     def cold():
         sh(f"am force-stop {PKG}"); time.sleep(2); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1")
