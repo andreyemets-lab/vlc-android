@@ -806,7 +806,7 @@ def episodes():
 
     s, body = phone.open(base + "/iptv/add", {"url": root + "/season.m3u", "epg": "", "name": "Серіали"}); time.sleep(3); s, body = phone.open(base + "/iptv/channels"); state = json.loads(body); group = [g["name"] for g in state["groups"]].index("Тестовий серіал"); found = [c for c in state["channels"] if c["group"] == group]
     check("in the lists it's a group", [c["name"] for c in found] == names, found); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
-    s, body = phone.open(base + "/iptv/play", {"id": found[0]["id"], "group": "group:Тестовий серіал", "index": "0"}); time.sleep(4); shot("episode-in-channels"); f = seen(32); check("a group is played one after the other too", s == 204 and f[:3] == names, (s, f)); f = seen(14); log("after the last one of the group", f, session(), top()); check("but not in a loop", not playing()[0] and "MainActivity" in top(), (f, session(), top()))
+    s, body = phone.open(base + "/iptv/play", {"id": found[0]["id"], "group": "group:Тестовий серіал", "index": "0"}); time.sleep(4); shot("episode-in-channels"); f = seen(32); check("a group is played one after the other too", s == 204 and f[:3] == names, (s, f)); f = seen(14); log("after the last one of the group", f, session(), top()); check("but not in a loop", not playing()[0] and "television.ui.MainActivity" in top(), (f, session(), top()))
     s, body = phone.open(base + "/iptv/lists"); m = re.search(r'name="id" value="([^"]+)"><div><b>Серіали</b>', body); check("the list of the series is there", m is not None, body[-600:]); phone.open(base + "/iptv/remove", {"id": m.group(1)})
 
 def make_streams(folder, numbers, seconds):
@@ -833,15 +833,19 @@ def played(names, seconds):
         time.sleep(1)
     return found
 
-def position():
-    m = re.search(r"position=(\d+)", str(session()[0])); return int(m.group(1)) if m else 0
+def moves():
+    """Something is moving on the screen: a video"""
+    a = frame(); time.sleep(1.2); return a != frame()
 
 def prepare_fonts():
     """VLC reads all the fonts of the system once: the first video only appears after that, and it's long on an emulator"""
-    phone, base = connected["phone"], connected["base"]
-    phone.open(base + "/play?id=0&path=" + urllib.parse.quote("http://10.0.2.2:8000/loop.mp4", safe="")); end = time.time() + 150
-    while time.time() < end and (not playing()[0] or position() == 0): time.sleep(2)
-    log("first video after", round(150 - end + time.time()), "s", session()); key("BACK", wait=2.5)
+    phone, base = connected["phone"], connected["base"]; start = time.time()
+    phone.open(base + "/play?id=0&path=" + urllib.parse.quote("http://10.0.2.2:8000/one.ts", safe="")); time.sleep(6)
+    while time.time() - start < 150 and not (moves() and moves()): time.sleep(1)
+    log("first video after", round(time.time() - start), "s", session()); key("BACK", wait=2.5)
+
+def open_application():
+    if PKG not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
 
 @step
 def sent_episodes():
@@ -866,7 +870,10 @@ def sent_episodes():
         if not is_cold: sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(3)
         answers, duration = send(together); p = wait_playing(names[0], 20); q = play_queue(); log("sending", n, "cold" if is_cold else "opened before", answers, "in", duration, "s:", q, session(), top())
         check(f"sending {n}: the first episode plays and the others wait in their order, with their names", answers == ["200"] * len(names) and p and q == names, (answers, p, q, session()))
-    time.sleep(3); key("DPAD_CENTER", wait=1.5); shot("episode-name"); check("its name is on the screen", names[0] in " ".join(filter(None, texts())), texts()); time.sleep(6)
+    time.sleep(3); key("DPAD_CENTER", wait=1.5); shot("episode-name"); check("its name is on the screen", names[0] in " ".join(filter(None, texts())), texts())
+    key("DPAD_UP", "DPAD_UP", wait=0.6); log("focus", focused()); key("DPAD_CENTER", wait=2); shot("episode-queue"); log("queue on the screen", [x for x in texts() if x and "Серія" in x], top()); key("BACK", wait=1.5)
+    if not playing()[0]: phone.open(base + "/playback-event?message=play")
+    check("the video is on the screen", "VideoPlayerActivity" in top() and moves(), top())
     check("the next one follows by itself and keeps its name", wait_playing(names[1], 45), session())
     phone.open(base + "/playback-event?message=next"); check("next works", wait_playing(names[2], 15), session()); time.sleep(3)
     q = play_queue(); check("the names are still there once the episodes have been opened", q == names, q)
@@ -889,19 +896,19 @@ def series_lists():
     for name, file in (("Короткі", "short.m3u"), ("Файли", "files.m3u"), ("Прямий ефір", "hls.m3u")): phone.open(base + "/iptv/add", {"url": f"{root}/{file}", "epg": "", "name": name})
     time.sleep(4)
     def choose(group):
-        if not any(x in top() for x in ("MainActivity", "VideoPlayerActivity")): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
+        open_application()
         state = json.loads(phone.open(base + "/iptv/channels")[1]); index = [g["name"] for g in state["groups"]].index(group); id = next(c["id"] for c in state["channels"] if c["group"] == index)
         return phone.open(base + "/iptv/play", {"id": id, "group": "group:" + group, "index": "0"})[0]
     for group, seconds in (("Короткі серії", 100), ("Серії файлами", 60)):
         s = choose(group); f = played(names, seconds); log(group, s, f, session(), top())
-        check(f"{group}: each one is played once", s == 204 and f == names, (s, f)); check(f"{group}: the player closes after the last one", not playing()[0] and "MainActivity" in top(), (session(), top()))
+        check(f"{group}: each one is played once", s == 204 and f == names, (s, f)); check(f"{group}: the player closes after the last one", not playing()[0] and "television.ui.MainActivity" in top(), (session(), top()))
     # The last one again: the remote still goes in a loop
     s = choose("Короткі серії"); wait_playing("Серія 1", 20); key("CHANNEL_DOWN", wait=6); check("the key of the previous channel goes to the last one", wait_playing("Серія 3", 15), session()); key("CHANNEL_UP", wait=6); check("the key of the next channel comes back to the first one", wait_playing("Серія 1", 15), session()); key("BACK", wait=2.5)
     s = choose("HLS"); ok = wait_playing("Канал HLS 1", 30); time.sleep(12)
     m = next((m for m in json.loads(phone.open(base + "/longpolling")[1]) if m.get("type") == "now-playing"), {}); log("live", s, ok, "length", m.get("duration"), "position", m.get("progress"), "address", m.get("uri"), session())
     before = sum(v for k, v in hits.items() if k.startswith("/hls/1.m3u8")); sh("logcat -c"); hls_down = True; time.sleep(25); log("while the server is down", session(), top()); hls_down = False; time.sleep(30)
     after = sum(v for k, v in hits.items() if k.startswith("/hls/1.m3u8")); journal = [l.split("TV/Journal: ")[-1] for l in sh("logcat -d -s TV/Journal").split("\n") if "TV/Journal" in l]; log("live again", before, after, session(), top(), journal)
-    check("a live channel made of small files is opened again", ok and any("has stopped" in l for l in journal) and playing()[0] and current() == "Канал HLS 1" and "VideoPlayerActivity" in top(), (session(), top(), journal)); a = frame(); time.sleep(2); check("and its picture moves", a != frame()); key("BACK", wait=2.5)
+    check("a live channel made of small files is opened again", ok and any("has stopped" in l for l in journal) and playing()[0] and current() == "Канал HLS 1" and "VideoPlayerActivity" in top(), (session(), top(), journal)); check("and its picture moves", moves(), top()); key("BACK", wait=2.5)
     s, body = phone.open(base + "/iptv/lists")
     for name in ("Короткі", "Файли", "Прямий ефір"):
         m = re.search(r'name="id" value="([^"]+)"><div><b>' + name + "</b>", body); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found", name)
@@ -914,7 +921,10 @@ class Listener:
         if u.scheme == "https": self.socket = ssl._create_unverified_context().wrap_socket(self.socket)
         self.socket.sendall((f"GET /echo HTTP/1.1\r\nHost: {u.netloc}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {base64.b64encode(os.urandom(16)).decode()}\r\n"
             "Sec-WebSocket-Version: 13\r\nSec-WebSocket-Protocol: player\r\n\r\n").encode())
-        while b"\r\n\r\n" not in self.data: self.data += self.socket.recv(4096)
+        while b"\r\n\r\n" not in self.data:
+            received = self.socket.recv(4096)
+            if not received: raise ConnectionError("closed without an answer")
+            self.data += received
         head, self.data = self.data.split(b"\r\n\r\n", 1); self.status = head.decode().split("\r\n")[0]
     def send(self, **message):
         text = json.dumps(message).encode(); mask = os.urandom(4); size = bytes([0x80 | len(text)]) if len(text) < 126 else bytes([0x80 | 126]) + len(text).to_bytes(2, "big")
@@ -940,7 +950,7 @@ class Listener:
 def live_connection():
     """The live connection of the remote of VLC only tells what is played to the accepted devices"""
     phone, base = connected["phone"], connected["base"]; phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/secret.m3u", "epg": "", "name": "Секретний"}); time.sleep(3)
-    if "MainActivity" not in top(): sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(4)
+    open_application()
     state = json.loads(phone.open(base + "/iptv/channels")[1]); id = next(c["id"] for c in state["channels"] if c["name"] == "Канал з паролем"); s, _ = phone.open(base + "/iptv/play", {"id": id, "group": "all"}); check("a channel is playing", s == 204 and wait_playing("Канал з паролем", 30), session())
     run("adb", "forward", "tcp:8080", "tcp:8080")
     for name, address in (("encrypted", base), ("not encrypted", "http://127.0.0.1:8080")):
