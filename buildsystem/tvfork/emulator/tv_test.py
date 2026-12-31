@@ -806,6 +806,45 @@ def episodes():
     key("BACK", wait=2.5); s, body = phone.open(base + "/iptv/lists"); m = re.search(r'name="id" value="([^"]+)"><div><b>Серіали</b>', body); check("the list of the series is there", m is not None, body[-600:]); phone.open(base + "/iptv/remove", {"id": m.group(1)})
 
 @step
+def quick_queue():
+    """Another application sends the addresses of the episodes one right after the other, each of them being a stream"""
+    base = connected["base"]; phone = connected["phone"]; numbers = range(1, 7); names = [f"e{i}.m3u8" for i in numbers]
+    first = os.path.join(MEDIA, "q1"); os.makedirs(first, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=s=320x180:r=10", "-f", "lavfi", "-i", "sine=300", "-t", "24", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "20", "-c:a", "aac", "-b:a", "32k", "-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", "-hls_segment_filename", os.path.join(first, "%03d.ts"), os.path.join(first, "index.m3u8")], check=True)
+    for i in numbers:
+        folder = os.path.join(MEDIA, f"q{i}")
+        if i > 1: shutil.copytree(first, folder, dirs_exist_ok=True)
+        shutil.copy(os.path.join(first, "index.m3u8"), os.path.join(folder, names[i - 1]))
+    addresses = [base + "/play?id=0&path=" + urllib.parse.quote(f"http://10.0.2.2:8000/q{i}/e{i}.m3u8?token=a%2Fb&x={i}", safe="") + ("&append=true" if i > 1 else "") for i in numbers]
+    def send(together):
+        """With one connection for all of them nothing is faster, otherwise each one has its own as in most applications"""
+        a = time.time(); groups = [addresses] if together else [[x] for x in addresses]
+        answers = [run("curl", "-sSk", "--max-time", "30", "-b", phone.jar, "-w", "%{http_code} ", *[x for address in g for x in ("-o", "/dev/null", address)]).strip() for g in groups]
+        return " ".join(answers).split(), round(time.time() - a, 2)
+    def queue():
+        found = None
+        for _ in range(4):
+            try: messages = json.loads(phone.open(base + "/longpolling")[1])
+            except ValueError: continue
+            found = next(([re.sub(r"\?.*", "", x["title"]) for x in m["medias"]] for m in reversed(messages) if m.get("type") == "play-queue"), found)
+        return found
+    def cold():
+        sh(f"am force-stop {PKG}"); time.sleep(2); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1")
+        for _ in range(60):
+            if phone.open(base + "/wsticket")[0] == 200: break
+            time.sleep(0.5)
+        time.sleep(2)
+    for n, (together, is_cold) in enumerate([(True, True), (False, True), (True, True), (False, False), (True, False)], 1):
+        cold() if is_cold else key("BACK", "BACK", wait=2)
+        if not is_cold: sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(3)
+        answers, duration = send(together); p = wait_playing("e1", 20); q = queue(); log("sending", n, "cold" if is_cold else "opened before", answers, "in", duration, "s:", q, session(), top())
+        if n == 1: shot("quick-queue")
+        check(f"sending {n}: the first episode plays and the others wait in their order", answers == ["200"] * len(names) and p and q == names, (answers, p, q, session()))
+    check("the next one follows by itself", wait_playing("e2", 45), session())
+    phone.open(base + "/playback-event?message=next"); check("next works", wait_playing("e3", 15), session())
+    answers, duration = send(False); time.sleep(3); log("sent again while an episode is playing", answers, queue(), session()); key("BACK", wait=2.5)
+
+@step
 def stress():
     """Changes the channel at any moment of its opening. It's long: only run on demand, with [steps: ..., stress]"""
     import random
@@ -1111,7 +1150,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, episodes, quick_queue, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
