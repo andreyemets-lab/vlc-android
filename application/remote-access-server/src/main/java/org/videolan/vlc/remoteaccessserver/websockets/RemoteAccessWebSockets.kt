@@ -76,7 +76,8 @@ object RemoteAccessWebSockets {
         webSocket("/echo", protocol = "player") {
             val sessionId = sessionIds.incrementAndGet()
             try {
-                webSocketSessions[sessionId] = this
+                // Anybody on the network can open the connection: nothing is sent to it until it has a valid ticket
+                if (RemoteAccessServer.byPassAuth) webSocketSessions[sessionId] = this
                 if (BuildConfig.DEBUG) Log.d(TAG, "WebSockets: Started session: $sessionId")
                 val moshi = Moshi.Builder().build().adapter(WSIncomingMessage::class.java)
                 // Handle a WebSocket session
@@ -89,6 +90,7 @@ object RemoteAccessWebSockets {
                         if (!verifyWebsocketAuth(incomingMessage)) {
                             send(Frame.Text(convertToJson(RemoteAccessServer.WebSocketAuthorization("forbidden", initialMessage = message))))
                         } else {
+                            webSocketSessions[sessionId] = this
                             val service = RemoteAccessServer.getInstance(context).service
                             withContext(Dispatchers.Main) {
                                 manageIncomingMessages(incomingMessage, settings, service, context)

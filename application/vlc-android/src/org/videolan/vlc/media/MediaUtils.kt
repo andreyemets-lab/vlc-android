@@ -430,6 +430,8 @@ object MediaUtils {
         init {
             job = scope.launch {
                 delay(300)
+                // Android doesn't let the application show a dialog without a screen: it would crash
+                if (context !is Activity) return@launch
                 dialog = ProgressDialog.show(
                         context,
                         "${context.applicationContext.getString(R.string.loading)}…",

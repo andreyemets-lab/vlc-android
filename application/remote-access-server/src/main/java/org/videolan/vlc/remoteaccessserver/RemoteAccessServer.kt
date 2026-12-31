@@ -135,6 +135,7 @@ import org.videolan.vlc.viewmodels.browser.PathOperationDelegate
 import tvfork.diagnostics.Journal
 import tvfork.pairing.PhonePort
 import tvfork.pairing.respondNotAccepted
+import tvfork.pairing.toPhoneAddress
 import java.io.File
 import java.io.IOException
 import java.math.BigInteger
@@ -789,7 +790,7 @@ class RemoteAccessServer(private val context: Context) : PlaybackService.Callbac
                 val currentSubtitleTrack = if (isVideoPlaying) service.spuTrack else "-1"
                 val nowPlaying = NowPlaying(media.title ?: "", media.artistName
                         ?: "", service.isPlaying, isVideoPlaying, service.getTime(), service.length, media.id, media.artworkURL
-                        ?: "", media.uri.toString(), getVolume(), speed, sleepTimer, waitForMediaEnd, resetOnInteraction, service.isShuffling, service.repeatType, bookmarks = bookmarks.map { WSBookmark(it.id, it.title, it.time) }, chapters = chapters.map { WSChapter(it.name, it.duration) },
+                        ?: "", media.uri.toPhoneAddress(), getVolume(), speed, sleepTimer, waitForMediaEnd, resetOnInteraction, service.isShuffling, service.repeatType, bookmarks = bookmarks.map { WSBookmark(it.id, it.title, it.time) }, chapters = chapters.map { WSChapter(it.name, it.duration) },
                         audioTracks = audioTracks, currentAudioTrack = currentAudioTrack, subtitleTracks = subtitleTracks, currentSubtitleTrack = currentSubtitleTrack)
                 return nowPlaying
 

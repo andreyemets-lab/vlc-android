@@ -17,7 +17,7 @@ internal class PhoneChannels(val channels: List<IptvChannel>) {
 
     init {
         val digest = MessageDigest.getInstance("SHA-1")
-        ids = channels.map { digest.idOf(it) }
+        ids = channels.map { digest.idOf(it.url) }
         // The same channel can be several times in the lists
         ids.forEachIndexed { index, id -> positions.getOrPut(id) { index } }
     }
@@ -59,12 +59,15 @@ internal class PhoneChannels(val channels: List<IptvChannel>) {
         /** What changes while the page is open */
         fun nowJson(version: String, playing: IptvChannel?) = buildString {
             append("{\"version\":").appendText(version).append(",\"playing\":")
-            if (playing == null) append("null") else appendText(MessageDigest.getInstance("SHA-1").idOf(playing))
+            if (playing == null) append("null") else appendText(idOf(playing.url))
             append('}')
         }
 
-        private fun MessageDigest.idOf(channel: IptvChannel): String {
-            val hash = digest(channel.url.toByteArray())
+        /** @param address the one of a channel */
+        fun idOf(address: String) = MessageDigest.getInstance("SHA-1").idOf(address)
+
+        private fun MessageDigest.idOf(address: String): String {
+            val hash = digest(address.toByteArray())
             return buildString(2 * ID_BYTES) {
                 for (index in 0 until ID_BYTES) {
                     val byte = hash[index].toInt()

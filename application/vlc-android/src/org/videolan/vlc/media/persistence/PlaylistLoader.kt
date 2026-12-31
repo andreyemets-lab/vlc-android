@@ -44,6 +44,7 @@ import org.videolan.vlc.media.PlayerController
 import org.videolan.vlc.media.PlaylistOrchestrator
 import org.videolan.vlc.media.queue.PlayQueue
 import org.videolan.vlc.util.updateWithMLMeta
+import tvfork.iptv.IptvPlayer
 import java.util.Calendar
 
 /**
@@ -88,6 +89,7 @@ class PlaylistLoader(
                 }
             }
         }
+        list.forEach { IptvPlayer.restoreName(it) }
         try {
             playQueue.replaceWith(list)
             if (!playQueue.hasMedia()) {
@@ -109,7 +111,7 @@ class PlaylistLoader(
 
         if (mlUpdate) {
             service.awaitMedialibraryStarted()
-            playQueue.replaceWith(withContext(Dispatchers.IO) { playQueue.getMediaList().updateWithMLMeta() })
+            playQueue.replaceWith(withContext(Dispatchers.IO) { playQueue.getMediaList().updateWithMLMeta() }.onEach { IptvPlayer.restoreName(it) })
             val currentMedia: MediaWrapper? = playlistManager.getCurrentMedia()
             if (currentMedia != null) playlistManager.refreshTrackMeta(currentMedia)
             if (BuildConfig.BETA) {

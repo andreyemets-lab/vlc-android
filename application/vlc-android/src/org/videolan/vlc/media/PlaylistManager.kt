@@ -34,6 +34,7 @@ import org.videolan.vlc.media.queue.PlayQueue
 import org.videolan.vlc.media.queue.QueueExpander
 import org.videolan.vlc.media.queue.QueueNavigator
 import org.videolan.vlc.util.updateWithMLMeta
+import tvfork.iptv.IptvPlayer
 import java.util.Stack
 
 private const val TAG = "VLC/PlaylistManager"
@@ -372,6 +373,7 @@ class PlaylistManager(val service: PlaybackService) : PlaylistOrchestrator, Medi
             return
         }
         val newList = withContext(Dispatchers.IO) { list.updateWithMLMeta() }
+        newList.forEach { IptvPlayer.restoreName(it) }
         playQueue.removeEventListener(this)
         playQueue.append(newList)
         if (BuildConfig.BETA) newList.forEach {

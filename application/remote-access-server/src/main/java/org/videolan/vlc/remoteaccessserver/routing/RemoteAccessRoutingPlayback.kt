@@ -55,6 +55,7 @@ import org.videolan.vlc.R
 import org.videolan.vlc.media.MediaUtils
 import org.videolan.vlc.media.persistence.ResumeStatus
 import org.videolan.vlc.remoteaccessserver.RemoteAccessServer
+import tvfork.iptv.SentMedia
 
 private const val TAG = "RARoutingPlayback"
 
@@ -109,6 +110,8 @@ fun Route.playbackRouting(appContext: Context, scope: CoroutineScope, settings: 
             }
             if (medias.isNullOrEmpty()) call.respond(HttpStatusCode.NotFound)
             else {
+                val title = call.request.queryParameters["title"]?.takeIf { path?.isNotBlank() == true && it.isNotBlank() }
+                if (title != null) withContext(Dispatchers.IO) { SentMedia.name(medias[0], title) }
                 if (medias.size == 1 && medias[0].id == RemoteAccessServer.getInstance(appContext).service?.currentMediaWrapper?.id && medias[0].uri == RemoteAccessServer.getInstance(appContext).service?.currentMediaWrapper?.uri) {
                     call.respond(HttpStatusCode.OK)
                     return@get
@@ -118,11 +121,8 @@ fun Route.playbackRouting(appContext: Context, scope: CoroutineScope, settings: 
                     call.respond(HttpStatusCode.Forbidden, appContext.getString(R.string.ra_not_in_foreground))
                     return@get
                 }
-                when {
-                    append -> MediaUtils.appendMedia(appContext, medias)
-                    else -> MediaUtils.openList(appContext, medias.toList(), 0)
-                }
-                call.respond(HttpStatusCode.OK)
+                val isPlayed = SentMedia.play(appContext, medias.toList(), append, once = title != null)
+                call.respond(if (isPlayed) HttpStatusCode.OK else HttpStatusCode.ServiceUnavailable)
             }
             return@get
         }

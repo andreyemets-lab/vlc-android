@@ -3,6 +3,7 @@ package tvfork.pairing
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.net.Uri
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -38,6 +39,10 @@ private var phoneChannels = PhoneChannels(emptyList())
 
 private suspend fun phoneChannelsOf(channels: List<IptvChannel>): PhoneChannels =
     phoneChannels.takeIf { it.channels === channels } ?: withContext(Dispatchers.Default) { PhoneChannels(channels) }.also { phoneChannels = it }
+
+/** What the remote of VLC is told about the address of what is played. It only needs a different one for each channel */
+internal fun Uri.toPhoneAddress(): String =
+    if (IptvPlayer.isChannel(this)) "channel:${PhoneChannels.idOf(toString())}" else toString()
 
 /**
  * The page where the channels are chosen. It tells nothing by itself: an unknown device is sent to the page asking the TV.
