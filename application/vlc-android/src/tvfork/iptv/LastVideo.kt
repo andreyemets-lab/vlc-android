@@ -92,7 +92,7 @@ object LastVideo {
         if (!IptvPlayer.isChannel(media.uri)) {
             val queue = playlistManager.getMediaList()
             val index = if (isOver) playlistManager.nextIndex else playlistManager.currentIndex
-            save(queue.getOrNull(index)?.let { Saved(it.title.orEmpty(), queue.map { media -> media.uri.toString() }, index) }, media.uri.toString())
+            save(queue.getOrNull(index)?.let { Saved(titleOf(it), queue.map { media -> media.uri.toString() }, index) }, media.uri.toString())
             return
         }
         val choice = IptvPlayer.choiceOf(media.uri) ?: return
@@ -134,6 +134,9 @@ object LastVideo {
     private fun keepEpisode(group: String, name: String?) {
         if (name != episodeOf(group)) preferences.edit { putString(KEY_EPISODE + group, name) }
     }
+
+    /** Without a name, a stream has the one of its address, whose parameters can be a password */
+    private fun titleOf(media: MediaWrapper) = SentMedia.nameOf(media.uri) ?: media.title.orEmpty().substringBefore('?')
 
     /** "Episode 2" can be the one of any season */
     private fun titleOf(channel: IptvChannel) =

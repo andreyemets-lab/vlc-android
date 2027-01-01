@@ -238,7 +238,7 @@ private fun ProgramsColumn(channel: IptvChannel?, guide: EpgGuide, now: Long, on
             )
         }
         if (programs.isEmpty()) Text(
-            text = stringResource(R.string.tvfork_no_programs),
+            text = shown?.takeIf { it.isEpisode }?.group ?: stringResource(R.string.tvfork_no_programs),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)

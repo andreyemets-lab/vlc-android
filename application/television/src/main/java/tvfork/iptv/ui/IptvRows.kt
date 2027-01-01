@@ -85,7 +85,8 @@ internal fun GroupRow(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             color = contentColor,
-            maxLines = 1,
+            // The seasons of a series often have the same beginning
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
