@@ -34,6 +34,11 @@ class HlsPlaylistTest {
         "/live/master.m3u8" -> response(qualities("/live.m3u8"))
         "/moved" -> "HTTP/1.1 302 Found\r\nLocation: /a/master.m3u8\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
         "/film" -> response("GTS".repeat(1_000_000))
+        "/files/master.m3u8" -> response(qualities("low/index.m3u8"))
+        "/files/low/index.m3u8" -> response(episode.replace("000.ts", "../000.ts?part=1"))
+        "/files/000.ts?part=1" -> response(String(tsPacket(0xC0, 126_000) + tsPacket(0xE0, 128_090) + ByteArray(1_000_000) { 0x47 }, Charsets.ISO_8859_1))
+        "/other.m3u8" -> response(episode.replace("000.ts", "/film"))
+        "/lost.m3u8" -> response(episode.replace("000.ts", "/missing.ts"))
         else -> "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
     }
 
@@ -100,6 +105,34 @@ class HlsPlaylistTest {
         requests.clear()
         isComplete("/episode.m3u8")
         assertEquals(listOf("User-Agent: Test/1.0"), requests.filter { it.startsWith("User-Agent:", ignoreCase = true) })
+    }
+
+    private fun startOf(path: String, vararg options: String) =
+        HlsPlaylist.startOf(IptvChannel(name = path, url = root + path, options = options.toList()), "Test/1.0")
+
+    @Test
+    fun theFirstFileHasTheClockOfTheStream() {
+        assertEquals(1_423_222L, startOf("/files/master.m3u8", ":http-user-agent=Box/2"))
+        assertEquals(listOf("/files/master.m3u8", "/files/low/index.m3u8", "/files/000.ts?part=1"), requests.filter { it.startsWith("/") })
+        assertEquals(List(3) { "User-Agent: Box/2" }, requests.filter { it.startsWith("User-Agent:", ignoreCase = true) })
+    }
+
+    @Test
+    fun theOtherFilesHaveNoClock() {
+        assertEquals(0L, startOf("/other.m3u8"))
+        assertEquals(0L, startOf("/film"))
+        assertNull(startOf("/lost.m3u8"))
+        assertNull(startOf("/missing.m3u8"))
+    }
+
+    @Test
+    fun readsTheAddressOfTheFirstFile() {
+        assertEquals("000.ts", HlsPlaylist.firstFile(episode))
+        assertEquals("250.ts", HlsPlaylist.firstFile(live))
+        assertEquals("a.ts", HlsPlaylist.firstFile("#EXTM3U\n#EXT-X-KEY:METHOD=NONE\n#EXTINF:6.0,\n#EXT-X-BYTERANGE:1000@0\n\na.ts\nb.ts"))
+        assertNull(HlsPlaylist.firstFile("#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"k\"\n#EXTINF:6.0,\na.ts"))
+        assertNull(HlsPlaylist.firstFile("#EXTM3U\n#EXT-X-MAP:URI=\"init.mp4\"\n#EXTINF:6.0,\na.m4s"))
+        assertNull(HlsPlaylist.firstFile("#EXTM3U\n"))
     }
 
     @Test

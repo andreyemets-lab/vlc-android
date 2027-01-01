@@ -1073,6 +1073,38 @@ def subtitles():
     check("the season is there", s == 204 and select_channel("Сезон із субтитрами", 1), (s, body[:200], focused())); key("DPAD_CENTER", wait=2); tracks = look("in a season of the lists", "Серія 1", True); check("with its name too", tracks[0] == ["Disable", "Мова 1"], tracks); key("CHANNEL_UP", wait=2); look("and its next episode", "Серія 2", True); key("CHANNEL_UP", wait=2); look("not the one which has none", "Серія 3", False); leave()
     m = re.search(r'name="id" value="([^"]+)"><div><b>Сезон із субтитрами</b>', phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found")
 
+def late():
+    """How long after the picture the subtitles come, in seconds: both are in a video of the screen, see subtitles_sync"""
+    film = os.path.join(MEDIA, "late.mp4"); width, height = 320, 180; size = width * height
+    sh("rm -f /sdcard/late.mp4"); said = sh("screenrecord --size 640x360 --time-limit 14 /sdcard/late.mp4"); run("adb", "pull", "/sdcard/late.mp4", film)
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", film, "-vf", f"fps=25,scale={width}:{height},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    def starts(top, bottom, least):
+        lit = [sum(c > 140 for c in raw[i + top * width:i + bottom * width]) > least for i in range(0, len(raw) - size + 1, size)]
+        return [i / 25 for i in range(1, len(lit)) if lit[i] and not lit[i - 1]]
+    pictures, writings = starts(5, 50, 7000), starts(120, 180, 15); found = sorted(min((w - p for w in writings), key=abs) for p in pictures) if writings else []
+    log("pictures", pictures, "writings", writings, said.strip()[:200]); return round(found[len(found) // 2], 2) if found else None
+
+@step
+def subtitles_sync():
+    """libVLC follows the clock of the files of a stream, which seldom starts at 0. The one of the subtitles does"""
+    phone, base = connected["phone"], connected["base"]; root = "http://10.0.2.2:8000"; quote = functools.partial(urllib.parse.quote, safe="")
+    # The top of the picture is white at the same time as there is something to read
+    picture = "color=c=black:s=640x360:r=20,drawbox=w=640:h=120:color=white:t=fill:enable='gte(t,4)*lt(mod(t,4),2)'"
+    for name, kind, options in (("y1", "ts", []), ("y2", "ts", ["-output_ts_offset", "8.6"]), ("y3", "m4s", ["-hls_segment_type", "fmp4"])):
+        folder = os.path.join(MEDIA, name); os.makedirs(folder, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", picture, "-f", "lavfi", "-i", "sine=300", "-t", "300", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "40", "-c:a", "aac", "-b:a", "32k", "-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", *options, "-hls_segment_filename", os.path.join(folder, "%03d." + kind), os.path.join(folder, "index.m3u8")], check=True)
+    stamp = lambda s: f"00:{s // 60:02d}:{s % 60:02d},000"; open(os.path.join(MEDIA, "y.srt"), "w").write("".join(f"{n}\n{stamp(s)} --> {stamp(s + 2)}\nMMMMMMMMMMMMMMM\n\n" for n, s in enumerate(range(4, 300, 4), 1)))
+    def send(address, title, more=""): return phone.open(f"{base}/play?id=0&path={quote(root + address)}&title={quote(title)}&subtitles={quote(root + '/y.srt')}{more}")[0]
+    # Without the buttons of the player
+    def measure(title, seconds=10): ok = wait_playing(title, 30); time.sleep(seconds); return late() if ok else None
+    def chosen(name, title, seconds=10): d = measure(title, seconds); check(name, d is not None and 0.35 < d < 0.65, (d, session(), top()))
+    prepare_fonts(); open_application()
+    for name, folder in (("a clock which starts at 1.4 s", "y1"), ("a clock which starts at 10 s", "y2"), ("files of another kind", "y3")):
+        s = send(f"/{folder}/index.m3u8", name); d = measure(name); check(f"{name}: the subtitles come with the picture", s == 200 and d is not None and abs(d) < 0.15, (s, d, session(), top()))
+    names = [f"Серія {i} · Затримка" for i in (1, 2)]; send("/y1/index.m3u8?1", names[0]); send("/y1/index.m3u8?2", names[1], "&append=true"); wait_playing(names[0], 30); time.sleep(8); key(*["H"] * 10, wait=0.3); shot("delay")
+    chosen("half a second later, as chosen", names[0], 6); command("next"); chosen("the next episode too", names[1]); leave()
+    start_again(); key("DPAD_CENTER", wait=2); chosen("and after a restart", names[1]); key(*["G"] * 10, wait=0.3); d = measure(names[1], 6); check("until it's removed", d is not None and abs(d) < 0.15, d); leave(); log(journal())
+
 @step
 def sent_anywhere():
     """What another device sends is shown whatever was on the TV, even nothing"""
