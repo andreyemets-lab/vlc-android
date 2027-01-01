@@ -30,6 +30,7 @@ class DeviceRequestActivity : AppCompatActivity() {
     private lateinit var deviceView: TextView
     private lateinit var allowButton: View
     private var number = 0
+    private var askedAt = 0L
     private var shownAt = 0L
     private var closing: Job? = null
 
@@ -56,16 +57,23 @@ class DeviceRequestActivity : AppCompatActivity() {
         show(intent)
     }
 
+    override fun onStart() {
+        super.onStart()
+        shownAt = SystemClock.uptimeMillis()
+    }
+
     override fun onStop() {
         super.onStop()
-        if (!isChangingConfigurations) finish()
+        // Android starts then stops this screen when the screensaver of the TV is still closing, and shows it again after that
+        if (!isChangingConfigurations && SystemClock.uptimeMillis() > askedAt + SCREENSAVER_DELAY) finish()
     }
 
     private fun show(intent: Intent) {
         number = intent.getIntExtra(EXTRA_NUMBER, 0)
         deviceView.text = getString(R.string.tvfork_request_device, intent.getStringExtra(EXTRA_DEVICE), intent.getStringExtra(EXTRA_ADDRESS))
         allowButton.requestFocus()
-        shownAt = SystemClock.uptimeMillis()
+        askedAt = SystemClock.uptimeMillis()
+        shownAt = askedAt
         closing?.cancel()
         closing = lifecycleScope.launch {
             while (DeviceRequests.isWaiting(number)) delay(CHECK_DELAY)
@@ -87,17 +95,21 @@ class DeviceRequestActivity : AppCompatActivity() {
         private const val EXTRA_ADDRESS = "address"
         private const val KEYS_DELAY = 700L
         private const val CHECK_DELAY = 500L
+        private const val SCREENSAVER_DELAY = 3_000L
 
         /** @return false if nobody would see the question: the TV is off, or Android doesn't let the application open by itself */
         fun canBeShown(context: Context) =
             context.getSystemService<PowerManager>()?.isInteractive == true && (isAppStarted() || AutoShow.canOpenByItself(context))
 
-        fun show(context: Context, question: DeviceRequests.Question) = context.startActivity(
-            Intent(context, DeviceRequestActivity::class.java)
-                .putExtra(EXTRA_NUMBER, question.number)
-                .putExtra(EXTRA_DEVICE, question.device)
-                .putExtra(EXTRA_ADDRESS, question.address)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
+        fun show(context: Context, question: DeviceRequests.Question) {
+            AutoShow.leaveScreensaver(context)
+            context.startActivity(
+                Intent(context, DeviceRequestActivity::class.java)
+                    .putExtra(EXTRA_NUMBER, question.number)
+                    .putExtra(EXTRA_DEVICE, question.device)
+                    .putExtra(EXTRA_ADDRESS, question.address)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
     }
 }

@@ -7,11 +7,15 @@ import android.content.Intent
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
+import androidx.annotation.MainThread
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 import org.videolan.tools.Settings
+import org.videolan.tools.isAppStarted
 import org.videolan.tools.putSingle
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
@@ -33,6 +37,13 @@ object AutoShow {
     /** The start of the system and the wake up can both happen for the same press on the power key */
     private const val MIN_DELAY_BETWEEN_OPENINGS = 20_000L
     private var lastOpening = 0L
+
+    /** The devices don't wait for an answer much longer */
+    private const val SCREEN_TIMEOUT = 7_000L
+    private const val WAKE_UP_TIME = 3_000L
+
+    /** The one which is waiting for the screen opened by [openScreen] */
+    private var waitingForScreen: CompletableDeferred<Unit>? = null
 
     fun isEnabled(context: Context) = Settings.getInstance(context).getBoolean(KEY_ENABLED, false)
 
@@ -89,16 +100,56 @@ object AutoShow {
      */
     fun openChannel(context: Context, group: String, channel: IptvChannel): Boolean {
         if (!canOpenByItself(context)) return false
+        IptvRepository.getInstance(context).lastGroup = group
+        openForDevice(context, Intent().putExtra(AutoShowActivity.EXTRA_LOCATION, channel.url).putExtra(AutoShowActivity.EXTRA_TITLE, channel.name))
+        return true
+    }
+
+    /**
+     * Makes sure that a screen of the application is visible before playing what another device has sent. It's over the
+     * other applications, and instead of the screensaver or of the standby.
+     *
+     * @param title what is about to be played
+     * @return false if Android doesn't let the application open by itself, or if the screen doesn't come
+     */
+    @MainThread
+    suspend fun openScreen(context: Context, title: String?): Boolean {
+        if (isAppStarted()) return true
+        if (!canOpenByItself(context)) return false
+        val screen = CompletableDeferred<Unit>()
+        waitingForScreen = screen
+        openForDevice(context, Intent().putExtra(AutoShowActivity.EXTRA_SCREEN_ONLY, true).putExtra(AutoShowActivity.EXTRA_TITLE, title))
+        return withTimeoutOrNull(SCREEN_TIMEOUT) { screen.await() } != null
+    }
+
+    /** The screen asked by [openScreen] is visible */
+    @MainThread
+    internal fun onScreenOpened() {
+        waitingForScreen?.complete(Unit)
+        waitingForScreen = null
+    }
+
+    private fun openForDevice(context: Context, intent: Intent) {
+        val isInStandby = context.getSystemService<PowerManager>()?.isInteractive == false
         // The TV leaving the standby doesn't have to open the last channel at the same time
         lastOpening = SystemClock.elapsedRealtime()
-        IptvRepository.getInstance(context).lastGroup = group
+        leaveScreensaver(context)
         context.startActivity(
-            Intent(context, AutoShowActivity::class.java)
-                .putExtra(AutoShowActivity.EXTRA_LOCATION, channel.url)
-                .putExtra(AutoShowActivity.EXTRA_TITLE, channel.name)
+            intent.setClass(context, AutoShowActivity::class.java)
+                .putExtra(AutoShowActivity.EXTRA_STANDBY, isInStandby)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
-        return true
+    }
+
+    /**
+     * Android starts no screen under the screensaver of the TV, whatever its options are: it has to be left before.
+     * It also turns on a TV which is in standby.
+     */
+    @Suppress("DEPRECATION")
+    fun leaveScreensaver(context: Context) {
+        context.getSystemService<PowerManager>()
+            ?.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP, "${context.packageName}:screen")
+            ?.acquire(WAKE_UP_TIME)
     }
 
     /** Since Android 10, only the applications allowed to display over the other ones can open a screen by themselves */

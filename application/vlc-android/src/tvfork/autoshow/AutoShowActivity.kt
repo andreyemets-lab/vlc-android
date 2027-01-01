@@ -43,7 +43,7 @@ import tvfork.diagnostics.Journal
 import tvfork.iptv.IptvPlayer
 
 /**
- * Screen shown while the last playback, or the channel chosen on a phone, is being started.
+ * Screen shown while the last playback, or what has been chosen on a phone, is being started.
  *
  * It's needed as VLC only plays the audio of a video when none of its screens is visible.
  */
@@ -71,7 +71,8 @@ class AutoShowActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (!intent.hasExtra(EXTRA_LOCATION)) return
+        // It can only have been brought back to the front
+        if (!intent.hasExtra(EXTRA_LOCATION) && !intent.hasExtra(EXTRA_SCREEN_ONLY)) return
         setIntent(intent)
         start()
     }
@@ -84,13 +85,25 @@ class AutoShowActivity : AppCompatActivity() {
 
     private fun start() {
         val location = intent.getStringExtra(EXTRA_LOCATION)
+        val isOnlyScreen = intent.hasExtra(EXTRA_SCREEN_ONLY)
         messageView.text = intent.getStringExtra(EXTRA_TITLE) ?: getString(R.string.tvfork_autoshow_starting)
         starting?.cancel()
         starting = lifecycleScope.launch {
-            // The phone can choose a channel while the TV is in standby
-            if (location != null) turnScreenOn()
+            // The phone can choose something while the TV is in standby
+            if (intent.getBooleanExtra(EXTRA_STANDBY, false)) turnScreenOn()
             // This screen isn't visible yet: VLC would only play the sound of the video
             withTimeoutOrNull(SCREEN_TIMEOUT) { while (!isAppStarted()) delay(50L) }
+            // Under a screensaver which is closing, it's started then stopped: the player would be closed too. Only the
+            // screen on top has the focus
+            if (location != null || isOnlyScreen) withTimeoutOrNull(SCREEN_TIMEOUT) { while (!hasWindowFocus()) delay(50L) }
+            if (isOnlyScreen) {
+                Journal.add("A device has something to play")
+                AutoShow.onScreenOpened()
+                // The player closes this screen when it appears
+                delay(PLAYER_OPENING_DELAY)
+                finish()
+                return@launch
+            }
             val isPlayed = play(location)
             Journal.add(if (isPlayed) "Auto-show: the player has been asked to play" else "Auto-show: there is nothing to play")
             if (isPlayed) delay(PLAYER_OPENING_DELAY)
@@ -102,7 +115,6 @@ class AutoShowActivity : AppCompatActivity() {
     @Suppress("DEPRECATION")
     private suspend fun turnScreenOn() {
         val manager = getSystemService<PowerManager>() ?: return
-        if (manager.isInteractive) return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) setTurnScreenOn(true)
         else window.addFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         // The video would be stopped if it was started before
@@ -158,6 +170,12 @@ class AutoShowActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_LOCATION = "location"
         const val EXTRA_TITLE = "title"
+
+        /** True if the TV was in standby before this screen */
+        const val EXTRA_STANDBY = "standby"
+
+        /** Something else plays the video */
+        const val EXTRA_SCREEN_ONLY = "screen_only"
         private const val NETWORK_TIMEOUT = 60_000L
         private const val SERVICE_TIMEOUT = 10_000L
         private const val PLAYER_OPENING_DELAY = 5_000L
