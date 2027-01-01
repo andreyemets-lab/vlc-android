@@ -1539,7 +1539,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, subtitles, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, subtitles, subtitles_sync, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones, in this order. Without settings,
 # the last playback isn't started again after the standby
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
