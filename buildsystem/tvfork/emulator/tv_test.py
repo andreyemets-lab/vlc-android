@@ -1029,6 +1029,47 @@ def sent_lists():
         m = re.search(r'name="id" value="([^"]+)"><div><b>' + re.escape(name) + "</b>", body); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else check(f"{name} can be removed", False, body[-1500:])
     time.sleep(2); check("they can be removed", season(one) == season(two) == ([], []), (season(one), season(two))); t = texts(); check("also from the TV", one not in t and "Перший канал" in t, t)
 
+def writing():
+    """What is bright at the bottom of the screen: with a black video, these are the subtitles"""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", screenshot(), "-vf", "crop=iw:ih*0.35:0:ih*0.65,scale=480:96,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    return sum(c > 140 for c in raw)
+
+def text_tracks():
+    """Names of the subtitles and the chosen one, as the phone gets them"""
+    for _ in range(5):
+        try: messages = json.loads(connected["phone"].open(connected["base"] + "/longpolling")[1])
+        except ValueError: continue
+        found = next((m for m in reversed(messages) if m.get("type") == "now-playing"), None)
+        if found: return [x["name"] for x in found.get("subtitleTracks", [])], [x["id"] for x in found.get("subtitleTracks", [])], found.get("currentSubtitleTrack")
+    return None, None, None
+
+@step
+def subtitles():
+    """Subtitles sent with the episodes: they are shown by themselves, until someone disables them"""
+    phone, base = connected["phone"], connected["base"]; root = "http://10.0.2.2:8000"; quote = functools.partial(urllib.parse.quote, safe=""); numbers = range(1, 5); first = os.path.join(MEDIA, "k1"); os.makedirs(first, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=640x360:r=10", "-f", "lavfi", "-i", "sine=300", "-t", "300", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "20", "-c:a", "aac", "-b:a", "32k", "-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", "-hls_segment_filename", os.path.join(first, "%03d.ts"), os.path.join(first, "index.m3u8")], check=True)
+    for i in numbers[1:]: shutil.copytree(first, os.path.join(MEDIA, f"k{i}"), dirs_exist_ok=True)
+    stamp = lambda s: f"{s // 60:02d}:{s % 60:02d}.000"
+    for i in (1, 2): open(os.path.join(MEDIA, f"k{i}.vtt"), "w", encoding="utf-8").write("WEBVTT\n\n" + "".join(f"{stamp(s)} --> {stamp(s + 10)}\nНАПИС ЇЖАКА {i}\n\n" for s in range(0, 300, 10)))
+    # Another kind of file, which doesn't tell what it is
+    open(os.path.join(MEDIA, "k2en"), "w", encoding="utf-8").write("".join(f"{n}\n00:{stamp(s).replace('.', ',')} --> 00:{stamp(s + 10).replace('.', ',')}\nENGLISH WRITING\n\n" for n, s in enumerate(range(0, 300, 10), 1)))
+    names = [f"Серія {i} · Субтитри" for i in numbers]; sub = lambda i: "".join("&subtitles=" + quote(f"{root}/{x}") for x in {1: ["k1.vtt?token=a%2Fb"], 2: ["k2en", "k2.vtt"], 4: ["absent.vtt"]}.get(i, []))
+    def send(): return [phone.open(f"{base}/play?id=0&path={quote(f'{root}/k{i}/index.m3u8')}&title={quote(n)}{sub(i)}" + ("&append=true" if i > 1 else ""))[0] for i, n in zip(numbers, names)]
+    def look(name, title, expected):
+        """The buttons of the player are gone after a few seconds"""
+        ok = wait_playing(title, 30); time.sleep(9); w, tracks = writing(), text_tracks(); shot("subtitles-" + name.split(":")[0].replace(" ", "-")); log(name, w, tracks, session(), top())
+        check(name, ok and "VideoPlayerActivity" in top() and (w > 100) == expected and (tracks[2] not in (None, "-1")) == expected, (ok, w, tracks, top())); return tracks
+    # The fonts are also needed for the subtitles
+    prepare_fonts(); open_application(); answers = send(); look("they are shown", names[0], True); check("the episodes are sent", answers == [200] * 4, answers); check("their address is the one which has been sent", hits.get("/k1.vtt?token=a%2Fb", 0) > 0, [k for k in hits if "vtt" in k])
+    command("next"); tracks = look("the next ones too", names[1], True); check("the other ones can be chosen", len([i for i in tracks[1] or [] if i != "-1"]) == 2, tracks); command("next"); tracks = look("an episode without subtitles", names[2], False); check("nothing is left of the previous ones", tracks[0] == [], tracks)
+    command("next"); tracks = look("missing subtitles", names[3], False); a = progress(); time.sleep(4); b = progress(); check("the episode plays without them", b is not None and a is not None and b > a and hits.get("/absent.vtt", 0) > 0 and not any("absent" in x for x in texts()), (a, b, texts()[:6]))
+    send(); wait_playing(names[0], 30); time.sleep(14); f = leave(); check("the episode is offered", f == f"{CONTINUE} | {names[0]}", f); key("DPAD_CENTER", wait=2); tracks = look("still there when it goes on", names[0], True)
+    command("set-subtitle-track&stringValue=-1"); time.sleep(3); look("disabled", names[0], False); command("next"); tracks = look("also for the next episode", names[1], False); check("where they can be chosen", len(tracks[1] or []) > 0, tracks)
+    f = start_again(); key("DPAD_CENTER", wait=2); tracks = look("and after a restart", names[1], False); shown = [i for i in tracks[1] or [] if i != "-1"]; command("set-subtitle-track&stringValue=" + (shown[0] if shown else "0")); time.sleep(3); look("chosen again", names[1], True); leave()
+    s, body = phone.open(base + "/iptv/save", {"name": "Сезон із субтитрами", "list": "#EXTM3U\n" + "".join(f"#EXTINF:-1,Серія {i}\n" + (f"#EXTVLCOPT:sub-file={root}/k{i}.vtt?list\n" if i < 3 else "") + f"{root}/k{i}/index.m3u8?list\n" for i in (1, 2, 3))}); time.sleep(3)
+    check("the season is there", s == 204 and select_channel("Сезон із субтитрами", 1), (s, body[:200], focused())); key("DPAD_CENTER", wait=2); look("in a season of the lists", "Серія 1", True); key("CHANNEL_UP", wait=2); look("and its next episode", "Серія 2", True); key("CHANNEL_UP", wait=2); look("not the one which has none", "Серія 3", False); leave()
+    m = re.search(r'name="id" value="([^"]+)"><div><b>Сезон із субтитрами</b>', phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found")
+
 @step
 def sent_anywhere():
     """What another device sends is shown whatever was on the TV, even nothing"""
@@ -1463,7 +1504,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, subtitles, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones, in this order. Without settings,
 # the last playback isn't started again after the standby
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
