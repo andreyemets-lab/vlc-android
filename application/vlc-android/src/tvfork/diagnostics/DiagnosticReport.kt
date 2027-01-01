@@ -32,6 +32,7 @@ import tvfork.autoshow.AutoShowService
 import tvfork.http.UserAgent
 import tvfork.iptv.IptvPlayer
 import tvfork.iptv.IptvRepository
+import tvfork.iptv.LastVideo
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -130,6 +131,8 @@ object DiagnosticReport {
             else -> last.substringBefore(':')
         }
         line("Play when the TV is turned on: ${AutoShow.isEnabled(context)}, waiting: ${AutoShowService.isRunning}, last played: $lastName")
+        val video = LastVideo.saved.value
+        line("To continue: ${if (video == null) "nothing" else "${video.index + 1} of ${video.queue.size}, from a list: ${video.group != null}"}")
         line("Display over other apps: ${AutoShow.canOpenByItself(context)}")
         val battery = context.getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(context.packageName)
         line("Files: ${Permissions.canReadStorage(context)}, notifications: ${Permissions.canSendNotifications(context)}, free from the battery saver: $battery")

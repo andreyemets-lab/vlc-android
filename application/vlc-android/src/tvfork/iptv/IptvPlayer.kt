@@ -92,6 +92,10 @@ object IptvPlayer {
     private var chosenAt = 0L
     private val history = ChannelHistory<ChannelChoice>()
 
+    /** Address of the channel chosen on the first screen, where it keeps the focus. Others can have been played since */
+    internal var startedWith: String? = null
+        private set
+
     /** Opening of the last chosen channel: it waits for the end of the [currentOpening] */
     private var opening: Job? = null
     private var currentOpening: Job? = null
@@ -115,6 +119,7 @@ object IptvPlayer {
     fun play(context: Context, group: String, channels: List<IptvChannel>, index: Int) {
         if (index !in channels.indices) return
         IptvRepository.getInstance(context).lastGroup = group
+        startedWith = channels[index].url
         choose(ChannelChoice(channels, index))
         val queue = fillQueue(channels, index)
         MediaUtils.openList(context, queue, index - queueStart)
@@ -138,13 +143,13 @@ object IptvPlayer {
     /**
      * Plays the channel having this [location] as it was before: in the same list, with the same number.
      *
+     * @param group key of this list, see [ChannelGroups]
      * @return false if there is no such channel
      */
-    suspend fun playAgain(context: Context, location: String): Boolean {
+    suspend fun playAgain(context: Context, location: String, group: String = IptvRepository.getInstance(context).lastGroup): Boolean {
         val repository = IptvRepository.getInstance(context)
         if (repository.sources.value.isEmpty()) return false
         val state = repository.awaitLoaded()
-        val group = repository.lastGroup
         val (list, index) = withContext(Dispatchers.Default) {
             val url = state.channels.firstOrNull { it.url == location || Tools.encodeVLCMrl(it.url) == location }?.url
             val channels = state.channelsOf(group, repository.favorites.value)
@@ -166,6 +171,10 @@ object IptvPlayer {
 
     @MainThread
     fun currentChannel(): IptvChannel? = currentChoice()?.channel
+
+    /** The channel having the address of the played media, null if another one has been chosen in the meantime */
+    @MainThread
+    internal fun choiceOf(uri: Uri): ChannelChoice? = choice?.takeIf { it.channel.url == queuedChannels[uri.toString()]?.url }
 
     /** Opens another channel, or this one again. If [wait] is true, only the last one of several fast changes is opened */
     @MainThread
@@ -211,6 +220,7 @@ object IptvPlayer {
         choice = null
         waitingSince = 0L
         history.open(null, SystemClock.elapsedRealtime())
+        LastVideo.onStopped()
     }
 
     private fun choose(next: ChannelChoice) {
@@ -286,7 +296,7 @@ object IptvPlayer {
     fun onEnded(service: PlaybackServiceCallback, playlistManager: PlaylistOrchestrator, player: PlayerController, media: MediaWrapper?): Next {
         val channel = media?.let { queuedChannels[it.uri.toString()] } ?: return Next.PLAY_NEXT
         val length = player.getLength()
-        if (canEnd(media.uri, length)) return if (isLast(playlistManager)) Next.STOP else Next.PLAY_NEXT
+        if (canEnd(channel, media.uri, length)) return if (isLast(playlistManager)) Next.STOP else Next.PLAY_NEXT
         val current = playlistManager.getCurrentMedia()
         if (current !== media) {
             // The address was the one of a playlist, whose content has taken the place of the channel in the queue
@@ -336,8 +346,10 @@ object IptvPlayer {
     }
 
     /** The lists can have films and clips too. The short streams need more than that, see [HlsPlaylist] */
-    private fun canEnd(uri: Uri, length: Long) =
-        length > MAX_LIVE_LENGTH || uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase(Locale.ROOT) in fileExtensions
+    private fun canEnd(channel: IptvChannel, uri: Uri, length: Long) = channel.isEpisode || length > MAX_LIVE_LENGTH || isFile(uri)
+
+    /** True if it can't be a live channel. A radio can have such an address too, but it has no length */
+    internal fun isFile(uri: Uri) = uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase(Locale.ROOT) in fileExtensions
 
     /** Prepares the play queue for a channel of this list */
     private fun fillQueue(channels: List<IptvChannel>, index: Int): List<MediaWrapper> {

@@ -67,6 +67,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -128,6 +129,7 @@ import org.videolan.television.util.TvSettings
 import org.videolan.tools.Settings
 import org.videolan.vlc.media.PlaylistManager
 import org.videolan.vlc.util.FileUtils
+import tvfork.iptv.LastVideo
 import tvfork.iptv.ui.IptvScreen
 import tvfork.iptv.ui.openPhoneConnection
 
@@ -282,7 +284,9 @@ fun Tabs(
             }
         }
     }
-    val initialDestination = remember { destinationOf(tabs.getOrNull(savedTab)?.first) }
+    // The button which goes back to the last video is on the tab of the channels
+    fun isLastVideoOffered() = !isPreview && LastVideo.isOffered && LastVideo.saved.value != null
+    val initialDestination = remember { destinationOf(if (isLastVideoOffered()) R.string.tvfork_channels else tabs.getOrNull(savedTab)?.first) }
 
     val backStack = rememberNavBackStack(initialDestination)
     val currentDestination = backStack.lastOrNull() as? MainDestination
@@ -292,6 +296,15 @@ fun Tabs(
         viewModel?.navigationFlow?.collectLatest { destination ->
             backStack.add(destination)
         }
+    }
+
+    LifecycleResumeEffect(backStack) {
+        if (!isLastVideoOffered()) LastVideo.isOffered = false
+        else if (backStack.lastOrNull() != MainDestination.Channels) {
+            backStack.clear()
+            backStack.add(MainDestination.Channels)
+        }
+        onPauseOrDispose { }
     }
 
     val duration = 300

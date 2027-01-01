@@ -104,6 +104,7 @@ object SentMedia {
         val needsScreen = first.type == MediaWrapper.TYPE_VIDEO && !first.hasFlag(MediaWrapper.MEDIA_FORCE_AUDIO)
         if (needsScreen && !AutoShow.openScreen(context, first.title)) return@withContext Result.NO_SCREEN
         service.load(media, 0)
+        if (needsScreen) LastVideo.isOffered = true
         Result.PLAYED
     }
 

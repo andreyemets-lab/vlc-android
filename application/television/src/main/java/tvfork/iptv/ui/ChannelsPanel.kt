@@ -45,6 +45,7 @@ import tvfork.iptv.EpgGuide
 import tvfork.iptv.IptvChannel
 import tvfork.iptv.IptvGroup
 import tvfork.iptv.IptvState
+import tvfork.iptv.LastVideo
 import tvfork.iptv.channelsOf
 import java.util.Date
 
@@ -80,7 +81,11 @@ internal fun ChannelsPanel(
 ) {
     // A group can disappear when the lists change
     val channels = remember(state.channels, favorites, group) { state.channelsOf(group, favorites) }
-    var chosen by rememberSaveable(group) { mutableIntStateOf(channels.indexOfFirst { it.url == playing?.url }.coerceAtLeast(0)) }
+    var chosen by rememberSaveable(group) {
+        val index = channels.indexOfFirst { it.url == playing?.url }
+        // A season opens on the episode where it has been left
+        mutableIntStateOf((if (index >= 0) index else LastVideo.episodeOf(group)?.let { name -> channels.indexOfFirst { it.name == name } } ?: 0).coerceAtLeast(0))
+    }
     var isChoosing by remember { mutableStateOf(false) }
     val now by produceState(System.currentTimeMillis()) {
         while (true) {

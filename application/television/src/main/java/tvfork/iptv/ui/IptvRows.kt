@@ -99,6 +99,48 @@ internal fun GroupRow(
     }
 }
 
+/** Goes back to the film or the episode which has been left */
+@Composable
+internal fun ContinueRow(title: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val contentColor = if (focused) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurface
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(rowShape)
+            .background(rowBackground(focused, true))
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_play_tv),
+            contentDescription = null,
+            tint = if (focused) contentColor else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp)
+        )
+        Text(
+            text = stringResource(R.string.tvfork_continue),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = contentColor,
+            modifier = Modifier.padding(start = 12.dp)
+        )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = contentColor.copy(alpha = 0.8f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 16.dp)
+        )
+    }
+}
+
 /**
  * @param playing true for the channel on the screen
  * @param selected true when the programmes on the right are the ones of this channel, while the focus is somewhere else
@@ -308,6 +350,7 @@ private fun RowsPreview() {
     val guide = EpgGuide(mapOf("1" to listOf(EpgProgram(now - 1_800_000L, now + 1_800_000L, "News"), EpgProgram(now + 1_800_000L, now + 3_600_000L, "Movie"))), emptyMap())
     VlcPreview {
         Column {
+            ContinueRow("Episode 2") {}
             GroupRow(name = "All channels", count = 120, selected = true) {}
             ChannelRow(1, channel, guide, now, favorite = true, onClick = {}, onLongClick = {})
             ChannelRow(2, channel, guide, now, favorite = false, onClick = {}, onLongClick = {}, playing = true, compact = true)

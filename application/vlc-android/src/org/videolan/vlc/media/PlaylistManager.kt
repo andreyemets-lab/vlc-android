@@ -35,6 +35,7 @@ import org.videolan.vlc.media.queue.QueueExpander
 import org.videolan.vlc.media.queue.QueueNavigator
 import org.videolan.vlc.util.updateWithMLMeta
 import tvfork.iptv.IptvPlayer
+import tvfork.iptv.LastVideo
 import java.util.Stack
 
 private const val TAG = "VLC/PlaylistManager"
@@ -233,6 +234,7 @@ class PlaylistManager(val service: PlaybackService) : PlaylistOrchestrator, Medi
     }
 
     override fun saveMediaMeta(end: Boolean): Job {
+        LastVideo.onProgress(this, player.getCurrentTime(), player.getLength(), end)
         return persistenceManager.saveMediaMeta(
             scope = this,
             end = end,
