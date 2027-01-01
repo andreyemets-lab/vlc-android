@@ -339,7 +339,9 @@ old = False
 def install_old():
     """Another version, given by [old: 123] in the message of the commit. Only on demand, instead of install and first_launch"""
     global old
-    old = True; prepare(); log(run("adb", "install", "-g", "-r", os.environ["OLD_APK"], timeout=300).strip()); installed()
+    prepare(); log(run("adb", "install", "-g", "-r", os.environ["OLD_APK"], timeout=300).strip()); installed()
+    # Since the version 20, a phone can ask to be connected without the code
+    number = re.search(r"versionName=(\d+)", sh("dumpsys package " + PKG)); old = not number or int(number.group(1)) < 20; log("old version", number and number.group(1))
     sh(f"appops set --uid {PKG} MANAGE_EXTERNAL_STORAGE allow"); key("HOME", wait=2)
     sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10)
     for _ in range(4):
@@ -1345,11 +1347,12 @@ server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
 steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
-# "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
+# "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones, in this order. Without settings,
+# the last playback isn't started again after the standby
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
-for f in [install_with_files, install_old, install_for_tv] + steps + [stress]:
-    if f.__name__ in chosen or not chosen and f in steps: f()
+by_name = {f.__name__: f for f in [install_with_files, install_old, install_for_tv] + steps + [stress]}
+for f in [by_name[name] for name in chosen] if chosen else steps: f()
 check("no crash at all", not fatal)
 check("VLC is only named in the About screen", not named, named)
 # See application/decoder: how many times libVLC would have been blocked
