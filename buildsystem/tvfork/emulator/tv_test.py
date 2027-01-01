@@ -852,7 +852,10 @@ def wakefulness():
 
 def dream():
     """Shows the screensaver of the TV at once"""
-    sh("settings put secure screensaver_enabled 1"); out = sh("am start -n com.android.systemui/.Somnambulator")
+    # The one chosen by the emulators isn't always installed
+    basic = "com.android.dreams.basic"
+    if basic in sh("pm list packages " + basic): sh(f"settings put secure screensaver_components {basic}/{basic}.Colors")
+    sh("settings put secure screensaver_enabled 1; settings put secure screensaver_activate_on_sleep 0"); out = sh("am start -n com.android.systemui/.Somnambulator")
     for _ in range(12):
         time.sleep(1)
         if wakefulness() == "Dreaming": time.sleep(2); return True
@@ -1185,7 +1188,7 @@ def certificates():
         here = run("curl", "-sSk", "-o", "/dev/null", "--max-time", "15", "-w", "%{http_code}", f"https://{host}/").strip()
         if not re.fullmatch(r"[1-5]\d\d", here): log(host, "doesn't answer", here[:200]); continue
         sh("logcat -c"); phone.open(base + "/iptv/add", {"url": f"https://{host}/", "epg": "", "name": host}); time.sleep(7); list_log = [l for l in journal() if "channel" in l]
-        phone.open(f"{base}/play?id=0&path={quote(f'https://{host}/film.mp4')}"); time.sleep(9); t = texts(); question = any("Insecure site" in x for x in t); tls = [l.split("tls client: ")[-1].strip() for l in sh("logcat -d -v raw | grep 'tls client'").split("\n") if "tls client" in l]
+        phone.open(f"{base}/play?id=0&path={quote(f'https://{host}/film.mp4')}"); time.sleep(9); t = texts(); question = any("You attempted to reach" in x for x in t); tls = [l.split("tls client: ")[-1].strip() for l in sh("logcat -d -v raw | grep 'tls client'").split("\n") if "tls client" in l]
         log(host, here, list_log, "question" if question else "no question", [l for l in tls if re.search("trusted CAs|ertificat", l)][:6], top())
         check(f"{host}: {'trusted' if trusted else 'not trusted'} for the lists", any("SSLHandshakeException" in l for l in list_log) != trusted, list_log)
         check(f"{host}: {'trusted' if trusted else 'not trusted'} for the videos", any("loaded" in l and "/data/" in l for l in tls) and any("verification failure" in l for l in tls) != trusted and question != trusted, (tls[:8], t[:6]))
