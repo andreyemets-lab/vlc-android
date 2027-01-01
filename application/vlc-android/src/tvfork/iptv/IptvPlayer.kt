@@ -25,6 +25,7 @@ import org.videolan.medialibrary.interfaces.media.MediaWrapper
 import org.videolan.resources.AppContextProvider
 import org.videolan.vlc.PlaybackService
 import org.videolan.vlc.R
+import org.videolan.vlc.gui.dialogs.adapters.VlcTrack
 import org.videolan.vlc.gui.video.VideoPlayerActivity
 import org.videolan.vlc.media.MediaUtils
 import org.videolan.vlc.media.PlaybackServiceCallback
@@ -77,6 +78,9 @@ object IptvPlayer {
 
     /** Some live channels have a length: the one of the part which can be watched again */
     private const val MAX_LIVE_LENGTH = 10 * 60_000L
+
+    /** What VLC lists with the subtitles to disable them */
+    private const val NO_TRACK = "-1"
 
     private val fileExtensions = setOf("mp4", "m4v", "mkv", "avi", "mov", "wmv", "webm", "mpg", "mpeg", "mp3", "m4a", "ogg", "flac")
 
@@ -260,12 +264,56 @@ object IptvPlayer {
         return channel?.options.orEmpty()
     }
 
-    /** @return addresses of the subtitles told for a media, the first ones are the ones to show */
+    /** @return addresses of the subtitles told for a media with their names, see [IptvChannel.subtitles] */
     fun subtitlesOf(uri: Uri): List<String> = queuedChannels[uri.toString()]?.subtitles.orEmpty().ifEmpty { SentMedia.subtitlesOf(uri) }
 
     /** The subtitles have been chosen or disabled by someone, not by the player */
     fun onSubtitlesChosen(uri: Uri?, isShown: Boolean) {
         if (uri != null && subtitlesOf(uri).isNotEmpty()) SentMedia.areSubtitlesShown = isShown
+    }
+
+    /** They wait for the video, see [addSubtitles] */
+    private var disabledSubtitles: List<String> = emptyList()
+
+    /**
+     * Must be called as soon as a media is given to the player: its subtitles can start with it.
+     *
+     * While the video isn't opened yet, libVLC shows the first ones it gets even if it's asked not to. Those which are
+     * disabled, but which can still be chosen, are only added later.
+     */
+    @MainThread
+    fun addSubtitles(uri: Uri, player: PlayerController) {
+        val subtitles = subtitlesOf(uri)
+        val areShown = SentMedia.areSubtitlesShown
+        disabledSubtitles = if (areShown) emptyList() else subtitles
+        if (areShown) subtitles.forEachIndexed { index, it -> player.addSubtitleTrack(addressOfSubtitles(it), index == 0) }
+    }
+
+    /** Must be called when a media starts, after VLC has chosen the tracks of the last time again */
+    @MainThread
+    fun addDisabledSubtitles(player: PlayerController) {
+        disabledSubtitles.forEach { player.addSubtitleTrack(addressOfSubtitles(it), false) }
+        disabledSubtitles = emptyList()
+    }
+
+    private fun addressOfSubtitles(subtitles: String) = subtitles.substringBefore('#').toUri()
+
+    /**
+     * VLC only numbers the subtitles which come from other files, and doesn't tell which file they come from: the names are
+     * given in the same order, when none of them is missing.
+     *
+     * @param tracks the subtitles which can be chosen, as VLC shows them
+     */
+    fun nameSubtitles(uri: Uri?, tracks: Array<out VlcTrack>?): Array<out VlcTrack>? {
+        val subtitles = uri?.let { subtitlesOf(it) }.orEmpty()
+        val added = tracks.orEmpty().filter { it.getId() != NO_TRACK }
+        if (subtitles.isEmpty() || added.size != subtitles.size) return tracks
+        val names = added.map { it.getId() }.zip(subtitles.map { Uri.decode(it.substringAfter('#', "")).trim() }).toMap()
+        return tracks?.map { track -> names[track.getId()]?.takeIf { it.isNotEmpty() }?.let { NamedTrack(track, it) } ?: track }?.toTypedArray()
+    }
+
+    private class NamedTrack(track: VlcTrack, private val label: String) : VlcTrack by track {
+        override fun getName() = label
     }
 
     /** Must be called for each media put in the play queue: VLC doesn't keep everything about them */

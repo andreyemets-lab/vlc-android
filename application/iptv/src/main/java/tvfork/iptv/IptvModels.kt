@@ -16,7 +16,8 @@ data class IptvSource(val id: String, val name: String, val url: String, val epg
  *
  * @property options libVLC media options needed by this channel (user agent, referrer)
  * @property isEpisode true if it's known to have an end, unlike a live channel
- * @property subtitles addresses of its files of subtitles, the first one is shown
+ * @property subtitles addresses of its files of subtitles, the first one is shown. Their names can follow, encoded as in an
+ * address: "https://site.example/1.srt#English"
  */
 data class IptvChannel(
     val name: String,

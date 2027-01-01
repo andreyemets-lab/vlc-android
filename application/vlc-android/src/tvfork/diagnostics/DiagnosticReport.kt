@@ -78,7 +78,7 @@ object DiagnosticReport {
                 section("Log") { log() }
             }
             val lists = repository.sources.value.flatMap { listOfNotNull(it.url, it.epgUrl) }
-            Secrets(lists, repository.state.value.channels.flatMap { it.subtitles + it.url }).hide(report)
+            Secrets(lists, repository.state.value.channels.flatMap { channel -> channel.subtitles.map { it.substringBefore('#') } + channel.url }).hide(report)
         }
     }
 

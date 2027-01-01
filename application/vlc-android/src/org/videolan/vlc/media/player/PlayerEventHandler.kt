@@ -104,6 +104,7 @@ class PlayerEventHandler(
                 if (mw == null) return
                 if (playlistManager.newMedia) {
                     playlistManager.loadMediaMeta(mw)
+                    IptvPlayer.addDisabledSubtitles(player)
                     mw.length = player.getLength()
                     playlistManager.saveMediaList()
                     playlistManager.savePosition()
