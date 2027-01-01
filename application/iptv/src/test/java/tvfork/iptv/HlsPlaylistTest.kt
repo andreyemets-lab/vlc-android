@@ -17,6 +17,7 @@ import kotlin.concurrent.thread
 class HlsPlaylistTest {
 
     private lateinit var server: ServerSocket
+    private lateinit var answering: Thread
     private val root get() = "http://127.0.0.1:${server.localPort}"
     private val requests = Collections.synchronizedList(ArrayList<String>())
 
@@ -41,7 +42,7 @@ class HlsPlaylistTest {
     @Before
     fun setup() {
         server = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
-        thread(isDaemon = true) {
+        answering = thread(isDaemon = true) {
             while (true) try {
                 server.accept().use { socket ->
                     val reader = socket.getInputStream().bufferedReader()
@@ -85,6 +86,8 @@ class HlsPlaylistTest {
         assertFalse(isComplete("/missing.m3u8"))
         assertFalse(HlsPlaylist.isComplete(IptvChannel(name = "", url = "rtsp://127.0.0.1/1"), "Test/1.0"))
         server.close()
+        // Until then, it can still accept one more connection
+        answering.join()
         assertFalse(isComplete("/episode.m3u8"))
     }
 
