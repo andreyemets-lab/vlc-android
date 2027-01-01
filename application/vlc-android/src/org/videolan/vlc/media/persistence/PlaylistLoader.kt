@@ -89,7 +89,7 @@ class PlaylistLoader(
                 }
             }
         }
-        list.forEach { IptvPlayer.restoreName(it) }
+        list.forEach { IptvPlayer.prepare(it) }
         try {
             playQueue.replaceWith(list)
             if (!playQueue.hasMedia()) {
@@ -111,7 +111,7 @@ class PlaylistLoader(
 
         if (mlUpdate) {
             service.awaitMedialibraryStarted()
-            playQueue.replaceWith(withContext(Dispatchers.IO) { playQueue.getMediaList().updateWithMLMeta() }.onEach { IptvPlayer.restoreName(it) })
+            playQueue.replaceWith(withContext(Dispatchers.IO) { playQueue.getMediaList().updateWithMLMeta() }.onEach { IptvPlayer.prepare(it) })
             val currentMedia: MediaWrapper? = playlistManager.getCurrentMedia()
             if (currentMedia != null) playlistManager.refreshTrackMeta(currentMedia)
             if (BuildConfig.BETA) {

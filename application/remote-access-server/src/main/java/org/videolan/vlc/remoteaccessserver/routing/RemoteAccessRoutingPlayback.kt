@@ -48,7 +48,6 @@ import org.videolan.resources.PLAYLIST_TYPE_VIDEO
 import org.videolan.resources.util.getFromMl
 import org.videolan.tools.KEY_CURRENT_AUDIO
 import org.videolan.tools.KEY_CURRENT_MEDIA
-import org.videolan.tools.KEY_VIDEO_APP_SWITCH
 import org.videolan.tools.awaitAppIsForegroung
 import org.videolan.tools.livedata.LiveDataset
 import org.videolan.vlc.R
@@ -117,12 +116,11 @@ fun Route.playbackRouting(appContext: Context, scope: CoroutineScope, settings: 
                     return@get
                 }
                 if (asAudio) medias[0].addFlags(MediaWrapper.MEDIA_FORCE_AUDIO)
-                if (medias[0].type == MediaWrapper.TYPE_VIDEO && !appContext.awaitAppIsForegroung() && settings.getString(KEY_VIDEO_APP_SWITCH, "0") != "1") {
-                    call.respond(HttpStatusCode.Forbidden, appContext.getString(R.string.ra_not_in_foreground))
-                    return@get
+                when (SentMedia.play(appContext, medias.toList(), append, once = title != null)) {
+                    SentMedia.Result.PLAYED -> call.respond(HttpStatusCode.OK)
+                    SentMedia.Result.NO_SCREEN -> call.respond(HttpStatusCode.Forbidden, appContext.getString(R.string.ra_not_in_foreground))
+                    SentMedia.Result.NO_PLAYER -> call.respond(HttpStatusCode.ServiceUnavailable)
                 }
-                val isPlayed = SentMedia.play(appContext, medias.toList(), append, once = title != null)
-                call.respond(if (isPlayed) HttpStatusCode.OK else HttpStatusCode.ServiceUnavailable)
             }
             return@get
         }

@@ -373,7 +373,7 @@ class PlaylistManager(val service: PlaybackService) : PlaylistOrchestrator, Medi
             return
         }
         val newList = withContext(Dispatchers.IO) { list.updateWithMLMeta() }
-        newList.forEach { IptvPlayer.restoreName(it) }
+        newList.forEach { IptvPlayer.prepare(it) }
         playQueue.removeEventListener(this)
         playQueue.append(newList)
         if (BuildConfig.BETA) newList.forEach {

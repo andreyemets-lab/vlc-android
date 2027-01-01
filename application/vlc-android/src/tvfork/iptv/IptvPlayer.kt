@@ -250,6 +250,12 @@ object IptvPlayer {
         return channel?.options.orEmpty()
     }
 
+    /** Must be called for each media put in the play queue: VLC doesn't keep everything about them */
+    fun prepare(media: MediaWrapper) {
+        if (!isChannel(media.uri) && SentMedia.isVideo(media)) media.type = MediaWrapper.TYPE_VIDEO
+        restoreName(media)
+    }
+
     /**
      * libVLC names a stream after the end of its address, with its parameters: neither readable, nor
      * always meant to be seen. The channels keep the name that they have in their list, the other media
