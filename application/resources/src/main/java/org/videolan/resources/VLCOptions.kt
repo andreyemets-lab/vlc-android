@@ -73,6 +73,7 @@ import org.videolan.tools.Settings
 import org.videolan.tools.putSingle
 import org.videolan.vlc.VlcMigrationHelper
 import org.videolan.vlc.isVLC4
+import tvfork.http.Certificates
 import java.io.File
 import java.util.Collections
 
@@ -211,6 +212,7 @@ object VLCOptions {
                 options.add("--sout-chromecast-conversion-quality=" + pref.getString(KEY_CASTING_QUALITY, "2")!!)
             }
             options.add("--sout-keep")
+            if (!isVLC4()) Certificates.directory(context)?.let { options.add("--gnutls-dir-trust=${it.absolutePath}") }
 
             val customOptions = pref.getString(KEY_CUSTOM_LIBVLC_OPTIONS, null)
             if (!customOptions.isNullOrEmpty()) {

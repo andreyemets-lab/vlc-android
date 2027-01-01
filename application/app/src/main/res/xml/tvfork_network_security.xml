@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Many channels don't have any encryption. The attribute of the manifest isn't used anymore when this file exists -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- See tvfork.http.Certificates -->
+            <certificates src="@raw/tvfork_certificates" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
