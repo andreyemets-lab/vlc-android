@@ -10,7 +10,9 @@ object ChannelGroups {
     const val FAVORITES = "favorites"
     private const val GROUP_PREFIX = "group:"
 
-    fun keyOf(group: IptvGroup) = GROUP_PREFIX + group.name
+    fun keyOf(group: IptvGroup) = keyOf(group.name)
+
+    fun keyOf(groupName: String) = GROUP_PREFIX + groupName
 }
 
 /**

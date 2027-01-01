@@ -29,4 +29,14 @@ class ChannelGroupsTest {
         assertEquals(4, names("group:Removed").size)
         assertEquals(4, names("").size)
     }
+
+    @Test
+    fun theSeasonsAreTheFirstGroupsButTheChannelsKeepTheirNumbers() {
+        val live = listOf(IptvChannel("1", "http://tv/1", group = "News"), IptvChannel("2", "http://tv/2", group = "Movies"))
+        val seasons = listOf("A", "B").flatMap { name -> (1..2).map { IptvChannel("$it", "http://tv/$name$it", group = name, isEpisode = true) } }
+        val state = IptvState(channels = live + seasons, groups = (live + seasons).toGroups())
+        assertEquals(listOf("A", "B", "News", "Movies"), state.groups.map { it.name })
+        assertEquals(live, state.channelsOf(ChannelGroups.ALL, emptySet()).take(2))
+        assertEquals(seasons.drop(2), state.channelsOf(ChannelGroups.keyOf("B"), emptySet()))
+    }
 }

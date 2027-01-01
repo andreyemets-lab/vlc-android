@@ -18,11 +18,14 @@
     <string name="tvfork_guide_address">TV guide address (XMLTV, optional)</string>
     <string name="tvfork_add">Add</string>
     <string name="tvfork_remove">Remove</string>
+    <string name="tvfork_list_sent">Sent by another device</string>
     <string name="tvfork_invalid_address">The address must start with http:// or https://</string>
     <string name="tvfork_lists_failed">Unable to read: %1$s</string>
     <string name="tvfork_next_program">%1$s next: %2$s</string>
     <string name="tvfork_no_programs">No guide for this channel</string>
     <string name="tvfork_on_the_screen">On the screen now</string>
+    <!-- Before the name of the film or the episode which has been left -->
+    <string name="tvfork_continue">Continue</string>
     <string name="tvfork_channel_not_responding">The channel isn’t responding, trying again</string>
 
     <!-- Remote -->

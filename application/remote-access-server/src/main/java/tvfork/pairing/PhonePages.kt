@@ -6,6 +6,7 @@ package tvfork.pairing
  */
 internal object PhonePages {
 
+    /** @property address empty if another device has sent what is in the list */
     class ChannelList(val id: String, val name: String, val address: String)
 
     class ListTexts(
@@ -15,6 +16,7 @@ internal object PhonePages {
         val guide: String,
         val add: String,
         val remove: String,
+        val sent: String,
         val channels: String,
         val back: String,
         val diagnostics: String
@@ -84,7 +86,7 @@ internal object PhonePages {
             lists.forEach { list ->
                 append("""<form class="list" method="post" action="/iptv/remove">""")
                 append("""<input type="hidden" name="id" value="${escape(list.id)}">""")
-                append("""<div><b>${escape(list.name)}</b><small>${escape(hideCredentials(list.address))}</small></div>""")
+                append("""<div><b>${escape(list.name)}</b><small>${escape(if (list.address.isEmpty()) texts.sent else hideCredentials(list.address))}</small></div>""")
                 append("""<button class="quiet">${escape(texts.remove)}</button></form>""")
             }
             append("""<form method="post" action="/iptv/add">""")

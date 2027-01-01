@@ -8,7 +8,7 @@ import org.junit.Test
 
 class PhonePagesTest {
 
-    private val texts = PhonePages.ListTexts("Списки", "Назва", "Адреса", "Телепрограма", "Додати", "Видалити", "Канали", "Назад", "Діагностика")
+    private val texts = PhonePages.ListTexts("Списки", "Назва", "Адреса", "Телепрограма", "Додати", "Видалити", "Надіслано", "Канали", "Назад", "Діагностика")
 
     @Test
     fun namesCannotInjectHtml() {
@@ -25,6 +25,12 @@ class PhonePagesTest {
         assertEquals("https://tv.example/…", PhonePages.hideCredentials("https://tv.example?token=secret"))
         val html = PhonePages.lists("uk", texts, listOf(PhonePages.ChannelList("1", "TV", "http://tv.example/get.php?password=secret")), null)
         assertFalse(html.contains("secret"))
+    }
+
+    @Test
+    fun theSentListsHaveNoAddress() {
+        val html = PhonePages.lists("uk", texts, listOf(PhonePages.ChannelList("1", "Ззовні 2 сезон", "")), null)
+        assertTrue(html.contains("<b>Ззовні 2 сезон</b><small>Надіслано</small>"))
     }
 
     @Test

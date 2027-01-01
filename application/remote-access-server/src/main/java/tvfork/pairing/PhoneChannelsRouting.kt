@@ -146,6 +146,12 @@ internal fun Route.channelsRouting(appContext: Context) {
         if (isAdded) call.respondRedirect("/iptv")
         else call.respondLists(appContext, appContext.localized().getString(R.string.tvfork_invalid_address))
     }
+    // A season found by another application: unlike with /iptv/add, there is no address where the list could be read again
+    post("/iptv/save") {
+        val parameters = call.receiveParameters()
+        val isSaved = withContext(Dispatchers.IO) { repository.saveList(parameters["name"].orEmpty(), parameters["list"].orEmpty()) }
+        call.respond(if (isSaved) HttpStatusCode.NoContent else HttpStatusCode.BadRequest)
+    }
     post("/iptv/remove") {
         call.receiveParameters()["id"]?.let { repository.removeSource(it) }
         call.respondRedirect("/iptv/lists")
@@ -169,6 +175,7 @@ private suspend fun ApplicationCall.respondLists(appContext: Context, error: Str
         guide = texts.getString(R.string.tvfork_guide_address),
         add = texts.getString(R.string.tvfork_add),
         remove = texts.getString(R.string.tvfork_remove),
+        sent = texts.getString(R.string.tvfork_list_sent),
         channels = texts.getString(R.string.tvfork_channels),
         back = texts.getString(R.string.tvfork_page_back),
         diagnostics = texts.getString(R.string.tvfork_diagnostics)

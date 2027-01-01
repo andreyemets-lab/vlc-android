@@ -39,6 +39,7 @@ private const val RELOAD_DELAY = HOUR
 private const val PLAYLIST_MAX_AGE = 12 * HOUR
 private const val GUIDE_MAX_AGE = 6 * HOUR
 private const val PLAYLIST_MAX_SIZE = 32L * 1024 * 1024
+private const val MAX_NAME_LENGTH = 200
 private const val GUIDE_MAX_SIZE = 256L * 1024 * 1024
 
 /**
@@ -80,6 +81,7 @@ class IptvRepository private constructor(context: Context) {
     /**
      * @return false if the address isn't a web address
      */
+    @Synchronized
     fun addSource(name: String, url: String, epgUrl: String?): Boolean {
         val address = url.trim()
         val guide = epgUrl?.trim().nullIfBlank()
@@ -90,11 +92,37 @@ class IptvRepository private constructor(context: Context) {
             url = address,
             epgUrl = guide
         )
-        saveSources(_sources.value.filter { it.url != address } + source)
+        val (replaced, others) = _sources.value.partition { it.url == address }
+        replaced.forEach { playlistFile(it.id).delete() }
+        saveSources(others + source)
         refresh()
         return true
     }
 
+    /**
+     * Keeps the films or the episodes sent by another device. They take the place of the ones it has sent before with the same name.
+     *
+     * @param playlist M3U playlist
+     * @return false if the list has no name, or nothing in it
+     */
+    @Synchronized
+    @Throws(IOException::class)
+    fun saveList(name: String, playlist: String): Boolean {
+        val title = name.filterNot { it.isISOControl() }.trim().take(MAX_NAME_LENGTH)
+        if (title.isEmpty() || M3uParser.parse(playlist.reader().buffered()).channels.isEmpty()) return false
+        val sources = _sources.value
+        val source = sources.firstOrNull { it.isSent && it.name == title } ?: IptvSource(UUID.randomUUID().toString(), title, url = "")
+        directory.mkdirs()
+        val file = playlistFile(source.id)
+        val temporary = File("${file.path}.tmp")
+        temporary.writeText(playlist)
+        if (!temporary.renameTo(file)) throw IOException("Unable to save the list")
+        if (source !in sources) saveSources(sources + source)
+        refresh(readAgain = true)
+        return true
+    }
+
+    @Synchronized
     fun removeSource(id: String) {
         saveSources(_sources.value.filter { it.id != id })
         playlistFile(id).delete()
@@ -120,12 +148,13 @@ class IptvRepository private constructor(context: Context) {
      * Reads the channels, then their TV guide. The files are only downloaded again when they are too old.
      *
      * @param force true to download them in any case
+     * @param readAgain true if one of the files has changed
      */
-    fun refresh(force: Boolean = false): Job = scope.launch {
+    fun refresh(force: Boolean = false, readAgain: Boolean = false): Job = scope.launch {
         mutex.withLock {
             val sources = _sources.value
             val upToDate = sources == loadedSources && System.currentTimeMillis() - loadedAt < RELOAD_DELAY
-            if (upToDate && !force) return@withLock
+            if (upToDate && !force && !readAgain) return@withLock
             if (sources.isEmpty()) _state.value = IptvState(loaded = true) else load(sources, force)
             loadedSources = sources
             // Try again next time when something is missing
@@ -140,6 +169,11 @@ class IptvRepository private constructor(context: Context) {
 
     private fun load(sources: List<IptvSource>, force: Boolean) {
         _state.update { it.copy(loading = true) }
+        // The lists can take a while to be downloaded again: meanwhile, the channels are the ones of the last time
+        if (!_state.value.loaded && sources.any { isOld(it) }) {
+            val known = sources.flatMap { readFile(it)?.channels.orEmpty() }
+            if (known.isNotEmpty()) _state.update { it.copy(loaded = true, channels = known, groups = known.toGroups()) }
+        }
         val channels = ArrayList<IptvChannel>()
         val guideUrls = LinkedHashSet<String>()
         val failed = ArrayList<String>()
@@ -177,11 +211,21 @@ class IptvRepository private constructor(context: Context) {
     }
 
     private fun readPlaylist(source: IptvSource, force: Boolean): M3uPlaylist? {
+        if (!source.isSent) update("channel list", playlistFile(source.id), source.url, PLAYLIST_MAX_AGE, PLAYLIST_MAX_SIZE, force)
+        return readFile(source)
+    }
+
+    /** True if the file of this list is about to be downloaded */
+    private fun isOld(source: IptvSource) = !source.isSent && isOld(playlistFile(source.id), PLAYLIST_MAX_AGE)
+
+    private fun readFile(source: IptvSource): M3uPlaylist? {
         val file = playlistFile(source.id)
-        if (!update("channel list", file, source.url, PLAYLIST_MAX_AGE, PLAYLIST_MAX_SIZE, force)) return null
+        if (!file.exists()) return null
         return try {
             val charset = file.inputStream().use { detectCharset(it) }
-            file.bufferedReader(charset).use { M3uParser.parse(it, source.url, source.name) }
+            val playlist = file.bufferedReader(charset).use { M3uParser.parse(it, source.url.nullIfBlank(), source.name) }
+            if (!source.isSent) playlist
+            else playlist.copy(channels = playlist.channels.map { it.copy(group = source.name, isEpisode = true) })
         } catch (e: IOException) {
             Journal.add("Unable to read a channel list: ${e.javaClass.simpleName}")
             null
@@ -206,8 +250,7 @@ class IptvRepository private constructor(context: Context) {
      * @return true if there is a file to read
      */
     private fun update(name: String, file: File, url: String, maxAge: Long, maxSize: Long, force: Boolean): Boolean {
-        val age = System.currentTimeMillis() - file.lastModified()
-        if (force || !file.exists() || age !in 0..maxAge) {
+        if (force || isOld(file, maxAge)) {
             try {
                 directory.mkdirs()
                 IptvDownloader.download(url, file, maxSize, UserAgent.current)
@@ -218,6 +261,8 @@ class IptvRepository private constructor(context: Context) {
         }
         return file.exists()
     }
+
+    private fun isOld(file: File, maxAge: Long) = !file.exists() || System.currentTimeMillis() - file.lastModified() !in 0..maxAge
 
     private fun playlistFile(id: String) = File(directory, "$id.m3u")
 
