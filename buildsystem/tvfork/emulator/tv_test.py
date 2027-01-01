@@ -272,6 +272,16 @@ def open_tab(name):
     for _ in range(abs(d)): key("DPAD_RIGHT" if d > 0 else "DPAD_LEFT", wait=0.9)
     return focused_tab() == name
 
+CONTINUE = "Продовжити"
+def offered():
+    """The video which can be continued on the first screen, None if there isn't any"""
+    t = texts(); return t[t.index(CONTINUE) + 1] if CONTINUE in t else None
+
+def to_channels():
+    """From the tab to the channels, or to the message shown instead of them: the button of the last video can be above"""
+    key("DPAD_DOWN", wait=1.2)
+    if (focused() or "").startswith(CONTINUE): key("DPAD_DOWN", wait=1)
+
 version = 0
 def restart():
     run("adb", "reboot"); time.sleep(15); run("adb", "wait-for-device", timeout=180)
@@ -411,10 +421,10 @@ def pairing():
 @step
 def typed_address():
     """The address can be typed on the TV too"""
-    open_tab("Канали"); key("DPAD_DOWN", wait=1.5); log("focus", focused())
+    open_tab("Канали"); to_channels(); log("focus", focused())
     for _ in range(25):
         if "Списки каналів" in (focused() or ""): break
-        key("DPAD_LEFT" if " " in (focused() or "") and "канал" in (focused() or "") else "DPAD_DOWN", wait=0.4)
+        key("DPAD_LEFT" if re.match(r"\d+ \|", focused() or "") else "DPAD_DOWN", wait=0.4)
     log("focus", focused()); key("DPAD_CENTER", wait=2); shot("sources-dialog"); log(focused(), texts())
     key("DPAD_DOWN", wait=2); shot("address-field"); log(focused(), sh("dumpsys input_method | grep -E 'mInputShown|mServedView'").strip())
     sh("input text http://10.0.2.2:8000/list2.m3u"); time.sleep(1); shot("address-typed")
@@ -463,14 +473,14 @@ def arrival():
     phone, base = connected["phone"], connected["base"]
     for i in range(6):
         for source in re.findall(r'name="id" value="([^"]+)"', phone.open(base + "/iptv/lists")[1]): phone.open(base + "/iptv/remove", {"id": source})
-        time.sleep(2); open_tab("Канали"); key("DPAD_DOWN", wait=1.2); f = focused() or ""
+        time.sleep(2); open_tab("Канали"); to_channels(); f = focused() or ""
         if not check(f"{i + 1}: the list is removed", "Додати з телефона" in f, f): shot("arrival-error")
         phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/list.m3u", "epg": "", "name": "Тест"}); time.sleep(3); f = focused() or ""
         if not check(f"{i + 1}: the first channel gets the focus", "Перший канал" in f and not tabs_shown(), f): shot("arrival-focus-error")
 
-def select_channel(group, number):
-    """Focuses a channel of a group with the remote"""
-    open_tab("Канали"); key("DPAD_DOWN", wait=1.2)
+def open_group(group):
+    """Goes to the channels of a group with the remote, and tells which one gets the focus"""
+    open_tab("Канали"); to_channels()
     for _ in range(3):
         if re.match(r"\d+ \|", focused() or ""): key("DPAD_LEFT", wait=1)
         else: break
@@ -481,6 +491,11 @@ def select_channel(group, number):
         if (focused() or "").startswith(group): break
         key("DPAD_DOWN", wait=0.5)
     key("DPAD_CENTER", wait=1.2); key("DPAD_RIGHT", wait=1)
+    return focused() or ""
+
+def select_channel(group, number):
+    """Focuses a channel of a group with the remote"""
+    open_group(group)
     for _ in range(10):
         f = focused() or ""; m = re.match(r"(\d+) \|", f)
         if not m: log("not on a channel:", f); return False
@@ -915,6 +930,105 @@ def sent_episodes():
     cold(); s, _ = phone.open(base + "/resume-playback"); time.sleep(8); q = play_queue(); log("after a restart", s, q, session(), top()); check("the names are still there after a restart", q == names, q); check("and the picture", picture() is not None, (top(), session()))
     key("BACK", "BACK", wait=2)
 
+def send_series(name, folder, numbers):
+    """Episodes sent by another application. Returns their names, and what the TV has answered"""
+    phone, base = connected["phone"], connected["base"]; quote = functools.partial(urllib.parse.quote, safe=""); names = [f"Серія {i} · {name}" for i in numbers]
+    return names, [phone.open(f"{base}/play?id=0&path={quote(f'http://10.0.2.2:8000/{folder}{i}/index.m3u8')}&title={quote(n)}" + ("&append=true" if i != numbers[0] else ""))[0] for i, n in zip(numbers, names)]
+
+def command(message): return connected["phone"].open(connected["base"] + "/playback-event?message=" + message)[0]
+
+def progress():
+    """Seconds since the beginning of the video, as the remote of VLC gets them"""
+    for _ in range(4):
+        try: messages = json.loads(connected["phone"].open(connected["base"] + "/longpolling")[1])
+        except ValueError: continue
+        found = next((m for m in reversed(messages) if m.get("type") == "now-playing"), None)
+        if found: return round(int(found.get("progress", 0)) / 1000)
+    return None
+
+def leave():
+    """Goes back from the video. Returns what gets the focus then"""
+    for _ in range(3):
+        key("BACK", wait=3)
+        if "VideoPlayerActivity" not in top(): break
+    return focused() or ""
+
+def start_again():
+    """The application is started from nothing, as the next day"""
+    key("HOME", wait=2); sh(f"am force-stop {PKG}"); time.sleep(2); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(10)
+    for _ in range(30):
+        if connected["phone"].open(connected["base"] + "/wsticket")[0] == 200: break
+        time.sleep(1)
+    return focused() or ""
+
+def wait_end(timeout):
+    """The player closes by itself"""
+    end = time.time() + timeout
+    while time.time() < end and "VideoPlayerActivity" in top(): time.sleep(1)
+    time.sleep(3); return focused() or ""
+
+left = []
+
+@step
+def leave_series():
+    """Only on demand, before upgrade: the version 21 has no way to go back to the series of a phone"""
+    numbers = range(1, 4); make_streams("b", numbers, 300); open_application(); names, answers = send_series("Ззовні", "b", numbers); ok = wait_playing(names[0], 40); time.sleep(3); command("next")
+    check("the second episode plays", ok and wait_playing(names[1], 30), (answers, session())); time.sleep(20); left.append(names[1]); log("left at", progress(), leave())
+
+@step
+def going_back():
+    """The button of the first screen: the episode which has been left, at the same place, then the next ones"""
+    numbers = range(1, 4); make_streams("b", numbers, 300); open_application(); open_tab("Відео"); names, answers = send_series("Ззовні", "b", numbers); button = lambda i: f"{CONTINUE} | {names[i]}"
+    check("the episodes are sent", answers == [200] * 3 and wait_playing(names[0], 40), (answers, session())); time.sleep(3); command("next"); check("the second one plays", wait_playing(names[1], 20), session()); time.sleep(20)
+    a = progress(); f = leave(); shot("continue"); log("left at", a, f, top()); check("the button has the focus once the episode is left, whatever the tab was", f == button(1) and "television.ui.MainActivity" in top(), (f, top(), texts()[:12]))
+    key("DPAD_CENTER", wait=2); ok = wait_playing(names[1], 20); seen = picture(); b, q = progress(), play_queue(); log("continued at", b, q, "picture after", seen)
+    check("it goes on from the same place", ok and seen is not None and None not in (a, b) and a - 8 <= b <= a + 40, (a, b, seen, session())); check("with the other episodes", q == names, q); f = leave(); check("it's offered again", f == button(1), f)
+    key("DPAD_DOWN", wait=1); f = focused() or ""; check("down goes to the channels", re.match(r"\d+ \|", f) is not None, f)
+    for _ in range(5):
+        key("DPAD_UP", wait=1); f = focused() or ""
+        if not re.match(r"\d+ \|", f): break
+    check("up comes back to the button", f == button(1), f); key("DPAD_UP", wait=1.5); check("then to the tabs", focused_tab() == "Канали", focused())
+    check("the channel is reached", select_channel("Загальні", 1), focused()); key("DPAD_CENTER", wait=2); check("a channel plays", wait_playing("Перший канал", 30), session()); time.sleep(12); f = leave(); t = offered()
+    check("the focus stays on the channel", "Перший канал" in f, f); check("the channel doesn't take the place of the episode", t == names[1], t)
+    open_tab("Більше"); f = start_again(); shot("continue-cold"); check("the episode is offered when the application starts, whatever the last tab was", f == button(1), (f, top()))
+    key("DPAD_CENTER", wait=2); ok = wait_playing(names[1], 30); seen = picture(); q = play_queue(); log("continued at", progress(), q, "picture after", seen); check("and goes on", ok and seen is not None and q == names, (seen, q, session()))
+    command("set-progress&id=288000"); time.sleep(4); log("credits", progress()); f = leave(); check("the next one is offered when the credits are left", f == button(2), (f, session()))
+    key("DPAD_CENTER", wait=2); check("it plays", wait_playing(names[2], 20), session()); time.sleep(4); command("set-progress&id=292000"); f = wait_end(40); shot("nothing-to-continue")
+    check("nothing is offered after the last one", offered() is None and "television.ui.MainActivity" in top(), (top(), texts()[:12])); check("the channels get the focus of the button", re.match(r"\d+ \|", f) is not None, f)
+    # A list whose address is the one of a film: only its server can tell that it isn't a live channel, once the player is closed
+    phone, base = connected["phone"], connected["base"]; film = "Фільм потоком"; phone.open(base + "/iptv/add", {"url": "http://10.0.2.2:8000/b1/index.m3u8", "epg": "", "name": film}); time.sleep(4)
+    id = next((c["id"] for c in json.loads(phone.open(base + "/iptv/channels")[1])["channels"] if c["name"] == film), ""); s, body = phone.open(base + "/iptv/play", {"id": id, "group": "all"}); check("a film of the lists plays", s == 204 and wait_playing(film, 30), (s, body[:200], session())); time.sleep(20)
+    a = progress(); leave(); time.sleep(4); t = offered(); check("it's offered too", t == film, t); open_tab("Канали"); key("DPAD_DOWN", wait=1.2); log(focused()); key("DPAD_CENTER", wait=2); ok = wait_playing(film, 30); picture(); b = progress()
+    check("and goes on from the same place", ok and None not in (a, b) and a - 8 <= b <= a + 40, (a, b, session())); leave(); m = re.search(r'name="id" value="([^"]+)"><div><b>' + film, phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found", film)
+
+@step
+def sent_lists():
+    """Seasons kept in the lists by another application, to watch several series at the same time"""
+    phone, base = connected["phone"], connected["base"]; numbers = range(1, 5); make_streams("d", numbers, 60); one, two = "Ззовні 2 сезон · DniproFilm", "Перевізник & Ко"; names = [f"Серія {i}" for i in numbers]
+    def save(name, mark, numbers, device=phone, text=None):
+        text = "#EXTM3U\n" + "".join(f"#EXTINF:-1,Серія {i}\nhttp://10.0.2.2:8000/d{i}/index.m3u8?token=a%2Fb&s={mark}\n" for i in numbers) if text is None else text
+        s, body = device.open(base + "/iptv/save", {"name": name, "list": text}); time.sleep(2.5); return s
+    def season(name):
+        """What the phones see"""
+        state = json.loads(phone.open(base + "/iptv/channels")[1]); index = [i for i, g in enumerate(state["groups"]) if g["name"] == name]
+        return index, [c["name"] for c in state["channels"] if c["group"] in index]
+    s = save(one, 1, [1], Phone()); check("an unknown device can't send a list", s == 401 and season(one) == ([], []), s)
+    wrong = [save("", 1, [1]), save(one, 1, [1], text=""), save(one, 1, [1], text="#EXTM3U\n"), save(" \n", 1, [1])]; check("an empty list is refused", wrong == [400] * 4 and season(one) == ([], []), (wrong, season(one)))
+    s = save(one, 1, [1, 2, 3]); check("a season is one list", s == 204 and season(one) == ([0], names[:3]), (s, season(one))); s = save(one, 1, numbers); check("sent again, it takes the place of the previous one", s == 204 and season(one) == ([0], names), (s, season(one)))
+    s = save(two, 2, [1, 2]); check("another one is added", s == 204 and season(two) == ([1], names[:2]) and season(one) == ([0], names), (s, season(two), season(one)))
+    s, body = phone.open(base + "/iptv/lists"); check("both are in the lists", body.count("Надіслано з іншого пристрою") == 2 and f"<b>{one}</b>" in body and "index.m3u8" not in body, body[-1500:])
+    open_application(); open_tab("Канали"); time.sleep(1); shot("seasons"); t = texts(); check("the TV shows them before the groups of the channels", one in t and two in t and t.index(one) < t.index(two) < t.index("Загальні"), t)
+    check("the episode is reached", select_channel(one, 1), focused()); shot("season"); key("DPAD_CENTER", wait=2); seen = played(names, 80); a = progress(); f = leave(); log(seen, "left at", a, f); check("the episodes follow each other", seen == names[:2], seen); check("the last one is offered with the name of its season", f == f"{CONTINUE} | Серія 2 · {one}", f)
+    check("the other season is reached", select_channel(two, 1), focused()); key("DPAD_CENTER", wait=2); check("its episode plays", wait_playing("Серія 1", 20), session()); time.sleep(12); f = leave(); check("the focus stays in the list", f.startswith("1 |"), f); t = offered(); check("this one is offered now", t == f"Серія 1 · {two}", t)
+    f = open_group(one); shot("season-again"); check("the first season opens where it has been left", f.startswith("2 |"), f); key("DPAD_CENTER", wait=2); ok = wait_playing("Серія 2", 20); picture(); b = progress(); check("the episode goes on from the same place", ok and None not in (a, b) and a - 5 <= b <= a + 25, (a, b, session())); key("CHANNEL_UP", wait=2); check("the keys go through the season", wait_playing("Серія 3", 15), session()); time.sleep(12)
+    f = start_again(); check("offered after a restart", f == f"{CONTINUE} | Серія 3 · {one}", f); before = dict(hits); s = save(one, 3, numbers); key("DPAD_CENTER", wait=2); ok = wait_playing("Серія 3", 30); seen = picture(); new = [k for k in hits if "s=3" in k and hits[k] > before.get(k, 0)]
+    check("it goes on with the addresses which have been sent since", s == 204 and ok and seen is not None and any(k.startswith("/d3/") for k in new), (s, session(), new)); key("CHANNEL_UP", wait=2); check("with its neighbours", wait_playing("Серія 4", 15), session()); time.sleep(4)
+    command("set-progress&id=56000"); f = wait_end(40); log("after the last one", f); check("nothing is offered after the end of the season", offered() is None and "television.ui.MainActivity" in top(), (top(), texts()[:12])); f = open_group(one); check("the season starts again from its first episode", f.startswith("1 |"), f)
+    body = phone.open(base + "/iptv/lists")[1]
+    for name in (one, html.escape(two)):
+        m = re.search(r'name="id" value="([^"]+)"><div><b>' + re.escape(name) + "</b>", body); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else check(f"{name} can be removed", False, body[-1500:])
+    time.sleep(2); check("they can be removed", season(one) == season(two) == ([], []), (season(one), season(two))); t = texts(); check("also from the TV", one not in t and "Перший канал" in t, t)
+
 @step
 def sent_anywhere():
     """What another device sends is shown whatever was on the TV, even nothing"""
@@ -969,6 +1083,7 @@ def series_lists():
     before = sum(v for k, v in hits.items() if k.startswith("/hls/1.m3u8")); sh("logcat -c"); hls_down = True; time.sleep(25); log("while the server is down", session(), top()); hls_down = False; time.sleep(30)
     after = sum(v for k, v in hits.items() if k.startswith("/hls/1.m3u8")); journal = [l.split("TV/Journal: ")[-1] for l in sh("logcat -d -s TV/Journal").split("\n") if "TV/Journal" in l]; log("live again", before, after, session(), top(), journal)
     check("a live channel made of small files is opened again", ok and any("has stopped" in l for l in journal) and playing()[0] and current() == "Канал HLS 1" and "VideoPlayerActivity" in top(), (session(), top(), journal)); check("and its picture moves", moves(), top()); key("BACK", wait=2.5)
+    time.sleep(3); t = offered(); check("it can't be continued", t is None or "HLS" not in t, t)
     s, body = phone.open(base + "/iptv/lists")
     for name in ("Короткі", "Файли", "Прямий ефір"):
         m = re.search(r'name="id" value="([^"]+)"><div><b>' + name + "</b>", body); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found", name)
@@ -1301,6 +1416,8 @@ def upgrade():
     global old
     old = False; log(run("adb", "install", "-r", APK, timeout=300).strip()); named.clear(); key("HOME", wait=3); sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(9); shot("upgraded"); t = texts(); log(top(), t)
     check("the channels are still there", any("Перший канал" in x for x in t), t)
+    if left:
+        f = focused(); check("the series left with the previous version is offered", f == f"{CONTINUE} | {left[0]}", f); key("DPAD_CENTER", wait=2); ok = wait_playing(left[0], 40); seen = picture(40); log("continued at", progress(), play_queue(), "picture after", seen); check("and goes on", ok and seen is not None, session()); leave()
     s, body = connected["phone"].open(connected["base"] + "/iptv/channels"); check("the phone is still connected", s == 200 and "Перший канал" in body, (s, body[:300]))
     s, body = connected["phone"].open(connected["base"] + "/iptv/diagnostics"); check("the diagnostics are there", s == 200 and "== Events" in body, (s, body[:300]))
 
@@ -1346,12 +1463,12 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones, in this order. Without settings,
 # the last playback isn't started again after the standby
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
-by_name = {f.__name__: f for f in [install_with_files, install_old, install_for_tv] + steps + [stress]}
+by_name = {f.__name__: f for f in [install_with_files, install_old, install_for_tv, leave_series] + steps + [stress]}
 for f in [by_name[name] for name in chosen] if chosen else steps: f()
 check("no crash at all", not fatal)
 check("VLC is only named in the About screen", not named, named)
