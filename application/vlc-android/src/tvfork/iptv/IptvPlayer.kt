@@ -260,6 +260,14 @@ object IptvPlayer {
         return channel?.options.orEmpty()
     }
 
+    /** @return addresses of the subtitles told for a media, the first ones are the ones to show */
+    fun subtitlesOf(uri: Uri): List<String> = queuedChannels[uri.toString()]?.subtitles.orEmpty().ifEmpty { SentMedia.subtitlesOf(uri) }
+
+    /** The subtitles have been chosen or disabled by someone, not by the player */
+    fun onSubtitlesChosen(uri: Uri?, isShown: Boolean) {
+        if (uri != null && subtitlesOf(uri).isNotEmpty()) SentMedia.areSubtitlesShown = isShown
+    }
+
     /** Must be called for each media put in the play queue: VLC doesn't keep everything about them */
     fun prepare(media: MediaWrapper) {
         if (!isChannel(media.uri) && SentMedia.isVideo(media)) media.type = MediaWrapper.TYPE_VIDEO

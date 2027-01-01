@@ -80,6 +80,7 @@ import org.videolan.vlc.util.setResumeProgram
 import org.videolan.vlc.util.updateNextProgramAfterThumbnailGeneration
 import tvfork.http.UserAgent
 import tvfork.iptv.IptvPlayer
+import tvfork.iptv.SentMedia
 
 /**
  * Manages playback lifecycle execution, mode switching, and LibVLC player controls.
@@ -323,6 +324,7 @@ class PlaybackController(
             media.setEventListener(eventHandler)
             player.startPlayback(media, eventHandler, start)
             player.setSlaves(media, mw)
+            IptvPlayer.subtitlesOf(mw.uri).forEachIndexed { index, address -> player.addSubtitleTrack(address.toUri(), index == 0 && SentMedia.areSubtitlesShown) }
             if (browserAudioActive) player.setVolume(0)
             playlistManager.newMedia = true
             playlistManager.determinePrevAndNextIndices()

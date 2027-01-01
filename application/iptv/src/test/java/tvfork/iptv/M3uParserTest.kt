@@ -73,6 +73,26 @@ class M3uParserTest {
     }
 
     @Test
+    fun anEpisodeCanHaveItsSubtitles() {
+        val channels = parse(
+            """
+            #EXTM3U
+            #EXTINF:-1,Episode 1
+            #EXTVLCOPT:sub-file=https://site.example/1.vtt?a=b&c=d
+            #EXTVLCOPT:sub-file=https://site.example/1_en.vtt
+            https://site.example/1.m3u8
+            #EXTINF:-1,Episode 2
+            https://site.example/2.m3u8
+            #EXTINF:-1,Episode 3
+            #EXTVLCOPT:sub-file=/data/data/secret.srt
+            https://site.example/3.m3u8
+            """
+        ).channels
+        assertEquals(listOf(listOf("https://site.example/1.vtt?a=b&c=d", "https://site.example/1_en.vtt"), emptyList(), emptyList()), channels.map { it.subtitles })
+        assertTrue(channels.all { it.options.isEmpty() })
+    }
+
+    @Test
     fun handlesByteOrderMarkWindowsLinesAndMissingTitle() {
         val playlist = parse("\uFEFF#EXTM3U\r\n#EXTINF:-1 tvg-name=\"ICTV\",\r\nhttp://tv.example/ictv.m3u8\r\n\r\nhttp://tv.example/dir/other.m3u8?token=1\r\n")
         assertEquals(listOf("ICTV", "other.m3u8"), playlist.channels.map { it.name })

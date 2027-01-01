@@ -110,7 +110,8 @@ fun Route.playbackRouting(appContext: Context, scope: CoroutineScope, settings: 
             if (medias.isNullOrEmpty()) call.respond(HttpStatusCode.NotFound)
             else {
                 val title = call.request.queryParameters["title"]?.takeIf { path?.isNotBlank() == true && it.isNotBlank() }
-                if (title != null) withContext(Dispatchers.IO) { SentMedia.name(medias[0], title) }
+                val subtitles = call.request.queryParameters.getAll("subtitles").orEmpty().takeIf { path?.isNotBlank() == true }.orEmpty()
+                if (title != null || subtitles.isNotEmpty()) withContext(Dispatchers.IO) { SentMedia.describe(medias[0], title, subtitles) }
                 if (medias.size == 1 && medias[0].id == RemoteAccessServer.getInstance(appContext).service?.currentMediaWrapper?.id && medias[0].uri == RemoteAccessServer.getInstance(appContext).service?.currentMediaWrapper?.uri) {
                     call.respond(HttpStatusCode.OK)
                     return@get

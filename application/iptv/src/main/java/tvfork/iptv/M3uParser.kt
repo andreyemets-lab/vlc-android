@@ -17,6 +17,7 @@ object M3uParser {
      * as others could make libVLC write files or open other resources.
      */
     private val allowedOptions = setOf("http-user-agent", "http-referrer", "network-caching")
+    private const val SUBTITLES_OPTION = "sub-file"
 
     private val guideAttributes = listOf("url-tvg", "x-tvg-url", "tvg-url")
     private val attributeRegex = Regex("""([\w-]+)=(?:"([^"]*)"|([^\s",]+))""")
@@ -92,6 +93,7 @@ object M3uParser {
     private class PendingChannel {
         var title = ""
         var group = ""
+        val subtitles = ArrayList<String>()
         var attributes: Map<String, String> = emptyMap()
         val options = LinkedHashMap<String, String>()
 
@@ -105,6 +107,7 @@ object M3uParser {
         fun addOption(name: String, value: String) {
             val key = name.lowercase().removePrefix(":")
             if (key in allowedOptions && value.isNotEmpty()) options[key] = value
+            if (key == SUBTITLES_OPTION && value.isHttpUrl()) subtitles.add(value)
         }
 
         fun toChannel(line: String, playlistUrl: String?): IptvChannel? {
@@ -127,7 +130,8 @@ object M3uParser {
                 tvgId = attributes["tvg-id"].nullIfBlank(),
                 tvgName = tvgName,
                 isRadio = attributes["radio"].equals("true", ignoreCase = true),
-                options = options.map { (key, value) -> ":$key=$value" }
+                options = options.map { (key, value) -> ":$key=$value" },
+                subtitles = subtitles
             )
         }
     }

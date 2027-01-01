@@ -114,6 +114,7 @@ import org.videolan.vlc.viewmodels.PlaylistModel
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Locale
+import tvfork.iptv.IptvPlayer
 
 
 class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
@@ -289,6 +290,7 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
                             service.unselectTrackType(trackType)
                         else
                             service.setSpuTrack(trackID)
+                        IptvPlayer.onSubtitlesChosen(service.currentMediaWrapper?.uri, trackID != "-1")
                         runIO {
                             val mw = player.medialibrary.findMedia(service.currentMediaWrapper)
                             if (mw != null && mw.id != 0L) mw.setStringMeta(MediaWrapper.META_SUBTITLE_TRACK, trackID)

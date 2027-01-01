@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.edit
+import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -23,8 +24,8 @@ import java.util.Locale
 /**
  * What the other devices of the home ask to play, such as the episodes of a series found by another application.
  *
- * Their addresses rarely tell what they are ("index.m3u8"): the names sent with them are kept. They are still needed
- * after a restart, when the last play queue is opened again.
+ * Their addresses rarely tell what they are ("index.m3u8"): the names sent with them are kept, and the addresses of their
+ * subtitles. They are still needed after a restart, when the last play queue is opened again.
  */
 object SentMedia {
 
@@ -32,39 +33,62 @@ object SentMedia {
 
     private const val TAG = "TV/SentMedia"
     private const val KEY_NAMES = "names"
+    private const val KEY_WITHOUT_SUBTITLES = "without_subtitles"
     private const val MAX_NAMES = 500
     private const val MAX_NAME_LENGTH = 200
+    private const val MAX_SUBTITLES = 20
     private const val SERVICE_TIMEOUT = 10_000L
 
     private val webSchemes = setOf("http", "https")
 
     private val preferences by lazy { AppContextProvider.appContext.getSharedPreferences("tvfork_sent", Context.MODE_PRIVATE) }
 
+    private class Details(val name: String?, val subtitles: List<String>)
+
     /** By address, the last ones at the end */
-    private val names by lazy { readNames() }
+    private val details by lazy { readDetails() }
 
     /**
      * Gives its name to a media, wherever it's shown. This can write to the media library: not for the main thread.
      */
-    fun name(media: MediaWrapper, title: String) {
-        val name = title.filterNot { it.isISOControl() }.trim().take(MAX_NAME_LENGTH)
-        if (name.isEmpty()) return
-        synchronized(names) {
+    fun name(media: MediaWrapper, title: String) = describe(media, title, subtitlesOf(media.uri))
+
+    /**
+     * The same with its subtitles.
+     *
+     * @param subtitles addresses of their files, such as .vtt or .srt. The first one is shown
+     */
+    fun describe(media: MediaWrapper, title: String?, subtitles: List<String>) {
+        val name = title.orEmpty().filterNot { it.isISOControl() }.trim().take(MAX_NAME_LENGTH).ifEmpty { null }
+        val addresses = subtitles.map { it.trim() }.filter { it.toUri().scheme?.lowercase(Locale.ROOT) in webSchemes }.distinct().take(MAX_SUBTITLES)
+        if (name == null && addresses.isEmpty()) return
+        synchronized(details) {
+            val lastName = details[media.uri.toString()]?.name
             // The media library can write the address in another way
             setOf(media.uri.toString(), Tools.encodeVLCMrl(media.uri.toString())).forEach {
-                names.remove(it)
-                names[it] = name
+                details.remove(it)
+                details[it] = Details(name ?: lastName, addresses)
             }
-            while (names.size > MAX_NAMES) names.remove(names.keys.first())
-            saveNames()
+            while (details.size > MAX_NAMES) details.remove(details.keys.first())
+            saveDetails()
         }
+        if (name == null) return
         // The history has the name of the last time
         if (media.id != 0L && media.title != name) media.rename(name)
         media.title = name
         media.setDisplayTitle(name)
     }
 
-    fun nameOf(uri: Uri): String? = synchronized(names) { names[uri.toString()] }
+    fun nameOf(uri: Uri): String? = detailsOf(uri)?.name
+
+    fun subtitlesOf(uri: Uri): List<String> = detailsOf(uri)?.subtitles.orEmpty()
+
+    private fun detailsOf(uri: Uri) = synchronized(details) { details[uri.toString()] }
+
+    /** What has been chosen for an episode is for the next ones too */
+    var areSubtitlesShown: Boolean
+        get() = !preferences.getBoolean(KEY_WITHOUT_SUBTITLES, false)
+        set(value) = preferences.edit { putBoolean(KEY_WITHOUT_SUBTITLES, !value) }
 
     /**
      * VLC takes the streams made of small files (HLS) for playlists. It plays what it doesn't know without picture, then
@@ -108,16 +132,20 @@ object SentMedia {
         Result.PLAYED
     }
 
-    private fun saveNames() {
+    private fun saveDetails() {
         val array = JSONArray()
-        names.forEach { (address, name) -> array.put(JSONObject().put("url", address).put("name", name)) }
+        details.forEach { (address, it) -> array.put(JSONObject().put("url", address).put("name", it.name).put("subtitles", JSONArray(it.subtitles))) }
         preferences.edit { putString(KEY_NAMES, array.toString()) }
     }
 
-    private fun readNames() = LinkedHashMap<String, String>().also { names ->
+    private fun readDetails() = LinkedHashMap<String, Details>().also { details ->
         try {
             val array = JSONArray(preferences.getString(KEY_NAMES, "[]"))
-            for (index in 0 until array.length()) with(array.getJSONObject(index)) { names[getString("url")] = getString("name") }
+            for (index in 0 until array.length()) with(array.getJSONObject(index)) {
+                // The previous versions only kept the names
+                val subtitles = optJSONArray("subtitles") ?: JSONArray()
+                details[getString("url")] = Details(optString("name").ifEmpty { null }, (0 until subtitles.length()).map { subtitles.getString(it) })
+            }
         } catch (e: JSONException) {
             Log.e(TAG, "Unable to read the names", e)
         }

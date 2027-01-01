@@ -16,6 +16,7 @@ data class IptvSource(val id: String, val name: String, val url: String, val epg
  *
  * @property options libVLC media options needed by this channel (user agent, referrer)
  * @property isEpisode true if it's known to have an end, unlike a live channel
+ * @property subtitles addresses of its files of subtitles, the first one is shown
  */
 data class IptvChannel(
     val name: String,
@@ -26,7 +27,8 @@ data class IptvChannel(
     val tvgName: String? = null,
     val isRadio: Boolean = false,
     val options: List<String> = emptyList(),
-    val isEpisode: Boolean = false
+    val isEpisode: Boolean = false,
+    val subtitles: List<String> = emptyList()
 )
 
 data class IptvGroup(val name: String, val channels: List<IptvChannel>)
