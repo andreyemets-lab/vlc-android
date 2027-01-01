@@ -1053,21 +1053,25 @@ def subtitles():
     for i in (1, 2): open(os.path.join(MEDIA, f"k{i}.vtt"), "w", encoding="utf-8").write("WEBVTT\n\n" + "".join(f"{stamp(s)} --> {stamp(s + 10)}\nНАПИС ЇЖАКА {i}\n\n" for s in range(0, 300, 10)))
     # Another kind of file, which doesn't tell what it is
     open(os.path.join(MEDIA, "k2en"), "w", encoding="utf-8").write("".join(f"{n}\n00:{stamp(s).replace('.', ',')} --> 00:{stamp(s + 10).replace('.', ',')}\nENGLISH WRITING\n\n" for n, s in enumerate(range(0, 300, 10), 1)))
-    names = [f"Серія {i} · Субтитри" for i in numbers]; sub = lambda i: "".join("&subtitles=" + quote(f"{root}/{x}") for x in {1: ["k1.vtt?token=a%2Fb"], 2: ["k2en", "k2.vtt"], 4: ["absent.vtt"]}.get(i, []))
+    names = [f"Серія {i} · Субтитри" for i in numbers]; sub = lambda i: "".join("&subtitles=" + quote(f"{root}/{x}") for x in {1: ["k1.vtt?token=a%2Fb"], 2: ["k2en#English", "k2.vtt#Українські"], 4: ["absent.vtt"]}.get(i, []))
     def send(): return [phone.open(f"{base}/play?id=0&path={quote(f'{root}/k{i}/index.m3u8')}&title={quote(n)}{sub(i)}" + ("&append=true" if i > 1 else ""))[0] for i, n in zip(numbers, names)]
     def look(name, title, expected):
-        """The buttons of the player are gone after a few seconds"""
-        ok = wait_playing(title, 30); time.sleep(9); w, tracks = writing(), text_tracks(); shot("subtitles-" + name.split(":")[0].replace(" ", "-")); log(name, w, tracks, session(), top())
+        """The buttons of the player are gone after a few seconds, and the first writing with them: it's lost when the video comes late"""
+        ok = wait_playing(title, 30); time.sleep(12); w, tracks = writing(), text_tracks(); shot("subtitles-" + name.split(":")[0].replace(" ", "-")); log(name, w, tracks, session(), top())
         check(name, ok and "VideoPlayerActivity" in top() and (w > 100) == expected and (tracks[2] not in (None, "-1")) == expected, (ok, w, tracks, top())); return tracks
     # The fonts are also needed for the subtitles
     prepare_fonts(); open_application(); answers = send(); look("they are shown", names[0], True); check("the episodes are sent", answers == [200] * 4, answers); check("their address is the one which has been sent", hits.get("/k1.vtt?token=a%2Fb", 0) > 0, [k for k in hits if "vtt" in k])
-    command("next"); tracks = look("the next ones too", names[1], True); check("the other ones can be chosen", len([i for i in tracks[1] or [] if i != "-1"]) == 2, tracks); command("next"); tracks = look("an episode without subtitles", names[2], False); check("nothing is left of the previous ones", tracks[0] == [], tracks)
+    command("next"); tracks = look("the next ones too", names[1], True); check("the other ones can be chosen, with their names", tracks[0] == ["Disable", "English", "Українські"], tracks); command("next"); tracks = look("an episode without subtitles", names[2], False); check("nothing is left of the previous ones", tracks[0] == [], tracks)
     command("next"); tracks = look("missing subtitles", names[3], False); a = progress(); time.sleep(4); b = progress(); check("the episode plays without them", b is not None and a is not None and b > a and hits.get("/absent.vtt", 0) > 0 and not any("absent" in x for x in texts()), (a, b, texts()[:6]))
     send(); wait_playing(names[0], 30); time.sleep(14); f = leave(); check("the episode is offered", f == f"{CONTINUE} | {names[0]}", f); key("DPAD_CENTER", wait=2); tracks = look("still there when it goes on", names[0], True)
     command("set-subtitle-track&stringValue=-1"); time.sleep(3); look("disabled", names[0], False); command("next"); tracks = look("also for the next episode", names[1], False); check("where they can be chosen", len(tracks[1] or []) > 0, tracks)
-    f = start_again(); key("DPAD_CENTER", wait=2); tracks = look("and after a restart", names[1], False); shown = [i for i in tracks[1] or [] if i != "-1"]; command("set-subtitle-track&stringValue=" + (shown[0] if shown else "0")); time.sleep(3); look("chosen again", names[1], True); leave()
-    s, body = phone.open(base + "/iptv/save", {"name": "Сезон із субтитрами", "list": "#EXTM3U\n" + "".join(f"#EXTINF:-1,Серія {i}\n" + (f"#EXTVLCOPT:sub-file={root}/k{i}.vtt?list\n" if i < 3 else "") + f"{root}/k{i}/index.m3u8?list\n" for i in (1, 2, 3))}); time.sleep(3)
-    check("the season is there", s == 204 and select_channel("Сезон із субтитрами", 1), (s, body[:200], focused())); key("DPAD_CENTER", wait=2); look("in a season of the lists", "Серія 1", True); key("CHANNEL_UP", wait=2); look("and its next episode", "Серія 2", True); key("CHANNEL_UP", wait=2); look("not the one which has none", "Серія 3", False); leave()
+    f = start_again(); key("DPAD_CENTER", wait=2); tracks = look("and after a restart", names[1], False); shown = [i for i in tracks[1] or [] if i != "-1"]; command("set-subtitle-track&stringValue=" + (shown[0] if shown else "0")); time.sleep(3); look("chosen again", names[1], True)
+    key("CAPTIONS", wait=2.5); t = texts(); shot("subtitles-list"); check("the names are on the screen", "English" in t and "Українські" in t, t); key("BACK", wait=2); leave()
+    # The first video of the player, which gets its subtitles in another way
+    other = "Серія 5 · Субтитри"; phone.open(f"{base}/play?id=0&path={quote(root + '/k4/index.m3u8?5')}&title={quote(other)}" + "".join("&subtitles=" + quote(root + x) for x in ("/absent.vtt?5#English", "/k2.vtt?5#Українські")))
+    tracks = look("the other language when the first one is missing", other, True); check("nobody knows which one it is", tracks[0] == ["Disable", "Track 1"], tracks); leave()
+    s, body = phone.open(base + "/iptv/save", {"name": "Сезон із субтитрами", "list": "#EXTM3U\n" + "".join(f"#EXTINF:-1,Серія {i}\n" + (f"#EXTVLCOPT:sub-file={root}/k{i}.vtt?list#Мова {i}\n" if i < 3 else "") + f"{root}/k{i}/index.m3u8?list\n" for i in (1, 2, 3))}); time.sleep(3)
+    check("the season is there", s == 204 and select_channel("Сезон із субтитрами", 1), (s, body[:200], focused())); key("DPAD_CENTER", wait=2); tracks = look("in a season of the lists", "Серія 1", True); check("with its name too", tracks[0] == ["Disable", "Мова 1"], tracks); key("CHANNEL_UP", wait=2); look("and its next episode", "Серія 2", True); key("CHANNEL_UP", wait=2); look("not the one which has none", "Серія 3", False); leave()
     m = re.search(r'name="id" value="([^"]+)"><div><b>Сезон із субтитрами</b>', phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found")
 
 @step

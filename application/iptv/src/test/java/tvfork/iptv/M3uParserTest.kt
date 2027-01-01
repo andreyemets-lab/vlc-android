@@ -79,7 +79,7 @@ class M3uParserTest {
             #EXTM3U
             #EXTINF:-1,Episode 1
             #EXTVLCOPT:sub-file=https://site.example/1.vtt?a=b&c=d
-            #EXTVLCOPT:sub-file=https://site.example/1_en.vtt
+            #EXTVLCOPT:sub-file=https://site.example/1_en.vtt#English (all)
             https://site.example/1.m3u8
             #EXTINF:-1,Episode 2
             https://site.example/2.m3u8
@@ -88,7 +88,7 @@ class M3uParserTest {
             https://site.example/3.m3u8
             """
         ).channels
-        assertEquals(listOf(listOf("https://site.example/1.vtt?a=b&c=d", "https://site.example/1_en.vtt"), emptyList(), emptyList()), channels.map { it.subtitles })
+        assertEquals(listOf(listOf("https://site.example/1.vtt?a=b&c=d", "https://site.example/1_en.vtt#English (all)"), emptyList(), emptyList()), channels.map { it.subtitles })
         assertTrue(channels.all { it.options.isEmpty() })
     }
 
