@@ -47,6 +47,7 @@ import org.videolan.vlc.media.PlaylistManager
 import org.videolan.vlc.media.PlaylistOrchestrator
 import org.videolan.vlc.util.setResumeProgram
 import org.videolan.vlc.util.updateNextProgramAfterThumbnailGeneration
+import tvfork.iptv.EpisodeSubtitles
 import tvfork.iptv.IptvPlayer
 
 /**
@@ -104,7 +105,7 @@ class PlayerEventHandler(
                 if (mw == null) return
                 if (playlistManager.newMedia) {
                     playlistManager.loadMediaMeta(mw)
-                    IptvPlayer.addDisabledSubtitles(player)
+                    EpisodeSubtitles.onStarted(player)
                     mw.length = player.getLength()
                     playlistManager.saveMediaList()
                     playlistManager.savePosition()

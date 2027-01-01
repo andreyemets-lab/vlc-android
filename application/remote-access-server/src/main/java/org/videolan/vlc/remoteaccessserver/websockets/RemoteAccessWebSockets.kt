@@ -62,7 +62,7 @@ import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.atomic.AtomicInteger
-import tvfork.iptv.IptvPlayer
+import tvfork.iptv.EpisodeSubtitles
 
 object RemoteAccessWebSockets {
     private const val TAG = "VLC/HttpSharingServerWS"
@@ -268,7 +268,7 @@ object RemoteAccessWebSockets {
             }
             SET_SUBTITLE_TRACK -> incomingMessage.stringValue?.let { trackId ->
                 try { service?.setSpuTrack(trackId) } catch (e: Exception) { Log.e(TAG, "Failed to set subtitle track", e) }
-                IptvPlayer.onSubtitlesChosen(service?.currentMediaWrapper?.uri, trackId != "-1")
+                EpisodeSubtitles.onChosen(service?.currentMediaWrapper?.uri, trackId != "-1")
             }
             PICK_SUBTITLE -> incomingMessage.stringValue?.let { subtitleMrl ->
                 val subtitleUri = subtitleMrl.toUri()

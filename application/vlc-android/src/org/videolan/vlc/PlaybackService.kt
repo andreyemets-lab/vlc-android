@@ -201,7 +201,7 @@ import org.videolan.vlc.widget.MiniPlayerAppWidgetProvider
 import org.videolan.vlc.widget.VLCAppWidgetProvider
 import org.videolan.vlc.widget.VLCAppWidgetProviderBlack
 import org.videolan.vlc.widget.VLCAppWidgetProviderWhite
-import tvfork.iptv.IptvPlayer
+import tvfork.iptv.EpisodeSubtitles
 import videolan.org.commontools.LiveEvent
 import java.util.ArrayDeque
 import java.util.Calendar
@@ -703,7 +703,7 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
 
     val spuTracks: Array<out VlcTrack>?
         @MainThread
-        get() = IptvPlayer.nameSubtitles(currentMediaWrapper?.uri, playlistManager.player.getSpuTracks())
+        get() = EpisodeSubtitles.nameTracks(currentMediaWrapper?.uri, playlistManager.player.getSpuTracks())
 
     val spuTrack: String
         @MainThread
@@ -1880,7 +1880,10 @@ class PlaybackService : MediaBrowserServiceCompat(), LifecycleOwner, CoroutineSc
     fun setAudioDelay(delay: Long) = playlistManager.setAudioDelay(delay)
 
     @MainThread
-    fun setSpuDelay(delay: Long) = playlistManager.setSpuDelay(delay)
+    fun setSpuDelay(delay: Long) {
+        playlistManager.setSpuDelay(delay)
+        EpisodeSubtitles.onDelayed(delay)
+    }
 
     @MainThread
     fun hasRenderer() = playlistManager.player.hasRenderer

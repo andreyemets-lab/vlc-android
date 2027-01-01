@@ -79,6 +79,7 @@ import org.videolan.vlc.util.FontCache
 import org.videolan.vlc.util.setResumeProgram
 import org.videolan.vlc.util.updateNextProgramAfterThumbnailGeneration
 import tvfork.http.UserAgent
+import tvfork.iptv.EpisodeSubtitles
 import tvfork.iptv.IptvPlayer
 
 /**
@@ -323,7 +324,7 @@ class PlaybackController(
             media.setEventListener(eventHandler)
             player.startPlayback(media, eventHandler, start)
             player.setSlaves(media, mw)
-            IptvPlayer.addSubtitles(mw.uri, player)
+            EpisodeSubtitles.add(mw.uri, player)
             if (browserAudioActive) player.setVolume(0)
             playlistManager.newMedia = true
             playlistManager.determinePrevAndNextIndices()
