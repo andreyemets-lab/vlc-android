@@ -837,6 +837,29 @@ def moves():
     """Something is moving on the screen: a video"""
     a = frame(); time.sleep(1.2); return a != frame()
 
+def picture(timeout=20):
+    """How many seconds the video takes to fill the middle of the screen, None if it stays black"""
+    start = time.time()
+    while time.time() - start < timeout:
+        middle = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", screenshot(), "-vf", "crop=iw/2:ih/2,scale=32:18,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        if middle and sum(c > 24 for c in middle) > len(middle) * 0.6 and "VideoPlayerActivity" in top(): return round(time.time() - start, 1)
+        time.sleep(0.5)
+    return None
+
+def wakefulness():
+    """Awake, Dreaming (the screensaver) or Asleep (the standby)"""
+    return " ".join(re.findall(r"mWakefulness=(\w+)", sh("dumpsys power")))
+
+def dream():
+    """Shows the screensaver of the TV at once"""
+    sh("settings put secure screensaver_enabled 1"); out = sh("am start -n com.android.systemui/.Somnambulator")
+    for _ in range(12):
+        time.sleep(1)
+        if wakefulness() == "Dreaming": time.sleep(2); return True
+    log("no screensaver", out.strip()[-200:], sh("settings get secure screensaver_components").strip(), sh("pm list packages | grep -iE 'dream|backdrop'").split()); return False
+
+def journal(): return [l.split("TV/Journal: ")[-1].strip() for l in sh("logcat -d -s TV/Journal").split("\n") if "TV/Journal" in l]
+
 def prepare_fonts():
     """VLC reads all the fonts of the system once: the first video only appears after that, and it's long on an emulator"""
     phone, base = connected["phone"], connected["base"]; start = time.time()
@@ -850,7 +873,7 @@ def open_application():
 @step
 def sent_episodes():
     """Another application sends the addresses of the episodes one right after the other, with their names"""
-    base = connected["base"]; phone = connected["phone"]; numbers = range(1, 7); make_streams("q", numbers, 24)
+    base = connected["base"]; phone = connected["phone"]; numbers = range(1, 7); make_streams("q", numbers, 45)
     names = [f"Серія {i} · Ззовні & всередині 2 сезон · Студія" for i in numbers]; quote = functools.partial(urllib.parse.quote, safe="")
     addresses = [f"{base}/play?id=0&path={quote(f'http://10.0.2.2:8000/q{i}/index.m3u8?token=a%2Fb&x={i}')}&title={quote(name)}" + ("&append=true" if i > 1 else "") for i, name in zip(numbers, names)]
     def send(together):
@@ -870,27 +893,59 @@ def sent_episodes():
         if not is_cold: sh(f"monkey -p {PKG} -c android.intent.category.LEANBACK_LAUNCHER 1"); time.sleep(3)
         answers, duration = send(together); p = wait_playing(names[0], 20); q = play_queue(); log("sending", n, "cold" if is_cold else "opened before", answers, "in", duration, "s:", q, session(), top())
         check(f"sending {n}: the first episode plays and the others wait in their order, with their names", answers == ["200"] * len(names) and p and q == names, (answers, p, q, session()))
+        seen = picture(); log("picture after", seen, "s")
+        if not check(f"sending {n}: its picture is on the screen", seen is not None, (top(), session())): shot("black")
     time.sleep(3); key("DPAD_CENTER", wait=1.5); shot("episode-name"); check("its name is on the screen", names[0] in " ".join(filter(None, texts())), texts())
     key("DPAD_UP", "DPAD_UP", wait=0.6); log("focus", focused()); key("DPAD_CENTER", wait=2); shot("episode-queue"); log("queue on the screen", [x for x in texts() if x and "Серія" in x], top()); key("BACK", wait=1.5)
     if not playing()[0]: phone.open(base + "/playback-event?message=play")
     check("the video is on the screen", "VideoPlayerActivity" in top() and moves(), top())
-    check("the next one follows by itself and keeps its name", wait_playing(names[1], 45), session())
-    phone.open(base + "/playback-event?message=next"); check("next works", wait_playing(names[2], 15), session()); time.sleep(3)
+    check("the next one follows by itself and keeps its name", wait_playing(names[1], 60), session()); check("with its picture", picture() is not None, top())
+    phone.open(base + "/playback-event?message=next"); check("next works", wait_playing(names[2], 15), session()); check("with the picture too", picture() is not None, top()); time.sleep(3)
     q = play_queue(); check("the names are still there once the episodes have been opened", q == names, q)
     answers, duration = send(False); time.sleep(4); q = play_queue(); log("sent again", answers, q, session()); check("sending them again doesn't put them twice in the queue", q == names and wait_playing(names[0], 10), (q, session()))
     time.sleep(4); answers, duration = send(False); time.sleep(3); q = play_queue(); check("even when the first one is on the screen", q == names, q)
     # The same as in the application without a name, and an address which isn't a stream
     s, _ = phone.open(addresses[0].split("&title=")[0].replace("q1", "q2")); time.sleep(4); log("without a name", s, play_queue(), session()); s, _ = phone.open(addresses[1].replace("title=", "title=%20%0A&x=")); log("empty name", s)
     cold(); s, _ = phone.open(base + "/resume-playback"); time.sleep(8); q = play_queue(); log("after a restart", s, q, session(), top()); send(True); time.sleep(3)
-    cold(); s, _ = phone.open(base + "/resume-playback"); time.sleep(8); q = play_queue(); log("after a restart", s, q, session(), top()); check("the names are still there after a restart", q == names, q)
+    cold(); s, _ = phone.open(base + "/resume-playback"); time.sleep(8); q = play_queue(); log("after a restart", s, q, session(), top()); check("the names are still there after a restart", q == names, q); check("and the picture", picture() is not None, (top(), session()))
     key("BACK", "BACK", wait=2)
+
+@step
+def sent_anywhere():
+    """What another device sends is shown whatever was on the TV, even nothing"""
+    base = connected["base"]; phone = connected["phone"]; numbers = range(1, 4); make_streams("q", numbers, 24); quote = functools.partial(urllib.parse.quote, safe="")
+    names = [f"Серія {i} · Звідусіль" for i in numbers]; sh(f"appops set {PKG} SYSTEM_ALERT_WINDOW allow")
+    def send(i): return phone.open(f"{base}/play?id=0&path={quote(f'http://10.0.2.2:8000/q{i}/index.m3u8')}&title={quote(names[i - 1])}" + ("&append=true" if i > 1 else ""))[0]
+    def menu():
+        open_application()
+        for _ in range(4):
+            if "television.ui.MainActivity" in top(): return True
+            key("BACK", wait=2)
+    def other(): key("HOME", wait=4); return True
+    def asleep(): key("SLEEP", wait=6); return wakefulness() == "Asleep"
+    for name, *states in (("from the menu", menu), ("from another application", menu, other), ("under the screensaver", menu, dream), ("under the screensaver of another application", menu, other, dream), ("in standby", menu, asleep), ("in standby, in another application", menu, other, asleep)):
+        ready = [s() for s in states]; before = (top(), wakefulness())
+        if not ready[-1]: log(name, "can't be tested here", before); key("WAKEUP", wait=3); continue
+        sh("logcat -c"); start = time.time(); s = send(1); duration = round(time.time() - start, 1); others = [send(2), send(3)]; seen = picture(25); time.sleep(4); stays = picture(4); q = play_queue()
+        log("sent", name, before, s, "in", duration, "s", others, "picture after", seen, "s", stays, top(), wakefulness(), q, journal())
+        if not check(f"sent {name}: it's on the screen", [s] + others == [200] * 3 and None not in (seen, stays) and wakefulness() == "Awake" and playing()[0] and q == names, (s, others, seen, stays, top(), wakefulness(), q)): shot("sent")
+        check(f"sent {name}: the other device doesn't wait too long", duration < 7.5, duration)
+        key("BACK", wait=2.5)
+    menu()
+    if dream():
+        other = Phone(); s, id = other.open(base + "/connect/ask", {}); time.sleep(5); t = texts(); shot("request-over-screensaver"); log(s, top(), wakefulness(), focused(), t)
+        check("a device asking to be connected is shown instead of the screensaver", s == 200 and "DeviceRequestActivity" in top() and wakefulness() == "Awake", (s, top(), t)); key("DPAD_CENTER", wait=1.5)
+        s, body = other.open(base + "/connect/answer", {"id": id}); check("and can be accepted", s == 204, (s, body[:200])); menu()
+    if dream():
+        state = json.loads(phone.open(base + "/iptv/channels")[1]); id = next(c["id"] for c in state["channels"] if c["name"] == "Перший канал"); s, _ = phone.open(base + "/iptv/play", {"id": id, "group": "all"}); seen = picture(25); time.sleep(4); log("channel", s, seen, top(), session())
+        check("a channel chosen on the phone is shown instead of the screensaver", s == 204 and seen is not None and "VideoPlayerActivity" in top() and current() == "Перший канал", (s, seen, top(), session())); key("BACK", wait=2.5)
 
 @step
 def series_lists():
     """The episodes of a channel list are played until the last one, the live channels are opened again"""
     global hls_down
     base = connected["base"]; phone = connected["phone"]; root = "http://10.0.2.2:8000"; names = ["Серія 1", "Серія 2", "Серія 3"]; make_streams("q", range(1, 4), 24); make_hls()
-    for i in (1, 2, 3): shutil.copy(os.path.join(MEDIA, "loop.mp4"), os.path.join(MEDIA, f"ep{i}.mp4"))
+    for i in (1, 2, 3): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(MEDIA, "loop.mp4"), "-c", "copy", "-movflags", "+faststart", os.path.join(MEDIA, f"ep{i}.mp4")], check=True)
     def write(name, group, file): open(os.path.join(MEDIA, name), "w", encoding="utf-8").write("#EXTM3U\n" + "".join(f'#EXTINF:-1 group-title="{group}",{n}\n{root}/{file.format(i)}\n' for i, n in enumerate(names, 1)))
     write("short.m3u", "Короткі серії", "q{}/index.m3u8"); write("files.m3u", "Серії файлами", "ep{}.mp4"); prepare_fonts()
     for name, file in (("Короткі", "short.m3u"), ("Файли", "files.m3u"), ("Прямий ефір", "hls.m3u")): phone.open(base + "/iptv/add", {"url": f"{root}/{file}", "epg": "", "name": name})
@@ -918,7 +973,7 @@ class Listener:
     def __init__(self, base):
         import base64, socket, ssl
         u = urllib.parse.urlparse(base); self.socket = socket.create_connection((u.hostname, u.port), timeout=5); self.data = b""
-        if u.scheme == "https": self.socket = ssl._create_unverified_context().wrap_socket(self.socket)
+        if u.scheme == "https": context = ssl._create_unverified_context(); context.set_alpn_protocols(["http/1.1"]); self.socket = context.wrap_socket(self.socket)
         self.socket.sendall((f"GET /echo HTTP/1.1\r\nHost: {u.netloc}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {base64.b64encode(os.urandom(16)).decode()}\r\n"
             "Sec-WebSocket-Version: 13\r\nSec-WebSocket-Protocol: player\r\n\r\n").encode())
         while b"\r\n\r\n" not in self.data:
@@ -1121,6 +1176,23 @@ def settings():
         key("BACK", wait=1.5)
     log(sh(f"dumpsys activity services {PKG} | grep -E 'ServiceRecord|isForeground'").strip())
     check("the service is running", "AutoShowService" in sh(f"dumpsys activity services {PKG}"))
+@step
+def certificates():
+    """The old TVs trust the servers using the newest certification authorities, for the lists and for the videos. The unknown authorities still aren't trusted"""
+    phone, base = connected["phone"], connected["base"]; open_application(); quote = functools.partial(urllib.parse.quote, safe="")
+    log("authorities of the system", sh("ls /system/etc/security/cacerts | wc -l").strip())
+    for host, trusted in (("test-root-2022-rsa.ssl.com", True), ("good.gtsr4.demosite.pki.goog", True), ("untrusted-root.badssl.com", False)):
+        here = run("curl", "-sSk", "-o", "/dev/null", "--max-time", "15", "-w", "%{http_code}", f"https://{host}/").strip()
+        if not re.fullmatch(r"[1-5]\d\d", here): log(host, "doesn't answer", here[:200]); continue
+        sh("logcat -c"); phone.open(base + "/iptv/add", {"url": f"https://{host}/", "epg": "", "name": host}); time.sleep(7); list_log = [l for l in journal() if "channel" in l]
+        phone.open(f"{base}/play?id=0&path={quote(f'https://{host}/film.mp4')}"); time.sleep(9); t = texts(); question = any("Insecure site" in x for x in t); tls = [l.split("tls client: ")[-1].strip() for l in sh("logcat -d -v raw | grep 'tls client'").split("\n") if "tls client" in l]
+        log(host, here, list_log, "question" if question else "no question", [l for l in tls if re.search("trusted CAs|ertificat", l)][:6], top())
+        check(f"{host}: {'trusted' if trusted else 'not trusted'} for the lists", any("SSLHandshakeException" in l for l in list_log) != trusted, list_log)
+        check(f"{host}: {'trusted' if trusted else 'not trusted'} for the videos", any("loaded" in l and "/data/" in l for l in tls) and any("verification failure" in l for l in tls) != trusted and question != trusted, (tls[:8], t[:6]))
+        for _ in range(3):
+            if "television.ui.MainActivity" in top(): break
+            key("BACK", wait=2)
+        m = re.search(r'name="id" value="([^"]+)"><div><b>' + re.escape(host) + "</b>", phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found", host)
 
 @step
 def leaving():
@@ -1269,7 +1341,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, series_lists, live_connection, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
 if not chosen: steps.remove(upgrade)
