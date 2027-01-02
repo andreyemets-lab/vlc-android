@@ -245,6 +245,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import kotlin.math.roundToInt
 import tvfork.iptv.ChannelKeys
+import tvfork.iptv.EpisodeSubtitles
 import tvfork.iptv.IptvPlayer
 
 
@@ -1667,7 +1668,8 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
                                     @Suppress("UNCHECKED_CAST")
                                     if ((tracks as Array<VlcTrack>).isNotEmpty()) service.setSpuTrack(tracks[tracks.size - 1].getId())
                                     addNextTrack = false
-                                } else if (spuTrack != "0" || currentSpuTrack != "-2") {
+                                // The subtitles of the episodes aren't always the same ones: what is shown has already been decided
+                                } else if ((spuTrack != "0" || currentSpuTrack != "-2") && EpisodeSubtitles.of(mw.uri).isEmpty()) {
                                     service.setSpuTrack(spuTrack)
                                     lastSpuTrack = "-2"
                                 }

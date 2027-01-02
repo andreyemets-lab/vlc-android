@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 package tvfork.iptv
 
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -79,6 +80,22 @@ internal object IptvDownloader {
             }
         }
         throw DownloadException("Too many redirections")
+    }
+}
+
+/** The mark of UTF-8 at the beginning of some files, when they are read byte by byte */
+internal const val BYTE_ORDER_MARK = "\u00EF\u00BB\u00BF"
+
+/** @return null if there is more than that */
+@Throws(IOException::class)
+internal fun InputStream.readAtMost(maxBytes: Int): ByteArray? {
+    val content = ByteArrayOutputStream()
+    val buffer = ByteArray(64 * 1024)
+    while (true) {
+        val read = read(buffer)
+        if (read < 0) return content.toByteArray()
+        if (content.size() + read > maxBytes) return null
+        content.write(buffer, 0, read)
     }
 }
 

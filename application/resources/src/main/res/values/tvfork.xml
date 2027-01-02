@@ -27,6 +27,8 @@
     <!-- Before the name of the film or the episode which has been left -->
     <string name="tvfork_continue">Continue</string>
     <string name="tvfork_channel_not_responding">The channel isn’t responding, trying again</string>
+    <!-- They are shown once it's done, which takes up to a minute -->
+    <string name="tvfork_matching_subtitles">Matching the subtitles with the voices…</string>
 
     <!-- Remote -->
     <string name="tvfork_no_such_channel">There is no such channel</string>

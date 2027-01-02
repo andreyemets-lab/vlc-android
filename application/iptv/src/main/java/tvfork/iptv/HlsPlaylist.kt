@@ -19,8 +19,10 @@ object HlsPlaylist {
     private const val BEGINNING_SIZE = 64 * 1024
     private const val SIGNATURE = "#EXTM3U"
 
-    /** The one of UTF-8, as it's read here */
-    private const val BYTE_ORDER_MARK = "\u00EF\u00BB\u00BF"
+    /** A file has a few seconds of the stream */
+    private const val MAX_FILE_SIZE = 16 * 1024 * 1024
+
+    private val bandwidth = Regex("[:,]\\s*BANDWIDTH=(\\d+)")
 
     /**
      * Tells an episode from a live channel. For libVLC both have a length: the one of a live channel is the part which can be
@@ -63,10 +65,30 @@ object HlsPlaylist {
         null
     }
 
-    /** @return address and content of the playlist of the files. The qualities of a stream have the same length and the same clock */
-    private fun readFiles(channel: IptvChannel, userAgent: String): Pair<URL, String?> {
+    /**
+     * Gives the sound of a stream without playing it. All the qualities have the same one: it's taken from the smallest files.
+     *
+     * @param userAgent name given to the server, unless the channel has its own one
+     * @return null if the files of this stream can't be read
+     */
+    fun soundOf(channel: IptvChannel, userAgent: String): StreamSound? = try {
+        val (url, playlist) = readFiles(channel, userAgent, ::smallestQuality)
+        playlist?.let { files(it) }?.let { files ->
+            StreamSound(files) { file ->
+                open(URL(url, file).toString(), channel, userAgent).input.use { it.readAtMost(MAX_FILE_SIZE) } ?: throw DownloadException("The file is too large")
+            }
+        }
+    } catch (e: IOException) {
+        null
+    }
+
+    /**
+     * @param choose gives the address of one of the qualities: they have the same length and the same clock
+     * @return address and content of the playlist of the files
+     */
+    private fun readFiles(channel: IptvChannel, userAgent: String, choose: (String) -> String? = ::firstQuality): Pair<URL, String?> {
         val first = read(channel.url, channel, userAgent)
-        val quality = first.second?.let { firstQuality(it) } ?: return first
+        val quality = first.second?.let { choose(it) } ?: return first
         return read(URL(first.first, quality).toString(), channel, userAgent)
     }
 
@@ -74,16 +96,34 @@ object HlsPlaylist {
         .any { it.startsWith("#EXT-X-ENDLIST") || it.trimEnd() == "#EXT-X-PLAYLIST-TYPE:VOD" }
 
     /** @return the address of the first quality, null if the playlist is the one of the files */
-    internal fun firstQuality(playlist: String): String? = playlist.lineSequence()
-        .dropWhile { !it.startsWith("#EXT-X-STREAM-INF") }
-        .map { it.trim() }
-        .firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
+    internal fun firstQuality(playlist: String): String? = addressesAfter("#EXT-X-STREAM-INF", playlist).firstOrNull()?.second
+
+    /** @return the address of the quality which needs the slowest connection, null if the playlist is the one of the files */
+    internal fun smallestQuality(playlist: String): String? = addressesAfter("#EXT-X-STREAM-INF", playlist)
+        .minByOrNull { (tag, _) -> bandwidth.find(tag)?.groupValues?.get(1)?.toLongOrNull() ?: Long.MAX_VALUE }?.second
 
     /** @return the address of the first file, null if its content can't be read: encrypted, or in fragments of another kind (MP4) */
-    internal fun firstFile(playlist: String): String? {
-        val lines = playlist.lines().map { it.trim() }
-        if (lines.any { it.startsWith("#EXT-X-MAP") || it.startsWith("#EXT-X-KEY") && "METHOD=NONE" !in it }) return null
-        return lines.dropWhile { !it.startsWith("#EXTINF") }.firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
+    internal fun firstFile(playlist: String): String? = if (isReadable(playlist)) addressesAfter("#EXTINF", playlist).firstOrNull()?.second else null
+
+    /** @return the addresses of the files, null if their content can't be read, see [firstFile], or if they aren't separated */
+    internal fun files(playlist: String): List<String>? =
+        if (isReadable(playlist) && "#EXT-X-BYTERANGE" !in playlist) addressesAfter("#EXTINF", playlist).map { it.second } else null
+
+    private fun isReadable(playlist: String) =
+        playlist.lineSequence().none { it.startsWith("#EXT-X-MAP") || it.startsWith("#EXT-X-KEY") && "METHOD=NONE" !in it }
+
+    /** @return each line having this [tag], with the address which follows it */
+    private fun addressesAfter(tag: String, playlist: String): List<Pair<String, String>> {
+        val addresses = ArrayList<Pair<String, String>>()
+        var last: String? = null
+        for (line in playlist.lineSequence().map { it.trim() }) {
+            if (line.startsWith(tag)) last = line
+            else if (line.isNotEmpty() && !line.startsWith("#")) {
+                last?.let { addresses.add(it to line) }
+                last = null
+            }
+        }
+        return addresses
     }
 
     private fun open(address: String, channel: IptvChannel, userAgent: String): Answer {

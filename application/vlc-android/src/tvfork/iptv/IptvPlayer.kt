@@ -223,6 +223,7 @@ object IptvPlayer {
         waitingSince = 0L
         history.open(null, SystemClock.elapsedRealtime())
         LastVideo.onStopped()
+        EpisodeSubtitles.onStopped()
     }
 
     private fun choose(next: ChannelChoice) {

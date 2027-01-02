@@ -25,6 +25,8 @@
     <!-- Before the name of the film or the episode which has been left -->
     <string name="tvfork_continue">Продовжити</string>
     <string name="tvfork_channel_not_responding">Канал не відповідає, пробую ще раз</string>
+    <!-- They are shown once it's done, which takes up to a minute -->
+    <string name="tvfork_matching_subtitles">Підганяю субтитри до голосу…</string>
 
     <!-- Remote -->
     <string name="tvfork_no_such_channel">Немає такого каналу</string>
