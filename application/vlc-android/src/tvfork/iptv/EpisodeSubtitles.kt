@@ -47,7 +47,7 @@ object EpisodeSubtitles {
     private const val MIN_COMPARED_CUES = 50
 
     /** When they are compared, in seconds of sound */
-    private val comparisons = 2 * 60..10 * 60 step 60
+    private val comparisons = 2 * 60..12 * 60 step 60
 
     /** The first ones are shown as they are if they still can't be compared after this time */
     private const val MAX_WAITING_TIME = 60_000L
@@ -85,8 +85,8 @@ object EpisodeSubtitles {
         /** Chosen by someone, in microseconds */
         var delay = preferences.getLong(season, 0L)
 
-        /** When the first picture is shown, in seconds: see [HlsPlaylist.startOf]. null if the server doesn't tell it */
-        var start: Double? = null
+        /** When the first picture is shown, in microseconds: see [HlsPlaylist.startOf]. null if the server doesn't tell it */
+        var start: Long? = null
 
         /** The ones which are shown unless someone chooses something else */
         var first: Subtitles? = null
@@ -106,6 +106,13 @@ object EpisodeSubtitles {
     @Volatile
     private var episode: Episode? = null
     private var preparation: Job? = null
+
+    /**
+     * Delay, in microseconds, which the player has to add to the one chosen by someone: libVLC follows the clock of the stream,
+     * whereas the one of the subtitles starts with the video. It can't be put in the subtitles: libVLC would get them too late,
+     * as it waits for the time of the video to read them.
+     */
+    val correction: Long get() = episode?.start ?: 0L
 
     /** @return their addresses with their names, the first ones are the ones to show */
     fun of(uri: Uri): List<String> = IptvPlayer.channelOf(uri)?.subtitles.orEmpty().ifEmpty { SentMedia.subtitlesOf(uri) }
@@ -163,9 +170,10 @@ object EpisodeSubtitles {
         }
         val subtitles = List(episode.addresses.size) { async(Dispatchers.IO) { read(episode, it) } }.awaitAll().filterNotNull()
         episode.first = subtitles.firstOrNull() ?: return@coroutineScope
-        episode.start = start.await()?.let { it / 1_000_000.0 }
+        episode.start = start.await()
         // Before that, libVLC shows the first ones it gets even if it's asked not to
         episode.isStarted.await()
+        player.setSpuDelay(episode.delay)
 
         val (compared, others) = subtitles.partition { it.text != null && it.text.cues.size >= MIN_COMPARED_CUES }
         others.forEach { show(it, notMoved, episode, player) }
@@ -216,9 +224,13 @@ object EpisodeSubtitles {
                     while (voices.length < length && voices.readMore()) ensureActive()
                     voices.length < length
                 }
-                val start = (voices.start ?: return) / 1_000_000.0
+                val start = voices.start ?: return
+                if (episode.start == null) {
+                    episode.start = start
+                    player.setSpuDelay(episode.delay)
+                }
                 // The sound and the pictures don't start exactly at the same time
-                val difference = start - (episode.start ?: start.also { episode.start = it })
+                val difference = (start - (episode.start ?: start)) / 1_000_000.0
                 if (length == comparisons.first) subtitles.associateWithTo(remaining) { it ->
                     SubtitleSync(it.text!!.cues, savedFit(it)?.let { fit -> SubtitleSync.Fit(fit.scale, fit.delay - difference, fit.likeness) })
                 }
@@ -274,7 +286,7 @@ object EpisodeSubtitles {
     private suspend fun show(subtitles: Subtitles, fit: SubtitleSync.Fit?, episode: Episode, player: PlayerController) {
         fun isShown() = subtitles.fit.let { it != null && (fit == null || it.isCloseTo(fit)) }
         if (isShown()) return
-        val uri = withContext(Dispatchers.IO) { copy(subtitles, fit ?: notMoved, episode) }
+        val uri = withContext(Dispatchers.IO) { copy(subtitles, fit ?: notMoved) }
         // It can have been given in the meantime
         if (isShown()) return
         val index = episode.tracks.indexOf(subtitles)
@@ -287,15 +299,14 @@ object EpisodeSubtitles {
 
     /** @return the address of the moved subtitles */
     @WorkerThread
-    private fun copy(subtitles: Subtitles, fit: SubtitleSync.Fit, episode: Episode): Uri {
+    private fun copy(subtitles: Subtitles, fit: SubtitleSync.Fit): Uri {
         val address = subtitles.address.toUri()
         val text = subtitles.text ?: return address
         // libVLC looks for the language between the last two dots, even if they are in the name of a folder
         val file = File(directory, "${System.nanoTime()}.und.${text.extension}")
         return try {
             directory.mkdirs()
-            // The clock of the subtitles starts with the video, whereas libVLC follows the one of the stream
-            text.save(file, fit.scale, fit.delay + (episode.start ?: 0.0))
+            text.save(file, fit.scale, fit.delay)
             Uri.fromFile(file)
         } catch (e: IOException) {
             Journal.add("$subtitles: unable to save them, ${e.javaClass.simpleName}")

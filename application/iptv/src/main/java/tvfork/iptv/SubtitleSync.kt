@@ -51,9 +51,9 @@ class SubtitleSync(private val cues: List<SubtitleText.Cue>, expected: Fit? = nu
         last = fit
         val other = candidates.maxOf { if (it === best) it.other else it.likeness }
         val isUsual = fit.scale == 1.0 && abs(fit.delay) <= USUAL_DELAY
-        val isSure = fit.likeness >= (if (isUsual) MIN_LIKENESS else MIN_UNUSUAL_LIKENESS) &&
-                fit.likeness >= other * if (isSame) SMALL_ADVANTAGE else ADVANTAGE
-        return if (isSure) fit else null
+        if (fit.likeness < MIN_LIKENESS || !isUsual && levels.size < UNUSUAL_LENGTH) return null
+        val least = if (!isUsual) UNUSUAL_ADVANTAGE else if (isSame) SMALL_ADVANTAGE else ADVANTAGE
+        return if (fit.likeness - other >= least) fit else null
     }
 
     internal companion object {
@@ -68,14 +68,20 @@ class SubtitleSync(private val cues: List<SubtitleText.Cue>, expected: Fit? = nu
 
         private const val MIN_CUES = 15
 
-        /** The right delay gives 0.4 to 0.65, whereas the best one is seldom above 0.4 with the subtitles of another episode */
-        private const val MIN_LIKENESS = 0.35
-        private const val MIN_UNUSUAL_LIKENESS = 0.45
-        private const val USUAL_DELAY = 15.0
+        /** The right delay gives 0.2 to 0.6: it depends on the music */
+        private const val MIN_LIKENESS = 0.18
 
-        /** How much better than any other delay it must be: with the subtitles of another episode, the best one is never that far */
-        private const val ADVANTAGE = 1.25
-        private const val SMALL_ADVANTAGE = 1.12
+        /**
+         * How much better than any other delay it must be. With the subtitles of another episode, the best one is never that far:
+         * 0.065 at most in thousands of comparisons, and 0.04 when it's twice the same.
+         */
+        private const val ADVANTAGE = 0.08
+        private const val SMALL_ADVANTAGE = 0.06
+
+        /** What is seldom needed must be surer: another speed, or more than these seconds */
+        private const val USUAL_DELAY = 20.0
+        private const val UNUSUAL_ADVANTAGE = 0.12
+        private const val UNUSUAL_LENGTH = 4 * 60 * STEPS
 
         /** Two subtitles without silence between them */
         private const val MIN_GAP = 0.05
