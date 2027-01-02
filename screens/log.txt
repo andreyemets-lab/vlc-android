@@ -1,0 +1,372 @@
+14:20:27 restarting adbd as root
+14:20:30 ===== install
+14:21:16 locale ['uk-rUA'] com.google.android.leanbacklauncher/.MainActivity
+14:21:17 restarting adbd as root
+14:21:22 kept awake PowerManagerService.Display PowerManagerService.WakeLocks tv_test
+14:22:07 Performing Streamed Install
+Success
+14:22:08 ok    installed 
+14:22:08 processor x86 version ['x86'] Android 7.1.1
+14:22:09 ===== first_launch
+14:22:13 shot 01-launcher.jpg
+14:22:14 ['## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)']
+14:22:18 shot 02-opening.jpg
+14:22:26 shot 03-main.jpg
+14:22:28 io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity ['Пошук', 'Очистити', 'Канали', 'Очистити', 'Відео', 'Очистити', 'Аудіо', 'Очистити', 'Огляд', 'Очистити', 'Списки відтворення', 'Очистити', 'Більше', 'Підключити телефон', 'Каналів ще немає', 'Додайте список каналів M3U. Адресу простіше вставити з телефона.', 'Додати з телефона', 'Ввести адресу']
+14:22:28 ok    main screen 
+14:22:28 ok    channels tab is shown first 
+14:22:28 ===== pairing
+14:22:31 focus Додати з телефона
+14:22:31 shot 04-empty-focused.jpg
+14:22:35 shot 05-qr.jpg
+14:22:35 qr https://10.0.2.15:8877/pair?code=1809b76b5ba36b202f14b5a16674c956
+14:22:35 shot 06-qr-ready.jpg
+14:22:37 ['Підключити телефон', '1. Підключіть телефон до тієї самої мережі, що й телевізор.', '2. Наведіть камеру телефона на код і відкрийте посилання.', '3. Браузер попередить про сертифікат, бо телевізор створює його сам. Натисніть «Додатково», потім «Перейти». Це потрібно лише раз.', 'Без камери: відкрийте https://10.0.2.15:8877 у браузері та підтвердьте на телевізорі.', 'Чекаю на телефон', '2. Наведіть камеру телефона на код і відкрийте посилання.']
+14:22:37 ok    the QR code is readable 
+14:22:37 ok    the port is the one kept by the phone, Chromecast has 8443 
+14:22:37 client like a browser 200 HTTP 1.1 
+14:22:37 client http/1.1 200 HTTP 1.1 
+14:22:37 client without negotiation 200 HTTP 1.1 
+14:22:37 client tls 1.2 200 HTTP 1.1 
+14:22:37 ok    /iptv/channels needs a connected phone 
+14:22:37 ok    /iptv/now needs a connected phone 
+14:22:37 ok    /iptv/lists needs a connected phone 
+14:22:37 ok    /iptv/logo?id=1 needs a connected phone 
+14:22:37 ok    /iptv/diagnostics needs a connected phone 
+14:22:37 ok    choosing a channel too 
+14:22:37 ok    the page of the channels leads to the question 
+14:22:37 ok    / too 
+14:22:37 ok    /index.html too 
+14:22:37 ok    /iptv/lists too 
+14:22:38 ok    /pair/done too 
+14:22:38 ok    /code of VLC is gone 
+14:22:38 ok    /verify-code of VLC is gone 
+14:22:38 ok    the question isn't shown by a page alone 
+14:22:38 ok    a wrong code is refused 
+14:22:38 ok    the phone is accepted 
+14:22:38 ok    the session has a secure cookie 
+14:22:39 shot 07-phone-connected.jpg
+14:22:43 ok    the TV leaves the code screen 
+14:22:43 ok    the used code doesn't work anymore 
+14:22:44 ok    the VLC remote opens 
+14:22:44 ok    a bad address is explained 
+14:22:44 request /list.m3u {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:22:44 request /guide.xml {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:22:44 ok    the list is added 
+14:22:44 ok    it's in the lists 
+14:22:44 ok    another phone is refused 
+14:22:44 request /missing.png {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:22:44 request /logo.png {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:22:44 ===== channels
+14:22:46 shot 08-channels.jpg
+14:22:46 ['Очистити', 'Усі канали', '43', 'Загальні', '2', 'Новини', '1', 'Спорт', '18', 'Кіно', '18', 'Перевірка', '4', 'Списки каналів', 'Оновити', '1', 'Перший канал', 'Ранкові новини', '2', 'Другий канал HD', 'Мультфільми', '3', 'Новини без програми', '4', 'Канал 4', '5', 'Канал 5', '6', 'Канал 6', '7', 'Канал 7', 'Перший канал', '14:22', '12:50', 'Ранкові новини', '15:50', 'Документальний фільм', '17:40', 'Передача 1', '18:40', 'Дуже довга назва передачі, яка не вміщується у два рядки, але її видно цілком, коли на ній фокус', '19:40', 'Передача 3', '20:40', 'Передача 4', '21:40', 'Передача 5', '22:40', 'Передача 6', '23:40', 'Передача 7', 'Завтра', '00:40', 'Передача 8', '01:40', 'Передача 9', '02:40', 'Передача 10']
+14:22:48 focus after the phone 1 | Перший канал | Ранкові новини tabs shown False
+14:22:48 ok    the channels are shown 
+14:22:48 ok    the groups are shown 
+14:22:50 ok    the current programme is shown 
+14:22:50 ok    the next programme is shown 
+14:22:51 ok    the first channel gets the focus 
+14:22:54 ok    left goes to the selected group 
+14:22:54 shot 09-groups-focus.jpg
+14:22:57 focus Загальні | 2
+14:22:59 shot 10-group-selected.jpg
+14:23:00 ['Очистити', 'Усі канали', '43', 'Загальні', '2', 'Новини', '1', 'Спорт', '18', 'Кіно', '18', 'Перевірка', '4', 'Списки каналів', 'Оновити', '1', 'Перший канал', 'Ранкові новини', '2', 'Другий канал HD', 'Мультфільми', 'Перший канал', '14:23', '12:50', 'Ранкові новини', '15:50', 'Документальний фільм', '17:40', 'Передача 1', '18:40', 'Дуже довга назва передачі, яка не вміщується у два рядки, але її видно цілком, коли на ній фокус', '19:40', 'Передача 3', '20:40', 'Передача 4', '21:40', 'Передача 5', '22:40', 'Передача 6', '23:40', 'Передача 7', 'Завтра', '00:40', 'Передача 8', '01:40', 'Передача 9', '02:40', 'Передача 10']
+14:23:00 ok    the group has its channels only 
+14:23:03 focus 1 | Перший канал | Ранкові новини
+14:23:03 shot 11-channel-focus.jpg
+14:23:03 ok    right goes to the channels 
+14:23:03 ===== subtitles_of_another_version
+14:23:22 request /one.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:23:32 first video after 11 s ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'one, null, null')
+14:23:35 request /z1/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:23:35 request /z1.srt {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:35 request /z1/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:35 request /z1/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:23:36 request /z1/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:23:37 request /z1/003.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:38 request /z1/004.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:38 shot 12-matching.jpg
+14:23:39 request /z1/005.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:39 request /z1/006.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:40 request /z1/007.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:41 request /z1/008.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:41 request /z1/009.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:42 request /z1/010.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:42 request /z1/011.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:43 request /z1/012.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:43 request /z1/013.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:44 request /z1/014.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:44 request /z1/015.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:45 request /z1/016.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:45 request /z1/017.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:46 request /z1/018.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:47 request /z1/019.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:47 request /z1/020.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:48 request /z1/021.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:48 request /z1/022.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:49 request /z1/023.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:49 request /z1/024.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:23:51 compared after 12.2 ['Subtitles English: moved by -4,80 s, speed 1,000, likeness 0,94 with 125 s of sound, after 14 s']
+14:23:51 ok    they are compared with the voices 
+14:24:13 pictures [1.28, 5.64, 11.0] writings [1.28, 5.64, 11.0] 
+14:24:13 ok    the first episode 
+14:24:13 ok    the first episode: they are listed once 
+14:24:13 request /z2/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:24:13 request /z2.srt {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:13 request /z2/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:13 request /z2/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:24:13 request /z2/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:24:15 request /z2/003.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:15 shown after 0.2 ['Subtitles English: moved by -4,80 s, speed 1,000, likeness 0,94 with 125 s of sound, after 14 s']
+14:24:15 ok    the next one has them at once 
+14:24:15 request /z2/004.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:16 request /z2/005.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:16 request /z2/006.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:17 request /z2/007.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:18 request /z2/008.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:18 request /z2/009.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:19 request /z2/010.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:20 request /z2/011.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:20 request /z2/012.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:21 request /z2/013.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:21 request /z2/014.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:22 request /z2/015.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:23 request /z2/016.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:24 request /z2/017.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:24 request /z2/018.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:25 request /z2/019.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:26 request /z2/020.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:27 request /z2/021.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:27 request /z2/022.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:28 request /z2/023.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:29 request /z2/024.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:36 pictures [1.56, 5.12, 7.96, 11.28] writings [1.48, 5.08, 7.88, 11.16] 
+14:24:37 ok    the next episode 
+14:24:37 ok    the next episode: they are listed once 
+14:24:37 request /z3/index.m3u8 {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:37 request /z3/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:24:37 request /z3.srt {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:37 request /z3/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:37 request /z3/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:24:38 request /z3/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:24:39 request /z3/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:24:40 request /z3/004.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:40 request /z3/005.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:41 request /z3/006.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:41 request /z3/007.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:42 request /z3/008.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:42 request /z3/009.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:43 request /z3/010.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:44 request /z3/011.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:44 request /z3/012.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:45 request /z3/013.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:45 request /z3/014.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:46 request /z3/015.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:46 request /z3/016.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:47 request /z3/017.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:47 request /z3/018.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:47 request /z3/019.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:48 request /z3/020.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:48 request /z3/021.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:49 request /z3/022.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:50 request /z3/023.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:50 request /z3/024.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:24:52 compared after 12.8 ['Subtitles English: moved by -1,50 s, speed 1,000, likeness 0,89 with 125 s of sound, after 13 s']
+14:24:52 ok    another episode can need something else 
+14:25:14 pictures [1.72, 4.0] writings [1.72, 4.0] 
+14:25:14 ok    the last episode 
+14:25:14 ok    the last episode: they are listed once 
+14:25:15 shot 13-matched.jpg
+14:26:06 pictures [1.36, 7.8, 10.16, 13.56] writings [1.36, 7.8, 10.16, 13.56] 
+14:26:06 ok    the same one after a restart 
+14:26:06 ok    the same one after a restart: they are listed once 
+14:26:08 ok    it isn't compared again 
+14:26:08 files 17
+14:26:14 ['Shown: VideoPlayerActivity', 'Hidden: MainActivity', 'To continue: one', 'Shown: MainActivity', 'Hidden: VideoPlayerActivity', 'Shown: VideoPlayerActivity', 'Hidden: MainActivity', 'To continue: Серія 1 · Голоси', 'Subtitles English: moved by -4,80 s, speed 1,000, likeness 0,94 with 125 s of sound, after 14 s', 'To continue: Серія 2 · Голоси', 'Subtitles English: moved by -4,70 s, speed 1,000, likeness 0,88 with 125 s of sound, after 16 s', 'To continue: Серія 3 · Голоси', 'Subtitles English: moved by -1,50 s, speed 1,000, likeness 0,89 with 125 s of sound, after 13 s', 'Shown: MainActivity', 'Hidden: VideoPlayerActivity', 'Hidden: MainActivity', 'Application test (VLC 3.80.0 Alpha 7) started 290 s after Android', 'Shown: MainActivity', 'The phone is expected on the port 8877', '43 channels in 1 lists, not read: 0', 'The guide has the programmes of 2 channels', 'Shown: VideoPlayerActivity', 'Hidden: MainActivity', 'Shown: MainActivity', 'Hidden: VideoPlayerActivity']
+14:26:15 ===== subtitles_sync
+14:26:42 first video after 11 s ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'one, null, null')
+14:26:46 request /y1/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:26:46 request /y.srt {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:26:46 request /y1/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:26:46 request /y1/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:26:47 request /y1/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:26:48 request /y1/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:26:50 request /y1/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:26:51 request /y1/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:26:53 request /y1/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:26:56 request /y1/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:02 request /y1/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:08 request /y1/009.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:12 pictures [1.6, 5.56, 9.6, 13.64] writings [1.64, 5.6, 9.68, 13.64] 
+14:27:12 ok    a clock which starts at 1.4 s: the subtitles come with the picture 
+14:27:12 request /y2/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:27:12 request /y2/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:27:12 request /y2/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:13 request /y2/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:15 request /y2/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:16 request /y2/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:18 request /y2/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:19 request /y2/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:23 request /y2/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:29 request /y2/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:35 request /y2/009.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:39 pictures [1.24, 5.24, 9.24, 13.2] writings [1.28, 5.24, 9.32, 13.28] 
+14:27:39 ok    a clock which starts at 10 s: the subtitles come with the picture 
+14:27:40 request /y3/index.m3u8 {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:27:40 request /y3/init.mp4 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:40 request /y3/000.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:40 request /y3/001.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:40 request /y3/002.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:40 request /y3/003.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:40 request /y3/004.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:41 request /y3/005.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:41 request /y3/006.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:45 request /y3/007.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:51 request /y3/008.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:27:57 request /y3/009.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:28:03 request /y3/010.m4s {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:28:06 pictures [1.12, 5.12, 9.12, 13.16] writings [1.16, 5.16, 9.2, 13.24] 
+14:28:06 ok    files of another kind: the subtitles come with the picture 
+14:28:07 request /y1/index.m3u8?1 {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:28:23 shot 14-delay.jpg
+14:28:35 request /y1/010.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:28:41 request /y1/011.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:28:44 pictures [2.56, 6.56, 10.6] writings [3.0, 7.04, 11.04] 
+14:28:44 ok    half a second later, as chosen 
+14:28:45 request /y1/index.m3u8?2 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:29:11 pictures [1.28, 5.24, 9.28, 13.28] writings [1.84, 5.8, 9.8, 13.8] 
+14:29:11 ok    the next episode too 
+14:29:51 request /y1/012.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:29:57 request /y1/013.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:00 pictures [2.44, 6.36, 10.32] writings [2.92, 7.0, 10.88] 
+14:30:00 ok    and after a restart 
+14:30:03 request /y1/014.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:09 request /y1/015.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:15 request /y1/016.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:21 request /y1/017.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:27 request /y1/018.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:30 pictures [1.44, 5.32, 9.44, 13.36] writings [1.44, 5.36, 9.44, 13.44] 
+14:30:30 ok    until it's removed 
+14:30:35 ['Shown: VideoPlayerActivity', 'Hidden: MainActivity', 'To continue: one', 'Shown: MainActivity', 'Hidden: VideoPlayerActivity', 'Shown: VideoPlayerActivity', 'Hidden: MainActivity', 'To continue: a clock which starts at 1.4 s', 'To continue: a clock which starts at 10 s', 'To continue: files of another kind', 'To continue: Серія 1 · Затримка', 'To continue: Серія 2 · Затримка', 'Shown: MainActivity', 'Hidden: VideoPlayerActivity', 'Hidden: MainActivity', 'Application test (VLC 3.80.0 Alpha 7) started 526 s after Android', 'Shown: MainActivity', 'The phone is expected on the port 8877', '43 channels in 1 lists, not read: 0', 'The guide has the programmes of 2 channels', 'Shown: VideoPlayerActivity', 'Hidden: MainActivity', 'Shown: MainActivity', 'Hidden: VideoPlayerActivity']
+14:30:37 ===== subtitles
+14:30:52 first video after 11 s ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'one, null, null')
+14:30:56 request /k1.vtt?token=a%2Fb {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:30:56 request /k1/index.m3u8 {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:30:56 request /k1/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:30:56 request /k1/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:57 request /k1/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:57 request /k1/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:58 request /k1/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:30:59 request /k1/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:00 request /k1/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:06 request /k1/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:09 shot 15-subtitles-they-are-shown.jpg
+14:31:09 they are shown 427 (['Disable', 'Track 1'], ['-1', '0'], '0') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 1 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:31:09 ok    they are shown 
+14:31:09 ok    the episodes are sent 
+14:31:09 ok    their address is the one which has been sent 
+14:31:10 request /k2/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:31:10 request /k2.vtt {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:31:10 request /k2en {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:31:10 request /k2/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:31:10 request /k2/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:10 request /k2/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:11 request /k2/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:12 request /k2/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:13 request /k2/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:14 request /k2/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:20 request /k2/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:24 shot 16-subtitles-the-next-ones-too.jpg
+14:31:24 the next ones too 526 (['Disable', 'English', 'Українські'], ['-1', '0', '1'], '0') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 2 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:31:24 ok    the next ones too 
+14:31:24 ok    the other ones can be chosen, with their names 
+14:31:24 request /k3/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:31:24 request /k3/000.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:24 request /k3/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:25 request /k3/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:25 request /k3/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:26 request /k3/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:27 request /k3/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:28 request /k3/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:34 request /k3/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:38 shot 17-subtitles-an-episode-without-subtitles.jpg
+14:31:38 an episode without subtitles 0 ([], [], '-1') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 3 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:31:38 ok    an episode without subtitles 
+14:31:38 ok    nothing is left of the previous ones 
+14:31:39 request /k4/index.m3u8 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:31:39 request /absent.vtt {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:31:39 request /k4/000.ts {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:31:39 request /k4/001.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:39 request /k4/002.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:40 request /k4/003.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:41 request /k4/004.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:42 request /k4/005.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:43 request /k4/006.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:49 request /k4/007.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:31:53 shot 18-subtitles-missing-subtitles.jpg
+14:31:53 missing subtitles 0 ([], [], '-1') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 4 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:31:53 ok    missing subtitles 
+14:31:55 request /k4/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:00 ok    the episode plays without them 
+14:32:00 request /k4/049.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:05 request /k1/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:11 request /k1/009.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:19 ok    the episode is offered 
+14:32:25 request /k1/010.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:31 request /k1/011.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:34 shot 19-subtitles-still-there-when-it-goes-on.jpg
+14:32:35 still there when it goes on 427 (['Disable', 'Track 1'], ['-1', '2'], '2') ('s: 2   state=PlaybackState {state=PLAYING(3), position=25510', 'Серія 1 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:32:35 ok    still there when it goes on 
+14:32:37 request /k1/012.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:43 request /k1/013.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:49 request /k1/014.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:32:51 shot 20-subtitles-disabled.jpg
+14:32:51 disabled 0 (['Disable', 'Track 1'], ['-1', '2'], '-1') ('s: 2   state=PlaybackState {state=PLAYING(3), position=25510', 'Серія 1 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:32:51 ok    disabled 
+14:32:56 request /k2/008.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:02 request /k2/009.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:05 shot 21-subtitles-also-for-the-next-episode.jpg
+14:33:05 also for the next episode 0 (['Disable', 'English', 'Українські'], ['-1', '0', '1'], '-1') ('s: 2   state=PlaybackState {state=PLAYING(3), position=13802', 'Серія 2 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:33:05 ok    also for the next episode 
+14:33:05 ok    where they can be chosen 
+14:33:29 request /k2/010.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:35 request /k2/011.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:38 shot 22-subtitles-and-after-a-restart.jpg
+14:33:38 and after a restart 0 (['Disable', 'English', 'Українські'], ['-1', '2', '3'], '-1') ('s: 2   state=PlaybackState {state=PLAYING(3), position=26551', 'Серія 2 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:33:38 ok    and after a restart 
+14:33:41 request /k2/012.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:47 request /k2/013.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:53 request /k2/014.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:33:54 shot 23-subtitles-chosen-again.jpg
+14:33:54 chosen again 526 (['Disable', 'English', 'Українські'], ['-1', '2', '3'], '2') ('s: 2   state=PlaybackState {state=PLAYING(3), position=26551', 'Серія 2 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:33:54 ok    chosen again 
+14:33:59 request /k2/015.ts {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Accept-Encoding': 'deflate, gzip', 'Cache-Control': 'no-cache'}
+14:34:00 shot 24-subtitles-list.jpg
+14:34:00 ok    the names are on the screen 
+14:34:07 request /k4/index.m3u8?5 {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:34:07 request /absent.vtt?5 {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:34:07 request /k2.vtt?5 {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:34:21 shot 25-subtitles-the-other-language-when-the-first-one-is-missing.jpg
+14:34:21 the other language when the first one is missing 435 (['Disable', 'Українські'], ['-1', '0'], '0') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 5 · Субтитри, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:34:21 ok    the other language when the first one is missing 
+14:34:21 ok    with its name 
+14:34:57 ok    the season is there 
+14:34:58 request /k1.vtt?list {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:34:58 request /k1/index.m3u8?list {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:35:13 shot 26-subtitles-in-a-season-of-the-lists.jpg
+14:35:13 in a season of the lists 427 (['Disable', 'Мова 1'], ['-1', '0'], '0') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 1, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:35:13 ok    in a season of the lists 
+14:35:13 ok    with its name too 
+14:35:14 request /k2/index.m3u8?list {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:35:14 request /k2.vtt?list {'User-Agent': 'Player/1.0', 'Host': '10.0.2.2:8000', 'Connection': 'Keep-Alive', 'Accept-Encoding': 'gzip'}
+14:35:28 shot 27-subtitles-and-its-next-episode.jpg
+14:35:29 and its next episode 435 (['Disable', 'Мова 2'], ['-1', '0'], '0') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 2, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:35:29 ok    and its next episode 
+14:35:29 request /k3/index.m3u8?list {'Host': '10.0.2.2:8000', 'Accept': '*/*', 'Accept-Language': 'en_US', 'User-Agent': 'Player/1.0', 'Range': 'bytes=0-'}
+14:35:44 shot 28-subtitles-not-the-one-which-has-none.jpg
+14:35:44 not the one which has none 0 ([], [], '-1') ('llers: 2   state=PlaybackState {state=PLAYING(3), position=0', 'Серія 3, null, null') io.github.andreyemets_lab.player/org.videolan.vlc.gui.video.VideoPlayerActivity
+14:35:44 ok    not the one which has none 
+14:35:51 ok    no crash at all 
+14:35:51 ok    VLC is only named in the About screen 
+14:35:51 decoder {'Opened by libVLC': 4}
+14:35:51 RESULT all good

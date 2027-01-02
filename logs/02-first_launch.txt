@@ -1,0 +1,98 @@
+01-02 14:22:09.756  2760  2760 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:09.757  2760  2760 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:09.867  2760  2760 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:22:09.892  2760  2760 D AndroidRuntime: Shutting down VM
+01-02 14:22:13.974  2775  2775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:13.975  2775  2775 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:14.017  2775  2775 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+01-02 14:22:14.038  1618  1677 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity} from uid 0 on display 0
+01-02 14:22:14.049  2785  2785 W art     : Unexpected CPU variant for X86 using defaults: x86
+01-02 14:22:14.054  1618  2193 I ActivityManager: Start proc 2785:io.github.andreyemets_lab.player/u0a44 for activity io.github.andreyemets_lab.player/org.videolan.vlc.StartActivity
+01-02 14:22:14.057  2775  2775 I AndroidRuntime: VM exiting with result code 0.
+01-02 14:22:14.123  2785  2785 I MultiDex: VM with version 2.1.0 has multidex support
+01-02 14:22:14.123  2785  2785 I MultiDex: Installing application
+01-02 14:22:14.123  2785  2785 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+01-02 14:22:14.144  2785  2785 I TV/Journal: Application test (VLC 3.80.0 Alpha 7) started 99 s after Android
+01-02 14:22:14.192  2785  2785 I VersionMigration: Starting migrateSettings
+01-02 14:22:14.199  2785  2785 I VersionMigration: Migrating preferences to Version 1
+01-02 14:22:14.199  2785  2785 I VersionMigration: Migrating version to Version 2: flush all the video thumbnails
+01-02 14:22:14.208  1618  2193 D VoldConnector: SND -> {7 volume mkdirs /storage/emulated/0/Android/data/io.github.andreyemets_lab.player/files/}
+01-02 14:22:14.326  1618  1630 I ActivityManager: START u0 {act=android.intent.action.VIEW cmp=io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity (has extras)} from uid 10044 on display 0
+01-02 14:22:14.387  2785  2785 I VersionMigration: Migrating to Version 3: remove all WatchNext programs
+01-02 14:22:14.424  2785  2805 E VLC/TvChannels: deleteAllWatchNext: java.lang.IllegalArgumentException: Unknown URI content://android.media.tv/watch_next_program
+01-02 14:22:14.500  2785  2785 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+01-02 14:22:14.564  2785  2785 W art     : Before Android 4.1, method android.graphics.PorterDuffColorFilter androidx.vectordrawable.graphics.drawable.VectorDrawableCompat.updateTintFilter(android.graphics.PorterDuffColorFilter, android.content.res.ColorStateList, android.graphics.PorterDuff$Mode) would have incorrectly overridden the package-private method in android.graphics.drawable.Drawable
+01-02 14:22:14.598  2785  2806 I VLC/LibVLC/Util: ELF ABI = x86, 32bits
+01-02 14:22:14.598  2785  2806 I VLC/LibVLC/Util: ELF arch = null
+01-02 14:22:14.598  2785  2806 I VLC/LibVLC/Util: ELF fpu = false
+01-02 14:22:14.604  2785  2806 W VLC/LibVLC/Util: Could not find maximum CPU frequency!
+01-02 14:22:14.605  2785  2806 D VLC/LibVLC/Util: machineSpecs: hasArmV6: false, hasArmV7: false, hasX86: true, is64bits: false
+01-02 14:22:14.626  2785  2785 I TV/Journal: Shown: MainActivity
+01-02 14:22:14.790  2785  2785 D         : HostConnection::get() New Host Connection established 0x8ecfd280, tid 2785
+01-02 14:22:14.833  2785  2785 I VersionMigration: Migrating to Version 4: migrate from video_hud_timeout to video_hud_timeout_in_s
+01-02 14:22:14.833  2785  2785 I VersionMigration: Migrating to Version 5: force the TV ui setting if device is TV
+01-02 14:22:14.833  2785  2785 I VersionMigration: Migrating to Version 6: Migrate the Video hud timeout to the new range
+01-02 14:22:14.833  2785  2785 I VersionMigration: Migrating to Version 7: migrate PlaylistManager PLAYLIST_REPEASE_MODE_KEY to PLAYLIST_VIDEO_REPEAT_MODE_KEY and PLAYLIST_AUDIO_REPEAT_MODE_KEY
+01-02 14:22:14.833  2785  2785 I VersionMigration: Migration to Version 8: split force_play_all and add force_play_all_audio to separately handle video and audio
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migration to Version 9: migrate the screenshot setting to a multiple entry value
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migration to Version 10: Migrate the subtitle color setting
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migration to Version 11: Migrate the  playlists' display in grid setting
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migration to Version 12: Migrate the show all files pref to show only multimedia files
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migration to Version 13: refactor to move all FORCE_PLAY_ALL_VIDEO/AUDIO to PLAYLIST_MODE_VIDEO/AUDIO
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migration to Version 14: refactor to move all playback_speed/playback_speed_video to KEY_PLAYBACK_SPEED_AUDIO_GLOBAL/KEY_PLAYBACK_SPEED_VIDEO_GLOBAL
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migrate after implementation of the default playback actions
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migrate to version 16: Migrate the fast play speed setting
+01-02 14:22:14.834  2785  2785 I VersionMigration: Migrate to version 17: Migrate the wrongly typed remote_access_medialibrary_content setting
+01-02 14:22:14.843  2785  2805 D VLC/VLCConfig: Used bogoMIPS due to lack of frequency info
+01-02 14:22:15.049  2785  2805 D VLC/JNI/VLCObject: JNI interface loaded.
+01-02 14:22:15.061  2785  2805 I VersionMigration: Libvlc migration to Version 1: Migrate the equalizer entries to Room DB
+01-02 14:22:15.546  2785  2790 I art     : Do partial code cache collection, code=26KB, data=27KB
+01-02 14:22:15.572  2785  2790 I art     : After code cache collection, code=26KB, data=30KB
+01-02 14:22:15.572  2785  2790 I art     : Increasing code cache capacity to 128KB
+01-02 14:22:15.671  2785  2809 D         : HostConnection::get() New Host Connection established 0x8ecfd640, tid 2809
+01-02 14:22:15.711  2785  2809 I OpenGLRenderer: Initialized EGL, version 1.4
+01-02 14:22:15.711  2785  2809 D OpenGLRenderer: Swap behavior 1
+01-02 14:22:15.712  2785  2809 D EGL_emulation: eglCreateContext: 0xb11045a0: maj 3 min 0 rcv 3
+01-02 14:22:15.712  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:15.727  2785  2785 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+01-02 14:22:15.798  2785  2790 I art     : Do partial code cache collection, code=55KB, data=52KB
+01-02 14:22:15.813  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:15.814  2785  2790 I art     : After code cache collection, code=55KB, data=52KB
+01-02 14:22:15.814  2785  2790 I art     : Increasing code cache capacity to 256KB
+01-02 14:22:15.841  2785  2796 I art     : Background partial concurrent mark sweep GC freed 16552(2MB) AllocSpace objects, 2(40KB) LOS objects, 40% free, 5MB/9MB, paused 7.124ms total 62.569ms
+01-02 14:22:16.214  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/filesystem/FsHolder.cpp:93 registerDeviceLister Registering device lister for scheme file://
+01-02 14:22:16.225  2785  2805 I VLC/medialibrary: [T#-1517995744] ../src/MediaLibrary.cpp:663 initialize Initializing medialibrary...
+01-02 14:22:16.225  2785  2805 I VLC/medialibrary: [T#-1517995744] ../src/MediaLibrary.cpp:665 initialize Current version is 0.13.3. Database model is 38
+01-02 14:22:16.226  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/database/SqliteConnection.cpp:106 handle Fetched absolute database path from sqlite: /data/data/io.github.andreyemets_lab.player/app_db/vlc_media.db
+01-02 14:22:16.242  1618  1639 I ActivityManager: Displayed io.github.andreyemets_lab.player/org.videolan.television.ui.MainActivity: +1s852ms (total +2s199ms)
+01-02 14:22:16.439  2785  2805 I VLC/medialibrary: [T#-1517995744] ../src/MediaLibrary.cpp:761 initialize Successfully initialized
+01-02 14:22:16.439  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/filesystem/libvlc/FileSystemFactory.cpp:116 start Starting FS Factory with scheme file://
+01-02 14:22:16.439  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/parser/Parser.cpp:153 restore No task to resume.
+01-02 14:22:16.439  2785  2805 I VLC/medialibrary: [T#-1517995744] ../src/MediaLibrary.cpp:2598 setExternalLibvlcInstance Setting external libvlc instance: 0x8e3832c0
+01-02 14:22:16.439  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/filesystem/libvlc/FileSystemFactory.cpp:116 start Starting FS Factory with scheme smb://
+01-02 14:22:16.439  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/filesystem/libvlc/DeviceLister.cpp:75 start Starting Service Discovery dsm
+01-02 14:22:16.440  2785  2805 D VLC/medialibrary: [T#-1517995744] ../src/filesystem/libvlc/DeviceLister.cpp:75 start Starting Service Discovery microdns
+01-02 14:22:16.479  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:16.801  2785  2790 I art     : Do full code cache collection, code=118KB, data=124KB
+01-02 14:22:16.801  2785  2790 I art     : Starting a blocking GC JitCodeCache
+01-02 14:22:16.801  2785  2790 I art     : After code cache collection, code=99KB, data=65KB
+01-02 14:22:17.039  2785  2790 I art     : Do partial code cache collection, code=112KB, data=124KB
+01-02 14:22:17.039  2785  2790 I art     : After code cache collection, code=112KB, data=124KB
+01-02 14:22:17.039  2785  2790 I art     : Increasing code cache capacity to 512KB
+01-02 14:22:17.681  2785  2785 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-02 14:22:19.560  2785  2830 D ProfileInstaller: Installing profile for io.github.andreyemets_lab.player
+01-02 14:22:20.925  2785  2806 I VLC/FontCache: Font cache built in 5457ms, valid on disk: true
+01-02 14:22:20.906  2785  2785 W DefaultDispatch: type=1400 audit(0.0:17): avc: denied { link } for name="CACHEDIR.TAG.TMP-09A4ak" dev="vdc" ino=99347 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c512,c768 tclass=file permissive=0
+01-02 14:22:20.906  2785  2785 W DefaultDispatch: type=1400 audit(0.0:18): avc: denied { link } for name="3336a65c52528c9c368e942d3dd307f8-i386.cache-7.TMP-qYcSLE" dev="vdc" ino=99348 scontext=u:r:untrusted_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c512,c768 tclass=file permissive=0
+01-02 14:22:22.490  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:27.035  2838  2838 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:27.037  2838  2838 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:27.081  2838  2838 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:27.102  2785  2790 I art     : Do full code cache collection, code=249KB, data=221KB
+01-02 14:22:27.102  2785  2790 I art     : Starting a blocking GC JitCodeCache
+01-02 14:22:27.102  2785  2790 I art     : After code cache collection, code=211KB, data=151KB
+01-02 14:22:28.252  2838  2838 D AndroidRuntime: Shutting down VM
+01-02 14:22:28.256  2785  2790 I art     : Do partial code cache collection, code=215KB, data=171KB
+01-02 14:22:28.256  2785  2790 I art     : After code cache collection, code=215KB, data=171KB
+01-02 14:22:28.256  2785  2790 I art     : Increasing code cache capacity to 1024KB
+01-02 14:22:28.257  2785  2790 I art     : Compiler allocated 5MB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)

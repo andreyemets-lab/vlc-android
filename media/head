@@ -1,0 +1,16 @@
+HTTP/1.1 302 Found
+Vary: Origin
+Location: /iptv/lists
+Content-Length: 0
+
+HTTP/1.1 200 OK
+Vary: Origin
+Cache-Control: no-store
+Referrer-Policy: same-origin
+Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+Cache-Control: max-age=86400, private
+Content-Encoding: gzip
+Accept-Ranges: bytes
+Content-Type: text/html; charset=UTF-8
+transfer-encoding: chunked
+

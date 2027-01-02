@@ -1,0 +1,119 @@
+01-02 14:22:28.495  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:28.512  2867  2867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:28.513  2867  2867 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:28.553  2867  2867 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:22:28.610  2867  2867 D AndroidRuntime: Shutting down VM
+01-02 14:22:30.281  2879  2879 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:30.282  2879  2879 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:30.323  2879  2879 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:31.352  2879  2879 D AndroidRuntime: Shutting down VM
+01-02 14:22:31.373  2785  2790 I art     : Compiler allocated 5MB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+01-02 14:22:31.884  2897  2897 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:31.885  2897  2897 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:31.927  2897  2897 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:22:31.935  1618  1677 I ActivityManager: START u0 {cmp=io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity} from uid 10044 on display 0
+01-02 14:22:31.938  2897  2897 D AndroidRuntime: Shutting down VM
+01-02 14:22:31.942  2785  2790 I art     : Do full code cache collection, code=490KB, data=449KB
+01-02 14:22:31.942  2785  2790 I art     : Starting a blocking GC JitCodeCache
+01-02 14:22:31.942  2785  2790 I art     : After code cache collection, code=452KB, data=373KB
+01-02 14:22:32.024  2785  2785 I TV/Journal: Shown: PhonePairActivity
+01-02 14:22:32.122  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:32.196  2785  2806 I VLC/HttpSharingServer: Server stopped
+01-02 14:22:32.223  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:32.241  2785  2806 I VLC/HttpSharingServer: Server connecting
+01-02 14:22:32.255  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:32.267  1618  1639 I ActivityManager: Displayed io.github.andreyemets_lab.player/tvfork.pairing.PhonePairActivity: +313ms
+01-02 14:22:32.351  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:32.394  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:32.486  1618  1618 D ZenLog  : intercepted: 0|io.github.andreyemets_lab.player|44|null|10044,alarmsOnly
+01-02 14:22:32.487  1618  1618 V NotificationService: pkg=io.github.andreyemets_lab.player canInterrupt=false intercept=true
+01-02 14:22:32.702  2785  2785 I TV/Journal: Hidden: MainActivity
+01-02 14:22:33.547  2785  2790 I art     : Do partial code cache collection, code=499KB, data=439KB
+01-02 14:22:33.547  2785  2790 I art     : After code cache collection, code=496KB, data=439KB
+01-02 14:22:33.547  2785  2790 I art     : Increasing code cache capacity to 2MB
+01-02 14:22:33.556  2785  2804 W System.err: SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+01-02 14:22:33.556  2785  2804 W System.err: SLF4J: Defaulting to no-operation (NOP) logger implementation
+01-02 14:22:33.556  2785  2804 W System.err: SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+01-02 14:22:33.558  2785  2804 I TV/Journal: The phone is expected on the port 8877
+01-02 14:22:33.677  2785  2804 I VLC/HttpSharingServer: Server started
+01-02 14:22:33.679  2785  2804 I art     : Rejecting re-init on previously-failed class java.lang.Class<io.netty.util.internal.logging.Log4J2Logger>: java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/logging/log4j/spi/ExtendedLoggerWrapper;
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLogger io.netty.util.internal.logging.Log4J2LoggerFactory.newInstance(java.lang.String) (Log4J2LoggerFactory.java:33)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLoggerFactory io.netty.util.internal.logging.InternalLoggerFactory.useLog4J2LoggerFactory(java.lang.String) (InternalLoggerFactory.java:76)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLoggerFactory io.netty.util.internal.logging.InternalLoggerFactory.newDefaultFactory(java.lang.String) (InternalLoggerFactory.java:47)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLoggerFactory io.netty.util.internal.logging.InternalLoggerFactory.getDefaultFactory() (InternalLoggerFactory.java:111)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLogger io.netty.util.internal.logging.InternalLoggerFactory.getInstance(java.lang.String) (InternalLoggerFactory.java:134)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLogger io.netty.util.internal.logging.InternalLoggerFactory.getInstance(java.lang.Class) (InternalLoggerFactory.java:127)
+01-02 14:22:33.679  2785  2804 I art     :   at void io.netty.bootstrap.ServerBootstrap.<clinit>() (ServerBootstrap.java:48)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine$customBootstrap$2.invoke() (NettyApplicationEngine.kt:137)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Object io.ktor.server.netty.NettyApplicationEngine$customBootstrap$2.invoke() (NettyApplicationEngine.kt:136)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Object kotlin.SynchronizedLazyImpl.getValue() (LazyJVM.kt:86)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine.getCustomBootstrap() (NettyApplicationEngine.kt:136)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine.createBootstrap(io.ktor.server.engine.EngineConnectorConfig) (NettyApplicationEngine.kt:172)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine.access$createBootstrap(io.ktor.server.netty.NettyApplicationEngine, io.ktor.server.engine.EngineConnectorConfig) (NettyApplicationEngine.kt:30)
+01-02 14:22:33.679  2785  2804 I art     :   at java.util.List io.ktor.server.netty.NettyApplicationEngine$bootstraps$2.invoke() (NettyApplicationEngine.kt:163)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Object io.ktor.server.netty.NettyApplicationEngine$bootstraps$2.invoke() (NettyApplicationEngine.kt:162)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Object kotlin.SynchronizedLazyImpl.getValue() (LazyJVM.kt:86)
+01-02 14:22:33.679  2785  2804 I art     :   at java.util.List io.ktor.server.netty.NettyApplicationEngine.getBootstraps$ktor_server_netty() (NettyApplicationEngine.kt:162)
+01-02 14:22:33.679  2785  2804 I art     :   at io.ktor.server.netty.NettyApplicationEngine io.ktor.server.netty.NettyApplicationEngine.start(boolean) (NettyApplicationEngine.kt:219)
+01-02 14:22:33.679  2785  2804 I art     :   at io.ktor.server.engine.ApplicationEngine io.ktor.server.netty.NettyApplicationEngine.start(boolean) (NettyApplicationEngine.kt:30)
+01-02 14:22:33.679  2785  2804 I art     :   at io.ktor.server.engine.ApplicationEngine io.ktor.server.engine.ApplicationEngine$DefaultImpls.start$default(io.ktor.server.engine.ApplicationEngine, boolean, int, java.lang.Object) (ApplicationEngine.kt:78)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Object org.videolan.vlc.remoteaccessserver.RemoteAccessServer$start$1.invokeSuspend(java.lang.Object) (RemoteAccessServer.kt:254)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(java.lang.Object) (ContinuationImpl.kt:34)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.DispatchedTask.run() (DispatchedTask.kt:100)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.internal.LimitedDispatcher$Worker.run() (LimitedDispatcher.kt:124)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.TaskImpl.run() (Tasks.kt:89)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(kotlinx.coroutines.scheduling.Task) (CoroutineScheduler.kt:586)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(kotlinx.coroutines.scheduling.Task) (CoroutineScheduler.kt:820)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker() (CoroutineScheduler.kt:717)
+01-02 14:22:33.679  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run() (CoroutineScheduler.kt:704)
+01-02 14:22:33.679  2785  2804 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "org.apache.logging.log4j.spi.ExtendedLoggerWrapper" on path: DexPathList[[zip file "/data/app/io.github.andreyemets_lab.player-1/base.apk"],nativeLibraryDirectories=[/data/app/io.github.andreyemets_lab.player-1/lib/x86, /data/app/io.github.andreyemets_lab.player-1/base.apk!/lib/x86, /system/lib, /vendor/lib]]
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:56)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:380)
+01-02 14:22:33.679  2785  2804 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+01-02 14:22:33.679  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLogger io.netty.util.internal.logging.Log4J2LoggerFactory.newInstance(java.lang.String) (Log4J2LoggerFactory.java:33)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLoggerFactory io.netty.util.internal.logging.InternalLoggerFactory.useLog4J2LoggerFactory(java.lang.String) (InternalLoggerFactory.java:76)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLoggerFactory io.netty.util.internal.logging.InternalLoggerFactory.newDefaultFactory(java.lang.String) (InternalLoggerFactory.java:47)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLoggerFactory io.netty.util.internal.logging.InternalLoggerFactory.getDefaultFactory() (InternalLoggerFactory.java:111)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLogger io.netty.util.internal.logging.InternalLoggerFactory.getInstance(java.lang.String) (InternalLoggerFactory.java:134)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.util.internal.logging.InternalLogger io.netty.util.internal.logging.InternalLoggerFactory.getInstance(java.lang.Class) (InternalLoggerFactory.java:127)
+01-02 14:22:33.680  2785  2804 I art     :   at void io.netty.bootstrap.ServerBootstrap.<clinit>() (ServerBootstrap.java:48)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine$customBootstrap$2.invoke() (NettyApplicationEngine.kt:137)
+01-02 14:22:33.680  2785  2804 I art     :   at java.lang.Object io.ktor.server.netty.NettyApplicationEngine$customBootstrap$2.invoke() (NettyApplicationEngine.kt:136)
+01-02 14:22:33.680  2785  2804 I art     :   at java.lang.Object kotlin.SynchronizedLazyImpl.getValue() (LazyJVM.kt:86)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine.getCustomBootstrap() (NettyApplicationEngine.kt:136)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine.createBootstrap(io.ktor.server.engine.EngineConnectorConfig) (NettyApplicationEngine.kt:172)
+01-02 14:22:33.680  2785  2804 I art     :   at io.netty.bootstrap.ServerBootstrap io.ktor.server.netty.NettyApplicationEngine.access$createBootstrap(io.ktor.server.netty.NettyApplicationEngine, io.ktor.server.engine.EngineConnectorConfig) (NettyApplicationEngine.kt:30)
+01-02 14:22:33.680  2785  2804 I art     :   at java.util.List io.ktor.server.netty.NettyApplicationEngine$bootstraps$2.invoke() (NettyApplicationEngine.kt:163)
+01-02 14:22:33.680  2785  2804 I art     :   at java.lang.Object io.ktor.server.netty.NettyApplicationEngine$bootstraps$2.invoke() (NettyApplicationEngine.kt:162)
+01-02 14:22:33.680  2785  2804 I art     :   at java.lang.Object kotlin.SynchronizedLazyImpl.getValue() (LazyJVM.kt:86)
+01-02 14:22:33.680  2785  2804 I art     :   at java.util.List io.ktor.server.netty.NettyApplicationEngine.getBootstraps$ktor_server_netty() (NettyApplicationEngine.kt:162)
+01-02 14:22:33.680  2785  2804 I art     :   at io.ktor.server.netty.NettyApplicationEngine io.ktor.server.netty.NettyApplicationEngine.start(boolean) (NettyApplicationEngine.kt:219)
+01-02 14:22:33.680  2785  2804 I art     :   at io.ktor.server.engine.ApplicationEngine io.ktor.server.netty.NettyApplicationEngine.start(boolean) (NettyApplicationEngine.kt:30)
+01-02 14:22:33.680  2785  2804 I art     :   at io.ktor.server.engine.ApplicationEngine io.ktor.server.engine.ApplicationEngine$DefaultImpls.start$default(io.ktor.server.engine.ApplicationEngine, boolean, int, java.lang.Object) (ApplicationEngine.kt:78)
+01-02 14:22:33.680  2785  2804 I art     :   at java.lang.Object org.videolan.vlc.remoteaccessserver.RemoteAccessServer$start$1.invokeSuspend(java.lang.Object) (RemoteAccessServer.kt:254)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(java.lang.Object) (ContinuationImpl.kt:34)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.DispatchedTask.run() (DispatchedTask.kt:100)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.internal.LimitedDispatcher$Worker.run() (LimitedDispatcher.kt:124)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.TaskImpl.run() (Tasks.kt:89)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(kotlinx.coroutines.scheduling.Task) (CoroutineScheduler.kt:586)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(kotlinx.coroutines.scheduling.Task) (CoroutineScheduler.kt:820)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker() (CoroutineScheduler.kt:717)
+01-02 14:22:33.680  2785  2804 I art     :   at void kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run() (CoroutineScheduler.kt:704)
+01-02 14:22:33.680  2785  2804 I art     : 
+01-02 14:22:33.686  1618  1618 V NotificationService: pkg=io.github.andreyemets_lab.player canInterrupt=false intercept=true
+01-02 14:22:33.716  2785  2804 I PlatformDependent: Your platform does not provide complete low-level API for accessing direct buffers reliably. Unless explicitly requested, heap buffer will always be preferred to avoid potential system instability.
+01-02 14:22:33.717  2785  2804 E art     : No implementation found for int io.netty.channel.kqueue.Native.sizeofKEvent() (tried Java_io_netty_channel_kqueue_Native_sizeofKEvent and Java_io_netty_channel_kqueue_Native_sizeofKEvent__)
+01-02 14:22:33.720  2785  2804 E art     : No implementation found for int io.netty.channel.epoll.Native.offsetofEpollData() (tried Java_io_netty_channel_epoll_Native_offsetofEpollData and Java_io_netty_channel_epoll_Native_offsetofEpollData__)
+01-02 14:22:33.739  2785  2804 D NetworkSecurityConfig: Using Network Security Config from resource tvfork_network_security debugBuild: false
+01-02 14:22:34.501  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:35.979  2927  2927 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:35.981  2927  2927 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:36.023  2927  2927 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:37.039  2927  2927 D AndroidRuntime: Shutting down VM
+01-02 14:22:38.196  2785  2941 I TV/Journal: A phone has been connected
+01-02 14:22:40.505  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:40.709  2785  2785 I TV/Journal: Shown: MainActivity
+01-02 14:22:40.766  2785  2809 D EGL_emulation: eglMakeCurrent: 0xb11045a0: ver 3 0 (tinfo 0xb1103940)
+01-02 14:22:41.333  2785  2785 I TV/Journal: Hidden: PhonePairActivity
+01-02 14:22:44.250  2785  2804 I TV/Journal: 43 channels in 1 lists, not read: 0
+01-02 14:22:44.356  2785  2804 I TV/Journal: The guide has the programmes of 2 channels

@@ -1,0 +1,28 @@
+String #2553 : A personal fork of VLC for Android, the open source media player by VideoLAN.
+String #2786 : Custom libVLC options
+String #2787 : Invalid libVLC options!
+String #2848 : Help VLC
+String #2850 : Support the volunteers building VLC
+Improve the VLC app for Android
+String #3079 : Logs may contain information about media you have played. The logs will be shared with VLC's developers.
+String #3195 : Your database contains the list of all of your media. It will be shared with VLC's developers
+It will help us a lot improving VLC!
+String #3992 : A new nightly release of VLC for Android is available!
+String #4026 : and VLC Authors.
+String #4033 : Welcome in VLC beta program.
+String #4036 : VLC Beta
+String #4046 : From now on, the nightly builds will move faster and get the new features first. They will switch to VLC 4 soon. Expect some instability along the way.
+String #4047 : Faster nightlies, VLC 4 is coming
+String #4048 : What's new in VLC for Android %s
+String #4102 : Особистий форк VLC для Android, відкритого плеєра від VideoLAN.
+String #4311 : Особливі параметри libVLC
+String #4312 : Недійсні параметри libVLC!
+String #4366 : Довідка VLC
+String #4368 : Підтримати добровільну збірку VLC
+Покращити програму VLC app для Android
+Вона допоможе нам покращувати VLC!
+String #5449 : Вийшов новий нічний випуск VLC для Android! 
+String #5483 : та автори VLC.
+String #5490 : Вітаємо у програмі VLC бета.
+String #5492 : VLC бета
+String #5496 : Що нового у VLC для Андроїд %s

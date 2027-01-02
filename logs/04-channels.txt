@@ -1,0 +1,64 @@
+01-02 14:22:44.505  2785  2796 W art     : Suspending all threads took: 7.428ms
+01-02 14:22:44.543  2785  2796 I art     : Background sticky concurrent mark sweep GC freed 34959(2MB) AllocSpace objects, 29(884KB) LOS objects, 14% free, 15MB/18MB, paused 9.101ms total 76.111ms
+01-02 14:22:44.792  2785  2790 I art     : Do full code cache collection, code=1003KB, data=905KB
+01-02 14:22:44.793  2785  2790 I art     : Starting a blocking GC JitCodeCache
+01-02 14:22:44.793  2785  2790 I art     : After code cache collection, code=816KB, data=614KB
+01-02 14:22:44.859  3014  3014 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:44.860  3014  3014 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:44.943  3014  3014 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:45.992  2785  2790 I art     : Compiler allocated 5MB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+01-02 14:22:46.021  3014  3014 D AndroidRuntime: Shutting down VM
+01-02 14:22:46.511  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:46.514  3034  3034 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:46.515  3034  3034 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:46.556  3034  3034 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:47.611  3034  3034 D AndroidRuntime: Shutting down VM
+01-02 14:22:47.797  3049  3049 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:47.799  3049  3049 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:47.839  3049  3049 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:48.892  3049  3049 D AndroidRuntime: Shutting down VM
+01-02 14:22:49.075  3064  3064 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:49.077  3064  3064 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:49.121  3064  3064 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:50.169  3064  3064 D AndroidRuntime: Shutting down VM
+01-02 14:22:50.359  3079  3079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:50.360  3079  3079 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:50.410  3079  3079 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:51.464  3079  3079 D AndroidRuntime: Shutting down VM
+01-02 14:22:51.684  3092  3092 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:51.686  3092  3092 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:51.738  3092  3092 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:22:51.759  3092  3092 D AndroidRuntime: Shutting down VM
+01-02 14:22:52.517  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:53.130  3104  3104 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:53.131  3104  3104 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:53.173  3104  3104 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:54.225  3104  3104 D AndroidRuntime: Shutting down VM
+01-02 14:22:54.699  3122  3122 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:54.700  3122  3122 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:54.741  3122  3122 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:22:54.751  3122  3122 D AndroidRuntime: Shutting down VM
+01-02 14:22:56.120  3134  3134 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:56.122  3134  3134 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:56.165  3134  3134 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:22:57.218  3134  3134 D AndroidRuntime: Shutting down VM
+01-02 14:22:57.393  3147  3147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:57.395  3147  3147 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:57.434  3147  3147 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:22:57.449  3147  3147 D AndroidRuntime: Shutting down VM
+01-02 14:22:58.524  2785  2824 D libdsm  : Sending netbios packet to 255.255.255.255
+01-02 14:22:59.402  3164  3164 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:22:59.403  3164  3164 D AndroidRuntime: CheckJNI is OFF
+01-02 14:22:59.442  3164  3164 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:23:00.020  2785  2790 I art     : Do partial code cache collection, code=995KB, data=804KB
+01-02 14:23:00.021  2785  2790 I art     : After code cache collection, code=991KB, data=802KB
+01-02 14:23:00.021  2785  2790 I art     : Increasing code cache capacity to 3MB
+01-02 14:23:00.484  3164  3164 D AndroidRuntime: Shutting down VM
+01-02 14:23:00.655  3177  3177 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:23:00.657  3177  3177 D AndroidRuntime: CheckJNI is OFF
+01-02 14:23:00.699  3177  3177 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+01-02 14:23:00.709  3177  3177 D AndroidRuntime: Shutting down VM
+01-02 14:23:02.409  3189  3189 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-02 14:23:02.410  3189  3189 D AndroidRuntime: CheckJNI is OFF
+01-02 14:23:02.455  3189  3189 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 14:23:03.501  3189  3189 D AndroidRuntime: Shutting down VM
