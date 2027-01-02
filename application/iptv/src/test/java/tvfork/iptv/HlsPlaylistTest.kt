@@ -39,6 +39,13 @@ class HlsPlaylistTest {
         "/files/000.ts?part=1" -> response(String(tsPacket(0xC0, 126_000) + tsPacket(0xE0, 128_090) + ByteArray(1_000_000) { 0x47 }, Charsets.ISO_8859_1))
         "/other.m3u8" -> response(episode.replace("000.ts", "/film"))
         "/lost.m3u8" -> response(episode.replace("000.ts", "/missing.ts"))
+        "/sound/master.m3u8" -> response("#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=100,BANDWIDTH=900000,RESOLUTION=1920x1080\nhigh.m3u8\n" +
+                "#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=300000\nlow/index.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=600000\nmiddle.m3u8\n")
+        "/sound/low/index.m3u8" -> response(episode)
+        "/sound/low/000.ts", "/sound/low/001.ts" -> {
+            val sound = (1..43).fold(ByteArray(0)) { all, _ -> all + adtsFrame(7) }
+            response(String(tsPackets(0xC0, if ("000" in path) 90_000 else 180_000, sound).fold(ByteArray(0)) { all, it -> all + it }, Charsets.ISO_8859_1))
+        }
         else -> "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
     }
 
@@ -123,6 +130,26 @@ class HlsPlaylistTest {
         assertEquals(0L, startOf("/film"))
         assertNull(startOf("/lost.m3u8"))
         assertNull(startOf("/missing.m3u8"))
+    }
+
+    @Test
+    fun theSoundComesFromTheSmallestFiles() {
+        val channel = IptvChannel(name = "", url = "$root/sound/master.m3u8", options = listOf(":http-user-agent=Box/2"))
+        val sound = HlsPlaylist.soundOf(channel, "Test/1.0")!!
+        assertEquals(listOf(1_000_000L, 2_000_000L), generateSequence { sound.next() }.map { it.start }.toList())
+        assertEquals(listOf("/sound/master.m3u8", "/sound/low/index.m3u8", "/sound/low/000.ts", "/sound/low/001.ts"), requests.filter { it.startsWith("/") })
+        assertEquals(List(4) { "User-Agent: Box/2" }, requests.filter { it.startsWith("User-Agent:", ignoreCase = true) })
+    }
+
+    @Test
+    fun theSoundOfTheOtherStreamsIsNotRead() {
+        fun soundOf(path: String) = HlsPlaylist.soundOf(IptvChannel(name = "", url = root + path), "Test/1.0")
+        assertNull(soundOf("/film"))
+        assertNull(soundOf("/missing.m3u8"))
+        assertNull(soundOf("/lost.m3u8")!!.next())
+        assertNull(HlsPlaylist.files("#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"k\"\n#EXTINF:6.0,\na.ts"))
+        assertNull(HlsPlaylist.files("#EXTM3U\n#EXTINF:6.0,\n#EXT-X-BYTERANGE:1000@0\na.ts\n#EXTINF:6.0,\n#EXT-X-BYTERANGE:1000@1000\na.ts"))
+        assertEquals(listOf("000.ts", "001.ts"), HlsPlaylist.files(episode))
     }
 
     @Test

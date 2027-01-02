@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the application on an Android TV emulator, the way a person with a remote and a phone would."""
-import functools, hashlib, html, http.server, json, os, re, shutil, socketserver, subprocess, sys, threading, time, urllib.parse
+import functools, hashlib, html, http.server, json, os, random, re, shutil, socketserver, subprocess, sys, threading, time, urllib.parse
 import datetime
 import xml.etree.ElementTree as ET
 
@@ -1068,7 +1068,7 @@ def subtitles():
     f = start_again(); key("DPAD_CENTER", wait=2); tracks = look("and after a restart", names[1], False); shown = [i for i in tracks[1] or [] if i != "-1"]; command("set-subtitle-track&stringValue=" + (shown[0] if shown else "0")); time.sleep(3); look("chosen again", names[1], True)
     key("CAPTIONS", wait=2.5); t = texts(); shot("subtitles-list"); check("the names are on the screen", "English" in t and "Українські" in t, t); key("BACK", wait=2); leave()
     other = "Серія 5 · Субтитри"; phone.open(f"{base}/play?id=0&path={quote(root + '/k4/index.m3u8?5')}&title={quote(other)}" + "".join("&subtitles=" + quote(root + x) for x in ("/absent.vtt?5#English", "/k2.vtt?5#Українські")))
-    wait_playing(other, 30); time.sleep(8); tracks = text_tracks(); check("the other language can be chosen when the first one is missing, without a name which could be wrong", tracks[0] == ["Disable", "Track 1"], tracks); leave()
+    tracks = look("the other language when the first one is missing", other, True); check("with its name", tracks[0] == ["Disable", "Українські"], tracks); leave()
     s, body = phone.open(base + "/iptv/save", {"name": "Сезон із субтитрами", "list": "#EXTM3U\n" + "".join(f"#EXTINF:-1,Серія {i}\n" + (f"#EXTVLCOPT:sub-file={root}/k{i}.vtt?list#Мова {i}\n" if i < 3 else "") + f"{root}/k{i}/index.m3u8?list\n" for i in (1, 2, 3))}); time.sleep(3)
     check("the season is there", s == 204 and select_channel("Сезон із субтитрами", 1), (s, body[:200], focused())); key("DPAD_CENTER", wait=2); tracks = look("in a season of the lists", "Серія 1", True); check("with its name too", tracks[0] == ["Disable", "Мова 1"], tracks); key("CHANNEL_UP", wait=2); look("and its next episode", "Серія 2", True); key("CHANNEL_UP", wait=2); look("not the one which has none", "Серія 3", False); leave()
     m = re.search(r'name="id" value="([^"]+)"><div><b>Сезон із субтитрами</b>', phone.open(base + "/iptv/lists")[1]); phone.open(base + "/iptv/remove", {"id": m.group(1)}) if m else log("not found")
@@ -1093,7 +1093,7 @@ def subtitles_sync():
     for name, kind, options in (("y1", "ts", []), ("y2", "ts", ["-output_ts_offset", "8.6"]), ("y3", "m4s", ["-hls_segment_type", "fmp4"])):
         folder = os.path.join(MEDIA, name); os.makedirs(folder, exist_ok=True)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", picture, "-f", "lavfi", "-i", "sine=300", "-t", "300", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "40", "-c:a", "aac", "-b:a", "32k", "-f", "hls", "-hls_time", "6", "-hls_playlist_type", "vod", *options, "-hls_segment_filename", os.path.join(folder, "%03d." + kind), os.path.join(folder, "index.m3u8")], check=True)
-    stamp = lambda s: f"00:{s // 60:02d}:{s % 60:02d},000"; open(os.path.join(MEDIA, "y.srt"), "w").write("".join(f"{n}\n{stamp(s)} --> {stamp(s + 2)}\nMMMMMMMMMMMMMMM\n\n" for n, s in enumerate(range(4, 300, 4), 1)))
+    stamp = lambda s: f"00:{s // 60:02d}:{s % 60:02d},000"; open(os.path.join(MEDIA, "y.srt"), "w").write("".join(f"{n}\n{stamp(s)} --> {stamp(s + 2)}\nMMMMMMMMMMMMMMM\n\n" for n, s in enumerate(range(4, 184, 4), 1)))
     def send(address, title, more=""): return phone.open(f"{base}/play?id=0&path={quote(root + address)}&title={quote(title)}&subtitles={quote(root + '/y.srt')}{more}")[0]
     # Without the buttons of the player
     def measure(title, seconds=10): ok = wait_playing(title, 30); time.sleep(seconds); return late() if ok else None
@@ -1104,6 +1104,33 @@ def subtitles_sync():
     names = [f"Серія {i} · Затримка" for i in (1, 2)]; send("/y1/index.m3u8?1", names[0]); send("/y1/index.m3u8?2", names[1], "&append=true"); wait_playing(names[0], 30); time.sleep(8); key(*["H"] * 10, wait=0.3); shot("delay")
     chosen("half a second later, as chosen", names[0], 6); command("next"); chosen("the next episode too", names[1]); leave()
     start_again(); key("DPAD_CENTER", wait=2); chosen("and after a restart", names[1]); key(*["G"] * 10, wait=0.3); d = measure(names[1], 6); check("until it's removed", d is not None and abs(d) < 0.15, d); leave(); log(journal())
+
+@step
+def subtitles_of_another_version():
+    """The subtitles are often made for a version which has a few seconds more at the beginning: they are moved to where someone speaks"""
+    phone, base = connected["phone"], connected["base"]; root = "http://10.0.2.2:8000"; quote = functools.partial(urllib.parse.quote, safe=""); names = {i: f"Серія {i} · Голоси" for i in (1, 2, 3)}
+    stamp = lambda s: f"00:{int(s) // 60:02d}:{int(s) % 60:02d},{round(s % 1 * 1000) % 1000:03d}"; shifts = {1: 4.8, 2: 4.7, 3: 1.5}
+    for i, shift in shifts.items():
+        # The top of the picture is white and there is a noise at the same time: someone speaks
+        r = random.Random(i); phrases = []; s = 3.0
+        while s < 290: e = s + r.uniform(0.8, 3); phrases.append((round(s, 2), round(e, 2))); s = e + 0.4 + (r.uniform(2, 12) if r.random() < 0.15 else r.uniform(0, 1.6))
+        speaks = "+".join(f"between(t,{a},{b})" for a, b in phrases); folder = os.path.join(MEDIA, f"z{i}"); os.makedirs(folder, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=black:s=640x360:r=20,drawbox=w=640:h=120:color=white:t=fill:enable='{speaks}'", "-f", "lavfi", "-i", f"anoisesrc=a=0.4:c=pink:r=44100,volume=0.03:enable='not({speaks})'",
+            "-t", "300", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-g", "40", "-c:a", "aac", "-b:a", "64k", "-ac", "2", "-f", "hls", "-hls_time", "5", "-hls_playlist_type", "vod", "-hls_segment_filename", os.path.join(folder, "%03d.ts"), os.path.join(folder, "index.m3u8")], check=True)
+        open(os.path.join(MEDIA, f"z{i}.srt"), "w").write(f"1\n00:00:00,100 --> {stamp(shift)}\nMade for another version\n\n" + "".join(f"{n}\n{stamp(a + shift)} --> {stamp(b + shift)}\nMMMMMMMMMMMMMMM\n\n" for n, (a, b) in enumerate(phrases, 2)))
+    def found(): return [x for x in journal() if "moved by" in x]
+    def wait_for(condition, timeout):
+        start = time.time()
+        while time.time() - start < timeout:
+            if condition(): return round(time.time() - start, 1)
+            time.sleep(0.5)
+    def are_right(name, seconds=6): time.sleep(seconds); d = late(); tracks = text_tracks(); check(name, d is not None and abs(d) < 0.3, (d, tracks, session(), top())); check(f"{name}: they are listed once", tracks[0] == ["Disable", "English"] and tracks[2] not in (None, "-1"), tracks)
+    prepare_fonts(); open_application(); before = len(found())
+    for i in names: phone.open(f"{base}/play?id=0&path={quote(f'{root}/z{i}/index.m3u8')}&title={quote(names[i])}&subtitles={quote(f'{root}/z{i}.srt#English')}" + ("&append=true" if i > 1 else ""))
+    ok = wait_playing(names[1], 40); time.sleep(1); shot("matching"); seconds = wait_for(lambda: len(found()) > before, 60); log("compared after", seconds, found()[before:]); check("they are compared with the voices", ok and seconds is not None, (ok, journal()[-8:])); are_right("the first episode")
+    asked = lambda i: sum(n for k, n in hits.items() if k.startswith(f"/z{i}/")); command("next"); ok = wait_playing(names[2], 30); seconds = wait_for(lambda: (text_tracks()[2] or "-1") != "-1", 12); log("shown after", seconds, found()[before:]); check("the next one has them at once", ok and seconds is not None and seconds < 8, (ok, seconds)); are_right("the next episode")
+    before = len(found()); command("next"); ok = wait_playing(names[3], 30); seconds = wait_for(lambda: len(found()) > before, 60); log("compared after", seconds, found()[before:]); check("another episode can need something else", ok and seconds is not None, (ok, journal()[-8:])); are_right("the last episode"); shot("matched")
+    leave(); before = len(found()); count = asked(3); start_again(); key("DPAD_CENTER", wait=2); ok = wait_playing(names[3], 30); are_right("the same one after a restart", 12); check("it isn't compared again", ok and not any("moved by" in x for x in journal()[-4:]), journal()[-8:]); log("files", asked(3) - count); leave(); log(journal()[-40:])
 
 @step
 def sent_anywhere():
@@ -1539,7 +1566,7 @@ make_media()
 server = http.server.ThreadingHTTPServer(("0.0.0.0", 8000), Handler); threading.Thread(target=server.serve_forever, daemon=True).start()
 rtsp = socketserver.ThreadingTCPServer(("0.0.0.0", 8600), Rtsp); rtsp.daemon_threads = True; threading.Thread(target=rtsp.serve_forever, daemon=True).start()
 log(run("adb", "root").strip()); time.sleep(3); run("adb", "wait-for-device")
-steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, subtitles, subtitles_sync, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
+steps = [install, first_launch, pairing, channels, upgrade, arrival, play, fast_switching, unstable, numbers, previous_channel, programs, list_over_video, many_channels, phone_channels, device_requests, sent_episodes, going_back, sent_lists, subtitles, subtitles_sync, subtitles_of_another_version, sent_anywhere, series_lists, live_connection, certificates, episodes, user_agent, phone_browser, favorite, tabs, about, typed_address, search, settings, leaving, wake_up, standby_while_playing, reboot, diagnostics, file_access, loop, without_animations]
 # "[steps: install, first_launch, pairing, ...]" in the message of the commit runs only these ones, in this order. Without settings,
 # the last playback isn't started again after the standby
 chosen = re.findall(r"\w+", os.environ.get("STEPS", ""))
